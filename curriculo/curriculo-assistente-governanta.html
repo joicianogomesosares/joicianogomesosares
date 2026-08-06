@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Joiciano Gomes Soares de Lima — Assistente de Governanta</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root{
+    --ink:#1c2230;
+    --ink-soft:#4a5464;
+    --line:#dfe3ea;
+    --accent:#8a6a3e;
+    --side-bg:#f4f2ee;
+  }
+
+  body{
+    font-family:"DejaVu Sans", Arial, sans-serif;
+    color:var(--ink);
+    font-size:8.6pt;
+    line-height:1.42;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  .page{ width:210mm; min-height:297mm; display:flex; }
+
+  /* ---------- SIDEBAR ---------- */
+  aside{
+    width:64mm;
+    background:var(--side-bg);
+    padding:13mm 7mm 9mm 8.5mm;
+    border-right:0.4mm solid #e6e2da;
+    font-size:8.3pt;
+    line-height:1.35;
+  }
+  aside h2{
+    font-size:7.3pt;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:bold;
+    margin-bottom:2.2mm;
+  }
+  aside section{ margin-bottom:5.2mm; }
+  aside section:last-child{ margin-bottom:0; }
+
+  .contact p{ margin-bottom:1.4mm; color:var(--ink-soft); font-size:8.3pt; }
+  .contact p strong{ color:var(--ink); font-weight:normal; }
+
+  ul.tight{ list-style:none; }
+  ul.tight li{
+    position:relative;
+    padding-left:3.4mm;
+    margin-bottom:1.1mm;
+    color:var(--ink-soft);
+  }
+  ul.tight li::before{
+    content:"";
+    position:absolute;
+    left:0; top:1.55mm;
+    width:1.4mm; height:1.4mm;
+    background:var(--accent);
+    border-radius:50%;
+  }
+
+  .edu-item{ margin-bottom:3.4mm; }
+  .edu-item .t{ font-weight:bold; }
+  .edu-item .s{ color:var(--ink-soft); font-size:8.1pt; }
+
+  .badge{
+    background:#fff;
+    border:0.35mm solid #e2dccf;
+    border-left:1.1mm solid var(--accent);
+    padding:2.6mm 3mm;
+    font-size:8.1pt;
+    color:var(--ink-soft);
+  }
+  .badge b{ color:var(--ink); display:block; margin-bottom:0.8mm; font-size:8.4pt; }
+
+  /* ---------- MAIN ---------- */
+  main{ flex:1; padding:14mm 10mm 10mm 9mm; }
+
+  .name{
+    font-size:21pt;
+    line-height:1.06;
+    font-weight:bold;
+    letter-spacing:-0.01em;
+  }
+  .role{
+    margin-top:2.2mm;
+    font-size:8.6pt;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:bold;
+  }
+  .pitch{
+    margin-top:1.6mm;
+    font-size:8.6pt;
+    color:var(--ink-soft);
+  }
+
+  .rule{ height:0.4mm; background:var(--line); margin:5mm 0 4.4mm; }
+
+  .summary{ font-size:8.6pt; color:var(--ink-soft); text-align:justify; }
+  .summary strong{ color:var(--ink); }
+
+  h3.sec{
+    font-size:7.6pt;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:bold;
+    margin:6.2mm 0 3mm;
+    padding-bottom:1.4mm;
+    border-bottom:0.35mm solid var(--line);
+  }
+
+  .job{ margin-bottom:4.4mm; }
+  .job:last-child{ margin-bottom:0; }
+  .job-head{ display:flex; justify-content:space-between; align-items:baseline; gap:4mm; }
+  .job-title{ font-weight:bold; font-size:9.4pt; }
+  .job-title span{ font-weight:normal; font-size:7.3pt; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft); }
+  .job-date{ font-size:7.4pt; letter-spacing:0.06em; color:var(--ink-soft); white-space:nowrap; }
+  .job-org{ color:var(--accent); font-size:8.5pt; margin-bottom:1.4mm; }
+
+  .job ul{ list-style:none; }
+  .job li{
+    position:relative;
+    padding-left:3.4mm;
+    margin-bottom:1.1mm;
+    color:var(--ink-soft);
+  }
+  .job li::before{
+    content:"–";
+    position:absolute; left:0; top:0;
+    color:var(--accent);
+  }
+  .job li b{ color:var(--ink); font-weight:bold; }
+
+  .footer{
+    margin-top:6mm;
+    padding-top:2.6mm;
+    border-top:0.35mm solid var(--line);
+    font-size:7.4pt;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <aside>
+    <section class="contact">
+      <h2>Contato</h2>
+      <p><strong>(85) 99232-3262</strong></p>
+      <p>joirodrigues822@gmail.com</p>
+      <p>Fortaleza · CE</p>
+    </section>
+
+    <section>
+      <h2>Competências</h2>
+      <ul class="tight">
+        <li>Padrão de qualidade e conferência</li>
+        <li>Controle de materiais e enxoval</li>
+        <li>Limpeza, organização e conservação</li>
+        <li>Apoio à supervisão de equipe</li>
+        <li>Comunicação clara e liderança</li>
+        <li>Atendimento ao hóspede</li>
+        <li>Agilidade sob pressão</li>
+        <li>Pontualidade e postura profissional</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Disponibilidade</h2>
+      <ul class="tight">
+        <li>Horário integral e escalas variáveis</li>
+        <li>Finais de semana e feriados</li>
+        <li>Início imediato</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Formação</h2>
+      <div class="edu-item">
+        <div class="t">Ensino Médio Completo</div>
+        <div class="s">EEFM Arquiteto Rogério Froes · 2021</div>
+      </div>
+      <div class="edu-item">
+        <div class="t">Ciência da Computação</div>
+        <div class="s">Estácio · cursando</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Idiomas</h2>
+      <div class="s">Inglês e Espanhol — cursando</div>
+    </section>
+
+    <section>
+      <h2>Reconhecimento</h2>
+      <div class="badge">
+        <b>Cumim Destaque do Ano — 2024</b>
+        Excelência operacional e consistência no padrão de serviço.
+      </div>
+    </section>
+
+    <section>
+      <h2>Diferencial</h2>
+      <div class="badge">
+        <b>Escalas e relatórios</b>
+        Fundador da Ownvo (PJ), na área de automação de processos — facilidade
+        com planilhas, checklists e relatórios de apoio a escalas e controle de materiais.
+      </div>
+    </section>
+  </aside>
+
+  <main>
+    <div class="name">Joiciano Gomes<br>Soares de Lima</div>
+    <div class="role">Assistente de Governanta · Hospitalidade</div>
+    <div class="pitch">Organização, padrão de qualidade e apoio à equipe em operações de alto fluxo</div>
+
+    <div class="rule"></div>
+
+    <p class="summary">
+      Profissional de hospitalidade com <strong>3 anos de atuação em operações de alto fluxo</strong>
+      — restaurantes, casa de shows e beira-mar —, com rotina diária de conferência de ambientes
+      antes da abertura, organização e conservação das áreas de atendimento, controle de materiais
+      e enxoval de mesa e apoio à distribuição de tarefas da equipe nos horários de pico.
+      <strong>Ensino médio completo</strong>, reconhecido como Destaque do Ano pela consistência no
+      padrão operacional e com <strong>disponibilidade total de horário</strong>, incluindo finais de
+      semana e feriados. Busco aplicar essa mesma disciplina de checklist e atenção ao detalhe à
+      governança hoteleira, no apoio à supervisão das equipes de governança e lavanderia e no
+      controle de qualidade de apartamentos e áreas comuns.
+    </p>
+
+    <h3 class="sec">Experiência Profissional</h3>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-title">Cumim <span>Contrato de experiência</span></div>
+        <div class="job-date">Jun 2026 — Jul 2026</div>
+      </div>
+      <div class="job-org">M. Comércio de Alimentos LTDA</div>
+      <ul>
+        <li>Preparação e <b>conferência do ambiente antes da abertura</b>: montagem de mesas, reposição de enxoval de mesa e materiais de serviço.</li>
+        <li>Manutenção do padrão de limpeza, organização e conservação do salão durante todo o turno, em ambiente de alto volume.</li>
+        <li>Suporte operacional à equipe, com agilidade na reposição e no atendimento às demandas do salão.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-title">Garçom &amp; Cumim <span>Casas afiliadas</span></div>
+        <div class="job-date">Jun 2025 — Mai 2026</div>
+      </div>
+      <div class="job-org">Giz Cozinha Boêmia &amp; Casa Cenário</div>
+      <ul>
+        <li>Atuação nas <b>duas casas do mesmo grupo</b>, com adaptação a escalas variáveis e transição entre funções conforme a necessidade da operação.</li>
+        <li><b>Casa Cenário</b> — casa de samba e pagode: atendimento em turnos noturnos de quinta a sábado, com público de alto fluxo e exigência de organização constante do ambiente.</li>
+        <li><b>Giz Cozinha Boêmia</b> — restaurante: organização e conservação das áreas de atendimento, controle de utensílios e reposição de materiais durante o serviço.</li>
+        <li>Apoio à <b>distribuição de tarefas entre a equipe</b> nos horários de pico, garantindo o cumprimento do padrão da casa.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-title">Cumim Sênior &amp; Atendente</div>
+        <div class="job-date">Mar 2024 — Mai 2025</div>
+      </div>
+      <div class="job-org">Restaurante IllaMare</div>
+      <ul>
+        <li><b>Promovido de Cumim Júnior a Sênior</b> em 12 meses na mesma casa, por consistência no padrão operacional e atenção aos detalhes.</li>
+        <li>Orientação de colegas mais novos na rotina de salão e <b>conferência do padrão de montagem</b> antes da abertura.</li>
+        <li><b>IllaCafé</b> (fev — mai 2025): atendimento completo ao cliente no café da própria casa, com organização do ponto e reposição de insumos.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-title">Garçom <span>Barraca de praia</span></div>
+        <div class="job-date">Out 2023 — Fev 2024</div>
+      </div>
+      <div class="job-org">Sunset Beach</div>
+      <ul>
+        <li>Primeira experiência formal em <b>alta rotatividade</b>: recepção, anotação de pedidos, entrega e reorganização do ambiente entre atendimentos.</li>
+      </ul>
+    </div>
+
+    <div class="footer">Disponível para início imediato · Referências sob consulta</div>
+  </main>
+
+</div>
+</body>
+</html>
