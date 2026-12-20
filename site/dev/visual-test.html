@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste das visualizações</title>
+<link rel="stylesheet" href="../src/visuals/_kit.css">
+<style>
+  body { margin: 0; padding: 20px; background: #fbf7ef; color: #2a2420; font: 16px Georgia, serif; }
+  .card { max-width: 920px; margin: 0 auto 32px; background: #fffaf0; border: 1px solid rgba(0,0,0,.12); border-radius: 14px; padding: 16px; }
+  .card h2 { margin: 0 0 4px; font-size: 20px; } .card p.cap { margin: 0 0 12px; color: #6b5f52; }
+  html[data-tema=escuro] body { background:#15171c; color:#e9e3d6; } html[data-tema=escuro] .card { background:#1d2027; border-color:rgba(233,227,214,.13); } html[data-tema=escuro] .card p.cap { color:#aaa08f; }
+  #err { color: #b00; white-space: pre-wrap; font: 13px monospace; }
+</style>
+</head>
+<body>
+<div id="err"></div>
+<div id="out"></div>
+<script>
+  window.addEventListener('error', function (e) { document.getElementById('err').textContent += (e.message || e) + ' @ ' + (e.filename || '') + ':' + (e.lineno || '') + '\n'; });
+  var q = new URLSearchParams(location.search);
+  if (q.get('theme')) { document.documentElement.setAttribute('data-theme', q.get('theme')); document.documentElement.setAttribute('data-tema', q.get('theme')); }
+</script>
+<script src="../vendor/three.min.js"></script>
+<script src="../src/basemap.js"></script>
+<script src="../src/visuals/_kit.js"></script>
+<script>
+  var files = (q.get('files') || '').split(',').filter(Boolean);
+  var chs = (q.get('ch') || '').split(',').filter(Boolean).map(Number);
+  function loadSeq(list, done) {
+    if (!list.length) return done();
+    var s = document.createElement('script'); s.src = '../src/visuals/' + list[0];
+    s.onload = function () { loadSeq(list.slice(1), done); };
+    s.onerror = function () { document.getElementById('err').textContent += 'não carregou ' + list[0] + '\n'; loadSeq(list.slice(1), done); };
+    document.body.appendChild(s);
+  }
+  loadSeq(files, function () {
+    var out = document.getElementById('out');
+    var ctx = { goToVerse: function (c, v) { console.log('goToVerse', c, v); } };
+    chs.forEach(function (ch) {
+      if (VK.covers[ch]) {
+        var cc = document.createElement('div'); cc.className = 'card'; cc.innerHTML = '<h2>Capa do capítulo ' + ch + '</h2>';
+        var holder = document.createElement('div'); cc.appendChild(holder); out.appendChild(cc);
+        try { VK.covers[ch](holder); } catch (e) { document.getElementById('err').textContent += 'capa ' + ch + ': ' + e.stack + '\n'; }
+      }
+      VK.list(ch).forEach(function (def) {
+        var c = document.createElement('div'); c.className = 'card vk-card'; c.dataset.id = def.id;
+        c.innerHTML = '<h2>Cap. ' + ch + ' · ' + def.title + '</h2><p class="cap">' + (def.caption || '') + '</p>';
+        var body = document.createElement('div'); c.appendChild(body); out.appendChild(c);
+        try { def.render(body, ctx); } catch (e) { document.getElementById('err').textContent += def.id + ': ' + e.stack + '\n'; }
+      });
+    });
+    document.body.setAttribute('data-ready', '1');
+  });
+</script>
+</body>
+</html>

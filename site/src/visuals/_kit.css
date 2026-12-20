@@ -1,0 +1,31 @@
+/* Estilos do kit de visualizações (usados pelo app e pela página de teste). */
+.vk-card { position: relative; }
+.vk-3d { position: relative; width: 100%; border-radius: 12px; overflow: hidden; background: var(--surface-2, #eef3f6); }
+.vk-3d canvas { display: block; cursor: grab; }
+.vk-3d canvas:active { cursor: grabbing; }
+.vk-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.vk-label { position: absolute; left: 0; top: 0; white-space: nowrap; font: 600 12px/1.2 var(--font-ui, system-ui, sans-serif);
+  color: #1d1a16; background: rgba(255, 250, 240, .88); padding: 3px 7px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.vk-label.small { font-size: 11px; font-weight: 500; }
+.vk-label.accent { background: #b07d2b; color: #fff; }
+.vk-hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font: 12px var(--font-ui, system-ui, sans-serif);
+  background: rgba(20, 20, 20, .62); color: #fff; padding: 5px 10px; border-radius: 20px; pointer-events: none; transition: opacity .8s; }
+.vk-hint.fade { opacity: 0; }
+.vk-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+.vk-btn { font: 600 13px var(--font-ui, system-ui, sans-serif); padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line, rgba(0,0,0,.18)); background: var(--surface, #fffaf0); color: var(--ink, #2a2420); }
+.vk-btn:hover { border-color: var(--accent, #b07d2b); }
+.vk-btn.on, .vk-btn[aria-pressed="true"] { background: var(--accent, #b07d2b); border-color: var(--accent, #b07d2b); color: #fff; }
+.vk-range { display: inline-flex; gap: 8px; align-items: center; font: 13px var(--font-ui, system-ui, sans-serif); color: var(--ink, #2a2420); }
+.vk-range input[type=range] { width: 180px; accent-color: var(--accent, #b07d2b); }
+.vk-range select { font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line, rgba(0,0,0,.18)); background: var(--surface, #fffaf0); color: inherit; }
+.vk-info { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: var(--surface, #fffaf0); border: 1px solid var(--line, rgba(0,0,0,.12));
+  font: 15px/1.55 var(--font-text, Georgia, serif); color: var(--ink, #2a2420); min-height: 1.5em; }
+.vk-info b, .vk-info strong { color: var(--accent-strong, #8a5f1c); }
+.vk-tip { position: absolute; z-index: 5; max-width: 280px; pointer-events: none; font: 13px/1.45 var(--font-ui, system-ui, sans-serif);
+  background: rgba(28, 25, 22, .94); color: #fbf7ef; padding: 8px 10px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.vk-svg text { font-family: var(--font-ui, system-ui, sans-serif); }
+.vk-svg .heb { font-family: "Frank Ruhl Libre", "SBL Hebrew", "Ezra SIL", "Taamey Frank CLM", "Noto Serif Hebrew", "Times New Roman", serif; }
+.vk-svg [data-click] { cursor: pointer; }
+.vk-info a, .vk-card a[data-verse], .v-body a[data-verse] { color: var(--accent-strong, #8a5f1c); text-decoration: none; border-bottom: 1px solid var(--accent-soft, rgba(176,125,43,.3)); }
+.vk-info a:hover { border-bottom-color: var(--accent, #b07d2b); }
