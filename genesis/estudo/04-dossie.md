@@ -26,6 +26,8 @@ Os Targumim fizeram outra coisa: inventaram a conversa inteira. Caim diz: "Vejo 
 
 **A morte de Caim.** Outro midrash conta que ele foi morto por engano na sétima geração, por seu descendente Lameque, cego, que caçava guiado por um menino. Isso explicaria o "homem" e o "menino" do canto.
 
+**Fílon** escreveu quatro tratados sobre estes dois. Caim é a alma que refere tudo a si; Abel, a que refere tudo a Deus. E Abel morre porque aceitou debater com quem era mais hábil do que ele. **Josefo** conta que Caim inventou os pesos, as medidas e as cercas, e com isso acabou com a simplicidade dos homens (*Antiguidades* 1.2.2). É uma observação de economista: a cidade de Caim é a primeira a ter fita métrica.
+
 # cristianismo | Leituras cristãs
 **Abel, o primeiro mártir.** Jesus fala do sangue derramado "desde Abel, o justo" (Mt 23:35). A missa católica, na mais antiga das suas orações eucarísticas, pede a Deus que aceite a oferta "como aceitou os dons do teu servo Abel, o justo".
 
@@ -34,6 +36,10 @@ Os Targumim fizeram outra coisa: inventaram a conversa inteira. Caim diz: "Vejo 
 **As duas cidades.** Agostinho construiu sobre este capítulo uma teologia da história. Dois amores fizeram duas cidades: o amor de si até o desprezo de Deus, e o amor de Deus até o desprezo de si. A primeira começa com Caim, que constrói; a segunda, com Abel, que, "como peregrino, não construiu". Andam misturadas até o fim.
 
 **Ambrósio** via em Caim e Abel duas forças dentro de cada pessoa, uma que atribui tudo a si e outra que atribui tudo a Deus.
+
+**Efrém** imagina a cena com pena dos dois: Deus fala com Caim antes e depois do crime, dando-lhe duas oportunidades. **Crisóstomo** compara a pergunta "onde está Abel?" com a de um juiz que quisesse muito encontrar um motivo para absolver. **Lutero** disse que aqui já existem as duas igrejas, a que persegue e a que é perseguida, e que a primeira costuma ter mais ornamentos.
+
+**Westermann** notou o que falta à história: Adão e Eva não aparecem para chorar, e não há nenhum inocente em volta. O capítulo tira tudo e deixa só dois irmãos, porque quer falar de todos os irmãos. A desigualdade existe, uns recebem mais do que outros, e a pergunta é o que se faz com ela.
 
 # isla | O que o Alcorão conta
 O relato está em 5:27–32, sem os nomes; a tradição os chama Qabil e Habil. Há um acréscimo comovente. Abel diz ao irmão: "Se estenderes tua mão para me matar, não estenderei a minha para te matar." E depois do crime Caim não sabe o que fazer com o corpo, até que Deus envia um **corvo**, que escava a terra e lhe mostra como sepultar. "Ai de mim! Não fui capaz nem de ser como este corvo." O trecho termina com uma regra "prescrita aos filhos de Israel": quem mata uma pessoa é como se matasse toda a humanidade, e quem salva uma é como se salvasse toda ela. É a frase da Mishná, citada como tal.
@@ -57,5 +63,27 @@ No antigo Oriente, a morte de alguém dava à família o direito e o dever de vi
 
 **Byron**, em *Caim* (1821), fez dele um rebelde que não aceita adorar quem inventou a morte. **Baudelaire** lhe dedicou uma ladainha. **Steinbeck**, em *A Leste do Éden* (1952), construiu um romance inteiro sobre o verbo de 4:7: *timshel*, "tu podes". **Saramago**, em *Caim* (2009), o pôs a percorrer a Bíblia cobrando contas de Deus.
 
+# brasil | Como se lê este capítulo no Brasil
+**O sangue no chão.** O Brasil registra mais de quarenta mil homicídios por ano. As vítimas são, na maioria, homens jovens e negros, e muitos casos são arquivados sem autor. Mães se reúnem com fotografias na camiseta para que alguém pergunte onde está o filho delas. Não conheço comentário melhor ao versículo 10.
+
+**A terra.** Um lavrador e um criador, um campo e uma morte. Nas pastorais católicas e nas igrejas ligadas ao povo do campo, este capítulo é lido junto com os conflitos de terra. O texto não diz que os irmãos brigaram por propriedade; o Midrash é que levantou a hipótese. Mas a terra que recusa beber sangue está no texto.
+
+**A oferta de Abel** aparece em muitos cultos na hora da coleta: Deus aceitou quem deu o melhor. É verdade que Abel trouxe as primeiras crias. Só que o capítulo não promete nada em troca. O que deu o melhor foi morto. Usar Abel para garantir prosperidade é ler até o versículo 4 e fechar o livro.
+
+**Outros dois irmãos.** Os Tupinambá do litoral contavam a história de **Tamendonaré** e **Ariconte**, irmãos que não se suportavam: um cuidava da casa e da roça, o outro só queria guerra. Da briga entre eles veio uma inundação que cobriu o mundo. Missionários e viajantes do século XVI, ao ouvir isso, pensaram logo em Caim e em Noé.
+
+**"Marca de Caim"** já foi dito no Brasil da pele negra. O texto não fala de pele, e o sinal protegia. Quem repete essa frase repete uma mentira antiga.
+
+# perguntas | Para refletir, sozinho ou em grupo
+**1.** Quem recebeu o olhar que você achava que era seu? O que você fez com isso?
+
+**2.** Deus fala com Caim antes. Que aviso você já recebeu a tempo e não escutou?
+
+**3.** "Sou eu o guarda do meu irmão?" De quem você gostaria de não ser responsável?
+
+**4.** Lameque canta a própria violência. Que canções, vídeos ou discursos à sua volta fazem o mesmo?
+
+**5.** O sangue de Abel fala, e Deus ouve. Que morte, na sua cidade, ninguém está ouvindo?
+
 # fontes | Para conferir e continuar
-René Girard, *Coisas ocultas desde a fundação do mundo* e *Eu via Satanás cair como um relâmpago*. John Byron, *Cain and Abel in Text and Tradition* (2011). Agostinho, *A Cidade de Deus*, livro XV. Elie Wiesel, *Homens sábios e suas histórias* e *Mensageiros de Deus*. Samuel N. Kramer, *A história começa na Suméria*.
+René Girard, *Coisas ocultas desde a fundação do mundo* e *Eu via Satanás cair como um relâmpago*. John Byron, *Cain and Abel in Text and Tradition* (2011). Agostinho, *A Cidade de Deus*, livro XV. Elie Wiesel, *Homens sábios e suas histórias* e *Mensageiros de Deus*. Samuel N. Kramer, *A história começa na Suméria*. Alfred Métraux, *A religião dos Tupinambás* (1928), para o mito dos dois irmãos.

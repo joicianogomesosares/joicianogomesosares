@@ -30,12 +30,18 @@ Os rabinos, depois da destruição do Templo, afastaram-se de tudo isso. A Igrej
 
 **As leis dos filhos de Noé.** A tradição pergunta por que uma geração sem Torá foi punida. A resposta é que há deveres que toda pessoa conhece. Ramban diz que a violência é um mandamento da razão, sem necessidade de profeta. O capítulo 9 voltará a isso.
 
+**Josefo** põe Noé a falar. Vendo a violência, ele tentou convencê-los a mudar; não conseguiu e, com medo de ser morto, foi embora com a família (*Antiguidades* 1.3.1). O livro dos **Jubileus** (cap. 5) conta que os anjos vieram à terra para ensinar justiça aos homens e se perderam pelo caminho. É uma ideia triste e interessante: o mal como missão fracassada.
+
 # cristianismo | Leituras cristãs
 **Os espíritos em prisão.** 1 Pe 3:19–20 diz que Cristo "foi pregar aos espíritos em prisão, que outrora desobedeceram, quando a paciência de Deus esperava nos dias de Noé". É um dos textos mais obscuros do Novo Testamento. Podem ser os contemporâneos de Noé ou os anjos presos de Enoque. A frase do Credo, "desceu à mansão dos mortos", costuma ser ligada a ele.
 
 **A arca é a Igreja.** Tertuliano, Cipriano e Hipólito desenvolvem a imagem. Cipriano, no século III, tira dela a consequência dura: fora da arca ninguém se salvou. Hugo de São Vítor, no século XII, escreveu tratados em que a arca, desenhada com medidas e cores, é um mapa da alma e da história.
 
 **"Nos dias de Noé."** Jesus não menciona os crimes daquela geração. Fala de gente que "comia e bebia, casava e dava-se em casamento, e não percebeu" (Mt 24:38–39). O que ele teme é a distração.
+
+**Crisóstomo** explica o "doeu-lhe o coração" pela sua palavra de sempre, condescendência: Deus aceita ser descrito assim para que nos doa também. **Orígenes** se preocupava com quem ria do texto. O filósofo pagão Celso zombava da arca, e ele respondeu fazendo contas de capacidade (*Contra Celso* IV, 41). Nas homilias, porém, a arca é a alma que se constrói com madeira bem cortada. **Lutero** ficava espantado com a solidão de Noé: um homem sozinho contra a opinião do mundo inteiro, por mais de um século.
+
+**Barth** e **Moltmann**, no século XX, tomaram a sério o que os antigos amaciavam. Um Deus incapaz de sofrer seria também incapaz de amar.
 
 # isla | O que o Alcorão conta
 **Noé (Nuh)** é um dos cinco grandes profetas, com uma sura inteira em seu nome (71). A maior diferença em relação a Gênesis está justamente no que ali falta: no Alcorão **ele fala, e sem parar**. Prega durante "mil anos menos cinquenta" (29:14), "noite e dia", em público e em segredo, e é ridicularizado enquanto constrói. Um dos seus filhos recusa entrar: "Vou me refugiar num monte." E Noé o vê afogar-se; reza por ele, e Deus responde que aquele "não é da tua família" (11:42–46).
@@ -55,6 +61,26 @@ O silêncio do Noé bíblico, que os rabinos censuravam, o Alcorão o preencheu.
 **Gigantes.** Ossos de mamutes e mastodontes foram exibidos durante séculos em igrejas da Europa como restos dos nefilins. Hoje a internet faz o mesmo com fotografias montadas.
 
 **A arca das crianças.** Brinquedos, quartos de bebê, livros coloridos: poucas histórias foram tão adoçadas. O Midrash é mais realista. Imagina Noé tossindo sangue de frio, sem dormir um ano inteiro para alimentar cada animal na sua hora, e atacado por um leão no dia em que atrasou a comida.
+
+# brasil | Como se lê este capítulo no Brasil
+**Nefilins na internet.** Poucos versículos rendem tantos vídeos: gigantes escondidos, extraterrestres, híbridos, governos secretos. O texto dá a esses seres uma linha e meia e logo se ocupa de outra coisa. Quem sai do capítulo falando mais dos gigantes do que da violência leu o que o narrador não quis contar.
+
+**"Como nos dias de Noé."** Em muitas igrejas **evangélicas**, a frase de Jesus é usada para dizer que o mundo de hoje chegou ao limite moral, e quase sempre se fala de sexo. Volte ao versículo 11. O que encheu a terra foi *hamas*, violência. Num país em que se mata tanto, o alvo mais fiel ao texto seria esse.
+
+**Católicos** conhecem a arca sobretudo como figura da Igreja, nas ladainhas e nos vitrais. **Espíritas**, seguindo Kardec, entendem o dilúvio como uma catástrofe regional, guardada na memória dos povos.
+
+**A arca das crianças.** Vinicius de Moraes escreveu para os filhos os poemas de *A Arca de Noé*, que viraram discos cantados por gerações. Há neles a mesma ternura do capítulo pelos bichos, sem o resto. Um dia a criança cresce, e o texto inteiro a espera.
+
+# perguntas | Para refletir, sozinho ou em grupo
+**1.** Deus se dói. Isso aproxima ou afasta você da ideia que tinha dele?
+
+**2.** *Hamas* inclui a injustiça pequena demais para ir ao tribunal. Onde você a comete? Onde a sofre?
+
+**3.** Noé obedeceu e não pediu por ninguém. Por quem você deveria ter falado?
+
+**4.** Construir durante anos o que ninguém entende: já fez algo assim? Valeu?
+
+**5.** "Achou graça" vem antes de "era justo". O que muda se a ordem for essa?
 
 # fontes | Para conferir e continuar
 Irving Finkel, *The Ark Before Noah* (2014). Abraham J. Heschel, *Os profetas* (1962). Annette Yoshiko Reed, *Fallen Angels and the History of Judaism and Christianity* (2005). Jürgen Moltmann, *O Deus crucificado*. Archie T. Wright, *The Origin of Evil Spirits* (2005). *1 Enoque*, na edição de George Nickelsburg.

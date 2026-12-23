@@ -37,6 +37,10 @@
 
 **A culpa feliz.** Na noite de Páscoa, a liturgia católica canta o *Exsultet*: "Ó culpa tão feliz, que mereceu tão grande Redentor!" O cristianismo tem a ousadia de cantar este capítulo de trás para a frente.
 
+**Efrém** achava que a pergunta "onde estás?" foi um presente: Deus fez barulho ao andar para lhes dar tempo de se prepararem para pedir perdão. Eles usaram o tempo para se esconder. **Crisóstomo** via no mesmo passo a delicadeza de um médico que se senta à beira da cama em vez de mandar chamar o doente. **Orígenes** lembrava que Deus não passeia em jardins, e que essas palavras apontam para o que acontece em cada um.
+
+**Von Rad** descreveu os capítulos 3 a 11 como uma avalanche: o mal começa pequeno e vai arrastando tudo; e em cada etapa há um gesto escondido de cuidado, como as túnicas, o sinal, a arca. **Westermann** discordou de que se deva falar em "queda" como se antes tivesse havido outra humanidade. O capítulo, dizia, conta o que sempre acontece: o ser humano é criatura **e** falha, as duas coisas desde que existe. **Barth** dizia que só se conhece o tamanho do pecado depois de conhecer a graça.
+
 # isla | O que o Alcorão conta
 O episódio aparece três vezes (2:35–39; 7:19–27; 20:115–127). O tentador é Satanás, e não uma serpente. Dirige-se **aos dois**, e em 20:120 fala ao próprio Adão: "Queres que te mostre a árvore da eternidade?" Os dois comem, os dois se cobrem com folhas, e **os dois pedem perdão** com as mesmas palavras: "Senhor nosso, fomos injustos conosco mesmos" (7:23). Deus perdoa. Descem à terra, que era desde o início o seu destino. Por isso o islã não tem doutrina de pecado original, e a mulher não carrega ali culpa especial.
 
@@ -71,6 +75,28 @@ O texto tem a sua parte nisso? É verdade que ele descreve um mundo em que o hom
 **John Milton**, cego, ditou *Paraíso perdido* (1667), "para justificar aos homens os caminhos de Deus". Seu Satanás é tão grandioso que William Blake disse que Milton era "do partido do diabo sem o saber". Na última linha, Adão e Eva saem de mãos dadas, "com passos lentos e errantes", e o mundo inteiro diante deles.
 
 **Machado de Assis**, no conto *Adão e Eva*, imagina uma versão em que os dois resistem à serpente e são levados ao céu; o mundo fica entregue às feras. E o narrador do caso conclui, diante da sobremesa: se tivesse acontecido, não estaríamos aqui saboreando este doce.
+
+# brasil | Como se lê este capítulo no Brasil
+**"Ele te governará."** Um agressor cita o versículo 16, e às vezes um conselheiro religioso manda a mulher voltar para casa e orar. O texto não autoriza isso. O domínio está na lista do que se estragou. Quem sofre violência não está carregando uma cruz: precisa de proteção. No Brasil, o número é **180**.
+
+**A serpente e Exu.** Em parte do pentecostalismo, a cobra, Satanás e **Exu** foram fundidos numa figura só. É um erro de leitura dos dois lados. A serpente de Gênesis é um animal criado por Deus. Exu, na tradição iorubá, é o mensageiro, senhor dos caminhos, e não o inimigo de Deus. A confusão tem consequências: terreiros atacados e crianças ofendidas na escola. Pode-se discordar de uma religião sem lhe dar o nome do diabo.
+
+**"Quebra de maldições."** Há igrejas que ensinam que famílias carregam maldições herdadas de Adão ou dos avós e que é preciso desfazê-las uma a uma. Repare que, neste capítulo, nem o homem nem a mulher são amaldiçoados. E Ez 18 nega que o filho pague pelo pai. Outras igrejas evangélicas rejeitam essa prática por esse motivo.
+
+**Entre os espíritas**, Kardec entendeu o paraíso perdido como imagem: a "raça adâmica" seria formada por espíritos vindos de outro mundo mais adiantado, enviados à Terra para aprender. No Brasil, a ideia ganhou nome de estrela, **Capela**, num livro psicografado por Chico Xavier. É doutrina espírita, e não uma leitura do hebraico.
+
+**Na fala do povo**, ficou o "fruto proibido", quase sempre malicioso. O capítulo não é sobre sexo. O fruto prometia sabedoria.
+
+# perguntas | Para refletir, sozinho ou em grupo
+**1.** A serpente faz Deus parecer mesquinho. Em que momento você teve essa impressão, e de onde ela veio?
+
+**2.** O homem responde falando da mulher; a mulher, da serpente. Qual é o seu nome preferido para pôr no lugar de "eu"?
+
+**3.** "Onde estás?" Se a pergunta fosse feita a você hoje, qual seria a resposta honesta?
+
+**4.** O que você já costurou às pressas, com folhas, para não ser visto?
+
+**5.** Deus veste os dois antes de mandá-los embora. Você já foi corrigido por alguém que também o vestiu?
 
 # fontes | Para conferir e continuar
 Søren Kierkegaard, *O conceito de angústia*. Paul Ricoeur, *A simbólica do mal*. Elaine Pagels, *Adão, Eva e a serpente* (1988), sobre os primeiros séculos cristãos. James Barr, *The Garden of Eden and the Hope of Immortality* (1992). Carol Meyers, *Rediscovering Eve* (2013). James Kugel, *The Bible As It Was* (1997), para as leituras antigas.

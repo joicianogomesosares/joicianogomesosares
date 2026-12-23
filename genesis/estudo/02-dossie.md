@@ -32,6 +32,8 @@ Quem lê Gn 1 e 2 em seguida nota as diferenças. Em Gn 1, a ordem é plantas, a
 
 **Lilit.** A história de uma primeira mulher de Adão, feita do pó como ele, que recusou submeter-se e foi embora, não está na Bíblia nem no Talmude. Aparece no *Alfabeto de Ben Sira*, sátira medieval, provavelmente dos séculos VIII a X. Lilit como demônio é bem mais antiga; em Is 34:14 a palavra ocorre uma vez. No século XX, escritoras judias a recuperaram como figura de liberdade.
 
+**Fílon** notou que há dois relatos e tirou daí uma filosofia: o de 1:27 seria o ser humano ideal, celeste; o de 2:7, o de barro, o que conhecemos. A distinção é de Platão, e não de Moisés, mas influenciou muito a leitura cristã. O livro dos **Jubileus**, mais prático, calculou que Adão entrou no jardim quarenta dias depois de criado, e a mulher, oitenta, e fez disso a origem de regras sobre o parto.
+
 # cristianismo | Leituras cristãs
 **O segundo Adão.** Paulo cita 2:7, "o primeiro homem, Adão, tornou-se ser vivente", e completa: "o último Adão, espírito que dá vida" (1 Co 15:45).
 
@@ -40,6 +42,12 @@ Quem lê Gn 1 e 2 em seguida nota as diferenças. Em Gn 1, a ordem é plantas, a
 **Trabalhar e guardar.** São Bento escreveria a regra dos seus mosteiros, no século VI, em torno de oração e trabalho. Os Reformadores estenderam a ideia de vocação a todo ofício honesto: a ordenhadora, dizia Lutero, serve a Deus com as mãos.
 
 **O papa Francisco**, na encíclica *Laudato si'* (2015), apoia-se em 2:15: "cultivar" é lavrar; "guardar" é proteger, preservar, velar.
+
+**Orígenes** não conseguia ler o jardim ao pé da letra: quem imaginaria Deus plantando árvores como um lavrador? Para ele, a cena fala da alma. **Efrém**, ao contrário, amava as árvores. Nos *Hinos sobre o Paraíso*, o jardim é uma montanha perfumada, e explica por que os dois não se envergonhavam: estavam vestidos de glória. A roupa era a luz.
+
+**Crisóstomo** leu "do seu lado", e não da cabeça nem do pé, como sinal de igual dignidade. Em outros sermões, porém, falou da mulher como submissa, e convém não esconder uma página com a outra. **Lutero**, que tinha sido monge e se casou, fez deste capítulo a defesa do casamento contra a ideia de que o celibato seria mais santo. **Calvino** entendeu que o "não é bom que esteja só" vale para todos, e não só para os casados: o ser humano foi feito para a companhia.
+
+**Dois criadores de comentários.** Para **von Rad**, o capítulo não descreve um homem ideal, e sim o que é ser gente: trabalho, limite, amor. **Barth** tomou "um diante do outro" como o centro da antropologia cristã. Ninguém é humano sozinho.
 
 # mulher | A mulher: o que o texto diz e o que lhe fizeram dizer
 A primeira carta a Timóteo usa a ordem da criação, "primeiro foi formado Adão, depois Eva", para restringir o ensino das mulheres (1 Tm 2:12–13). Durante séculos deduziu-se de Gn 2 que ela é secundária, por vir depois, e auxiliar, por ser "ajudadora". Tomás de Aquino, com a biologia de Aristóteles, chegou a chamá-la, quanto à natureza particular, de algo falho, embora querida por Deus na criação.
@@ -78,5 +86,25 @@ O que a biologia confirma sem hesitar é a intuição da Mishná: somos todos pa
 
 **Thomas Cole**, em 1828, imaginou o Éden como uma paisagem americana, com montanhas e cascatas. É a pintura que abre este capítulo; o casal é quase invisível. Fez par com a *Expulsão*, que abre o próximo.
 
+# brasil | Como se lê este capítulo no Brasil
+**O paraíso era aqui.** Em 1500, Pero Vaz de Caminha escreveu ao rei que a inocência daquela gente era tal que a de Adão não seria maior quanto à vergonha. A ideia pegou. No século XVII, o jesuíta Simão de **Vasconcelos** reuniu argumentos para situar o paraíso terrestre na América, e a impressão do livro chegou a ser suspensa. No século XVIII, Pedro de Rates **Hanequim** ensinava que ele ficava nas serras do Brasil, com o Amazonas e o São Francisco entre os quatro rios. Foi morto pela Inquisição em Lisboa, em 1744. O historiador Sérgio Buarque de Holanda dedicou a essa miragem um livro inteiro, *Visão do Paraíso*. O outro lado da frase de Caminha é conhecido: quem parecia Adão foi tratado como terra sem dono.
+
+**No casamento.** É o texto mais lido em cerimônias, católicas e evangélicas. Muitas noivas ainda ouvem que serão "ajudadora idônea", e entende-se como auxiliar. O hebraico, como vimos, fala de um socorro à altura. Em muitas igrejas já há quem pregue isso.
+
+**Barro e sopro.** Num relato conhecido nos terreiros, **Oxalá** molda as pessoas em barro, que em algumas versões é dado por **Nanã**, senhora das águas paradas. O sopro vem de Olodumaré, e o barro um dia volta para ela. A semelhança com 2:7 chama a atenção de todos. Não é preciso supor empréstimo: quem trabalha a terra e enterra os seus chega facilmente a essa imagem.
+
+**Espíritas** entendem a pessoa como espírito que habita um corpo e já existia antes dele. É uma visão diferente da deste capítulo, em que o corpo soprado *é* a pessoa. Muitos católicos e evangélicos, sem perceber, pensam mais como a primeira do que como a segunda.
+
+# perguntas | Para refletir, sozinho ou em grupo
+**1.** "Pó e fôlego." Em qual das duas metades você costuma esquecer de acreditar?
+
+**2.** O ser humano é posto em repouso e só então trabalha. Como seria uma semana sua nessa ordem?
+
+**3.** Que limite, na sua vida, você já entendeu como falta de amor e depois como cuidado?
+
+**4.** Deus diz que não é bom estar só antes de qualquer pecado. Quem, perto de você, está só?
+
+**5.** Nas suas relações, há alguém "à altura, frente a frente", ou alguém sempre atrás?
+
 # fontes | Para conferir e continuar
-Joseph B. Soloveitchik, *The Lonely Man of Faith* (1965). Phyllis Trible, *God and the Rhetoric of Sexuality* (1978). Dietrich Bonhoeffer, *Criação e queda*. Martin Buber, *Eu e Tu*. Stephanie Dalley, *Myths from Mesopotamia*, para *Gilgamesh* e *Atrahasis*. T. Stordalen, *Echoes of Eden* (2000).
+Joseph B. Soloveitchik, *The Lonely Man of Faith* (1965). Phyllis Trible, *God and the Rhetoric of Sexuality* (1978). Dietrich Bonhoeffer, *Criação e queda*. Martin Buber, *Eu e Tu*. Stephanie Dalley, *Myths from Mesopotamia*, para *Gilgamesh* e *Atrahasis*. T. Stordalen, *Echoes of Eden* (2000). Sérgio Buarque de Holanda, *Visão do Paraíso* (1959). Plínio Freire Gomes, *Um herege vai ao paraíso* (1997), sobre Hanequim. Reginaldo Prandi, *Mitologia dos orixás* (2001).

@@ -3,7 +3,7 @@
 
 **Atrahasis** (babilônio antigo, c. 1700 a.C.). O relato mais próximo na estrutura. Depois de três tentativas de diminuir a humanidade com peste, seca e fome, vem a água. Durante a tempestade, a deusa-mãe chora ao ver suas criaturas boiando "como libélulas" no rio, e os deuses, sem sacrifícios, têm fome e sede. Termina com a criação de mulheres estéreis, de um demônio que rouba bebês e de sacerdotisas proibidas de ter filhos.
 
-**Utnapishtim** (tabuinha XI de *Gilgamesh*, versão padrão). O deus Ea fala com a parede de junco: "Homem de Shuruppak… derruba a casa, constrói um barco, deixa as riquezas e busca a vida." Ensina-lhe o que dizer aos vizinhos, uma frase ambígua que promete "chuva de trigo". O barco leva parentes, animais e **artesãos**. Depois do sacrifício, Enlil se enfurece ao saber que alguém escapou, e Ea o repreende: "Põe o crime sobre o criminoso… por que, sem refletir, mandaste o dilúvio?" É uma pergunta moral de primeira ordem, e fica sem resposta. Abraão a fará a Deus diante de Sodoma (18:25).
+**Utnapishtim** (tabuinha XI de *Gilgamesh*, versão padrão). O deus Ea fala com a parede de junco: "Homem de Shuruppak… derruba a casa, constrói um barco, deixa as riquezas e busca a vida." Ensina-lhe o que dizer aos vizinhos, uma frase ambígua que promete "chuva de trigo". O barco leva parentes, animais e **artesãos**. Depois do sacrifício, Enlil se enfurece ao saber que alguém escapou, e Ea o repreende: "Põe o crime sobre o criminoso… por que, sem refletir, mandaste o dilúvio?" É uma pergunta moral de primeira ordem, e fica sem resposta. Abraão a fará a Deus diante de Sodoma (Gn 18:25).
 
 **Deucalião** (Grécia). Zeus afoga os homens da idade do bronze; Deucalião e Pirra se salvam numa arca e repovoam o mundo jogando pedras para trás. Ovídio conta a história em latim com graça e terror.
 
@@ -51,6 +51,8 @@ Em 7:11, o hebraico põe o começo no dia **17** do segundo mês; a Septuaginta,
 
 **A nave.** A parte central de uma igreja se chama nave porque *navis*, em latim, é barco. Olhe para o teto de madeira de uma igreja antiga: é um casco virado.
 
+**Efrém** descreve a chegada dos bichos como quem estava lá: elefantes vindos da Índia, leões misturados às ovelhas, e os vizinhos de Noé correndo para ver o espetáculo, sem que isso os fizesse pensar. **Crisóstomo** diz que Deus fechou a porta por fora para poupar Noé de ver, e de não aguentar, o que acontecia aos outros. **Calvino** imagina o mau cheiro, o escuro e o balanço da arca e conclui que ela parecia mais um túmulo do que um abrigo. Só a palavra ouvida a tornava suportável.
+
 # filosofia | Catástrofe e sentido
 **O problema do mal, em versão coletiva.** E as crianças? A pergunta aparece no Midrash, em Voltaire e em qualquer sala de aula. **Voltaire** a fez a propósito do terremoto de Lisboa, de 1755, que matou milhares no dia de Todos os Santos: que crime cometeram as crianças esmagadas no seio da mãe? **Dostoiévski** a pôs na boca de Ivan Karamázov, que devolve a Deus o "bilhete de entrada" se a harmonia final custar as lágrimas de uma só criança.
 
@@ -65,5 +67,28 @@ Não há resposta fácil, e desconfie de quem a tiver. Alguns observam que o rel
 
 **Michelangelo** pintou no teto da Sistina a mesma escolha: a arca no fundo, pequena; na frente, famílias carregando o que podem para um monte que não vai bastar.
 
+# isla | O que o Alcorão conta
+A cena das águas é contada em poucas linhas, com força: "abrimos as portas do céu a uma água torrencial, e fizemos a terra jorrar em fontes", e as duas se encontraram por uma ordem já decretada (54:11–12). São as mesmas duas águas de 7:11, a de cima e a de baixo. O sinal para embarcar é um **forno que transborda** (11:40). Noé manda subir "em nome de Deus, tanto ao navegar quanto ao ancorar" (11:41), frase que muçulmanos ainda dizem ao partir em viagem.
+
+A salvação não segue o parentesco. Além do filho que se afoga, a mulher de Noé é citada, ao lado da de Ló, como exemplo de quem viveu com um justo e não lhe foi fiel (66:10). Em Gênesis, a família inteira entra.
+
+# brasil | Como se lê este capítulo no Brasil
+**Quem já viu a água subir.** Em 2024, a enchente no Rio Grande do Sul matou mais de cento e oitenta pessoas e tirou centenas de milhares de casa. Houve quem dissesse que era castigo. O dilúvio de Gênesis tem uma causa declarada por Deus e uma promessa de não se repetir. Uma enchente de hoje não traz explicação do céu. Traz perguntas sobre encostas, rios aterrados, aquecimento da terra e quem mora na parte baixa. Quem leu 9:11 não tem o direito de usar o capítulo 7 contra um desabrigado.
+
+**Um dilúvio nosso.** Entre os Tupinambá, viajantes do século XVI ouviram o relato de uma inundação causada pela briga de dois irmãos. As águas cobriram tudo, e eles escaparam no alto de uma palmeira e de um jenipapeiro, cada um com a sua mulher. Os Kaingang, no Sul, também têm a sua grande água. Histórias assim existem em muitos lugares do mundo onde há rios. Provam que a experiência é universal, e não que a inundação foi uma só.
+
+**No batismo católico**, a oração sobre a água lembra o dilúvio: nele, a mesma água pôs fim ao mal e deu início a uma vida nova. **Batistas e pentecostais**, que batizam por imersão, muitas vezes em rios, veem a cena com o corpo inteiro. Descer, ficar por baixo, subir.
+
+# perguntas | Para refletir, sozinho ou em grupo
+**1.** Ao ler o capítulo, você ficou dentro da arca ou do lado de fora? Por quê?
+
+**2.** Sete dias de espera, e nada aconteceu. O que você faz com um aviso que demora?
+
+**3.** Deus fechou a porta. Há alguma que você tenta fechar, ou abrir, e que não lhe cabe?
+
+**4.** Como você fala de Deus a quem acaba de perder tudo?
+
+**5.** O texto não conta os gritos. Esse silêncio é respeito, dureza ou outra coisa?
+
 # fontes | Para conferir e continuar
-Stephanie Dalley, *Myths from Mesopotamia*. Alan Dundes (org.), *The Flood Myth* (1988). David R. Montgomery, *The Rocks Don't Lie* (2012), geólogo sobre dilúvio e ciência. Gordon Wenham, "The Coherence of the Flood Narrative", *Vetus Testamentum* 28 (1978). Norman Cohn, *Noah's Flood* (1996). Jean-Pierre Dupuy, *Pour un catastrophisme éclairé*.
+Stephanie Dalley, *Myths from Mesopotamia*. Alan Dundes (org.), *The Flood Myth* (1988). David R. Montgomery, *The Rocks Don't Lie* (2012), geólogo sobre dilúvio e ciência. Gordon Wenham, "The Coherence of the Flood Narrative", *Vetus Testamentum* 28 (1978). Norman Cohn, *Noah's Flood* (1996). Jean-Pierre Dupuy, *Pour un catastrophisme éclairé*. Alfred Métraux, *A religião dos Tupinambás*; James Frazer, *Folk-lore in the Old Testament* (1918), com relatos de dilúvio de muitos povos.

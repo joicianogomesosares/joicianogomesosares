@@ -38,12 +38,18 @@ O hebraico chega a **setenta** nomes, descontando Ninrode ou contando de modos u
 
 **Assur saiu.** Rashi lê 10:11 como elogio: Assur, vendo que seus filhos seguiam Ninrode, deixou aquela terra e foi construir em outro lugar. Um pai que se muda por causa das más companhias.
 
+**Josefo** percorre a tabela nome por nome e dá a cada povo o equivalente grego: os gálatas, os medos, os jônios (*Antiguidades* 1.6). Muito do que se repete até hoje sobre estes nomes vem dele. E é dele a ideia de Ninrode como tirano que convence o povo de que a felicidade vem da própria força, e não de Deus. O livro dos **Jubileus** (caps. 8–9) vai mais longe: Noé reparte a terra por sorteio entre os filhos, com escritura, e Canaã ocupa um lote que não era seu. É um argumento político, de um tempo de guerra. Gênesis não fala de invasão.
+
 # cristianismo | Leituras cristãs
 **Pentecostes.** A lista de At 2:9–11, de partos, medos, elamitas e outros, vai do oriente ao ocidente como uma segunda tabela. O milagre daquele dia não foi todos passarem a falar uma só língua. Foi cada um ouvir na sua.
 
 **Agostinho** dedica o livro XVI de *A Cidade de Deus* a este capítulo, e discute, entre outras coisas, se seres monstruosos dos confins do mundo descendem de Adão. Sua resposta vale mais que a pergunta: "quem nasce humano, isto é, animal racional e mortal, por mais estranho que nos pareça na forma, na cor, no movimento ou na voz, **nenhum fiel duvide de que procede daquele único**" (XVI, 8).
 
 **A América.** Quando os europeus chegaram, o problema voltou: de qual filho de Noé descendiam os indígenas? Houve quem dissesse que não descendiam de nenhum e não tinham alma. Em 1537, o papa Paulo III, na bula *Sublimis Deus*, declarou que "os índios são verdadeiros homens" e não podem ser privados da liberdade. No debate de Valladolid (1550–51), Bartolomeu de **Las Casas** resumiu este capítulo numa frase: "todas as nações do mundo são homens". A prática colonial raramente ouviu.
+
+**Agostinho** não estava sozinho na curiosidade. **Orígenes** via nos nomes degraus de um caminho espiritual, e **Jerônimo**, que vivia em Belém, tentou ligar cada um a um povo do mapa romano. **Lutero** chamou o capítulo de espelho em que nos vemos: sabemos de quem descendemos, e isso as outras histórias antigas não diziam. **Calvino** estranhava os que caçam mistérios nos nomes, e preferia ver a bênção de 9:1 cumprida.
+
+**Von Rad** observou uma coisa que muda tudo: **Israel não está na lista**. Um povo antigo que conta a origem do mundo costuma se pôr no centro. Este se deixou de fora, e admitiu que chegou tarde, em meio a nações que Deus já conhecia.
 
 # racismo | O uso racial da tabela
 A Idade Média dividiu os três continentes entre os três filhos: Ásia para Sem, Europa para Jafé, África para Cam. O texto não faz isso; põe filhos de Cam na Ásia e mistura os outros. No século XVIII, a divisão ganhou roupa de ciência. Dela vêm as palavras **semita** e **camita**, criadas para línguas e logo usadas para raças. Em 1879, o jornalista alemão Wilhelm **Marr** popularizou o termo *antissemitismo*, para dar um ar moderno ao velho ódio aos judeus.
@@ -69,5 +75,30 @@ Quanto às línguas, são hoje cerca de sete mil. A cada poucas semanas, uma dei
 
 **O trevo.** Em 1581, o teólogo alemão Heinrich **Bünting** desenhou os três continentes como as folhas de um trevo, com Jerusalém no meio. Num canto, embaixo, aparece um pedaço de terra: "América, o mundo novo". Não cabia no trevo. É onde você está.
 
+# isla | O que o Alcorão e a tradição dizem
+O Alcorão não traz a lista, mas tem a sua explicação da diversidade: "Ó humanos, nós vos criamos de um homem e de uma mulher, e fizemos de vós **povos e tribos, para que vos conheçais**. O mais nobre de vós, diante de Deus, é o mais temente" (49:13). E entre os sinais de Deus põe "a diversidade das vossas **línguas e das vossas cores**" (30:22). É difícil pensar numa legenda melhor para Gênesis 10.
+
+Os historiadores muçulmanos receberam de judeus e cristãos os três filhos, Sam, Ham e Yafith, e repartiram entre eles os povos que conheciam. Também ali houve quem usasse a lista para rebaixar os negros, e quem respondesse com o versículo acima.
+
+# brasil | Como se lê este capítulo no Brasil
+**Ofir no Amazonas.** No século XIX, o viajante Onffroy de **Thoron** defendeu que os navios de Salomão subiam o Amazonas à procura de ouro. Em 1872, apareceu no Rio de Janeiro a cópia de uma inscrição fenícia que teria sido achada na **Paraíba**. A pedra nunca foi vista, e o próprio Ladislau Netto, do Museu Nacional, que a divulgara, reconheceu depois que fora enganado. Até a Pedra da Gávea já foi lida como letra de Tiro. São histórias divertidas, com um fundo triste: era mais fácil acreditar em fenícios do que nos povos que já estavam aqui.
+
+**De que filho de Noé vieram os indígenas?** Missionários fizeram a pergunta, e alguns responderam "de Cam", o que servia para escravizar. A pergunta que o capítulo faz é outra: se são da mesma família, por que não foram recebidos como parentes?
+
+**As "nações" do candomblé.** Pessoas arrancadas de povos diferentes, e misturadas de propósito para não se entenderem, refizeram aqui as suas comunidades e lhes deram o nome de **nações**: Ketu, Jeje, Angola. Cada uma com a sua língua de culto e os seus cantos. Lidas ao lado do refrão deste capítulo, "segundo suas famílias, suas línguas, em suas nações", elas contam uma tabela que tentaram apagar.
+
+**Nas igrejas**, o capítulo quase nunca é lido. Quando aparece, é por causa de Ninrode e das profecias sobre Gogue e Magogue, que alguns pregadores identificam com países do noticiário. As identificações mudam a cada guerra, o que já diz bastante sobre elas. Quem quiser aproveitar melhor o capítulo tem um uso simples: ler em voz alta, num culto ou numa missa, os sobrenomes da própria comunidade.
+
+# perguntas | Para refletir, sozinho ou em grupo
+**1.** Israel pôs os inimigos na árvore da família. Quem você teria deixado de fora da sua?
+
+**2.** De quantos povos você vem? Quais deles a sua família prefere contar, e quais ela cala?
+
+**3.** O primeiro "reino" nasce de um homem forte. Que tipo de força você admira?
+
+**4.** O refrão repete línguas, terras, famílias, nações. Qual dessas diferenças mais o incomoda nos outros?
+
+**5.** Deus chamará um homem para abençoar "todas as famílias". Alguma coisa no que você faz chega a uma família que não é a sua?
+
 # fontes | Para conferir e continuar
-E. A. Speiser, "The Table of Nations", em *Oriental and Biblical Studies*. Jonathan Sacks, *A dignidade da diferença*. Benjamin Braude, "The Sons of Noah and the Construction of Ethnic and Geographical Identities", *William and Mary Quarterly* (1997). Michal Feldman e outros, "Ancient DNA sheds light on the genetic origins of early Iron Age Philistines", *Science Advances* (2019). Philip Alexander, "Geography and the Bible", em *Anchor Bible Dictionary*.
+E. A. Speiser, "The Table of Nations", em *Oriental and Biblical Studies*. Jonathan Sacks, *A dignidade da diferença*. Benjamin Braude, "The Sons of Noah and the Construction of Ethnic and Geographical Identities", *William and Mary Quarterly* (1997). Michal Feldman e outros, "Ancient DNA sheds light on the genetic origins of early Iron Age Philistines", *Science Advances* (2019). Philip Alexander, "Geography and the Bible", em *Anchor Bible Dictionary*. Geraldo Joffily, "A inscrição fenícia da Paraíba", *Revista de História* (USP, 1973).

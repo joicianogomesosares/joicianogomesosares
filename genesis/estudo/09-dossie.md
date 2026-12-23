@@ -43,6 +43,10 @@ Em 2017, uma equipe publicou a análise de jarros de cerâmica de Gadachrili Gor
 
 **Pena de morte.** Agostinho a admitia e pedia clemência; Tomás a defendeu comparando o criminoso a um membro doente; Lutero a apoiou em Gn 9:6. Em 2018, o Catecismo católico passou a declará-la "inadmissível", em nome da mesma dignidade que o versículo invoca. Muitas igrejas evangélicas a sustentam, outras a rejeitam.
 
+**Crisóstomo** defende Noé: ninguém tinha provado vinho antes, e ele não sabia o que fazia. **Calvino** é mais duro, e acha útil que a Escritura conte a vergonha de um santo, para que ninguém confie na própria santidade. Sobre o arco, ele diz com simplicidade que já existia na natureza e que Deus fez dele um sinal, como faz com a água e o pão. **Lutero** chamava a atenção para os dois filhos que cobrem: quem anda à procura das falhas alheias, escreveu, é filho de Cam, ainda que tenha razão.
+
+**Barth e Westermann** destacam que esta aliança não pede fé, nem culto, nem conversão. É anterior a todas as religiões, e nenhuma pode reivindicá-la só para si.
+
 # filosofia | Dignidade, direito e animais
 **A imagem permanece.** A Declaração Universal de 1948 começa pela "dignidade inerente a todos os membros da família humana", sem dizer de onde ela vem, porque os redatores não concordavam. **Jacques Maritain**, que participou da preparação, resumiu: "estamos de acordo quanto a esses direitos, com a condição de que não nos perguntem por quê." Gn 9:6 é uma das respostas possíveis, e uma das mais antigas que se conhecem.
 
@@ -58,10 +62,34 @@ Não há arco, nem vinha, nem embriaguez. A tradição islâmica entende que os 
 # ciencia | O arco e a luz
 Ramban citava os gregos. Aristóteles já tinha estudado o fenômeno. Por volta de 1300, o dominicano Teodorico de Freiberg, com globos de vidro cheios de água, e, no mesmo tempo, Kamal al-Din al-Farisi, na Pérsia, explicaram o arco corretamente, sem se conhecerem. Newton separou as cores em 1666, e disse que eram **sete**, em parte por gosto pelo número. O poeta Keats o acusou de "desfazer o arco-íris". Mas saber como a luz se dobra na gota não diz nada sobre o que ela pode significar, e o próprio relato, bem lido, nunca disse que o arco era um milagre.
 
+**O pacto e o planeta.** Em 9:10, a aliança inclui "todo ser vivente". Teólogos cristãos e judeus voltaram a este versículo quando a extinção das espécies se tornou assunto. O papa Francisco, na *Laudato si'*, lembra que cada criatura tem valor próprio diante de Deus. A promessa de 9:11 é que **Deus** não arruinará a terra. Ela não nos garante contra o que nós mesmos possamos fazer com ela, e o verbo "arruinar", em 6:12, já tinha sido dito primeiro dos homens.
+
 # recepcao | O que se fez com este texto
 **A embriaguez de Noé** foi pintada por **Giovanni Bellini** já velho, por volta de 1515. O corpo do patriarca é mole e branco, um dos filhos ri, os outros puxam o pano. É das últimas obras do pintor, que tinha uns oitenta anos.
 
 **Nas ruas.** O arco voltou a ser bandeira muitas vezes: nas guerras camponesas alemãs de 1525, com Thomas Müntzer; no movimento pela paz italiano, a partir de 1961; na bandeira do orgulho gay, desenhada por Gilbert Baker em 1978. Cada uma escolheu nele uma promessa.
+
+# brasil | Como se lê este capítulo no Brasil
+O uso deste capítulo para defender a escravidão está contado na seção "Escravidão e Brasil". Aqui, outras leituras que se ouvem hoje.
+
+**Sangue na panela e no hospital.** Galinha ao molho pardo, sarapatel e chouriço são comida de católico sem culpa nenhuma, porque a Igreja do Ocidente entendeu a regra como passageira. **Adventistas** e muitos **pentecostais** não comem sangue, por causa de 9:4 e de At 15. As **Testemunhas de Jeová** estendem a proibição à transfusão, e em 2024 o Supremo Tribunal Federal reconheceu a adultos o direito de recusá-la. O versículo fala de comer carne com a vida dentro. Se uma transfusão, feita para salvar a vida, entra nele, é o ponto em que quase todas as outras tradições, inclusive a judaica, discordam delas.
+
+**O vinho.** Boa parte dos evangélicos brasileiros é abstêmia, e Noé aparece como exemplo do porquê. O texto não proíbe o vinho. Mostra o estrago. Num país em que o álcool está por trás de tanta violência em casa, a escolha de não beber merece respeito, sem que seja preciso dizer que a Bíblia a impõe.
+
+**De quem é o arco-íris?** O mesmo sinal está em capas de Bíblia infantil e na bandeira do movimento LGBT, e há quem brigue pela posse. O texto resolve de um jeito inesperado: o arco não é nosso, de nenhum dos lados. Deus o pôs para que **ele** se lembre, e a aliança é com "toda carne".
+
+**Filhos de Noé.** Pequenos grupos brasileiros se apresentam como *bnei Noah*, seguindo as sete leis com orientação de rabinos. Levam a sério o que o judaísmo sempre disse: não é preciso tornar-se judeu.
+
+# perguntas | Para refletir, sozinho ou em grupo
+**1.** A imagem de Deus continua em todos, também em quem matou. Como isso mexe com o que você pensa sobre justiça?
+
+**2.** Deus pendura o arco. Que arma, palavra ou lembrança você poderia pendurar?
+
+**3.** Diante da queda de alguém, você costuma contar lá fora ou entrar de costas com um manto?
+
+**4.** Já ouviu a "maldição de Cam" usada contra alguém? O que diria agora, com o texto na mão?
+
+**5.** A aliança inclui os animais. O que isso muda, concretamente, no seu dia?
 
 # fontes | Para conferir e continuar
 David M. Goldenberg, *The Curse of Ham* (2003). Stephen R. Haynes, *Noah's Curse* (2002). David Novak, *The Image of the Non-Jew in Judaism* (1983). Patrick E. McGovern e outros, "Early Neolithic Wine of Georgia in the South Caucasus", *PNAS* (2017). Moshe Weinfeld, "The Covenant of Grant", *JAOS* (1970). Tatiana Lotierzo, *Contornos do (in)visível* (2017), sobre o quadro de Brocos.

@@ -31,9 +31,27 @@ for ref, ws in WLC.items():
 STRONG = json.loads(rd(os.path.join(SITE, 'dados', 'raizes.json')))
 
 BOOKS = set('Gn Êx Lv Nm Dt Js Jz Rt Sm Rs Cr Ed Ne Et Jó Sl Pv Ec Ct Is Jr Lm Ez Dn Os Jl Am Ob Jn Mq Na Hc Sf Ag Zc Ml Mt Mc Lc Jo At Rm Co Gl Ef Fp Cl Ts Tm Tt Fm Hb Tg Pe Jd Ap Sb'.split())
-REF = re.compile(r'(?P<b>(?:[1-3] )?[A-ZÊ][a-zóêãíx]{1,2} )?(?P<c>\d{1,2}):(?P<v>\d{1,3})')
+REF = re.compile(r'(?P<b>(?:[1-3] ?)?[A-ZÊ][a-zóêãíx]{1,2} )?(?P<c>\d{1,2}):(?P<v>\d{1,3})')
 errors = []
 
+# estudo das passagens de outros livros: o capítulo inteiro (PASC) e o versículo citado (PASV)
+PASC, PASV = {}, {}
+def nref(r):
+    r = re.sub(r'^([1-3]) ', r'\1', r.strip()); m = re.match(r'^(Jd|Ob|Fm|2Jo|3Jo) (\d+)$', r)
+    return m.group(1) + ' 1:' + m.group(2) if m and int(m.group(2)) > 1 else r
+def passagens():
+    for p in sorted(glob.glob(os.path.join(EST, 'passagens', '*.txt'))):
+        for l in rd(p).split('\n'):
+            if l.startswith('> '):
+                a, b, c = l[2:].split(' | ', 2); PASV[nref(a)] = [inline(b), inline(c)]
+            elif l.strip() and l[0] != '#':
+                a, b = l.split(' | ', 1); PASC[a.strip()] = inline(b)
+SOCAP = re.compile(r'(?<![\w])((?:[1-3] ?)?(?:%s)) (\d{1,3})(?![\d:.,]*\d)' % '|'.join(sorted(BOOKS - {'Gn'}, key=len, reverse=True)))
+def passa(book, core, key, keep):
+    k = nref(book + ' ' + key)
+    USADAS.add(k)
+    return keep('<button type="button" class="rx" data-p="%s">%s</button>' % (k, core.replace(' ', '&nbsp;')))
+USADAS = set()
 
 def inline(t, refs=True):
     """markdown mínimo + {palavra|lema} + links de referência"""
@@ -49,22 +67,25 @@ def inline(t, refs=True):
         cur = [None]
         def ref(m):
             b, c, v = m.group('b'), int(m.group('c')), int(m.group('v'))
-            pre, tag = '', (b or '').split()
+            pre, tag = '', re.sub(r'^([1-3])(?=\S)', r'\1 ', b or '').split()
             pos = m.start()
             seg = t[last[0]:pos]
             if re.search(r'[).]|\.\s', seg): cur[0] = None
             last[0] = m.end()
             if tag:
-                if tag[-1] in BOOKS: cur[0] = tag[-1]
+                if tag[-1] in BOOKS: cur[0] = ''.join(tag)
                 else: pre = b; b = None
             book = cur[0] or 'Gn'
             core = m.group(0)[len(pre):]
             key = '%d:%d' % (c, v)
             if book == 'Gn' and key in HEB:
                 return pre + keep('<a class="r" data-v="%s" href="#g%d-%s">%s</a>' % (key, page_of(key), key.replace(':', '-'), core.replace(' ', '&nbsp;')))
-            return pre + (keep(core.replace(' ', '&nbsp;')) if tag else core)
+            if not cur[0]: return m.group(0)
+            return pre + passa(book, core, key, keep)
         last = [0]
+        t = re.sub(r'\b(2 Macabeus|Hebreus|Romanos|Atos|Isaías|Judas) (\d+:\d+)', lambda m: passa({'2 Macabeus': '2Mac', 'Hebreus': 'Hb', 'Romanos': 'Rm', 'Atos': 'At', 'Isaías': 'Is', 'Judas': 'Jd'}[m.group(1)], m.group(0), m.group(2), keep), t)
         t = REF.sub(ref, t)
+        t = SOCAP.sub(lambda m: passa(m.group(1).replace(' ', ''), m.group(0), m.group(2), keep), t)
     t = html.escape(t, quote=False)
     # apóstrofos de transliteração (dentro de itálico) não são aspas
     t = re.sub(r'(?<!\*)\*(?!\*)([^*]+)\*(?!\*)', lambda m: '*' + m.group(1).replace("'", '’') + '*', t)
@@ -165,7 +186,7 @@ def blocks(txt, reg=None):
 
 LENTES = {'fontes': 'Leituras', 'vizinhos': 'Povos vizinhos', 'arqueologia': 'Arqueologia', 'manuscritos': 'Manuscritos', 'judaismo': 'Judaísmo', 'cristianismo': 'Cristianismo', 'isla': 'Islã',
           'filosofia': 'Filosofia', 'ciencia': 'Ciência', 'recepcao': 'Arte e recepção', 'mulher': 'A mulher', 'relatos': 'Os dois relatos', 'gnosticos': 'Gnosticismo', 'direito': 'Direito', 'numeros': 'Os números',
-          'segundotemplo': 'Livro de Enoque', 'composicao': 'Composição', 'canaa': 'Escravidão e Brasil', 'racismo': 'Racismo', 'autoria': 'Autoria e data', 'mundo': 'História', 'modos': 'Modos de ler', 'sozinhos': 'Gênero'}
+          'segundotemplo': 'Livro de Enoque', 'composicao': 'Composição', 'canaa': 'Escravidão e Brasil', 'racismo': 'Racismo', 'autoria': 'Autoria e data', 'mundo': 'História', 'modos': 'Modos de ler', 'sozinhos': 'Gênero', 'brasil': 'No Brasil', 'perguntas': 'Para refletir'}
 
 
 def dossie(path):
@@ -258,6 +279,27 @@ def biblia():
     return out
 
 
+def texto():
+    """genesis/estudo/texto.txt: o texto corrido, pelas unidades do original"""
+    out, todos = [], []
+    for bl in re.split(r'^@', rd(os.path.join(EST, 'texto.txt')), flags=re.M)[1:]:
+        cab, corpo = bl.split('\n', 1); n, rng, tit = [x.strip() for x in cab.split('|')]
+        u = {'n': int(n), 'r': rng, 't': tit, 'nota': '', 'p': [], 'd': []}; par = []
+        for l in corpo.split('\n') + ['']:
+            m = re.match(r'^(\d+:\d+) (.*)$', l)
+            if l.startswith('? '): u['nota'] = inline(l[2:], False)
+            elif l.startswith('= '):
+                a, b, c = [x.strip() for x in l[2:].split('|', 2)]; u['d'].append([a, inline(b, False), inline(c)])
+            elif m: par.append([m.group(1), [inline(x.strip(), False) for x in m.group(2).split(' / ')]]); todos.append(m.group(1))
+            elif not l.strip():
+                if par: u['p'].append(par)
+                par = []
+            elif l[0] != '#': errors.append('linha solta em texto.txt: ' + l[:50])
+        out.append(u)
+    if todos != list(HEB): errors.append('texto.txt não tem os mesmos versículos do hebraico, na mesma ordem')
+    return out
+
+
 def scramble(obj, key):
     raw = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode()
     k = key.encode()
@@ -265,7 +307,7 @@ def scramble(obj, key):
 
 
 def main():
-    ACH.extend(achados())
+    passagens(); ACH.extend(achados())
     caps = [capitulo(p) for p in sorted(glob.glob(os.path.join(EST, '[0-9][0-9].md')))]
     m0, d0 = dossie(os.path.join(EST, '00-dossie.md'))
     bib = biblia(); B = json.loads(rd(os.path.join(SITE, 'dados', 'biblia.json')))
@@ -273,9 +315,19 @@ def main():
         if k not in bib: errors.append('sem estudo na Bíblia inteira: ' + k)
     for d in d0:
         if d['id'] == 'arqueologia': d['h'] += '<h4>As %d peças do estudo, da mais antiga à mais nova</h4><p>Toque numa peça para abri-la ao lado do versículo. Cada uma diz o que mostra, o que não prova e de onde veio a informação. A pesquisa foi feita com ajuda de inteligência artificial, a partir das fontes indicadas. Antes de citar uma delas num trabalho, confira a fonte.</p><ol class="lt">%s</ol>' % (len(ACH), ''.join('<li><span>%s</span><a data-ach="%s" href="#g%d-%s"><b>%s</b> Gênesis %s</a></li>' % (a['d'], a['v'], page_of(a['v']), a['v'].replace(':', '-'), a['t'], a['v']) for a in sorted(ACH, key=lambda a: a['ano'])))
+    tex = texto()
+    for k in sorted(USADAS):
+        if k.split(':')[0] not in PASC: errors.append('capítulo citado sem estudo: ' + k)
+        elif ':' in k and k not in PASV: errors.append('versículo citado sem estudo: ' + k)
+    for k, v in bib.items():
+        for c in v[1]:
+            if not c[3] and nref(c[0]).split(':')[0] not in PASC: errors.append('comparação do léxico sem o capítulo: ' + c[0])
+    ORI = json.loads(rd(os.path.join(SITE, 'dados', 'passagens.json')))
+    for k in PASV:
+        if k in ORI: PASV[k].append(ORI[k])
     lex = {k: [LEX[k][0], LEX[k][1], STRONG.get(k, ''), v] + bib.get(k, ['', [], []]) + [B['h'].get(k, [])] for k, v in occ.items()}
     pre = {k: LEX[k][0] for k in LEX if not k.isdigit()}
-    data = {'caps': caps, 'origem': {'title': m0['title'], 'thesis': m0['thesis'], 's': d0}, 'heb': HEB, 'lex': lex, 'pre': pre, 'liv': B['livros'], 'gr': B['g']}
+    data = {'caps': caps, 'origem': {'title': m0['title'], 'thesis': m0['thesis'], 's': d0}, 'heb': HEB, 'lex': lex, 'pre': pre, 'liv': B['livros'], 'gr': B['g'], 'pas': PASC, 'pav': PASV, 'tex': tex}
     if errors:
         print('\n'.join('ERRO ' + e for e in errors)); sys.exit(1)
     key = 'bereshit-%d' % len(HEB)

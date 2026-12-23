@@ -36,6 +36,8 @@ O paralelo com Gênesis 1 é de sequência: águas, separação de um teto celes
 
 **Maimônides** (século XII) sustentava que o relato da criação não deve ser tomado inteiro ao pé da letra, e que quando a razão demonstra algo, a Escritura precisa ser interpretada de acordo (*Guia dos Perplexos* II, 25–30).
 
+**Fílon**, judeu de Alexandria e contemporâneo de Jesus, escreveu em grego um livro sobre este capítulo. Para ele, Deus pensou o mundo antes de o fazer, como um arquiteto que traz a cidade inteira na cabeça. E os seis dias não medem tempo: o seis é o número da ordem. **Josefo**, que contava a história de Israel para romanos, resumiu o capítulo em meia página e se apressou em explicar por que os judeus param no sétimo dia. Seus leitores achavam que era preguiça.
+
 # cristianismo | Leituras cristãs
 **João reescreve Gênesis.** "No princípio era a Palavra… todas as coisas foram feitas por meio dela" (Jo 1:1–3). O quarto evangelho abre com as mesmas duas palavras da Septuaginta, *en arche*. Para a fé cristã, aquela fala que faz a luz tem um rosto.
 
@@ -44,6 +46,12 @@ O paralelo com Gênesis 1 é de sequência: águas, separação de um teto celes
 **Agostinho** voltou ao texto pelo menos cinco vezes. Achava que Deus criou tudo num só instante, com germes que se desenvolveriam depois, e que os "dias" mostram uma ordem no conhecimento dos anjos. Advertiu que é vergonhoso um cristão falar disparates sobre o céu e os animais diante de quem os estudou, "e apoiá-los na Escritura" (*Comentário literal ao Gênesis* I, 19).
 
 **A imagem.** Irineu distinguia *imagem* (o que somos por natureza) e *semelhança* (o que nos tornamos no Espírito), base da ideia oriental de **divinização**. Agostinho procurou a imagem na alma que lembra, entende e ama. Lutero e Calvino recusaram a distinção entre as duas palavras. No século XX, Karl Barth viu a imagem na relação: "macho e fêmea os criou".
+
+**Orígenes**, em Alexandria, no início do século III, perguntava: quem tem juízo e acredita que houve um primeiro, um segundo e um terceiro dia, com tarde e manhã, sem sol, lua nem estrelas? (*Dos princípios* IV, 3, 1). Para ele, a estranheza é um sinal posto no texto para que se procure um sentido mais fundo. **Efrém**, o grande poeta da Síria, respondia do outro lado, no século IV: que ninguém ache que os seis dias são alegoria. A discussão é bem mais velha do que a ciência moderna, e os dois eram homens de oração.
+
+**João Crisóstomo** pregou em Antioquia mais de sessenta sermões sobre o Gênesis. Usa sempre a mesma chave: **condescendência**. Deus fala como a mãe que balbucia com a criança, para ser entendido.
+
+**Barth e von Rad.** Karl Barth escreveu, na Alemanha nazista e na Suíça, que a criação é o palco e a aliança, a peça: Deus fez o mundo porque queria alguém a quem amar. Gerhard von Rad, erudito luterano, chamou atenção para a sobriedade do capítulo: cada frase foi polida por gerações, e nada está ali por enfeite. Claus **Westermann** insistiu na bênção, a força de vida que não depende de culto nem de povo escolhido.
 
 # isla | O que o Alcorão conta
 O Alcorão não tem um relato seguido da criação, mas volta a ela muitas vezes. Deus cria "os céus e a terra em seis dias" (7:54; 32:4) e diz às coisas "Sê!", e são (36:82). O trono dele estava "sobre a água" (11:7), eco evidente de Gn 1:2. Duas diferenças chamam a atenção. A primeira é a afirmação de que "nenhum cansaço nos tocou" (50:38), provavelmente dita contra quem entendesse o descanso do sétimo dia como fadiga; o islã não tem sábado. A segunda é o título do ser humano: em 2:30, Deus anuncia aos anjos que porá na terra um *khalifa*, um **representante** ou sucessor, e os anjos objetam que ele derramará sangue. A ideia de um governo em nome de outro é próxima da "imagem" de Gn 1:26, embora o Alcorão evite dizer que algo se assemelhe a Deus.
@@ -70,6 +78,10 @@ A cosmologia atual fala de um universo com cerca de 13,8 bilhões de anos, e a g
 
 **Uma coincidência que não é prova.** Quem formulou a teoria do universo em expansão a partir de um estado inicial foi um padre, Georges Lemaître. Quando o papa Pio XII, em 1951, sugeriu que ela confirmava o "haja luz", Lemaître pediu que não se fizesse isso: a teoria deveria viver ou morrer como ciência. Era um conselho de respeito pelas duas coisas.
 
+**E a evolução?** Darwin publicou *A origem das espécies* em 1859, e os cristãos se dividiram logo. Nem sempre do modo que se imagina: o botânico Asa Gray, presbiteriano, foi quem o defendeu nos Estados Unidos. Hoje a evolução é a base da biologia, sustentada por fósseis, anatomia e, sobretudo, pelo DNA. João Paulo II disse em 1996 que ela é "mais do que uma hipótese". O geneticista Francis Collins, evangélico, que dirigiu o Projeto Genoma, pensa que foi esse o caminho usado por Deus. Outros cristãos não aceitam essa conciliação, porque para eles a morte antes do pecado contradiz Rm 5:12. É a objeção mais séria, e merece resposta melhor que o deboche. O texto hebraico, por sua parte, diz *quem* fez e *para quê*, e manda a terra e as águas produzirem vida. Não descreve o mecanismo.
+
+**E a natureza?** Em 1967, o historiador Lynn White acusou o "dominem" de 1:28 de estar na raiz da crise ambiental. A acusação acerta a história do Ocidente e erra o versículo: quem domina, no texto, come plantas e responde a um Deus que achou bom o mar cheio antes de haver gente. Tratar a terra como descartável é comportar-se como ídolo, e não como imagem.
+
 # recepcao | O que se fez com este texto
 **O calendário do mundo.** A semana de sete dias não corresponde a nenhum ciclo dos astros. Chegou a quase todos os povos por meio da Bíblia. Quando a Revolução Francesa tentou substituí-la por uma de dez dias, a experiência durou doze anos.
 
@@ -83,5 +95,27 @@ A cosmologia atual fala de um universo com cerca de 13,8 bilhões de anos, e a g
 
 **Apollo 8.** Na noite de Natal de 1968, em órbita da Lua, três astronautas leram para cerca de um bilhão de pessoas os dez primeiros versículos do Gênesis. Era a primeira vez que alguém via, de fora, o seco e as águas ao mesmo tempo.
 
+# brasil | Como se lê este capítulo no Brasil
+Nesta seção, em cada capítulo, mostro como o texto circula entre nós. Pelo Censo de 2022, 56,7% dos brasileiros de dez anos ou mais se declaram católicos; 26,9%, evangélicos; 9,3%, sem religião; 1,8%, espíritas; 1%, da umbanda ou do candomblé. São tendências, e dentro de cada grupo há muita diferença.
+
+**Entre a fé e a biologia.** Numa pesquisa do Datafolha de 2010, 59% dos entrevistados disseram que o ser humano evoluiu ao longo de milhões de anos, com Deus guiando o processo. Só cerca de 8% dispensavam Deus da explicação. A briga entre "criacionistas" e "evolucionistas" é barulhenta, e a maioria dos brasileiros vive no meio.
+
+**Católicos** ouvem este capítulo na noite de Páscoa, a primeira das leituras, no escuro, à luz das velas. É talvez o melhor modo de escutá-lo. **Evangélicos** aprendem de cor os seis dias na escola bíblica infantil. Nas igrejas **pentecostais**, um dos sermões mais comuns parte do versículo 2: o Espírito pairava sobre o caos, e pode pairar sobre o teu. A aplicação é bonita e combina com a palavra hebraica do ninho. Só convém lembrar que o caos do versículo 2 não é castigo nem culpa de ninguém.
+
+**Espíritas** têm em Kardec, no livro *A Gênese* (1868), uma leitura dos seis dias como períodos geológicos. Ele achava o quadro geral aceitável e corrigia os detalhes pela ciência da sua época.
+
+**Outras histórias de começo.** Num dos relatos iorubás guardados pelo candomblé, Oxalá recebe do Deus supremo, Olodumaré, a tarefa de fazer a terra firme sobre as águas. Entre os Guarani, um dos cantos mais sagrados conta que o Pai primeiro criou, antes da terra, o fundamento da **palavra**. Não são a mesma história, e seria desrespeitoso dizer que são. Mas quem leu 1:2–3 pode escutá-las com atenção.
+
+# perguntas | Para refletir, sozinho ou em grupo
+**1.** O mundo foi bom antes de haver alguém para vê-lo. O que muda na sua relação com a natureza se isso for verdade?
+
+**2.** Deus separa para que a vida caiba. Onde a sua vida anda misturada demais?
+
+**3.** Se cada pessoa é imagem de Deus, quem você tem tratado como se não fosse?
+
+**4.** O primeiro dia inteiro do ser humano é de descanso, e não de trabalho. Você descansa porque recebeu ou só porque merece?
+
+**5.** O que você já ouviu dizer que este capítulo afirma e que, lendo com calma, ele não afirma?
+
 # fontes | Para conferir e continuar
-W. G. Lambert, *Babylonian Creation Myths* (2013). J. Richard Middleton, *The Liberating Image* (2005), sobre a imagem de Deus. John H. Walton, *The Lost World of Genesis One* (2009). Jon D. Levenson, *Creation and the Persistence of Evil* (1988). Abraham J. Heschel, *O Schabat*. Agostinho, *Confissões*, livros XI a XIII. Basílio de Cesareia, *Homilias sobre o Hexamerão*.
+W. G. Lambert, *Babylonian Creation Myths* (2013). J. Richard Middleton, *The Liberating Image* (2005), sobre a imagem de Deus. John H. Walton, *The Lost World of Genesis One* (2009). Jon D. Levenson, *Creation and the Persistence of Evil* (1988). Abraham J. Heschel, *O Schabat*. Agostinho, *Confissões*, livros XI a XIII. Basílio de Cesareia, *Homilias sobre o Hexamerão*. Sobre o Brasil: IBGE, *Censo 2022: religiões*; Datafolha, pesquisa sobre a origem humana (2010); Allan Kardec, *A Gênese* (1868); León Cadogan, *Ayvu Rapyta*. Orígenes, *Dos princípios*; Efrém, *Comentário ao Gênesis*; João Crisóstomo, *Homilias sobre o Gênesis*; Karl Barth, *Dogmática eclesiástica* III/1; Gerhard von Rad e Claus Westermann, comentários ao Gênesis.

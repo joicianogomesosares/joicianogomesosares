@@ -39,6 +39,10 @@ Esse tipo de construção, o **quiasmo**, não é enfeite. Num mundo em que se o
 
 **O coração.** O Concílio de Orange, em 529, e depois os Reformadores citaram 8:21 na discussão sobre o que a vontade humana consegue sozinha.
 
+**Crisóstomo** imagina Noé contando os dias no escuro e pergunta que força o sustentou; responde que foi a lembrança de quem o tinha fechado ali. **Ambrósio**, bispo de Milão, escreveu um livro inteiro sobre Noé, a quem chama de consolador, em um tempo em que perdera o irmão. **Lutero**, que conheceu depressões profundas, detinha-se no "Deus se lembrou": se a Escritura diz isso, é porque Noé se sentiu esquecido.
+
+**Von Rad** considerava 8:21 a chave de tudo o que vem depois: o motivo do castigo tornou-se motivo da paciência. É, dizia, um dos lugares em que o Antigo Testamento mais se aproxima do que Paulo chamará de graça.
+
 # isla | O que o Alcorão conta
 "Ó terra, engole a tua água! Ó céu, para!" E as águas baixaram, e a ordem foi cumprida, e a arca pousou no Judi (11:44). Os críticos árabes consideram esse versículo um dos pontos mais altos da língua. Não há corvo nem pomba, e nenhum altar. Noé desce "com paz" e bênçãos (11:48).
 
@@ -55,6 +59,26 @@ Esse tipo de construção, o **quiasmo**, não é enfeite. Num mundo em que se o
 **A pomba da paz.** Em 1949, o poeta Louis Aragon escolheu no ateliê de **Picasso** uma litografia de pombo para o cartaz do Congresso Mundial da Paz, em Paris. O desenho com o ramo veio depois. Um símbolo religioso de três mil anos virou emblema de um movimento ligado ao Partido Comunista, e hoje pertence a todos.
 
 **Aivazovsky**, pintor armênio do mar, mostrou Noé descendo o monte com a família e os bichos, em fila, sobre a planície iluminada. Para os armênios, que veem o Ararate de Erevan e não podem ir até ele, porque fica do outro lado da fronteira, o quadro é também sobre uma casa perdida. É a pintura que abre este capítulo.
+
+# brasil | Como se lê este capítulo no Brasil
+**A pomba nas ruas.** Do interior de Goiás ao Maranhão, a **Festa do Divino** leva pelas casas uma bandeira vermelha com uma pomba. A imagem vem do batismo de Jesus, e nele ecoa a de Noé. Quem beija a fita da bandeira pede, no fundo, o que ele queria saber: se já dá para pisar o chão.
+
+**A chuva de São José.** No **sertão**, muita gente espera o 19 de março. Se chover até ali, há inverno e colheita. Se não, há seca. É uma leitura do céu feita por quem depende dele, prima do versículo 22: "semeadura e colheita… não cessarão". A promessa não impede as secas, como sabe quem as viveu. Garante que o mundo continua e que vale a pena plantar outra vez.
+
+**O altar e o dinheiro.** Em algumas igrejas, o altar de Noé serve de exemplo para campanhas de "sacrifício" financeiro. Veja a ordem do capítulo: Noé já estava salvo quando ofereceu. Não comprou nada, agradeceu. E a promessa que se segue não é para ele, é para a terra inteira.
+
+**O silêncio de Deus.** Entre pentecostais ouve-se muito que "Deus trabalha no silêncio". O capítulo dá razão a quem diz isso, porque entre a porta fechada e o "sai" não há nenhuma palavra. Dá razão também a quem, nesse tempo, sente medo.
+
+# perguntas | Para refletir, sozinho ou em grupo
+**1.** Quando você se sentiu esquecido? Houve, depois, algum sinal de que não estava?
+
+**2.** Um corvo que não informa nada, uma folha que muda tudo. Que sinal pequeno você está desprezando?
+
+**3.** A terra enxuta por cima ainda não estava firme. Onde você quer sair da arca cedo demais? Ou tarde demais?
+
+**4.** A primeira coisa que Noé faz é agradecer. Qual foi a sua, ao sair da última dificuldade?
+
+**5.** Deus promete sabendo como é o nosso coração. Você consegue prometer algo a alguém assim?
 
 # fontes | Para conferir e continuar
 Gordon Wenham, *Genesis 1–15*. J. A. Emerton, "An Examination of Some Attempts to Defend the Unity of the Flood Narrative", *Vetus Testamentum* 37–38 (1987–88). Andrew George, *The Epic of Gilgamesh* (Penguin). Hannah Arendt, *A condição humana*. Lloyd R. Bailey, *Noah: The Person and the Story* (1989). Aviva Zornberg, *The Beginning of Desire* (1995).

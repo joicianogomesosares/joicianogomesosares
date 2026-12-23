@@ -1,5 +1,6 @@
 Jó 1 | Jó é um homem íntegro e rico, de fora de Israel. Na corte celeste, um acusador insinua que ele só é bom porque é pago para isso. Em um dia ele perde bens, servos e filhos. Rasga a roupa e diz: "o SENHOR deu, o SENHOR tomou".
 > Jó 1:6 | "Vieram os **filhos de Deus** apresentar-se diante do SENHOR, e veio também o *satan* no meio deles." São membros da corte. O *satan*, com artigo, é um cargo, "o acusador", e ainda não o diabo de tradições posteriores. | É o uso normal da expressão de 6:2 na Bíblia hebraica: seres celestes. Isso pesa a favor da leitura antiga de Gênesis 6. A diferença é que em Jó eles estão no lugar deles, e em Gênesis saem dele.
+> Jó 1:1 | "Havia um homem na terra de **Uz**, chamado Jó, íntegro (*tam*) e correto." O livro põe o seu justo fora de Israel, sem genealogia. | É o nome de 10:23, filho de Arã. O lugar é incerto, a leste ou ao sul. Mostra que um desses povos quase esquecidos da tabela deu, na imaginação de Israel, o homem mais justo do seu tempo.
 Jó 2 | Segunda prova: Jó perde a saúde e se senta na cinza. A mulher lhe diz que desista. Três amigos chegam e ficam sete dias calados ao lado dele, o melhor que farão no livro inteiro.
 Jó 3 | Jó rompe o silêncio e amaldiçoa o dia em que nasceu: "que aquele dia seja escuridão". É Gênesis 1 dito ao contrário, por alguém que preferia não ter sido criado.
 Jó 4 | Primeira fala de Elifaz. Começa com delicadeza e chega à tese dos amigos: inocente não sofre. Diz que ouviu isso de um vulto, à noite.
@@ -20,6 +21,7 @@ Jó 30 | Jó compara o antes e o agora: riem dele os que antes não teriam lugar
 Jó 31 | A defesa final. Jó jura, caso por caso, que não explorou empregado, viúva nem órfão: "quem me fez no ventre não fez também a ele?".
 Jó 33 | O jovem Eliú entra na conversa: "o sopro do Todo-Poderoso me dá vida; também eu fui tirado do barro". Defende que Deus fala por sonhos e pela dor.
 Jó 36 | Eliú continua: Deus é grande e não despreza ninguém, e ensina pela aflição. Passa a falar da chuva e das nuvens, e prepara a tempestade.
+> Jó 36:27 | "Ele puxa as gotas d'água, que destilam em chuva para o seu ***'ed***." Fala Eliú, admirado com o ciclo das nuvens. | É a única outra ocorrência da palavra de 2:6. Em Jó ela está ligada à chuva e ao vapor; em Gênesis, a uma água que sobe da terra, antes de haver chuva. Os dois usos não coincidem, e por isso o sentido exato continua em discussão.
 Jó 38 | Deus responde do meio da tempestade, e não explica o sofrimento. Faz perguntas: onde estavas quando fundei a terra? Quem fechou o mar com portas? Leva Jó a passear por um mundo imenso, que não gira em torno do ser humano.
 > Jó 38:7 | "Quando as **estrelas da manhã** cantavam juntas, e gritavam de alegria todos os **filhos de Deus**." | Confirma o sentido celeste da expressão de 6:2 e a existência de uma plateia na criação, útil para entender o "façamos" de 1:26. Nos dois casos os seres celestes assistem. Quem cria é Deus.
 Jó 41 | A descrição do Leviatã, com escamas, fogo e olhos de aurora. Deus fala dele com admiração. Ninguém o doma, e ele também é criatura.
@@ -117,6 +119,7 @@ Pv 8 | A Sabedoria fala em primeira pessoa, nas portas da cidade, a todos os fil
 > Pv 8:22 | "O SENHOR me gerou, ou me adquiriu (*qanah*), **princípio** (*re'shit*) do seu caminho, antes das suas obras." | Tem duas palavras de Gênesis: *re'shit*, de 1:1, e *qanah*, de Eva em 4:1. O Targum juntou os textos e leu "com sabedoria". O capítulo é poesia: personifica uma qualidade de Deus. Cristãos antigos o leram falando de Cristo, e no século IV ele esteve no centro da disputa com Ário.
 > Pv 8:27 | "Quando firmava os céus, eu estava lá; quando traçou um **círculo** sobre a face do **abismo** (*tehom*)." | É o abismo de 1:2 visto pela Sabedoria, que assiste e brinca. Dele vem o compasso de tantas pinturas medievais e o de Blake. No poema o círculo é o horizonte, limite que torna o mundo habitável. Blake o transformou em prisão, contra o sentido do texto.
 Pv 10 | Começam os provérbios curtos, em duas metades. "O ódio desperta brigas, mas o amor cobre todas as faltas."
+> Pv 10:12 | "O ódio desperta brigas, mas **o amor cobre** (*tekhasseh*) todas as faltas." | É o verbo de 9:23, em que Sem e Jafé cobrem o pai. Cobrir não é esconder um crime de quem precisa de justiça. É não espalhar a vergonha de alguém.
 Pv 11 | Balanças falsas, orgulho e generosidade. "Quem rega também será regado." O justo é árvore de vida.
 Pv 12 | Palavras que ferem como espada e palavras que curam. "O justo conhece a vida (*nefesh*) do seu animal."
 Pv 13 | "A esperança adiada adoece o coração, e o desejo realizado é árvore de vida."
@@ -135,6 +138,7 @@ Pv 31 | Conselhos de uma rainha ao filho: abre a boca por quem não tem voz. E o
 
 Ec 1 | "Sopro de sopros (*hevel*), tudo é sopro." O Mestre olha o sol, o vento e os rios, que voltam sempre, e as pessoas, que passam. A palavra é o nome de Abel.
 Ec 3 | "Para tudo há um tempo." E a morte iguala: "tudo veio do pó e tudo volta ao pó; pessoas e animais têm o mesmo sopro".
+> Ec 3:19 | "A sorte dos filhos de Adão e a dos animais é a mesma… **todos têm o mesmo sopro** (*ruah*)." O Mestre olha a morte de frente e pergunta, no versículo 21, quem sabe se o sopro de um sobe e o do outro desce. | Usa a palavra que 7:15 diz dos bichos que entram na arca. Confirma que, no hebraico, o sopro de vida não separa gente de animal. A conclusão melancólica é do Eclesiastes. Gênesis usa o mesmo fato para salvar os bichos.
 Ec 4 | Lágrimas dos oprimidos sem consolador. "Melhor dois do que um: se um cair, o outro o levanta."
 Ec 9 | A mesma sorte alcança todos. Por isso: come o teu pão com alegria e aproveita a vida com quem amas, todos os dias do teu sopro.
 Ec 11 | "Lança o teu pão sobre as águas." Quem fica olhando o vento nunca semeia. Alegra-te, jovem, e lembra que haverá contas.
@@ -166,6 +170,7 @@ Is 19 | Contra o Egito, onde irmão luta contra irmão e o Nilo seca. O final su
 Is 22 | Jerusalém festeja quando devia chorar: "comamos e bebamos, porque amanhã morreremos". Um administrador vaidoso perde o cargo e a chave.
 Is 23 | Lamento por Tiro, a cidade dos navios, "mercadora das nações". Os navios de Társis choram o porto destruído.
 Is 24 | Terra devastada: "quebraram a aliança eterna". As janelas do alto se abrem, e a terra cambaleia como bêbado. O dilúvio serve de modelo ao fim.
+> Is 24:5 | "A terra foi profanada debaixo dos seus moradores, porque… **romperam a aliança eterna** (*berit 'olam*)." Por isso ela "murcha". | É a expressão de 9:16. Muitos comentaristas entendem que se trata da aliança com Noé, porque o capítulo fala da terra inteira, e não só de Israel. No versículo 18, "as janelas do alto se abrem", como no dilúvio. O profeta não anula a promessa: diz o que os homens fizeram com ela.
 Is 26 | Canto da cidade forte. "Os teus mortos viverão; despertai, vós que habitais o pó." E a terra mostrará o sangue que bebeu.
 Is 27 | Fim de uma série de visões sobre o destino do mundo (caps. 24–27). Deus acerta contas com a violência, cuja figura é o monstro do mar, e a vinha que em Isaías 5 dera uvas azedas volta a ser cuidada, agora em paz.
 > Is 27:1 | "Naquele dia o SENHOR castigará com a sua espada… o **Leviatã**, serpente fugidia, serpente tortuosa, e matará o ***tannin*** que está no mar." Quase as mesmas palavras aparecem num poema de Ugarite, mais de meio milênio mais antigo. | Isaías pega uma imagem conhecida e a põe no **futuro**. O monstro é o mal que oprime, os impérios. Gênesis 1 fala do **começo** e, ali, os monstros são só bichos criados. A comparação mostra que a mesma figura pode servir a duas ideias.
@@ -288,6 +293,7 @@ Jn 4 | Jonas se irrita porque Deus perdoou o inimigo. Senta-se fora da cidade. U
 > Jn 4:11 | "E eu não teria pena de **Nínive, a grande cidade**, com mais de cento e vinte mil pessoas que não distinguem a direita da esquerda, **e muitos animais**?" | Nínive aparece pela primeira vez em 10:11–12, ligada a Ninrode e chamada "a grande cidade". Para Israel, era a capital do terror. O livro de Jonas pega esse nome e pergunta se Deus não pode amá-la também. O cuidado com os animais lembra 8:1.
 Mq 4 | As nações sobem a Sião, e cada um se senta debaixo da sua videira, "sem que ninguém o assuste". Espadas viram arados.
 Mq 5 | De Belém, pequena entre os clãs de Judá, sairá quem governe. O texto menciona a Assíria como "a terra de Ninrode".
+> Mq 5:6 | "Apascentarão a terra da **Assíria** com a espada, e a **terra de Ninrode** em suas portas." Em algumas Bíblias hebraicas é o versículo 5. | É a única vez que um profeta cita Ninrode. Põe lado a lado Assíria e Ninrode, e isso apoia a leitura de 10:11 em que é ele quem sai para a Assíria. O contexto é de esperança: o invasor não terá a última palavra.
 Mq 6 | Deus abre um processo tendo os montes por testemunhas. O que ele pede? "Praticar a justiça, amar a bondade e andar com simplicidade com o teu Deus."
 Mq 7 | Não sobrou ninguém correto, e até na família há armadilhas. Mas: "quem é Deus como tu, que perdoa? Lançarás no fundo do mar os pecados".
 Na 1 | Poema sobre a queda de Nínive. "O SENHOR é lento para a ira", e ainda assim não deixa impune.

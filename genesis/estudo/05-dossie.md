@@ -1,7 +1,7 @@
 # vizinhos | A Lista Real Suméria
 Conhecida por mais de quinze cópias, a principal delas é um prisma de argila de cerca de 1800 a.C., guardado em Oxford. Começa com oito reis em cinco cidades, com reinados de 18.600 a 43.200 anos, e então uma linha: "**o dilúvio varreu**". Depois dela, a realeza desce do céu outra vez, e os reinados encolhem: 1.200, 900, e por fim números humanos.
 
-O desenho é o de Gênesis: uma lista antes das águas, vidas imensas, um corte, vidas que diminuem (compare Gn 5 com 11:10–26). Beroso, sacerdote babilônio que escreveu em grego no século III a.C., deu dez reis antes do dilúvio, o mesmo número de Gn 5.
+O desenho é o de Gênesis: uma lista antes das águas, vidas imensas, um corte, vidas que diminuem (compare Gn 5 com Gn 11:10–26). Beroso, sacerdote babilônio que escreveu em grego no século III a.C., deu dez reis antes do dilúvio, o mesmo número de Gn 5.
 
 As diferenças também falam. Os sumérios contam **reis e cidades**, para mostrar que o poder vem do céu. Gênesis conta **pais e filhos**. Não há coroa na lista. O que passa de um para o outro não é o trono, é a vida.
 
@@ -42,6 +42,10 @@ As genealogias tinham função prática. Definiam herança, casamento, sacerdóc
 
 **Uma mensagem escondida nos nomes?** Circula na internet uma leitura segundo a qual os significados dos dez nomes, em sequência, formariam uma frase sobre a morte de Cristo. Ela depende de escolher para cada nome o sentido conveniente, às vezes contra o hebraico: *Metushelah* não quer dizer "sua morte trará". É engenho moderno, e não filologia. O capítulo não precisa disso.
 
+**Agostinho** gastou páginas de *A Cidade de Deus* (livro XV) com estes números, defendendo que os antigos viviam muito e comparando as versões. **Calvino** achava que as vidas longas serviam para povoar a terra e para passar de boca em boca o que Deus fizera, já que não havia livros. **Lutero** se detinha em Enoque: num capítulo que parece um cemitério, dizia, abre-se uma porta, para que os que ficavam soubessem que há outra vida.
+
+**Von Rad** via na lista a passagem do tempo como tal, a bênção do sexto dia funcionando em silêncio, geração após geração. **Westermann** acrescentava que contar os nomes é uma forma de dizer que Deus age também onde nada de extraordinário acontece.
+
 # isla | O que o Alcorão conta
 Enoque costuma ser identificado com **Idris**, "homem veraz e profeta", a quem Deus "elevou a um lugar alto" (19:56–57). A tradição islâmica fez dele o inventor da escrita, da astronomia e da costura.
 
@@ -53,6 +57,26 @@ Enoque costuma ser identificado com **Idris**, "homem veraz e profeta", a quem D
 **Viver muito ou viver bem?** Sêneca, em *Sobre a brevidade da vida*, dizia que não recebemos uma vida breve, nós a fazemos assim. Entre Matusalém, com 969 anos e nenhuma história, e Enoque, com 365 e uma companhia, o texto já tinha dado a sua resposta. A pesquisa atual sobre prolongar a vida a centenas de anos deveria ler este capítulo, que é o relatório mais antigo sobre o assunto.
 
 **Nomes.** Nos campos de extermínio, os nazistas trocaram nomes por números. O memorial de Yad Vashem, em Jerusalém, faz o contrário: recolhe, um a um, os nomes dos mortos. A Bíblia começou essa prática. Uma lista de nomes é um ato de resistência contra o esquecimento.
+
+# brasil | Como se lê este capítulo no Brasil
+**"Mais velho que Matusalém."** O nome virou expressão popular até entre quem nunca abriu a Bíblia.
+
+**Enoque nas igrejas.** Entre os **pentecostais**, ele é uma das figuras mais queridas. Andar com Deus é o modelo da vida de oração, e o seu desaparecimento é visto como figura do **arrebatamento**, a esperança de que Cristo leve os fiéis sem que passem pela morte. É uma leitura a partir do Novo Testamento. O capítulo só diz que Deus o tomou. Já o *Livro de Enoque* circula em vídeos como "o livro que tiraram da Bíblia". Não foi tirado: a maioria das igrejas nunca o teve, e a da Etiópia o conserva.
+
+**Nomes que não ficaram.** Gênesis 5 guarda o nome de cada pai. Milhões de brasileiros não podem fazer essa lista. Quem chegou escravizado perdeu o nome no porto, recebeu outro no batismo e aparece em inventários ao lado dos animais. Em 1890, o governo mandou queimar os registros da escravidão. Muitas famílias só conseguem subir até uma bisavó "pega no laço", frase que se diz sorrindo e que descreve uma violência. Para essas famílias, a genealogia de Lucas vale em dobro: a lista de todos termina em Deus, mesmo quando faltam as linhas do meio.
+
+**Nos terreiros**, saudar os mais velhos e os ancestrais abre os trabalhos. A lista falada dos que vieram antes é também um modo de resistir a esse apagamento.
+
+# perguntas | Para refletir, sozinho ou em grupo
+**1.** Até que geração você consegue dizer os nomes da sua família? O que se perdeu, e por quê?
+
+**2.** De Matusalém só se sabe a idade. O que você gostaria que coubesse na sua linha?
+
+**3.** Enoque andou com Deus e teve filhos e filhas. Onde você separou essas duas coisas?
+
+**4.** "E morreu", oito vezes. O que muda na sua semana quando você se lembra disso?
+
+**5.** Lameque esperava que um filho consolasse o mundo. Que peso você já pôs em alguém ao nascer?
 
 # fontes | Para conferir e continuar
 Thorkild Jacobsen, *The Sumerian King List* (1939). Helge Kvanvig, *Primeval History: Babylonian, Biblical, and Enochic* (2011). James VanderKam, *Enoch: A Man for All Generations* (1995). Jeremy Hughes, *Secrets of the Times* (1990), sobre a cronologia. Hans Jonas, *O princípio vida*.
