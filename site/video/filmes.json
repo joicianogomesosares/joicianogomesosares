@@ -1,4 +1,25 @@
 {
+ "livro": {
+  "t": "Gênesis em resumo",
+  "d": 83.2,
+  "f": [
+   "Antes de Israel, antes de qualquer rei, há uma pergunta: de onde viemos?",
+   "Gênesis responde com histórias. Contadas ao redor do fogo, e depois escritas em hebraico.",
+   "Primeiro, o mundo inteiro. A luz, o mar...",
+   "os bichos, e gente feita à imagem de Deus.",
+   "Um jardim.",
+   "E o caminho que se fecha.",
+   "Dois irmãos, e o primeiro sangue.",
+   "As grandes águas, e uma arca.",
+   "Um arco nas nuvens.",
+   "Povos, línguas, e uma torre que não chega ao céu.",
+   "Depois o olhar se aproxima de uma família só. Abraão deixa a sua terra, levando uma promessa. Sara ri, e o filho nasce.",
+   "Jacó foge, e sonha com uma escada. Luta uma noite inteira, e sai mancando, com um nome novo.",
+   "José é vendido pelos irmãos. E no Egito, salva da fome os que o venderam.",
+   "São cinquenta capítulos. Começam com luz, e terminam num caixão, no Egito, à espera de uma promessa.",
+   "Aqui você vai ler cada versículo a partir do hebraico, com a história, a arqueologia, e a fé de quem o guardou."
+  ]
+ },
  "c1": {
   "t": "Capítulo 1 em resumo",
   "d": 54.5,
@@ -110,6 +131,18 @@
    "Depois, Noé planta uma vinha, bebe, e se descobre dentro da tenda.",
    "Cam vê, e conta. Sem e Jafé entram de costas, e cobrem o pai.",
    "A maldição que vem depois recai sobre Canaã. Séculos mais tarde, torceram esse texto para justificar a escravidão de africanos. O texto não diz isso."
+  ]
+ },
+ "c10": {
+  "t": "Capítulo 10 em resumo",
+  "d": 40.7,
+  "f": [
+   "Três filhos saem da arca: Sem, Cam e Jafé. E deles, o texto tira setenta povos.",
+   "É um mapa, desenhado como árvore de família. O mundo que se conhecia, do mar Egeu até a Arábia.",
+   "Os povos das ilhas e dos navios.",
+   "E Ninrode, o caçador, ligado às grandes cidades: Babel, Uruk, Nínive.",
+   "Falta um nome nessa lista: Israel. O povo que conta a história ainda não existe, e não se coloca no centro.",
+   "Antes de falar de um povo só, a Bíblia diz isto: somos todos parentes."
   ]
  }
 }
