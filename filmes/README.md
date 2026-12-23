@@ -1,6 +1,6 @@
 # Filmes de resumo
 
-Onze filmes curtos (o livro e os capítulos 1 a 10), em 3D, feitos quadro a quadro com three.js no Chromium e montados com ffmpeg.
+Vinte e um filmes curtos (o livro e os capítulos 1 a 20), em 3D, feitos quadro a quadro com three.js no Chromium e montados com ffmpeg.
 
 1. `baixa.py` baixa céus, texturas e modelos do Poly Haven (CC0).
 2. `gente.py` esculpe pessoas, a partir do corpo de base do MakeHuman (CC0), e animais.
@@ -11,4 +11,4 @@ Onze filmes curtos (o livro e os capítulos 1 a 10), em 3D, feitos quadro a quad
 7. `monta.py legendas <trabalho>` e `legendas.mjs <trabalho>` desenham as legendas.
 8. `monta.py filme <trabalho> c1 c1.mp4` junta imagem, voz, som ambiente e legendas; `monta.py dados <trabalho> ../site/video` escreve a lista que o site usa.
 
-`motor.js` tem céu, relevo, mar, chuva, fogo, névoa, figuras e correção de cor. `planos.js` tem os 72 planos. Som ambiente e música são sintetizados em `monta.py`.
+`motor.js` tem céu, relevo, mar, chuva, fogo, névoa, figuras e correção de cor. `planos.js` tem os 72 planos do livro e dos capítulos 1 a 10; `planos2.js`, os 62 dos capítulos 11 a 20. Som ambiente e música são sintetizados em `monta.py`.
