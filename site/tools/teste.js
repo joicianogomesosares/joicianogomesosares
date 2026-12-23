@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), path = require('path'), A = require('assert');
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), c = await b.newContext({ viewport: { width: 1280, height: 860 } }), p = await c.newPage(), er = [];
-  p.on('pageerror', e => er.push(e.message)); p.on('requestfailed', r => er.push('falhou ' + r.url()));
+  p.on('pageerror', e => er.push(e.message)); p.on('requestfailed', r => { const m = (r.failure() || {}).errorText; if (/\.mp4$/.test(r.url()) && m === 'net::ERR_ABORTED') return; er.push('falhou ' + r.url() + ' ' + m); }); // sair da página interrompe o vídeo
   const u = (process.env.SITE_URL || 'file://' + path.resolve(__dirname, '../dist/index.html')), T = (s) => p.textContent(s), ok = m => console.log('ok', m);
   await p.goto(u); await p.click('.friso a:nth-child(3)'); await p.waitForSelector('.capa'); A(/Onde estás/.test(await T('.capa h1'))); ok('friso abre o capítulo 3');
   await p.click('[data-w="3:1/1"]'); A(!(await p.isHidden('#pal'))); A(/arum|astut|ser/i.test(await T('#palc'))); ok('palavra hebraica abre o painel'); await p.keyboard.press('Escape');
