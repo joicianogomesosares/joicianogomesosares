@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Gênesis lido a partir do hebraico</title>
 <meta name="claude:search" content="Edição de estudo bilíngue de Gênesis 1 a 10, em português, com o texto hebraico ao lado. Cada palavra hebraica abre leitura, sentido, gramática e todas as ocorrências. Há comentário versículo por versículo, dossiês de arqueologia, história, filosofia, judaísmo, cristianismo e islã, pinturas clássicas em tela cheia, mapas e modelos 3D.">
+<script>(function(){var t="escuro";try{t=(JSON.parse(localStorage.getItem("genesis-estudo:v3"))||{}).tema||t}catch(e){}if(t==="auto"){var h=new Date().getHours();t=h>=6&&h<18?"claro":"escuro"}document.documentElement.setAttribute("data-tema",t)})()</script>
 <style>/*@CSS*/</style>
 </head>
 <body>
@@ -19,13 +20,15 @@
     <a href="#livros">Livros</a>
   </nav>
   <div class="acoes">
+    <button id="bTema" type="button" aria-label="Mudar para o tema claro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="lua" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/><g class="sol" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg><span></span></button>
     <button id="bBusca" type="button">Buscar</button>
     <button id="bAjustes" type="button" aria-expanded="false" aria-controls="ajustes">Ajustes</button>
   </div>
 </header>
 <main id="v" tabindex="-1"></main>
 <div id="ajustes" hidden>
-  <fieldset id="aTema"><legend>Fundo</legend><button type="button" data-k="claro">Claro</button><button type="button" data-k="escuro">Escuro</button></fieldset>
+  <fieldset id="aTema"><legend>Tema</legend><button type="button" data-k="escuro">Escuro</button><button type="button" data-k="claro">Claro</button><button type="button" data-k="auto">Pela hora</button></fieldset>
+  <fieldset id="aMov"><legend>Movimento</legend><button type="button" data-k="sim">Ligado</button><button type="button" data-k="nao">Pausado</button></fieldset>
   <fieldset id="aTam"><legend>Letra</legend><button type="button" data-k="-1" aria-label="Diminuir a letra">A−</button><button type="button" data-k="1" aria-label="Aumentar a letra">A+</button></fieldset>
   <fieldset id="aHeb"><legend>Hebraico</legend><button type="button" data-k="sim">Ao lado</button><button type="button" data-k="nao">Oculto</button></fieldset>
 </div>
@@ -34,9 +37,18 @@
   <div id="qr"></div>
 </div>
 <aside id="pal" hidden aria-label="Palavra hebraica"><button class="fx" type="button" aria-label="Fechar">Fechar</button><div id="palc"></div></aside>
+<div id="mao" hidden></div>
+<div id="fio" hidden role="group" aria-label="Seguir a palavra"><button id="fioa" type="button" aria-label="Ocorrência anterior">‹</button><p id="fiot" aria-live="polite"></p><button id="fiop" type="button" aria-label="Próxima ocorrência">›</button><button id="fiox" type="button">Sair</button></div>
+<div id="obra" hidden role="dialog" aria-label="Obra em tela cheia"><img alt="" draggable="false"><p id="obrat"></p><div class="ob"><button id="obran" type="button" aria-label="Afastar">−</button><button id="obram" type="button" aria-label="Aproximar">+</button><button id="obrax" type="button">Fechar</button></div></div>
+<div id="prog" aria-hidden="true"></div>
 <div id="aviso" role="status"></div>
 <div id="marca" aria-hidden="true"></div>
 <script>/*@BASEMAP*/</script>
+<script>/*@LETRAS*/</script>
+<script>/*@CENAS*/</script>
+<script>/*@MUNDO*/</script>
+<script>/*@ATMOS*/</script>
+<script>/*@INICIO*/</script>
 <script>/*@FIG*/</script>
 <script>window.__P="@PAYLOAD";window.__K="@KEY";</script>
 <script>/*@APP*/</script>

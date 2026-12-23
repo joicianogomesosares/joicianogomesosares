@@ -82,6 +82,12 @@ def aspas(t):
     return t.replace("'", '’')
 
 
+def dims(k):
+    from PIL import Image
+    try: return Image.open(os.path.join(SITE, 'img', k + '.jpg')).size
+    except Exception: return (4, 3)
+
+
 def page_of(key):
     c, v = map(int, key.split(':'))
     return 1 if c == 2 and v <= 3 else c
@@ -98,7 +104,7 @@ def blocks(txt, start=None):
             if m.group(1) == 'fig': out.append('<div class="fig" data-fig="%s"></div>' % m.group(2))
             else:
                 if not os.path.exists(os.path.join(SITE, 'img', m.group(2) + '.jpg')): errors.append('imagem ausente ' + m.group(2))
-                out.append('<figure class="obra"><img loading="lazy" src="img/%s.jpg" alt="%s"><figcaption>%s</figcaption></figure>' % (m.group(2), html.escape(m.group(3)), inline(m.group(3), False)))
+                out.append('<figure class="obra"><img loading="lazy" src="img/%s.jpg" %s alt="%s"><figcaption>%s</figcaption></figure>' % (m.group(2), 'width="%d" height="%d"' % dims(m.group(2)), html.escape(m.group(3)), inline(m.group(3), False)))
             continue
         if p.startswith('## '): out.append('<h3>%s</h3>' % inline(p[3:], False)); continue
         if p.startswith('### '): out.append('<h4>%s</h4>' % inline(p[4:], False)); continue
@@ -178,15 +184,16 @@ def main():
     tpl = rd(os.path.join(SITE, 'src', 'app.html'))
     js = lambda p: rd(p).replace('</script', '<\\/script')
     rep = {'/*@CSS*/': rd(os.path.join(SITE, 'src', 'app.css')), '/*@BASEMAP*/': js(os.path.join(SITE, 'src', 'basemap.js')),
-           '/*@FIG*/': js(os.path.join(SITE, 'src', 'figuras.js')), '/*@APP*/': js(os.path.join(SITE, 'src', 'app.js')), '@PAYLOAD': scramble(data, key), '@KEY': key}
+           '/*@LETRAS*/': js(os.path.join(SITE, 'src', 'letras.js')), '/*@CENAS*/': js(os.path.join(SITE, 'src', 'cenas.js')), '/*@MUNDO*/': js(os.path.join(SITE, 'src', 'mundo.js')), '/*@ATMOS*/': js(os.path.join(SITE, 'src', 'atmos.js')), '/*@INICIO*/': js(os.path.join(SITE, 'src', 'inicio3d.js')), '/*@FIG*/': js(os.path.join(SITE, 'src', 'figuras.js')), '/*@APP*/': js(os.path.join(SITE, 'src', 'app.js')), '@PAYLOAD': scramble(data, key), '@KEY': key}
     for a, b in rep.items():
         assert a in tpl, a
         tpl = tpl.replace(a, b)
-    dist = os.path.join(SITE, 'dist')
+    dist = os.environ.get('SITE_DIST') or os.path.join(SITE, 'dist')
     shutil.rmtree(dist, ignore_errors=True); os.makedirs(dist)
     open(os.path.join(dist, 'index.html'), 'w', encoding='utf-8').write(tpl)
     for d in ('img', 'fonts'): shutil.copytree(os.path.join(SITE, d), os.path.join(dist, d))
     shutil.copy(os.path.join(SITE, 'vendor', 'three.min.js'), dist)
+    shutil.copy(os.path.join(SITE, 'src', 'tex.js'), dist)
     print('ok', len(caps), 'capítulos', len(HEB), 'versículos', len(lex), 'raízes', sum(len(c['dossie']) for c in caps) + len(d0), 'seções de dossiê', os.path.getsize(os.path.join(dist, 'index.html')) // 1024, 'KB')
 
 

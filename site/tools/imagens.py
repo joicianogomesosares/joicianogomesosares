@@ -25,6 +25,8 @@ for k, (s, crop, w) in M.items():
         im = im.crop((int(crop[0]*W), int(crop[1]*H), int(crop[2]*W), int(crop[3]*H)))
     if im.width > w:
         im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-    im.save(os.path.join(OUT, k + '.jpg'), quality=80, optimize=True, progressive=True)
+    im.save(os.path.join(OUT, k + '.jpg'), quality=78, optimize=True, progressive=True)
     t = im.copy(); t.thumbnail((900, 900)); t.save(os.path.join(OUT, k + '_p.jpg'), quality=74, optimize=True, progressive=True) if k in ('c1_blake','c2_cole','c3_cole','c4_main','c5_enoch','c6_main','c7_dore','c8_aiva','c9_main','c10_main') else None
+    if k in ('c1_blake','c2_cole','c3_cole','c4_main','c5_enoch','c6_main','c7_dore','c8_aiva','c9_main','c10_main'):
+        m = im.copy(); m.thumbnail((1080, 1500)); m.save(os.path.join(OUT, k + '_m.webp'), quality=76, method=6)
     print(k, im.size)
