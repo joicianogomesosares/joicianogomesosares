@@ -4,6 +4,7 @@ Uso: python gente.py <pasta com base.obj, default.mhskel, default_weights.mhw> <
 import json, os, sys
 import numpy as np
 from skimage.measure import marching_cubes
+from scipy.ndimage import gaussian_filter
 from concurrent.futures import ProcessPoolExecutor
 D, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 N = lambda v: np.asarray(v, float) / np.linalg.norm(v)
@@ -213,7 +214,7 @@ def forma_m():
     o, q = pose(P(cabeca=-4, bracoE=[.10, -1, .05], bracoD=[-.10, -1, .05])); o[:, 0] *= .93; o *= .95; cb = (q['cab'] + [0, .085, .012]) * .95; X = grade(cb - [.25, .75, .3], cb + [.25, .25, .25], .009); d = elip(X, cb + [0, .03, -.02], (.092, .115, .112)); d = su(d, cone(X, cb + [0, -.02, -.06], cb + [0, -.55, -.10], .095, .085), .07); d += .008 * np.sin(X[..., 0] * 90 + 3 * np.sin(X[..., 1] * 7)); d = np.maximum(d, -elip(X, cb + [0, -.03, .10], (.078, .105, .085))); v, f = malha(X, d, .009); u, inv = np.unique(F, return_inverse=True); return grava('forma_m', [(o[u], inv.reshape(-1, 3), (.40, .26, .18)), (v, f, (.05, .035, .025))])
 FAZ['forma_m'] = forma_m
 def lamparina():
-    X = grade([-.09, -.01, -.09], [.09, .07, .15], .0022); d = elip(X, (0, .024, 0), (.066, .026, .066)); d = su(d, cone(X, (0, .030, .045), (0, .040, .105), .022, .013), .03); d = np.maximum(d, -elip(X, (0, .046, 0), (.040, .022, .040))); d = np.maximum(d, -cone(X, (0, .050, .09), (0, .050, .125), .007, .007)); d = np.maximum(d, -X[..., 1]); d += .0006 * np.sin(X[..., 0] * 300) * np.sin(X[..., 2] * 260); v, f = malha(X, d, .0022); return grava('lamparina', [(v, f, (.52, .33, .22))])
+    X = grade([-.09, -.01, -.09], [.09, .07, .15], .0016); d = elip(X, (0, .024, 0), (.066, .026, .066)); d = su(d, cone(X, (0, .030, .045), (0, .040, .105), .022, .013), .03); d = np.maximum(d, -elip(X, (0, .046, 0), (.040, .022, .040))); d = np.maximum(d, -cone(X, (0, .050, .09), (0, .050, .125), .007, .007)); d = np.maximum(d, -X[..., 1]); d = gaussian_filter(d, .8); v, f = malha(X, d, .0016); return grava('lamparina', [(v, f, (.52, .33, .22))])
 FAZ['lamparina'] = lamparina
 
 def um(n):
