@@ -1,0 +1,399 @@
+# "Só o texto": leitura corrida, dividida pelas unidades do original, e não pelos capítulos.
+# @número | de–até | título          linha "? ": por que a unidade começa e termina ali
+# "c:v texto" ; linha em branco = parágrafo novo ; " / " = quebra de verso ; "= c:v | palavra usual | o que o original diz" = decisão de sentido
+
+@1 | 1:1–2:3 | O começo de tudo
+? As Bíblias cortam esta história no versículo 31, mas ela só termina três versículos depois, no sétimo dia. São 34 versículos, e não 31. No hebraico, a primeira pausa grande do livro vem depois de 2:3. Os números dos capítulos foram postos na Idade Média, no começo do século XIII. Os versículos 2:1, 2:2 e 2:3 fazem parte deste texto.
+
+1:1 No princípio, Deus criou tudo o que existe, do céu à terra.
+1:2 A terra era ainda um lugar sem forma e sem ninguém, onde nada podia viver. A escuridão cobria as águas profundas, e o sopro de Deus pairava, atento, sobre elas.
+
+1:3 Deus disse: "Que haja luz." E houve luz.
+1:4 Deus viu como a luz era boa, e separou a luz da escuridão.
+1:5 À luz deu o nome de dia, e à escuridão, o nome de noite. Veio a tarde, veio a manhã: dia um.
+
+1:6 Deus disse: "Que haja uma cúpula firme no meio das águas, para manter umas separadas das outras."
+1:7 Deus fez a cúpula e separou as águas que ficaram embaixo dela das águas que ficaram em cima. E assim ficou.
+1:8 À cúpula Deus deu o nome de céu. Veio a tarde, veio a manhã: segundo dia.
+
+1:9 Deus disse: "Que as águas debaixo do céu se juntem num só lugar, e que apareça o chão seco." E assim ficou.
+1:10 Ao chão seco Deus deu o nome de terra, e às águas reunidas, o nome de mares. E Deus viu como era bom.
+1:11 Deus disse: "Que a terra se cubra de verde: plantas que deem semente, e árvores que deem fruto com a semente dentro, cada uma conforme a sua espécie." E assim ficou.
+1:12 A terra fez brotar o verde: plantas que dão semente, conforme a sua espécie, e árvores que dão fruto com a semente dentro, conforme a sua espécie. E Deus viu como era bom.
+1:13 Veio a tarde, veio a manhã: terceiro dia.
+
+1:14 Deus disse: "Que haja lâmpadas na cúpula do céu, para separar o dia da noite e para servir de sinal, marcando as festas, os dias e os anos.
+1:15 Que elas fiquem na cúpula do céu para iluminar a terra." E assim ficou.
+1:16 Deus fez as duas lâmpadas grandes, a maior para reger o dia e a menor para reger a noite. Fez também as estrelas.
+1:17 Colocou-as na cúpula do céu para iluminar a terra,
+1:18 para reger o dia e a noite e para separar a luz da escuridão. E Deus viu como era bom.
+1:19 Veio a tarde, veio a manhã: quarto dia.
+
+1:20 Deus disse: "Que as águas fervilhem de seres vivos, e que as aves voem sobre a terra, diante da cúpula do céu."
+1:21 E Deus criou os grandes monstros do mar, e todos os seres vivos que se movem e fervilham nas águas, conforme as suas espécies, e todas as aves, conforme a sua espécie. E Deus viu como era bom.
+1:22 Deus os abençoou, dando-lhes força para gerar: "Deem frutos, tornem-se muitos e encham as águas dos mares. E que as aves se tornem muitas na terra."
+1:23 Veio a tarde, veio a manhã: quinto dia.
+
+1:24 Deus disse: "Que a terra produza seres vivos conforme a sua espécie: rebanhos, bichos que andam rente ao chão e animais selvagens." E assim ficou.
+1:25 Deus fez os animais selvagens, os rebanhos e todos os bichos que andam rente ao chão, cada um conforme a sua espécie. E Deus viu como era bom.
+
+1:26 Então Deus disse: "Façamos o ser humano como imagem nossa, parecido conosco. Que eles governem os peixes do mar, as aves do céu, os rebanhos, a terra inteira e todos os bichos que andam rente ao chão."
+1:27 E Deus criou o ser humano como imagem sua; / como imagem de Deus o criou; / homem e mulher os criou.
+1:28 Deus os abençoou e lhes disse: "Deem frutos, tornem-se muitos, encham a terra e a ponham sob o seu governo. Reinem sobre os peixes do mar, as aves do céu e todos os animais que se movem sobre a terra."
+1:29 Deus disse: "Eu dou a vocês todas as plantas da terra que dão semente e todas as árvores que dão fruto com semente. Esse será o alimento de vocês.
+1:30 E a todos os animais da terra, a todas as aves do céu e a todos os que se movem no chão, a tudo o que respira, dou por alimento as plantas verdes." E assim ficou.
+1:31 Deus olhou para o conjunto de tudo o que tinha feito, e era muito bom. Veio a tarde, veio a manhã: o sexto dia.
+
+2:1 Assim ficaram completos o céu e a terra, com tudo o que os povoa.
+2:2 No sétimo dia, a obra que Deus tinha feito estava completa, e nesse dia ele parou. Nada mais faltava fazer.
+2:3 Deus abençoou o sétimo dia e o separou como santo, porque nele parou de toda a obra que tinha criado e feito.
+
+= 1:2 | "sem forma e vazia" | *Tohu vavohu* não é o nada. É um lugar onde não se pode viver, como um deserto.
+= 1:5 | "o primeiro dia" | O hebraico diz "dia um". Só os seguintes são "segundo", "terceiro"…
+= 1:6 | "firmamento", "expansão" | A palavra vem de bater metal até virar chapa. Os antigos viam o céu como uma cobertura sólida.
+= 1:14 | "luminares", "luzeiros" | São lâmpadas, a palavra usada para o candelabro do santuário. O texto evita dizer "sol" e "lua", nomes que eram também de deuses.
+= 1:21 | "baleias" | São os monstros marinhos das histórias da época. O texto diz que Deus os criou.
+= 1:22 | "frutificai" | A bênção, em hebraico, é força de vida que se transmite. Não é um elogio nem um voto.
+= 1:26 | "domine" | O verbo é o de um rei. Quem governa é imagem de Deus, e deve governar como ele.
+= 1:27 | "homem" | *'Adam* é a humanidade, mulheres e homens. Por isso, "ser humano".
+= 2:2 | "descansou" | *Shavat* quer dizer parar, cessar. Deus não estava cansado: a obra estava completa.
+
+@2 | 2:4–3:24 | O jardim
+? O capítulo 3 não é outra história. As pessoas, o jardim, a árvore e a ordem são os mesmos, e o que se promete em 2:17 só se resolve em 3:24. O texto começa com a fórmula "esta é a história de…", que abre as grandes partes do livro, e termina quando a porta do jardim se fecha.
+
+2:4 Esta é a história do que nasceu do céu e da terra, depois de criados. Quando YHWH Deus fez a terra e o céu,
+2:5 ainda não havia arbusto nenhum no campo, nem planta nenhuma tinha brotado. YHWH Deus não tinha feito chover sobre a terra, e não havia ser humano para cultivar o solo.
+2:6 Só uma água subia da terra e molhava toda a superfície do solo.
+2:7 Então YHWH Deus moldou o ser humano com o pó do solo, como faz o oleiro, e soprou em suas narinas o fôlego da vida. E o ser humano se tornou um ser vivo.
+
+2:8 YHWH Deus plantou um jardim no Éden, do lado do nascer do sol, e ali pôs o ser humano que tinha moldado.
+2:9 Do solo, YHWH Deus fez brotar toda espécie de árvore bonita de ver e boa para comer. No meio do jardim estava a árvore da vida, e havia a árvore do conhecimento do bem e do mal.
+2:10 Um rio nascia no Éden e regava o jardim. Dali ele se dividia e formava quatro braços.
+2:11 O primeiro se chama Pisom. É o que contorna toda a terra de Havilá, onde há ouro.
+2:12 O ouro dessa terra é bom, e lá também há resina perfumada e pedra de ônix.
+2:13 O segundo rio se chama Giom. É o que contorna toda a terra de Cuxe.
+2:14 O terceiro se chama Tigre e corre a leste da Assíria. O quarto é o Eufrates.
+2:15 YHWH Deus levou o ser humano e o deixou em paz no jardim do Éden, para cultivá-lo e cuidar dele.
+2:16 E lhe deu esta ordem: "Você pode comer à vontade de todas as árvores do jardim.
+2:17 Mas da árvore do conhecimento do bem e do mal, a que faz decidir por conta própria o que é bom e o que é mau, não coma. No dia em que comer dela, você certamente morrerá."
+
+2:18 YHWH Deus disse: "Não é bom que o ser humano esteja só. Vou fazer para ele uma força que o socorra, alguém à altura dele, que fique diante dele."
+2:19 Do solo, YHWH Deus moldou todos os animais do campo e todas as aves do céu, e os levou até o ser humano para ver que nome ele lhes daria. O nome que ele desse a cada ser vivo seria o seu nome.
+2:20 O ser humano deu nome a todos os rebanhos, às aves do céu e a todos os animais do campo. Mas não encontrou, para si, ninguém à sua altura que o socorresse.
+2:21 Então YHWH Deus fez cair sobre ele um sono profundo. Enquanto dormia, tirou um dos seus lados e fechou a carne naquele lugar.
+2:22 Do lado que tinha tirado do ser humano, YHWH Deus construiu uma mulher, e a levou até ele.
+2:23 E ele disse: / "Esta, sim! Finalmente! / Osso dos meus ossos, / carne da minha carne! / Ela se chamará mulher, / porque do homem foi tirada."
+2:24 É por isso que o homem deixa pai e mãe e se une à sua mulher com um laço que não se desfaz, e os dois se tornam uma só família, um só corpo.
+2:25 Os dois estavam nus, o homem e sua mulher, e não sentiam vergonha um do outro.
+
+3:1 A serpente era o mais esperto dos animais do campo que YHWH Deus tinha feito. Ela disse à mulher: "Então Deus disse que vocês não podem comer de nenhuma árvore do jardim?"
+3:2 A mulher respondeu: "Nós comemos do fruto das árvores do jardim.
+3:3 Só do fruto da árvore que está no meio do jardim é que Deus disse: 'Não comam dele, nem toquem nele, para não morrerem.'"
+3:4 A serpente disse: "De jeito nenhum! Vocês não vão morrer.
+3:5 É que Deus sabe: no dia em que comerem desse fruto, os olhos de vocês se abrirão, e vocês serão como Deus, capazes de decidir o que é bom e o que é mau."
+
+3:6 A mulher viu que a árvore era boa para comer, que atraía os olhos e que era desejável para dar entendimento. Pegou do fruto e comeu. Deu também ao marido, que estava com ela, e ele comeu.
+3:7 Então se abriram os olhos dos dois, e eles perceberam que estavam nus. Costuraram folhas de figueira e fizeram faixas para cobrir a cintura.
+
+3:8 Quando ouviram o som de YHWH Deus, que passeava pelo jardim na brisa da tarde, o homem e sua mulher se esconderam da presença dele, no meio das árvores.
+3:9 Mas YHWH Deus chamou o homem: "Onde você está?"
+3:10 Ele respondeu: "Ouvi os teus passos no jardim e tive medo, porque estou nu. Por isso me escondi."
+3:11 Deus perguntou: "Quem lhe contou que você está nu? Você comeu da árvore de que eu lhe tinha proibido comer?"
+3:12 O homem disse: "A mulher que tu puseste ao meu lado, foi ela que me deu do fruto, e eu comi."
+3:13 YHWH Deus disse à mulher: "O que foi que você fez?" Ela respondeu: "A serpente me enganou, e eu comi."
+
+3:14 Então YHWH Deus disse à serpente: / "Porque você fez isso, / maldita é você entre todos os rebanhos / e entre todos os animais do campo. / Você se arrastará sobre o ventre / e comerá pó, humilhada, / todos os dias da sua vida.
+3:15 Porei inimizade entre você e a mulher, / entre a sua descendência e a dela. / A descendência dela ferirá você na cabeça, / e você a ferirá no calcanhar."
+3:16 À mulher ele disse: / "Farei crescer muito o seu sofrimento e a sua gravidez: / com dor você dará à luz filhos. / O seu desejo a levará para o seu marido, / e ele mandará em você."
+3:17 E ao homem disse: "Porque você deu ouvidos à sua mulher / e comeu da árvore que eu lhe tinha proibido, / o solo está amaldiçoado por sua causa. / Com sofrimento você tirará dele o alimento / todos os dias da sua vida.
+3:18 Ele lhe dará espinhos e mato bravo, / e você comerá o que o campo produzir.
+3:19 Com o suor do rosto / você comerá o seu pão, / até voltar para o solo, / porque dele foi tirado. / Você é pó, / e ao pó voltará."
+
+3:20 O homem deu à sua mulher o nome de Eva, que lembra "vida", porque ela seria a mãe de todos os que vivem.
+3:21 YHWH Deus fez roupas de pele para o homem e sua mulher, e ele mesmo os vestiu.
+3:22 Depois disse: "Agora o ser humano se tornou como um de nós, decidindo o que é bom e o que é mau. Que ele não estenda a mão, pegue também da árvore da vida, coma e viva para sempre…"
+3:23 E YHWH Deus o mandou para fora do jardim do Éden, para cultivar o solo de onde tinha sido tirado.
+3:24 Expulsou o ser humano e pôs, do lado do nascer do sol, os querubins e uma espada de fogo que girava sem parar, para guardar o caminho da árvore da vida.
+
+= 2:4 | "o SENHOR" | O original traz o nome próprio de Deus, quatro letras: YHWH. Os judeus não o pronunciam e dizem "o SENHOR" no lugar. Ao ler em voz alta, pode-se fazer o mesmo.
+= 2:7 | "alma vivente" | É a mesma expressão usada para os peixes em 1:20. O texto não diz que o ser humano recebeu uma alma. Diz que ficou vivo.
+= 2:15 | "o pôs" | O verbo é da raiz de descansar. Deus o instala em sossego, e é daí que vem o trabalho.
+= 2:17 | "ciência do bem e do mal" | "Conhecer o bem e o mal" é ter o poder de decidir, como o de um adulto ou de um rei.
+= 2:18 | "ajudadora idônea" | *'Ezer* é socorro forte, palavra dita quase sempre de Deus. *Kenegdo* é "à altura dele, frente a frente".
+= 2:21 | "costela" | A palavra quer dizer lado, como o lado de uma casa ou da arca da aliança.
+= 2:24 | "uma só carne" | "Carne", em hebraico, inclui o corpo e o parentesco: passam a ser família um do outro.
+= 3:8 | "a voz" | *Qol* é voz e também barulho. Aqui, o som de alguém que anda.
+= 3:14 | "comerás pó" | Comer pó é a imagem da derrota e da humilhação. O texto não ensina o que as cobras comem.
+= 3:16 | "teu desejo", "te governará" | É a descrição do que se estragou, como os espinhos. Não é um mandamento para o casamento.
+
+@3 | 4:1–26 | Os dois irmãos
+? Aqui o capítulo das nossas Bíblias coincide com a unidade do texto. Ela abre e fecha com a mesma frase, "conheceu sua mulher, e ela deu à luz": primeiro Caim, no fim Sete.
+
+4:1 O homem se uniu a Eva, sua mulher. Ela engravidou, deu à luz Caim e disse: "Com YHWH, eu produzi um homem!"
+4:2 Depois deu à luz o irmão dele, Abel, nome que quer dizer "sopro". Abel se tornou pastor de ovelhas, e Caim, lavrador.
+4:3 Passado um tempo, Caim trouxe a YHWH uma oferta dos produtos do solo.
+4:4 Abel também trouxe a sua: as primeiras crias do rebanho, e delas as melhores partes. YHWH olhou com agrado para Abel e para a sua oferta,
+4:5 mas não olhou para Caim nem para a oferta dele. Caim ficou ardendo de raiva, e andava de rosto caído.
+4:6 YHWH disse a Caim: "Por que você está com tanta raiva? Por que anda de rosto caído?
+4:7 Se você agir bem, não poderá levantar a cabeça? Mas, se não agir bem, o pecado está deitado à sua porta como um bicho à espera. É a você que ele quer, mas você pode dominá-lo."
+
+4:8 Caim falou com Abel, seu irmão… E, quando estavam no campo, Caim se atirou contra o irmão e o matou.
+4:9 YHWH disse a Caim: "Onde está Abel, seu irmão?" Ele respondeu: "Não sei. Por acaso eu tenho de tomar conta do meu irmão?"
+4:10 E Deus disse: "O que você fez? O sangue derramado do seu irmão grita do chão para mim.
+4:11 Agora você está amaldiçoado, longe do solo, que abriu a boca para receber da sua mão o sangue do seu irmão.
+4:12 Quando você cultivar o solo, ele não lhe dará mais a sua força. Você andará pelo mundo sem rumo e sem pouso."
+4:13 Caim disse a YHWH: "Minha culpa e o castigo dela são mais do que posso carregar.
+4:14 Hoje tu me expulsas desta terra, e terei de me esconder da tua presença. Vou andar pelo mundo sem rumo e sem pouso, e quem me encontrar vai me matar."
+4:15 YHWH lhe disse: "Não será assim. Quem matar Caim sofrerá vingança sete vezes." E pôs em Caim um sinal, para que ninguém que o encontrasse o matasse.
+4:16 Caim saiu da presença de YHWH e foi morar na terra de Node, a "terra da errância", a leste do Éden.
+
+4:17 Caim se uniu à sua mulher. Ela engravidou e deu à luz Enoque. Caim estava construindo uma cidade e lhe deu o nome do filho, Enoque.
+4:18 A Enoque nasceu Irade. Irade foi pai de Meujael, Meujael foi pai de Metusael, e Metusael foi pai de Lameque.
+4:19 Lameque tomou duas mulheres. Uma se chamava Ada, e a outra, Zilá.
+4:20 Ada deu à luz Jabal, o primeiro dos que vivem em tendas e criam rebanhos.
+4:21 O irmão dele se chamava Jubal, o primeiro dos que tocam lira e flauta.
+4:22 Zilá, por sua vez, deu à luz Tubalcaim, que forjava todo tipo de ferramenta de bronze e de ferro. A irmã de Tubalcaim era Naamá.
+4:23 Lameque disse às suas mulheres: / "Ada e Zilá, escutem a minha voz! / Mulheres de Lameque, ouçam o que eu digo! / Matei um homem porque me feriu, / matei um menino porque me machucou.
+4:24 Se Caim é vingado sete vezes, / Lameque será vingado setenta e sete!"
+
+4:25 Adão se uniu de novo à sua mulher. Ela deu à luz um filho e o chamou de Sete, "porque Deus me deu outro filho no lugar de Abel, que Caim matou".
+4:26 Sete também teve um filho, e o chamou de Enos, "ser frágil". Foi então que se começou a chamar por Deus pelo nome de YHWH.
+
+= 4:1 | "conheceu" | Em hebraico, conhecer é também a intimidade do casal.
+= 4:2 | "Abel" | O nome é a palavra comum para vapor, sopro, a mesma da "vaidade" do Eclesiastes.
+= 4:4 | "atentou" | Deus olha para a pessoa primeiro, e só depois para a oferta.
+= 4:9 | "guardador" | É o verbo de cuidar do jardim (2:15). Caim recusa o ofício humano mais antigo.
+= 4:13 | "maldade", "castigo" | A palavra hebraica é uma só, e junta a culpa e a consequência. Por isso as duas estão no texto.
+= 4:15 | "marca de Caim" | É um sinal de proteção. O texto não diz o que era, e não fala de pele.
+= 4:26 | "invocar o nome" | Chamar pelo nome é começar o culto, a oração dirigida a alguém.
+
+@4 | 5:1–6:8 | O livro da família humana
+? Este texto abre com um título próprio, "este é o livro das gerações de Adão", e o próximo título, "estas são as gerações de Noé", só aparece em 6:9. O que as Bíblias chamam de 6:1–8 é, portanto, o fim desta parte. A leitura semanal das sinagogas também termina em 6:8. Lida inteira, ela vai do ser humano feito à semelhança de Deus até Deus ferido por causa dele.
+
+5:1 Este é o livro da família de Adão, o ser humano. Quando Deus criou o ser humano, ele o fez parecido com Deus.
+5:2 Homem e mulher os criou. Abençoou-os e deu aos dois, no dia em que foram criados, o mesmo nome: Ser Humano.
+
+5:3 Adão viveu cento e trinta anos e teve um filho parecido com ele, à sua imagem, e lhe deu o nome de Sete.
+5:4 Depois que Sete nasceu, Adão viveu oitocentos anos e teve outros filhos e filhas.
+5:5 Ao todo, Adão viveu novecentos e trinta anos. E morreu.
+5:6 Sete viveu cento e cinco anos e foi pai de Enos.
+5:7 Depois que Enos nasceu, Sete viveu oitocentos e sete anos e teve outros filhos e filhas.
+5:8 Ao todo, Sete viveu novecentos e doze anos. E morreu.
+5:9 Enos viveu noventa anos e foi pai de Cainã.
+5:10 Depois que Cainã nasceu, Enos viveu oitocentos e quinze anos e teve outros filhos e filhas.
+5:11 Ao todo, Enos viveu novecentos e cinco anos. E morreu.
+5:12 Cainã viveu setenta anos e foi pai de Maalalel.
+5:13 Depois que Maalalel nasceu, Cainã viveu oitocentos e quarenta anos e teve outros filhos e filhas.
+5:14 Ao todo, Cainã viveu novecentos e dez anos. E morreu.
+5:15 Maalalel viveu sessenta e cinco anos e foi pai de Jarede.
+5:16 Depois que Jarede nasceu, Maalalel viveu oitocentos e trinta anos e teve outros filhos e filhas.
+5:17 Ao todo, Maalalel viveu oitocentos e noventa e cinco anos. E morreu.
+5:18 Jarede viveu cento e sessenta e dois anos e foi pai de Enoque.
+5:19 Depois que Enoque nasceu, Jarede viveu oitocentos anos e teve outros filhos e filhas.
+5:20 Ao todo, Jarede viveu novecentos e sessenta e dois anos. E morreu.
+
+5:21 Enoque viveu sessenta e cinco anos e foi pai de Matusalém.
+5:22 Depois que Matusalém nasceu, Enoque caminhou em companhia de Deus por trezentos anos e teve outros filhos e filhas.
+5:23 Ao todo, Enoque viveu trezentos e sessenta e cinco anos.
+5:24 Enoque caminhava em companhia de Deus, e um dia já não estava aqui, porque Deus o levou consigo.
+
+5:25 Matusalém viveu cento e oitenta e sete anos e foi pai de Lameque.
+5:26 Depois que Lameque nasceu, Matusalém viveu setecentos e oitenta e dois anos e teve outros filhos e filhas.
+5:27 Ao todo, Matusalém viveu novecentos e sessenta e nove anos. E morreu.
+5:28 Lameque viveu cento e oitenta e dois anos e teve um filho.
+5:29 Deu-lhe o nome de Noé, dizendo: "Este vai nos trazer alívio do nosso trabalho e do sofrimento das nossas mãos, neste solo que YHWH amaldiçoou."
+5:30 Depois que Noé nasceu, Lameque viveu quinhentos e noventa e cinco anos e teve outros filhos e filhas.
+5:31 Ao todo, Lameque viveu setecentos e setenta e sete anos. E morreu.
+5:32 Noé, com quinhentos anos, foi pai de Sem, Cam e Jafé.
+
+6:1 Quando os seres humanos começaram a se tornar muitos sobre a terra e lhes nasceram filhas,
+6:2 os filhos de Deus viram como eram belas as filhas dos homens, e tomaram para si como mulheres todas as que quiseram.
+6:3 YHWH disse: "O meu sopro não ficará para sempre no ser humano, porque ele é frágil, é mortal. Seus dias serão cento e vinte anos."
+6:4 Naqueles dias, e também depois, havia na terra os nefilins. Foi quando os filhos de Deus se uniam às filhas dos homens e elas lhes davam filhos. Esses são os guerreiros dos tempos antigos, os homens de fama.
+
+6:5 YHWH viu como era grande a maldade humana na terra: tudo o que o ser humano tramava no coração, o tempo todo, era só o mal.
+6:6 E YHWH lamentou ter feito o ser humano na terra, e isso lhe doeu no coração.
+6:7 YHWH disse: "Vou apagar da face da terra o ser humano que criei, e com ele os animais, os bichos que andam rente ao chão e as aves do céu, porque lamento tê-los feito."
+6:8 Mas Noé encontrou bondade nos olhos de YHWH.
+
+= 5:1 | "gerações" | *Toledot* é "o que nasceu de": a família e a sua história.
+= 5:2 | "Adão" | Aqui a palavra é o nome dos dois, homem e mulher. Por isso, "Ser Humano".
+= 5:22 | "andou com Deus" | A forma do verbo indica ir e vir em companhia, um costume, e não um passeio só.
+= 5:29 | "consolará" | O verbo inclui respirar de novo, ter alívio.
+= 6:2 | "filhos de Deus" | O hebraico usa a expressão para seres celestes. O texto não explica quem eram, e esta leitura também não.
+= 6:3 | "carne" | Em hebraico, "carne" aqui é fraqueza, vida que acaba. Não é sexo nem pecado.
+= 6:4 | "gigantes" | "Gigantes" vem da tradução grega. O hebraico só dá o nome, *nefilim*, e deixa o mistério.
+= 6:5 | "imaginação do coração" | O coração, em hebraico, é onde se pensa e se decide.
+= 6:6 | "arrependeu-se" | O verbo é de dor e de mudança. Não diz que Deus tivesse pecado ou errado.
+= 6:8 | "achou graça" | É favor recebido, não salário. "Encontrar graça nos olhos de alguém" é ser olhado com bondade.
+
+@5 | 6:9–9:17 | As grandes águas
+? Quatro capítulos das nossas Bíblias repartem uma história só. Ela começa com o título "estas são as gerações de Noé" (6:9) e termina quando Deus declara o sinal da aliança (9:17). No hebraico há uma pausa grande depois de 9:17. Lida sem cortes, a história tem um centro, 8:1, "Deus se lembrou de Noé", e tudo o que vem antes volta depois, em ordem contrária.
+
+6:9 Esta é a história da família de Noé. Noé era um homem justo e correto entre a gente do seu tempo. Ele caminhava em companhia de Deus.
+6:10 E teve três filhos: Sem, Cam e Jafé.
+6:11 A terra estava arruinada diante de Deus, cheia de violência.
+6:12 Deus olhou para a terra e a viu em ruínas, porque todos os seres tinham arruinado a sua maneira de viver sobre ela.
+6:13 Então Deus disse a Noé: "Decidi que chegou o fim de todos os seres, porque por causa deles a terra está cheia de violência. Vou levar à ruína a eles e à terra.
+6:14 Faça para você uma grande caixa de madeira de gofer. Divida-a em compartimentos e vede-a com betume por dentro e por fora.
+6:15 Faça assim: cento e trinta e cinco metros de comprimento, vinte e dois de largura e treze de altura.
+6:16 Faça uma abertura para a luz, terminando-a meio metro abaixo do alto. Ponha a porta do lado, e faça um andar de baixo, um segundo e um terceiro.
+6:17 Eu vou trazer o dilúvio, águas sobre a terra, para acabar com tudo o que respira debaixo do céu. Tudo o que há na terra vai perecer.
+6:18 Mas com você eu firmo o meu compromisso. Você entrará na caixa com seus filhos, sua mulher e as mulheres dos seus filhos.
+6:19 De tudo o que vive, leve para dentro um casal de cada, macho e fêmea, para que sobrevivam com você.
+6:20 Aves, rebanhos e bichos que andam rente ao chão, cada um conforme a sua espécie: um casal de cada virá até você para continuar vivo.
+6:21 E junte e guarde todo tipo de alimento, para você e para eles comerem."
+6:22 Noé fez tudo exatamente como Deus lhe tinha mandado.
+
+7:1 YHWH disse a Noé: "Entre na caixa com toda a sua família, porque vi que você é justo diante de mim, no meio desta gente.
+7:2 De todos os animais próprios para o altar, leve sete pares, o macho e sua fêmea. Dos que não são próprios, um par, o macho e sua fêmea.
+7:3 Das aves do céu, também sete pares, macho e fêmea, para que a vida continue sobre a terra.
+7:4 Porque daqui a sete dias farei chover sobre a terra durante quarenta dias e quarenta noites, e apagarei da face da terra tudo o que fiz e que está de pé."
+7:5 E Noé fez tudo como YHWH lhe tinha mandado.
+
+7:6 Noé tinha seiscentos anos quando as águas do dilúvio vieram sobre a terra.
+7:7 Ele entrou na caixa, com seus filhos, sua mulher e as mulheres dos seus filhos, para escapar das águas.
+7:8 Os animais próprios e os não próprios para o altar, as aves e todos os que andam rente ao chão
+7:9 vieram a Noé, dois a dois, macho e fêmea, e entraram na caixa, como Deus tinha mandado.
+7:10 E, passados os sete dias, as águas do dilúvio vieram sobre a terra.
+
+7:11 No ano seiscentos da vida de Noé, no dia dezessete do segundo mês, nesse dia, se arrebentaram todas as fontes das águas profundas, e as comportas do céu se abriram.
+7:12 A chuva caiu sobre a terra quarenta dias e quarenta noites.
+7:13 Naquele mesmo dia, Noé entrou na caixa com seus filhos, Sem, Cam e Jafé, sua mulher e as três mulheres dos seus filhos.
+7:14 Com eles entraram todos os animais selvagens, os rebanhos, os bichos que andam rente ao chão e tudo o que voa, pássaros e seres de asa, cada um conforme a sua espécie.
+7:15 De tudo o que respira, um casal de cada veio até Noé e entrou na caixa.
+7:16 Entraram macho e fêmea de todos os seres, como Deus lhe tinha mandado. E YHWH fechou a porta por trás dele.
+
+7:17 O dilúvio durou quarenta dias sobre a terra. As águas cresceram e levantaram a caixa, e ela subiu acima do chão.
+7:18 As águas ganharam força e cresceram muito sobre a terra, e a caixa ia flutuando na superfície.
+7:19 Ganharam força, mais e mais, até cobrir todas as montanhas altas debaixo do céu inteiro.
+7:20 As águas passaram quase sete metros acima das montanhas, e as cobriram.
+7:21 Morreram todos os seres que se moviam sobre a terra: aves, rebanhos, animais selvagens, tudo o que fervilha no chão, e toda a humanidade.
+7:22 Tudo o que tinha o sopro da vida nas narinas, tudo o que vivia em terra seca, morreu.
+7:23 Foi apagado tudo o que estava de pé sobre a terra: o ser humano, os animais, os bichos do chão e as aves do céu. Foram apagados da terra. Só restou Noé, e os que estavam com ele na caixa.
+7:24 E as águas dominaram a terra durante cento e cinquenta dias.
+
+8:1 Então Deus se lembrou de Noé, e de todos os animais selvagens e rebanhos que estavam com ele na caixa, e agiu em favor deles. Deus fez passar um sopro sobre a terra, e as águas se acalmaram.
+8:2 Fecharam-se as fontes das águas profundas e as comportas do céu, e a chuva parou.
+8:3 As águas foram se retirando da terra, pouco a pouco. Ao fim de cento e cinquenta dias tinham baixado,
+8:4 e no dia dezessete do sétimo mês a caixa pousou nas montanhas da região de Ararate.
+8:5 As águas continuaram baixando até o décimo mês. No primeiro dia desse mês apareceram os picos das montanhas.
+
+8:6 Quarenta dias depois, Noé abriu a janela que tinha feito na caixa
+8:7 e soltou o corvo, que ficou indo e voltando até as águas secarem sobre a terra.
+8:8 Depois soltou a pomba, para ver se as águas já tinham baixado no solo.
+8:9 Mas a pomba não achou onde pousar o pé e descansar, porque ainda havia água sobre toda a terra, e voltou para ele. Noé estendeu a mão, pegou a pomba e a recolheu junto de si.
+8:10 Esperou mais sete dias e soltou a pomba outra vez.
+8:11 Ao entardecer, ela voltou, e trazia no bico uma folha verde de oliveira, arrancada havia pouco. Assim Noé soube que as águas tinham baixado.
+8:12 Esperou ainda outros sete dias e soltou a pomba. Dessa vez ela não voltou mais.
+8:13 No ano seiscentos e um, no primeiro dia do primeiro mês, as águas tinham secado sobre a terra. Noé tirou a cobertura da caixa, olhou, e a superfície do solo estava secando.
+8:14 No dia vinte e sete do segundo mês, a terra estava seca.
+
+8:15 Então Deus disse a Noé:
+8:16 "Saia da caixa, você, sua mulher, seus filhos e as mulheres deles.
+8:17 Faça sair também todos os seres vivos que estão com você: aves, rebanhos e bichos que andam rente ao chão. Que eles fervilhem pela terra, deem frutos e se tornem muitos."
+8:18 Noé saiu, com seus filhos, sua mulher e as mulheres dos seus filhos.
+8:19 E todos os animais, os bichos do chão e as aves, tudo o que se move sobre a terra, saíram da caixa, família por família.
+
+8:20 Noé construiu um altar para YHWH. Tomou de todos os animais e de todas as aves próprios para o altar e os ofereceu inteiros no fogo.
+8:21 YHWH sentiu o aroma que lhe trouxe sossego e disse no seu coração: "Nunca mais amaldiçoarei o solo por causa do ser humano, porque o que ele trama no coração é mau desde a juventude. E nunca mais ferirei tudo o que vive, como fiz.
+8:22 Enquanto a terra durar, / plantio e colheita, / frio e calor, / verão e inverno, / dia e noite / nunca vão parar."
+
+9:1 Deus abençoou Noé e seus filhos e lhes disse: "Deem frutos, tornem-se muitos e encham a terra.
+9:2 Todos os animais da terra, todas as aves do céu, tudo o que se move no chão e todos os peixes do mar terão medo e pavor de vocês. Eles estão entregues nas suas mãos.
+9:3 Tudo o que se move e vive poderá ser alimento de vocês. Assim como lhes dei as plantas verdes, agora lhes dou tudo.
+9:4 Só não comam carne com a vida dentro dela, isto é, com o sangue.
+9:5 E do sangue de vocês, da vida de vocês, eu cobrarei contas. Cobrarei de qualquer animal, e cobrarei de cada ser humano a vida do outro, que é seu irmão.
+9:6 Quem derramar o sangue do ser humano, / pelo ser humano terá o seu sangue derramado, / porque o ser humano foi feito / como imagem de Deus.
+9:7 E vocês, deem frutos e tornem-se muitos; espalhem-se pela terra e cresçam nela."
+
+9:8 Deus disse a Noé e aos seus filhos:
+9:9 "Eu assumo agora o meu compromisso com vocês, com os seus descendentes,
+9:10 e com todos os seres vivos que estão com vocês: as aves, os rebanhos e todos os animais selvagens que saíram da caixa, todos os seres vivos da terra.
+9:11 Este é o meu compromisso: nunca mais as águas de um dilúvio acabarão com tudo o que vive, e nunca mais um dilúvio arruinará a terra."
+9:12 E Deus disse: "Este é o sinal do compromisso que assumo com vocês e com todos os seres vivos que os acompanham, para todas as gerações:
+9:13 pus nas nuvens o meu arco de guerra. Ele será o sinal do compromisso entre mim e a terra.
+9:14 Quando eu cobrir a terra de nuvens e o arco aparecer nelas,
+9:15 eu me lembrarei do compromisso que tenho com vocês e com todos os seres vivos, e as águas nunca mais se tornarão um dilúvio que acabe com a vida.
+9:16 O arco estará nas nuvens, e eu olharei para ele e me lembrarei do compromisso sem fim entre Deus e todos os seres que vivem sobre a terra."
+9:17 E Deus disse a Noé: "Este é o sinal do compromisso que firmei entre mim e tudo o que vive na terra."
+
+= 6:9 | "perfeito" | *Tamim* é inteiro, íntegro, sem duplicidade. Não quer dizer sem pecado.
+= 6:11 | "corrupta" | A mesma palavra hebraica descreve o que os homens fizeram com a terra e o que Deus fará: arruinar.
+= 6:14 | "arca" | *Tevah* é uma caixa. Não tem leme nem vela. Só o cesto de Moisés recebe o mesmo nome.
+= 6:15 | "trezentos côvados" | O côvado é a medida do cotovelo à ponta dos dedos, uns 45 centímetros. As medidas em metros são aproximadas.
+= 6:18 | "pacto", "aliança" | *Berit* é um compromisso solene, que obriga quem o assume.
+= 7:2 | "limpos", "puros" | Não é higiene nem bondade. É servir ou não para o altar. O hebraico diz "sete, sete"; entendi sete pares, como a maioria, mas há quem leia sete animais.
+= 8:1 | "lembrou-se" | Deus não tinha esquecido. Lembrar, em hebraico, é voltar-se para alguém e agir por ele.
+= 8:21 | "cheiro suave" | O aroma que traz repouso. A palavra tem o som do nome de Noé.
+= 9:4 | "sua alma" | *Nefesh* aqui é a vida do animal, que o hebraico vê no sangue.
+= 9:13 | "arco-íris" | O hebraico só diz "arco", a palavra da arma. "De guerra" explica o sentido que o ouvinte da época percebia.
+
+@6 | 9:18–29 | A vinha e a tenda
+? O texto muda de assunto: as águas acabaram, e agora importam os filhos. Por isso esta cena é uma unidade própria, embora esteja no capítulo 9. Ela fecha a vida de Noé com a frase que faltava desde o capítulo 5: "e morreu".
+
+9:18 Os filhos de Noé que saíram da caixa eram Sem, Cam e Jafé. Cam é o pai de Canaã.
+9:19 Eram esses os três filhos de Noé, e deles veio toda a gente que se espalhou pela terra.
+
+9:20 Noé, homem da terra, foi o primeiro a plantar uma vinha.
+9:21 Bebeu do vinho, ficou bêbado e se despiu dentro da sua tenda.
+9:22 Cam, o pai de Canaã, viu o pai nu e foi contar aos dois irmãos, lá fora.
+9:23 Sem e Jafé pegaram o manto, puseram-no sobre os ombros, foram andando de costas e cobriram o pai. Estavam de rosto virado, e não viram a nudez dele.
+
+9:24 Quando Noé acordou do vinho e soube o que o filho mais novo lhe tinha feito,
+9:25 disse: / "Maldito seja Canaã! / Que ele seja o último dos servos dos seus irmãos."
+9:26 E disse mais: / "Bendito seja YHWH, o Deus de Sem! / Que Canaã seja servo dele.
+9:27 Que Deus dê espaço a Jafé, / e que ele habite nas tendas de Sem. / E que Canaã seja servo dele."
+
+9:28 Noé viveu ainda trezentos e cinquenta anos depois do dilúvio.
+9:29 Ao todo, Noé viveu novecentos e cinquenta anos. E morreu.
+
+= 9:20 | "começou Noé a ser lavrador" | O verbo "começar" vai com a vinha: foi ele quem plantou a primeira.
+= 9:22 | "viu a nudez" | Pode ser só olhar e zombar. Em outros textos, a expressão cobre algo mais grave. O texto não esclarece.
+= 9:25 | "maldição de Cam" | O amaldiçoado é Canaã. Cam não é amaldiçoado, e o texto não fala de cor de pele nem de África.
+= 9:25 | "servo de servos" | É o modo hebraico de dizer "o mais baixo dos servos".
+
+@7 | 10:1–32 | A família das nações
+? Esta parte abre com o título "estas são as gerações dos filhos de Noé". A rigor, ela continua até 11:9, com a torre de Babel, que explica como os povos daqui se espalharam. Essa cena virá com os capítulos 11 a 20.
+
+10:1 Esta é a história da família dos filhos de Noé, Sem, Cam e Jafé. Depois do dilúvio, eles tiveram filhos.
+
+10:2 Os filhos de Jafé: Gômer, Magogue, Madai (os medos), Javã (os gregos), Tubal, Meseque e Tirás.
+10:3 Os filhos de Gômer: Asquenaz, Rifate e Togarma.
+10:4 Os filhos de Javã: Elisá, Társis, os de Quitim (Chipre) e os de Dodanim.
+10:5 Deles saíram os povos que se espalharam pelo litoral e pelas ilhas, cada um na sua terra, com a sua língua, suas famílias e sua nação.
+
+10:6 Os filhos de Cam: Cuxe (o país ao sul do Egito), Mizraim (o Egito), Pute e Canaã.
+10:7 Os filhos de Cuxe: Sebá, Havilá, Sabtá, Raamá e Sabtecá. Os filhos de Raamá: Sabá e Dedã.
+10:8 Cuxe foi pai de Ninrode, o primeiro homem a se fazer poderoso na terra.
+10:9 Ele era um caçador poderoso diante de YHWH. Daí vem o ditado: "Como Ninrode, caçador poderoso diante de YHWH."
+10:10 Seu reino começou com Babel, Ereque, Acade e Calné, na terra de Sinar, a Babilônia.
+10:11 Dali ele saiu para a Assíria e construiu Nínive, Reobote-Ir, Calá
+10:12 e Resém, entre Nínive e Calá. Essa é a grande cidade.
+10:13 De Mizraim, o Egito, vieram os povos de Lude, de Anã, de Leabe, de Naftu,
+10:14 de Patros, os casluítas, de quem saíram os filisteus, e os de Caftor (Creta).
+10:15 Canaã foi pai de Sidom, o mais velho, e de Hete,
+10:16 e dele vieram os jebuseus, os amorreus, os girgaseus,
+10:17 os heveus, os arqueus, os sineus,
+10:18 os de Arvade, os de Zemar e os de Hamate. Depois as famílias dos cananeus se espalharam.
+10:19 A terra dos cananeus ia de Sidom, na direção de Gerar, até Gaza, e, na direção de Sodoma, Gomorra, Admá e Zeboim, até Lasa.
+10:20 Esses são os filhos de Cam, por famílias e línguas, em suas terras e nações.
+
+10:21 Sem, o irmão mais velho de Jafé, também teve filhos. Ele é o antepassado de todos os filhos de Héber, os hebreus.
+10:22 Os filhos de Sem: Elão, Assur (a Assíria), Arfaxade, Lude e Arã (a Síria).
+10:23 Os filhos de Arã: Uz, Hul, Geter e Más.
+10:24 Arfaxade foi pai de Salá, e Salá foi pai de Héber.
+10:25 Héber teve dois filhos. Um se chamava Pelegue, "divisão", porque no seu tempo a terra foi dividida. O irmão dele se chamava Joctã.
+10:26 De Joctã vieram Almodá, Selefe, Hazarmavé, Jerá,
+10:27 Adorão, Uzal, Dicla,
+10:28 Obal, Abimael, Sabá,
+10:29 Ofir, Havilá e Jobabe. Todos esses são filhos de Joctã.
+10:30 Eles moravam desde Messa, na direção de Sefar, até a montanha do leste.
+10:31 Esses são os filhos de Sem, por famílias e línguas, em suas terras e nações.
+
+10:32 Essas são as famílias dos filhos de Noé, com as suas gerações, em suas nações. Delas se separaram os povos da terra depois do dilúvio.
+
+= 10:2 | nomes de pessoas | Quase todos são nomes de povos, cidades e países, contados como se fossem parentes. Pus entre parênteses os que se identificam com segurança.
+= 10:5 | "gentios" | *Goyim* são as nações, os povos. Aqui a palavra não tem nada de pejorativo.
+= 10:8 | "poderoso" | É a palavra dos guerreiros de 6:4.
+= 10:21 | "o mais velho" | O hebraico permite entender "irmão mais velho de Jafé" ou "irmão de Jafé, o mais velho".
