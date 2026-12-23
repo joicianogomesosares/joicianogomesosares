@@ -1,7 +1,7 @@
 """Monta o site em site/dist/ (index.html + img/ + fonts/).
 
 Lê genesis/estudo/NN.md (texto e comentário), NN-dossie.md (dossiês), lexico.txt e o texto hebraico
-(site/dados/gn1-10_wlc.json). Uso: python3 site/tools/build.py
+(site/dados/genesis_wlc.json). Uso: python3 site/tools/build.py
 """
 import base64, collections, glob, html, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -17,7 +17,7 @@ for l in rd(os.path.join(EST, 'lexico.txt')).split('\n'):
     if '|' in l and not l.startswith('#'):
         f = l.split('|')
         LEX[f[0]] = (f[1], f[2] if len(f) > 2 else '')
-WLC = json.loads(rd(os.path.join(SITE, 'dados', 'gn1-10_wlc.json')))
+WLC = json.loads(rd(os.path.join(SITE, 'dados', 'genesis_wlc.json')))
 occ, HEB, forms = collections.defaultdict(list), {}, {}
 for ref, ws in WLC.items():
     row = []
@@ -60,7 +60,7 @@ def inline(t, refs=True):
         hold.append(h); return '\x00%d\x00' % (len(hold) - 1)
     def term(m):
         w, n = m.group(1), m.group(2)
-        if n not in occ: errors.append('lema fora de Gn 1–10: %s|%s' % (w, n)); return '*%s*' % w
+        if n not in occ: errors.append('lema fora de Gn 1–20: %s|%s' % (w, n)); return '*%s*' % w
         return keep('<button class="t" data-l="%s">%s</button>' % (n, html.escape(w, quote=False).replace("'", '’')))
     t = re.sub(r'\{([^|{}]+)\|(\d+)(?:\|[^{}]*)?\}', term, t)
     if refs:
@@ -111,6 +111,13 @@ def explica(p, reg):
         j = onde(m.start()); a = m.start() if i and onde(ts[i - 1].start()) == j else ini[j]
         sp.append([a, fim[min(j + int(m.group(3)), len(fim)) - 1], m.group(2)]); reg.setdefault(m.group(2), []).extend(x for x in m.group(4).split('/') if x not in reg.get(m.group(2), []))
     for i in range(len(sp) - 1): sp[i][1] = min(sp[i][1], sp[i + 1][0])
+    # duas palavras no mesmo negrito: ele se fecha antes da segunda cor e se reabre dentro dela
+    for i in range(len(sp) - 1, 0, -1):
+        a = sp[i][0]
+        if sp[i - 1][1] != a or p[:a].count('**') % 2 == 0: continue
+        if p[:a].endswith('**'): sp[i][0] = sp[i - 1][1] = a - 2; continue
+        p = p[:a] + '****' + p[a:]; sp[i - 1][1] += 2; sp[i][0] += 2; sp[i][1] += 4
+        for x in sp[i + 1:]: x[0] += 4; x[1] += 4
     for a, b, k in reversed(sp):
         q = p[a:b]; n = len(q.rstrip())
         if q[:n].replace('**', '').count('*') % 2 or q[:n].count('**') % 2: errors.append('itálico ou negrito cortado: ' + q[:60])

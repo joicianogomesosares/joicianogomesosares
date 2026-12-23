@@ -3,11 +3,11 @@
 `dist/` é o site pronto (gerado). Abra `dist/index.html` no navegador; funciona sem internet. Para hospedar, envie a pasta `dist/` inteira.
 
 ## O que tem
-- Texto hebraico completo de Gn 1–10 (3.400 palavras) ao lado da tradução. Cada palavra abre leitura, sentido, gramática e todas as ocorrências.
+- Texto hebraico completo de Gn 1–20 (6.760 palavras) ao lado da tradução. Cada palavra abre leitura, sentido, gramática e todas as ocorrências.
 - Comentário versículo por versículo, com uma tese por capítulo.
 - Palavras explicadas em cores: a palavra hebraica, a tradução dela e o trecho que a explica têm sempre a mesma cor.
-- Léxico de 568 palavras comparadas nos 66 livros da Bíblia (inclusive a palavra grega correspondente no Novo Testamento), com gráfico por livro.
-- 32 achados arqueológicos ligados aos versículos, com data, lugar, o que cada um não prova e as fontes.
+- Léxico de 920 palavras comparadas nos 66 livros da Bíblia (inclusive a palavra grega correspondente no Novo Testamento), com gráfico por livro.
+- 52 achados arqueológicos ligados aos versículos, com data, lugar, o que cada um não prova e as fontes.
 - Dossiê por capítulo: povos vizinhos, arqueologia, manuscritos, judaísmo, cristianismo, islã, filosofia, ciência, arte.
 - Um filme curto em 3D, com narração e legendas, para o livro (na página inicial) e para cada capítulo (antes da leitura).
 - "Só o texto": a leitura corrida nas unidades do original, sem os cortes de capítulo, com número e hebraico opcionais.
@@ -38,4 +38,4 @@ Bloqueia seleção, cópia, impressão e menu de contexto, e o texto não aparec
 - Novo Testamento grego (contagem de palavras): Nestle 1904, texto preparado por Diego Renato dos Santos; morfologia de Ulrik Sandborg-Petersen (CC0). O crédito está no rodapé.
 - Mapas: Natural Earth (domínio público). three.js: MIT. Fontes Frank Ruhl Libre, Literata e Figtree: SIL OFL.
 - Filmes: céus, terrenos, árvores e pedras de Poly Haven (CC0); corpo humano de base do MakeHuman (CC0); voz sintética Kokoro (Apache 2.0).
-- Obras de arte: domínio público ou CC0 (Met, Cleveland Museum of Art, Art Institute of Chicago, Project Gutenberg, Wikimedia Commons).
+- Obras de arte: domínio público ou CC0 (Met, Rijksmuseum, Cleveland Museum of Art, Art Institute of Chicago, Project Gutenberg, Wikimedia Commons).

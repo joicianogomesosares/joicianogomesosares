@@ -146,7 +146,7 @@ def morf(code):
 
 if __name__ == '__main__':
     import json, os
-    D = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'dados', 'gn1-10_wlc.json')))
+    D = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'dados', 'genesis_wlc.json')))
     for k in ('1:1', '1:2', '1:3', '1:27', '2:7', '2:18', '2:25', '3:9', '3:15', '4:9', '4:26', '6:5', '6:8', '8:1', '9:6', '9:27'):
         print(k, ' '.join(translit(w, l) for w, l, m in D[k]))
     print(morf('HC/Vqw3ms'), '|', morf('HR/Ncfsa'), '|', morf('HTo/Sp3ms'))

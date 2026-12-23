@@ -51,6 +51,8 @@ O autor de Gênesis viveu dentro dessa conversa. Usa as palavras dela, conhece a
 
 Para os capítulos 1 a 11, não há, nem se deve esperar, uma escavação que confirme Adão, Caim ou a arca. O que a arqueologia oferece é outra coisa: o **mundo** do texto. Mostra como era uma imagem de deus, um altar, um barco de junco, um pomar cercado, uma lista de reis. Mostra que cidades como Ereque, Acade e Nínive não foram inventadas. E desfaz lendas de turista: nenhum achado apresentado como a arca de Noé resistiu a um exame sério.
 
+Com Abraão, o quadro muda menos do que se imagina. Nenhum documento do seu tempo o menciona, nem a Sara, a Ló ou a Agar. As cidades por onde ele passa existiram, e os costumes têm paralelos: a escrava dada ao marido, a aliança com animais mortos, o clã que vive entre a tenda e a cidade. Mas alguns detalhes, como Ur “dos caldeus”, os camelos e os filisteus, são de séculos depois. Por isso muitos historiadores leem estes capítulos como memória antiga contada com o vocabulário de quem a escreveu.
+
 Convém distinguir três perguntas que costumam ser misturadas: *aconteceu?*, *o que o autor quis dizer?* e *isso é verdade?* A arqueologia ajuda na primeira, às vezes. Ajuda muito na segunda. A terceira não se decide com pá.
 
 # modos | Os muitos modos de ler
