@@ -22,6 +22,17 @@ NT = dict(zip('Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2T
 for r in csv.reader(open(os.path.join(P, 'nt.csv'), encoding='utf-8-sig'), delimiter='\t'):
     if len(r) < 6 or r[0] == 'BCV': continue
     b, cv = r[0].split(' ')
-    for k in re.findall(r'\d+', r[4]): gr[k][NT[b]].append(cv); gl[k] = r[5]
+    for k in re.findall(r'\d+', r[4]): gr[k][NT[b]].append(cv); gl[k] = re.sub(r' *\([IV]+\)', '', r[5])
 json.dump({'heb': {k: dict(v) for k, v in heb.items()}, 'gr': {k: dict(v) for k, v in gr.items()}, 'gl': gl, 'txt': txt}, open(os.path.join(P, 'conc.json'), 'w'), ensure_ascii=False)
 print(len(heb), 'raízes hebraicas/aramaicas;', len(gr), 'gregas;', len(txt), 'versículos')
+# resumo para o site: quantas vezes cada raiz de Gênesis 1–10 aparece em cada um dos 66 livros
+W = json.load(open(os.path.join(S, 'dados', 'gn1-10_wlc.json'))); G = list(NT.values())
+ks = {re.sub(r'[^0-9]', '', p) for v in W.values() for w in v for p in w[1].split('/')} - {''}
+import glob
+usa = {}
+for f in glob.glob(os.path.join(S, '..', 'genesis', 'estudo', 'biblia', '*.txt')):
+    for l in open(f, encoding='utf-8'):
+        if l[0] == '@': k, _, g = l[1:].partition('|'); usa[k.strip()] = re.findall(r'\d+', g)
+out = {'livros': PT + G, 'h': {k: [[i, len(heb[k][b])] for i, b in enumerate(PT) if heb[k].get(b)] for k in sorted(ks, key=int)},
+       'g': {g: [gl[g], [[39 + i, len(gr[g][b])] for i, b in enumerate(G) if gr[g].get(b)]] for g in sorted({x for v in usa.values() for x in v}, key=int)}}
+json.dump(out, open(os.path.join(S, 'dados', 'biblia.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

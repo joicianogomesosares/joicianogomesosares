@@ -44,7 +44,7 @@ def inline(t, refs=True):
         w, n = m.group(1), m.group(2)
         if n not in occ: errors.append('lema fora de Gn 1–10: %s|%s' % (w, n)); return '*%s*' % w
         return keep('<button class="t" data-l="%s">%s</button>' % (n, html.escape(w, quote=False).replace("'", '’')))
-    t = re.sub(r'\{([^|{}]+)\|(\d+)\}', term, t)
+    t = re.sub(r'\{([^|{}]+)\|(\d+)(?:\|[^{}]*)?\}', term, t)
     if refs:
         cur = [None]
         def ref(m):
@@ -71,11 +71,55 @@ def inline(t, refs=True):
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
     t = aspas(t)
+    t = re.sub('\x01(\\d+)\x02', lambda m: '<span class="ex" data-k="%s">' % m.group(1), t).replace('\x03', '</span>')
     return re.sub('\x00(\\d+)\x00', lambda m: hold[int(m.group(1))], t)
 
 
+# ------------------------------------------------------------- a palavra e o texto que a explica
+FRASE = re.compile(r'(?<=[.!?:…])(?<!a\.C\.)(?<!d\.C\.)["”)*]*\s+(?=["“(*{\']*[A-ZÀ-Ú0-9])')
+TERMO = re.compile(r'\{([^|{}]+)\|(\d+)\|(\d+)\|([^{}]+)\}')
+
+def explica(p, reg):
+    """{palavra|raiz|n|tradução}: pinta da cor da palavra as n frases que a explicam, até começar a explicação seguinte"""
+    ts = list(TERMO.finditer(p))
+    if not ts: return p
+    ini = [0] + [m.end() for m in FRASE.finditer(p)]; fim = ini[1:] + [len(p)]
+    onde = lambda x: max(i for i, a in enumerate(ini) if a <= x)
+    sp = []
+    for i, m in enumerate(ts):
+        j = onde(m.start()); a = m.start() if i and onde(ts[i - 1].start()) == j else ini[j]
+        sp.append([a, fim[min(j + int(m.group(3)), len(fim)) - 1], m.group(2)]); reg.setdefault(m.group(2), []).extend(x for x in m.group(4).split('/') if x not in reg.get(m.group(2), []))
+    for i in range(len(sp) - 1): sp[i][1] = min(sp[i][1], sp[i + 1][0])
+    for a, b, k in reversed(sp):
+        q = p[a:b]; n = len(q.rstrip())
+        if q[:n].replace('**', '').count('*') % 2 or q[:n].count('**') % 2: errors.append('itálico ou negrito cortado: ' + q[:60])
+        p = p[:a] + '\x01%s\x02' % k + q[:n] + '\x03' + q[n:] + p[b:]
+    return p
+
+
+def pinta(vs, regs):
+    """marca na tradução as palavras explicadas nesta cena (ou na abertura do capítulo)"""
+    for v in vs:
+        tem = {i for w in HEB[v[0]] for i in w[2]}
+        for reg in regs:
+            for k, ps in reg.items():
+                if k not in tem: continue
+                rx = re.compile(r'(?<![\w>-])(' + '|'.join(sorted(map(re.escape, ps), key=len, reverse=True)) + r')(?![\w-])')
+                v[1] = [''.join(x if x.startswith('<') else rx.sub(lambda m: '\x05%s\x06%s\x07' % (k, m.group(1)), x) for x in re.split(r'(\x05.*?\x07|<[^>]+>)', l)) if '\x05' not in l else ''.join(x if x.startswith(('<', '\x05')) else rx.sub(lambda m: '\x05%s\x06%s\x07' % (k, m.group(1)), x) for x in re.split(r'(\x05.*?\x07|<[^>]+>)', l)) for l in v[1]]
+    for v in vs: v[1] = [re.sub('\x05(\\d+)\x06', r'<button class="kp" data-k="\1" data-l="\1">', l).replace('\x07', '</button>') for l in v[1]]
+
+
+def cores(ordem, usa):
+    """uma cor por palavra no capítulo; repete a que foi usada há mais tempo"""
+    ult = [-(8 - i) for i in range(8)]
+    for t, k in enumerate(ordem):
+        if k not in usa: usa[k] = min(range(8), key=lambda c: ult[c])
+        ult[usa[k]] = t
+    return usa
+
+
 def aspas(t):
-    ab = r'(^|[\s(\[—“]|<(?:strong|em)>)'
+    ab = r'(^|[\s(\[—“\x02]|<(?:strong|em)>)'
     t = re.sub(ab + '"', r'\1“', t)
     t = t.replace('"', '”')
     t = re.sub(ab + r"'(?=\w)", r'\1‘', t)
@@ -93,7 +137,7 @@ def page_of(key):
     return 1 if c == 2 and v <= 3 else c
 
 
-def blocks(txt, start=None):
+def blocks(txt, reg=None):
     """parágrafos do comentário -> html, com rótulos de versículo na margem"""
     out = []
     for p in re.split(r'\n\s*\n', txt.strip()):
@@ -115,7 +159,7 @@ def blocks(txt, start=None):
             k = m.group(1)
             if k not in HEB: errors.append('versículo inexistente ' + k)
             lab = '<a class="vm" data-v="%s" href="#g%d-%s">%s</a>' % (k, page_of(k), k.replace(':', '-'), k); p = m.group(2)
-        out.append('<p%s>%s%s</p>' % (' class="cv" id="c%s"' % m.group(1).replace(':', '-') if m else '', lab, inline(p.replace('\n', ' '))))
+        out.append('<p%s>%s%s</p>' % (' class="cv" id="c%s"' % m.group(1).replace(':', '-') if m else '', lab, inline(explica(p.replace('\n', ' '), {} if reg is None else reg))))
     return ''.join(out)
 
 
@@ -142,7 +186,8 @@ def capitulo(path):
     head, body = t.split('\n\n', 1)
     meta = dict(l.split(': ', 1) for l in head.split('\n') if ': ' in l)
     parts = re.split(r'^# ', body, flags=re.M)
-    cenas, seen = [], []
+    cenas, seen, r0 = [], [], {}
+    intro = blocks(parts[0], r0); ordem = list(r0)
     for p in parts[1:]:
         tl, rest = p.split('\n', 1)
         nome, rng = [x.strip() for x in tl.split('|')]
@@ -153,7 +198,8 @@ def capitulo(path):
             if not m: errors.append('linha solta em %s: %s' % (path, l[:40])); continue
             linhas = [inline(x.strip(), False) for x in m.group(2).split(' / ')]
             verses.append([m.group(1), linhas]); seen.append(m.group(1))
-        cenas.append({'nome': inline(nome, False), 'ref': rng.replace('-', '–'), 'v': verses, 'h': blocks(com)})
+        reg = {}; hc = blocks(com, reg); ordem += [m.group(2) for m in TERMO.finditer(com)]; pinta(verses, [reg, {k: x for k, x in r0.items() if k not in reg}])
+        hc = poe(hc, [a for a in reversed(ACH) if a['v'] in dict.fromkeys(v[0] for v in verses)]); cenas.append({'k': list(reg), 'nome': inline(nome, False), 'ref': rng.replace('-', '–'), 'v': verses, 'h': hc})
     # fecho: último "## " da última cena vai para um bloco próprio
     h = cenas[-1]['h']; i = h.rfind('<h3>') if int(meta['n']) != 7 else h.find('<h3>')
     fecho = h[i:] if i > 0 else ''
@@ -162,8 +208,54 @@ def capitulo(path):
     want = [k for k in HEB if page_of(k) == n]
     if want != seen: errors.append('cap %d: versículos fora de ordem ou ausentes: %s' % (n, sorted(set(want) ^ set(seen))))
     dm, ds = dossie(path.replace('.md', '-dossie.md'))
+    for d in ds:
+        if d['id'] == 'arqueologia': d['h'] += '<h4>Peças ligadas a este capítulo</h4>' + ''.join(a['h'] for a in ACH if page_of(a['v']) == n)
     words = len(re.sub(r'<[^>]+>', ' ', ''.join(c['h'] for c in cenas) + fecho + ''.join(d['h'] for d in ds)).split())
-    return {'n': n, 'title': meta['title'], 'range': meta['range'], 'art': meta['art'], 'thesis': inline(meta['thesis'], False), 'intro': blocks(parts[0]), 'cenas': cenas, 'fecho': fecho, 'dossie': ds, 'min': round(words / 200)}
+    return {'n': n, 'title': meta['title'], 'range': meta['range'], 'art': meta['art'], 'thesis': inline(meta['thesis'], False), 'intro': intro, 'k0': list(r0), 'cor': cores(ordem, {}), 'cenas': cenas, 'fecho': fecho, 'dossie': ds, 'min': round(words / 200)}
+
+
+def achados():
+    """genesis/estudo/achados.txt: peças arqueológicas presas a um versículo"""
+    out = []
+    for bl in re.split(r'^@', rd(os.path.join(EST, 'achados.txt')), flags=re.M)[1:]:
+        ls = bl.strip().split('\n'); f = [x.strip() for x in ls[0].split('|')]; ref, ano = [x.strip() for x in f[0].split('~')]
+        if len(f) != 6 or ref not in HEB: errors.append('achado malformado: ' + ls[0]); continue
+        g = lambda c: next(l[len(c):].strip() for l in ls if l.startswith(c))
+        fontes = [x.strip().split(' > ') for x in g('= ').split(' ; ')]
+        links = ' · '.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(u.strip()), html.escape(n)) for n, u in fontes)
+        dl = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (a, b) for a, b in (('Data', inline(f[2], False)), ('Achada em', inline(f[3], False)), ('Hoje', inline(f[4], False))))
+        h = '<details class="ach" data-v="' + ref + '"><summary><small>Achado arqueológico</small><b>%s</b><span>%s</span></summary><div class="ac"><dl>%s</dl><p>%s</p><p class="nao"><strong>O que não prova.</strong> %s</p><p class="gr2 g%d">%s</p><p class="fo">Fontes: %s</p></div></details>' % (inline(f[1], False), inline(f[2], False), dl, inline(ls[1]), inline(g('- ')), ['Bem estabelecido', 'Leitura discutida', 'Sem comprovação'].index(f[5]), f[5], links)
+        out.append({'v': ref, 'ano': int(ano), 't': inline(f[1], False), 'd': inline(f[2], False), 'h': h})
+    return out
+
+
+def poe(h, meus):
+    """põe cada achado depois do comentário do versículo a que ele se liga"""
+    for a in meus:
+        c, v = map(int, a['v'].split(':'))
+        ms = [m for m in re.finditer(r'<p class="cv" id="c(\d+)-(\d+)">', h) if (int(m.group(1)), int(m.group(2))) <= (c, v)]
+        i = ms[-1].end() if ms else 0
+        n = re.compile(r'<p class="cv"|<h3>|<div class="fig"|<figure').search(h, i); j = n.start() if n else len(h)
+        h = h[:j] + a['h'] + h[j:]
+    return h
+
+
+ACH = []
+
+def biblia():
+    """genesis/estudo/biblia/*.txt: o sentido de cada raiz na Bíblia inteira, com comparações em outros livros"""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(EST, 'biblia', '*.txt'))):
+        for bl in re.split(r'^@', rd(p), flags=re.M)[1:]:
+            ls = bl.strip().split('\n'); k, _, g = ls[0].partition('|')
+            cmp, s = [], []
+            for l in ls[1:]:
+                if l.startswith('> '):
+                    a, q, n = [x.strip() for x in l[2:].split('|', 2)]; m = re.match(r'Gn (\d+:\d+)$', a)
+                    cmp.append([a, inline(q, False), inline(n), m.group(1) if m and m.group(1) in HEB else ''])
+                elif l.strip(): s.append(l.strip())
+            out[k.strip()] = [inline(' '.join(s)), cmp, re.findall(r'\d+', g)]
+    return out
 
 
 def scramble(obj, key):
@@ -173,11 +265,17 @@ def scramble(obj, key):
 
 
 def main():
+    ACH.extend(achados())
     caps = [capitulo(p) for p in sorted(glob.glob(os.path.join(EST, '[0-9][0-9].md')))]
     m0, d0 = dossie(os.path.join(EST, '00-dossie.md'))
-    lex = {k: [LEX[k][0], LEX[k][1], STRONG.get(k, ''), v] for k, v in occ.items()}
+    bib = biblia(); B = json.loads(rd(os.path.join(SITE, 'dados', 'biblia.json')))
+    for k in occ:
+        if k not in bib: errors.append('sem estudo na Bíblia inteira: ' + k)
+    for d in d0:
+        if d['id'] == 'arqueologia': d['h'] += '<h4>As %d peças do estudo, da mais antiga à mais nova</h4><p>Toque numa peça para abri-la ao lado do versículo. Cada uma diz o que mostra, o que não prova e de onde veio a informação. A pesquisa foi feita com ajuda de inteligência artificial, a partir das fontes indicadas. Antes de citar uma delas num trabalho, confira a fonte.</p><ol class="lt">%s</ol>' % (len(ACH), ''.join('<li><span>%s</span><a data-ach="%s" href="#g%d-%s"><b>%s</b> Gênesis %s</a></li>' % (a['d'], a['v'], page_of(a['v']), a['v'].replace(':', '-'), a['t'], a['v']) for a in sorted(ACH, key=lambda a: a['ano'])))
+    lex = {k: [LEX[k][0], LEX[k][1], STRONG.get(k, ''), v] + bib.get(k, ['', [], []]) + [B['h'].get(k, [])] for k, v in occ.items()}
     pre = {k: LEX[k][0] for k in LEX if not k.isdigit()}
-    data = {'caps': caps, 'origem': {'title': m0['title'], 'thesis': m0['thesis'], 's': d0}, 'heb': HEB, 'lex': lex, 'pre': pre}
+    data = {'caps': caps, 'origem': {'title': m0['title'], 'thesis': m0['thesis'], 's': d0}, 'heb': HEB, 'lex': lex, 'pre': pre, 'liv': B['livros'], 'gr': B['g']}
     if errors:
         print('\n'.join('ERRO ' + e for e in errors)); sys.exit(1)
     key = 'bereshit-%d' % len(HEB)

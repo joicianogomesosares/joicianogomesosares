@@ -1,0 +1,162 @@
+# @versículo ~ ano para ordenar | peça | data | onde foi achada | onde está | grau
+# 1ª linha: o que mostra. 2ª linha (- ): o que não prova. 3ª linha (= ): fontes, "nome > endereço ; nome > endereço"
+
+@1:22 ~ -600 | Os amuletos de prata de Ketef Hinnom | fim do século VII ou começo do VI a.C. | Jerusalém, 1979, numa gruta funerária, por Gabriel Barkay | Museu de Israel, Jerusalém | Bem estabelecido
+São duas folhinhas de prata enroladas, feitas para pendurar no pescoço. Abertas, mostraram a bênção de Nm 6:24–26: "o SENHOR te abençoe e te guarde". É o trecho bíblico mais antigo que se conhece, anterior aos rolos do mar Morto em cerca de quatro ou cinco séculos. Abençoar, *barakh*, é o verbo deste versículo, e guardar, *shamar*, é o de 2:15. Alguém levou os dois consigo para o túmulo.
+- Provam que a bênção já circulava antes do exílio. Não dizem quando o livro de Números, ou o de Gênesis, recebeu a forma final.
+= Museu de Israel > https://artsandculture.google.com/asset/priestly-benediction-on-amulets-unknown/WgGs7fls-QiYdw ; Ketef Hinnom > https://en.wikipedia.org/wiki/Ketef_Hinnom
+
+@2:2 ~ -620 | O caco do ceifeiro | fim do século VII a.C. | Mesad Hashavyahu, no litoral de Israel, 1960, por Joseph Naveh | Museu de Israel, Jerusalém | Leitura discutida
+Um trabalhador do campo ditou uma queixa ao governador: tomaram-lhe o manto. Ele diz que tinha terminado a colheita e guardado o grão "antes do *shabbat*", ou "antes de parar". Se a primeira leitura está certa, é a menção mais antiga ao sábado fora da Bíblia, e na voz de um lavrador pobre. O manto tomado lembra a lei de Êx 22:26–27.
+- As mesmas letras podem dizer apenas "antes da pausa". Os especialistas se dividem.
+= Universidade de Washington > https://jewishstudies.washington.edu/israel-hebrew/what-is-ostracon-biblical-archeology-ancient-justice/ ; Yavne-Yam > https://en.wikipedia.org/wiki/Yavne-Yam_ostracon
+
+@2:8 ~ -640 | O jardim do rei em Nínive | c. 645–635 a.C. | Palácio norte de Assurbanipal, Nínive, atual Mossul | Museu Britânico, Londres, 124939 | Bem estabelecido
+Placa de gesso esculpida: uma colina coberta de árvores, um pavilhão no alto e canais que descem de um aqueduto. É o retrato mais próximo que temos do que um leitor da época imaginava ao ouvir "jardim": água trazida de cima, árvores escolhidas, um lugar feito para o prazer de um rei. Em Gênesis, quem planta é Deus, e quem entra é um lavrador.
+- Não é o Éden, nem mostra a sua localização. Alguns ligam os jardins de Nínive aos famosos Jardins Suspensos, o que é uma hipótese.
+= Museu Britânico > https://www.britishmuseum.org/collection/object/W_1856-0909-36
+
+@2:9 ~ -450 | O pólen do jardim de Ramat Rahel | séculos V–IV a.C. | Perto de Jerusalém; pólen estudado por Dafna Langgut e equipe, publicado em 2013 | Pesquisa da Universidade de Tel Aviv | Bem estabelecido
+Quando se refez o reboco de um tanque, o jardim estava em flor, e o pólen grudou na massa fresca. Vinte e cinco séculos depois, ele contou o que havia ali: figueira, videira e oliveira, ao lado de árvores trazidas de longe, como a nogueira-persa, o cedro do Líbano e a cidra, a fruta da festa das Tendas. Havia, portanto, um jardim real junto de Jerusalém na época em que muitos situam a redação final do livro.
+- Mostra como era um jardim do poder. Não prova que o autor pensasse neste.
+= Artigo na revista Palynology > https://bioone.org/journals/palynology/volume-37/issue-1/01916122.2012.736418/Fossil-Pollen-Reveals-the-Secrets-of-the-Royal-Persian-Garden/10.1080/01916122.2012.736418.full
+
+@3:1 ~ -1200 | A serpente de cobre de Timna | séculos XIII–XII a.C. | Santuário nas minas de cobre de Timna, sul de Israel, por Beno Rothenberg | Escavações de Timna | Bem estabelecido
+Os midianitas tomaram um santuário egípcio da deusa Hathor, cobriram-no com uma tenda de lã vermelha e amarela e deixaram ali uma cobra de cobre com a cabeça dourada. É a prova de que, na região por onde a Bíblia faz Israel passar, a serpente era objeto de culto. O ouvinte de Gênesis 3 conhecia cobras que se adoravam. A do texto é só um animal "que o SENHOR Deus tinha feito".
+- Lembra a serpente de bronze de Nm 21:9, mas não é ela.
+= Biblical Archaeology Society > https://library.biblicalarchaeology.org/images/bsba04020c100ljpg/ ; Timna > https://www.jewishvirtuallibrary.org/timna
+
+@3:7 ~ -9400 | Os figos de Gilgal | há cerca de 11.400 anos | Vale do Jordão, ao norte de Jericó | Estudo de Kislev, Hartmann e Bar-Yosef, *Science*, 2006 | Leitura discutida
+Nove figos queimados e centenas de sementinhas, guardados numa casa de aldeia. Os autores notaram que eram de um tipo que não se reproduz sozinho e propuseram que a figueira foi a primeira planta que o ser humano cultivou, mil anos antes do trigo. É curioso que a única árvore do jardim com nome seja ela.
+- Outros botânicos responderam que esse tipo também aparece na natureza. O figo é antigo com certeza; o cultivo é que se discute.
+= Universidade Bar-Ilan > https://cris.biu.ac.il/en/publications/early-domesticated-fig-in-the-jordan-valley/ ; A resposta crítica > https://www.pubmed.gov/17170278/
+
+@3:8 ~ -1000 | As pegadas do templo de Ain Dara | entre 1300 e 740 a.C. | Noroeste da Síria | No local, muito danificado | Bem estabelecido
+Na soleira de pedra há pegadas descalças de quase um metro: primeiro os dois pés, depois o esquerdo, depois o direito, sempre para dentro. Um deus entrou em casa e não saiu. O prédio tem leões e esfinges na entrada e uma planta parecida com a do templo de Salomão em 1 Reis 6. Para o mundo antigo, a frase "a voz do SENHOR Deus que andava pelo jardim" não era infantil: era a linguagem do templo.
+- Em janeiro de 2018 um ataque aéreo turco destruiu boa parte do edifício. O paralelo com Salomão é de estilo, e não de identidade.
+= O sítio de Ain Dara > https://en.wikipedia.org/wiki/Ain_Dara_(archaeological_site) ; National Geographic > https://www.nationalgeographic.com/news/2018/01/syria-temple-ain-dara-destroyed-archaeology/
+
+@3:24 ~ -950 | O suporte de culto de Taanach | século X a.C. | Tell Taanach, vale de Jezreel, 1968, por Paul Lapp | Museu de Israel, Jerusalém | Leitura discutida
+Uma torre de barro com quatro andares de figuras. Num deles, dois seres alados de corpo de leão guardam um espaço vazio. Em outro, dois cabritos se esticam para uma árvore, entre leões. É o vocabulário inteiro do fim de Gênesis 3, querubins, árvore e porta guardada, modelado em Israel no tempo dos primeiros reis.
+- Não se sabe quem era adorado ali: Baal, Aserá, ou o próprio Deus de Israel no espaço vazio. O texto não descende da peça. Os dois falam a mesma língua de imagens.
+= Biblical Archaeology Society > https://library.biblicalarchaeology.org/images/bsba200305200ljpg/ ; Suporte de Taanach > https://en.wikipedia.org/wiki/Ta%27anakh_cult_stand
+
+@4:2 ~ -9500 | Göbekli Tepe | c. 9500–8000 a.C. | Sudeste da Turquia, escavado desde 1995 por Klaus Schmidt | No local, patrimônio mundial | Bem estabelecido
+Pilares de pedra de vários metros, em forma de T, com raposas, javalis, aves e cobras em relevo. Foram erguidos quando ainda não havia aldeias de lavradores com rebanho, na mesma faixa de terra em que o trigo e as ovelhas começavam a ser domesticados. Os ofícios de Caim e Abel têm ali a sua origem histórica. E o culto não veio depois da barriga cheia: já estava lá.
+- Na internet circula que seria o Éden ou o altar de Abel. Nenhum arqueólogo sério sustenta isso.
+= Archaeology Magazine > https://archaeology.org/issues/may-june-2021/features/turkey-gobekli-tepe-hunter-gatherers/
+
+@4:8 ~ -430000 | O crânio 17 de Atapuerca | há cerca de 430 mil anos | Sima de los Huesos, Burgos, Espanha | Estudo de Nohemi Sala e equipe, *PLOS ONE*, 2015 | Leitura discutida
+Na testa há dois buracos quase iguais, feitos pelo mesmo objeto, em ângulos diferentes, perto da hora da morte. Uma queda não acerta duas vezes com a mesma ferramenta. Os autores veem aí o caso mais antigo conhecido de alguém morto de propósito por outro. O corpo foi levado a um poço onde havia outros vinte e tantos.
+- Não é Abel, nem é da nossa espécie. Mostra só o que Gênesis 4 afirma ao pôr o crime na segunda geração: matar o semelhante é tão velho quanto conviver com ele.
+= PLOS ONE > https://pmc.ncbi.nlm.nih.gov/articles/PMC4446311
+
+@4:21 ~ -1200 | A lira do marfim de Megido | séculos XIII–XII a.C. | Megido, norte de Israel, escavações da Universidade de Chicago | Museu Rockefeller, Jerusalém, com parte da coleção em Chicago | Bem estabelecido
+Placa de marfim com a festa de uma vitória. O rei bebe num trono sustentado por esfinges aladas; diante dele, um músico toca uma lira de braços desiguais; ao lado chegam prisioneiros nus. É o *kinnor* dos descendentes de Caim numa cena que o canto de Lameque descreve por dentro: música, poder e gente vencida.
+- A cena é cananeia. Não retrata nenhuma personagem da Bíblia.
+= Biblical Archaeology Society > https://library.biblicalarchaeology.org/images/bsba080103003ljpg/ ; Os marfins de Megido > https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/Publications/Misc/Megiddo_Ivories.pdf
+
+@4:22 ~ -3200 | As contas de ferro de Gerzeh | c. 3200 a.C. | Duas sepulturas em Gerzeh, Egito, 1911 | Museu Petrie, Londres | Bem estabelecido
+Nove continhas de ferro, dois mil anos antes de alguém saber fundir ferro. A análise de 2013 achou níquel, cobalto e germânio na medida de um meteorito. Foram marteladas em lâminas finas e enroladas em tubo. Antes de sair da terra, o ferro caiu do céu, e já havia quem soubesse trabalhá-lo.
+- Não confirmam Tubalcaim. Mostram que falar de ferro num passado muito remoto não é, por si só, um engano.
+= University College London > https://www.ucl.ac.uk/news/2013/aug/earliest-known-iron-artefacts-come-outer-space
+
+@4:26 ~ -1370 | "A terra dos nômades de Yhw" | c. 1390–1350 a.C. | Templo de Amenófis III em Soleb, atual Sudão | No local | Leitura discutida
+Entre os povos listados nas colunas aparece um grupo de nômades, os *Shasu*, ligado a um nome que se transcreve *Yhw*. Soa como o nome que se começa a invocar neste versículo. Se for o mesmo, é a sua aparição mais antiga, cinco séculos antes da pedra moabita de Mesa.
+- Na lista, *Yhw* parece ser um lugar, e não um deus. Alguns estudiosos negam qualquer ligação.
+= Universidade de Basileia > https://edoc.unibas.ch/57028/ ; Artigo de T. Kennedy > https://escholarship.org/uc/item/07x6659z
+
+@5:5 ~ -1800 | O prisma de Weld-Blundell | c. 1800 a.C. | Provavelmente de Larsa, sul do Iraque, 1922 | Museu Ashmolean, Oxford | Bem estabelecido
+Um bloco de barro do tamanho de um tijolo em pé, escrito nas quatro faces: a melhor cópia da Lista Real Suméria. Oito reis em cinco cidades somam 241.200 anos, e então "o dilúvio varreu". Depois dele, os reinados encurtam. Gênesis 5 tem a mesma forma: uma lista, vidas enormes, o dilúvio, vidas menores. Mudam os nomes, os números e o sentido: ali se conta quem mandou, aqui se conta quem gerou e morreu.
+- Não prova que alguém tenha vivido novecentos anos. Prova que contar assim o tempo anterior ao dilúvio era um costume antigo da região.
+= Museu Ashmolean > https://ashmolean.org/node/178641 ; Biblioteca digital CDLI > https://cdli.ox.ac.uk/wiki/sumerian_kings_list
+
+@5:24 ~ -165 | A lista de reis e sábios de Uruk | 165 a.C. | Templo de Anu em Uruk, a Ereque de 10:10, 1959–60 | Publicada por Jan van Dijk, 1962 | Bem estabelecido
+Sete reis de antes do dilúvio, cada um com o seu sábio. O sétimo rei, Enmeduranki, era, segundo outros textos, o homem que os deuses fizeram sentar-se diante deles para lhe ensinar os segredos do céu. E do sétimo sábio, Utuabzu, um texto de rituais diz que subiu ao céu. Enoque é o sétimo desde Adão, vive tantos anos quantos os dias do ano solar, e Deus o toma.
+- A tabuinha é tardia, embora a tradição seja bem mais antiga. O parentesco é aceito por muitos, mas ninguém pode dizer quem ouviu de quem.
+= Os sete sábios, Livius > https://livius.org/articles/concept/apkallu ; Apkallu > https://en.wikipedia.org/wiki/Apkallu
+
+@6:2 ~ -175 | O livro de Enoque em Qumran | c. 200–150 a.C. | Gruta 4 de Qumran, 1952 | Autoridade de Antiguidades de Israel; manuscrito 4Q201 | Bem estabelecido
+Pedaços de couro com a história dos Vigilantes em aramaico: duzentos seres celestes juram no monte Hermom, descem e tomam mulheres. Até a descoberta, só se conhecia o livro inteiro numa tradução etíope. O fragmento mostra que, dois séculos antes de Cristo, judeus já liam Gênesis 6:2 como uma queda de anjos.
+- Prova a antiguidade da leitura, e não que ela seja a do autor de Gênesis.
+= Exposição dos rolos, Biblioteca do Congresso > https://ibiblio.org/expo/deadsea.scrolls.exhibit/Library/enoch.html
+
+@6:4 ~ -800 | Balaão na parede de Deir Alla | c. 800 a.C. | Deir Alla, Jordânia, 1967 | Amã, Jordânia | Bem estabelecido
+Um texto pintado a tinta no reboco, caído em pedaços, começa: "Livro de Balaão, filho de Beor, homem que via os deuses". É o Balaão de Nm 22, fora da Bíblia. À noite, ele assiste a uma reunião de seres divinos, chamados *shaddayin*, que decidem escurecer o céu. O nome lembra *El Shaddai*, o Deus de Abraão. Os "filhos de Deus" de 6:2 e 6:4 pertencem a esse modo de imaginar o céu, como uma corte em sessão.
+- O Balaão da parede não é israelita, e o texto tem muitos buracos. Não confirma os fatos de Números.
+= Livius > https://www.livius.org/sources/content/deir-alla-inscription ; Biblical Archaeology Society > https://library.biblicalarchaeology.org/sidebar/deir-alla-inscription/
+
+@6:15 ~ -2560 | O navio do faraó Quéops | c. 2560 a.C. | Ao pé da Grande Pirâmide, 1954 | Grande Museu Egípcio, Gizé, desde 2021 | Bem estabelecido
+Desmontado em 1.224 peças e guardado num fosso, voltou a ser um barco de 43,4 metros, quase todo de cedro do Líbano, com as tábuas amarradas por corda. É um dos maiores e mais bem conservados navios da antiguidade. A arca de Gênesis teria três vezes esse comprimento.
+- Mostra do que a carpintaria do terceiro milênio era capaz. Nenhum casco de madeira com o tamanho da arca é conhecido no mundo antigo.
+= O navio de Quéops > https://en.wikipedia.org/wiki/Khufu_ship
+
+@7:11 ~ -1640 | O Atrahasis com nome e data | século XVII a.C. | Sippar, Iraque | Museu Britânico, Londres, e outras coleções | Bem estabelecido
+A cópia mais famosa do dilúvio babilônico é o trabalho de um aprendiz de escriba, que assinou as tabuinhas no reinado de Ammi-saduqa (1646–1626 a.C.). Em três delas, os deuses criam a humanidade para trabalhar, incomodam-se com o barulho e mandam a água. É a mesma sequência de Gênesis 1 a 9, um milênio antes da época em que a maioria situa o texto bíblico.
+- Mostra que a história circulava. A relação exata entre os dois textos, se cópia, resposta ou tradição comum, continua em discussão.
+= Fragmento da mesma época, Morgan Library > https://www.themorgan.org/morganmobile/telling-fragments/tablet ; Edição de George e Al-Rawi > https://doi.org/10.2307/4200426
+
+@7:17 ~ -1400 | Gilgamesh em Megido | c. 1550–1200 a.C. | Megido, norte de Israel, anos 1950 | Autoridade de Antiguidades de Israel, 1955-2 | Bem estabelecido
+Um pedaço de barro do tamanho da palma da mão, com linhas do *Gilgamesh*. Em 2009, a análise da argila mostrou que não veio da Babilônia: foi escrito no sul de Canaã. Séculos antes de haver reis em Israel, havia ali quem copiasse o poema. O autor de Gênesis não precisou ir ao exílio para conhecer essas histórias.
+- O trecho não é o do dilúvio. O episódio da tabuinha XI não aparece no fragmento.
+= Universidade de Haifa > https://cris.haifa.ac.il/en/publications/a-provenance-study-of-the-gilgamesh-fragment-from-megiddo/ ; Ficha da tabuinha > https://cdli.earth/artifacts/273198
+
+@8:4 ~ 99999 | A "arca" de Durupınar | formação natural | Leste da Turquia, perto do Ararate; divulgada desde 1959 | No local | Sem comprovação
+De cima, tem o contorno de um casco com cerca de 160 metros. Um grupo de pesquisadores americanos anunciou, em 2025, amostras de solo com mais matéria orgânica e potássio dentro da forma do que fora dela, e diz que não é rocha. O próprio grupo informa que não achou madeira.
+- Os geólogos a descrevem como rocha e lama moldadas por deslizamento e erosão. Um dos antigos defensores do local assinou, em 1996, um estudo que chegou a essa conclusão. Os dados novos ainda não passaram por revisão independente.
+= Newsweek, sobre o estudo de 1996 > https://www.newsweek.com/what-1996-study-said-about-noahs-ark-site-12507519 ; Newsweek, sobre a madeira > https://www.newsweek.com/noahs-ark-hunters-say-they-havent-found-ancient-wood-yet-12494934
+
+@8:9 ~ 245 | As moedas de Noé | 193–253 d.C. | Apameia, na Frígia, atual Dinar, Turquia | Berlim, Boston e outras coleções | Bem estabelecido
+Uma cidade pagã do Império Romano cunhou moedas de bronze com uma caixa aberta sobre a água, um casal dentro, um corvo pousado na tampa e uma pomba com o ramo no bico. Na caixa, três letras gregas: ΝΩΕ. A cidade tinha o apelido de *Kibotos*, "caixa", a palavra com que a Bíblia grega traduz *tevah*, e tinha judeus influentes. Não se conhece outra cena da Bíblia em moeda romana anterior aos imperadores cristãos.
+- Prova que a história era conhecida e querida ali. Não prova que a arca tenha parado perto.
+= Museus de Berlim > https://smb.museum-digital.de/pdf/object/181897.pdf?lang=en ; Museu de Belas-Artes de Boston > https://collections.mfa.org/objects/259829
+
+@8:11 ~ -5000 | O azeite mais velho que as cidades | há 7.000–6.600 anos | Aldeias submersas na costa do Carmelo, Israel | Universidade de Haifa | Bem estabelecido
+Debaixo do mar, perto de Haifa, mergulhadores acharam poços cheios de caroços. Em Kfar Samir estavam esmagados: faziam azeite, há cerca de 7.000 anos. Em Hishuley Carmel estavam inteiros: era conserva de azeitona. A oliveira é das primeiras árvores que a gente dali aprendeu a usar. A pomba traz a Noé uma folha que qualquer ouvinte reconheceria com a mão.
+- As aldeias foram cobertas pela subida lenta do mar depois da era do gelo, e não por um dilúvio repentino.
+= Scientific Reports, 2021 > https://www.nature.com/articles/s41598-020-80772-6 ; Universidade de Haifa > https://cris.haifa.ac.il/en/publications/evidence-for-earliest-olive-oil-production-in-submerged-settlemen/
+
+@8:21 ~ -740 | O que se queimava no altar de Arad | século VIII a.C. | Tel Arad, sul de Israel; resíduo analisado em 2020 | Museu de Israel, Jerusalém | Bem estabelecido
+Diante do lugar mais santo de um templo do Deus de Israel havia dois altarezinhos com uma crosta preta. A química leu a crosta: no maior, olíbano, o incenso da Arábia, misturado com gordura; no menor, *Cannabis* misturada com esterco, para queimar devagar. O "aroma" de 8:21 era coisa séria, cara e estudada.
+- São altares de incenso, e não de animais inteiros como o de Noé. A Bíblia não menciona *Cannabis* no culto. O achado vale para Arad.
+= Arie, Rosen e Namdar, revista Tel Aviv > https://cris.haifa.ac.il/en/publications/cannabis-and-frankincense-at-the-judahite-shrine-of-arad/
+
+@9:9 ~ -672 | O juramento de Tell Tayinat | 672 a.C. | Templo em Tell Tayinat, sul da Turquia, 2009 | Escavação da Universidade de Toronto | Bem estabelecido
+Uma tabuinha grande, que ficava em pé num templo, à vista de todos. Nela, o rei assírio Esaradom faz os súditos jurarem fidelidade ao seu herdeiro, sob uma longa lista de maldições. Era assim que o mundo conhecia uma aliança: o forte exige, o fraco promete, e as pragas são para o fraco. Com esse modelo ao lado, 9:9–17 espanta. O forte é quem se obriga, ninguém jura do outro lado, e não há uma só maldição.
+- Muitos veem o eco desses juramentos no Deuteronômio. Não há sinal de que Gênesis 9 cite este texto.
+= Universidade da Pensilvânia > https://oracc.museum.upenn.edu/nimrud/livesofobjects/successiontreaties/ ; Projeto Tayinat > https://tayinat.artsci.utoronto.ca/?p=348
+
+@9:20 ~ -1700 | A adega de Tel Kabri | c. 1700 a.C. | Palácio cananeu na Galileia, 2013 | Escavação de Yasur-Landau e Cline | Bem estabelecido
+Quarenta jarros grandes numa sala ao lado do salão de banquetes. A análise de trinta e dois encontrou o ácido próprio do vinho em todos e, com ele, mel, resinas, cedro, zimbro, talvez hortelã e canela. O vinho antigo era temperado, e fabricá-lo exigia receita. Plantar uma vinha era pensar em anos, e não em meses: para quem acaba de sair de um dilúvio, é um gesto de confiança no futuro.
+- Não há ligação com Noé. O vinho em si é milhares de anos mais velho, como mostram a Geórgia e a Armênia.
+= PLOS ONE, 2014 > https://pmc.ncbi.nlm.nih.gov/articles/PMC4146609
+
+@10:4 ~ -815 | A pedra de Nora | c. 850–780 a.C. | Nora, sul da Sardenha, Itália, 1773 | Museu arqueológico de Cagliari | Leitura discutida
+A mais antiga inscrição fenícia do Mediterrâneo ocidental. Muitos leem na primeira linha *btršš*, "em Társis". Mostra que os navegadores da costa de Canaã iam mesmo ao outro lado do mar no século IX a.C., e que o nome da lista de Gênesis andava com eles.
+- A tradução do texto é debatida há mais de duzentos anos. Társis pode ser a Sardenha, o sul da Espanha ou outro porto.
+= Center for Online Judaic Studies > https://cojs.org/the_nora_stone-_c-_831-785_bce/ ; A pedra de Nora > https://en.wikipedia.org/wiki/Nora_Stone
+
+@10:11 ~ -690 | Os relevos da porta Mashki | 705–681 a.C. | Nínive, atual Mossul, 2022 | No local | Bem estabelecido
+O Estado Islâmico destruiu a porta em 2016. Ao reconstruí-la, uma equipe iraquiana e americana cavou mais fundo e achou lajes de mármore esculpidas no tempo de Senaqueribe: arqueiros, montanhas, videiras e palmeiras. Estavam enterradas havia 2.700 anos, e por isso escaparam. A "grande cidade" do versículo 12 continua entregando o que guardou.
+- Mostra a Nínive do auge, séculos depois da fundação que o texto atribui a Ninrode ou a Assur.
+= The Art Newspaper > https://www.theartnewspaper.com/2022/10/25/archaeologists-restoring-monument-damaged-by-islamic-state-discover-ancient-stone-carvings-unseen-for-millennia
+
+@10:14 ~ -660 | Os reis filisteus de Ecrom | primeira metade do século VII a.C. | Tel Miqne, Israel, 1996, por Trude Dothan e Seymour Gitin | Museu de Israel, Jerusalém | Bem estabelecido
+Bloco de calcário no fundo de um templo: "o templo que construiu Aquis, filho de Padi… senhor de Ecrom, para a sua senhora". Cinco linhas, cinco gerações de reis filisteus, dois deles conhecidos pelos anais assírios. O nome Aquis é o mesmo do rei de Gate que abrigou Davi (1 Sm 27:2). Já escreviam numa língua de Canaã, vindos de longe e misturados ao lugar.
+- Este Aquis viveu três séculos depois do de Davi. O nome da deusa ainda é discutido.
+= Biblioteca COJS > https://cojs.org/ekron_inscription-_early_7th_century_bce/ ; Archaeology Magazine > https://archive.archaeology.org/9801/abstracts/ekron.html
+
+@10:28 ~ -950 | A jarra do Ofel | século X a.C. | Jerusalém, junto ao monte do templo, 2012 | Universidade Hebraica de Jerusalém | Leitura discutida
+Sete letras riscadas no barro ainda mole. Em 2023, Daniel Vainstub propôs que são letras do sul da Arábia, na língua de **Sabá**, e que dizem "ládano 5", uma resina do incenso. Se estiver certo, havia gente ou mercadoria de Sabá em Jerusalém no tempo atribuído a Salomão e à sua rainha visitante.
+- Já se publicou cerca de uma dúzia de leituras diferentes, e as anteriores viam ali letras cananeias.
+= Jerusalem Journal of Archaeology > https://jjar.huji.ac.il/publications/incense-sheba-jerusalem-temple
+
+@10:29 ~ -750 | "Ouro de Ofir para Bet-Horom" | século VIII a.C. | Tell Qasile, hoje dentro de Tel Aviv, 1945–46 | Museu de Israel, Jerusalém | Bem estabelecido
+Um caco de jarro serviu de nota de entrega: "ouro de Ofir para Bet-Horom, 30 siclos". É a única vez que Ofir aparece num documento comercial do antigo Israel. O nome da lista era marca de qualidade no balcão.
+- Não diz onde ficava Ofir. A expressão podia já significar "ouro fino", viesse de onde viesse.
+= Posen Library > https://www.posenlibrary.com/entry/shipment-gold ; Os óstracos de Tell Qasile > https://en.wikipedia.org/wiki/Tel_Qasile_ostraca
+
+@10:32 ~ -1250 | Os setenta filhos de Aserá | século XIII a.C. | Ugarit, costa da Síria, a partir de 1929 | Tabuinhas em Paris, Alepo e Damasco | Leitura discutida
+Num banquete do poema de Baal são convidados "os setenta filhos de Atirat", a Aserá da Bíblia: a família divina completa. Gênesis 10 tem setenta povos. Dt 32:8, nos manuscritos de Qumran, diz que Deus fixou os limites dos povos "segundo o número dos filhos de Deus". Setenta era um modo de dizer "todos". Onde os vizinhos contavam setenta deuses, Gênesis conta setenta famílias humanas, com um só avô.
+- O número é simbólico nos dois lados. A ligação direta é uma proposta de estudiosos, como John Day.
+= O ciclo de Baal > https://en.wikipedia.org/wiki/Baal_Cycle ; Os deuses de Canaã, Metropolitan Museum > https://www.metmuseum.org/essays/the-gods-and-goddesses-of-canaan

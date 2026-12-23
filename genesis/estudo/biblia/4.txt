@@ -242,7 +242,7 @@ Quarenta: tempo de travessia, longo e com fim.
 Três. Os filhos de Adão, de Noé e de Tera cujos nomes se dão são três.
 > Gn 18:2 | "Eis três homens de pé diante dele" | Os visitantes.
 > 1Rs 17:21 | "Estendeu-se sobre o menino três vezes" | Elias.
-@3667 | 2580
+@3667 | 5477
 Filho de Cam, neto de Noé e nome da terra que Israel vai ocupar. É ele o amaldiçoado em 9:25, não Cam nem os africanos.
 > Gn 12:5 | "Saíram para a terra de Canaã" | A viagem de Abraão.
 > Os 12:7 | "Canaã tem na mão balança enganosa" | A palavra também quer dizer "mercador".
@@ -261,7 +261,7 @@ Grande, importante, mais velho.
 > Jn 1:2 | "Nínive, a grande cidade" | A expressão de 10:12.
 > Êx 11:3 | "Moisés era muito grande na terra do Egito" | Prestígio.
 > Lc 1:32 | "Este será grande" | O anúncio.
-@2009 | 3708
+@2009
 Eis. Palavra que faz o leitor ver com os olhos da personagem.
 > Gn 22:7 | "Eis o fogo e a lenha, mas onde está o cordeiro?" | Isaac.
 > Is 7:14 | "Eis que a jovem conceberá" | Anúncio.
@@ -568,7 +568,7 @@ Fechar. "E fechou o SENHOR por fora dele": a porta da arca.
 > Is 22:22 | "Abrirá, e ninguém fechará" | A chave de Davi.
 > Is 26:20 | "Entra nos teus quartos e fecha as tuas portas" | Eco do dilúvio.
 > Mt 25:10 | "E fechou-se a porta" | A parábola das moças.
-@6435 | 3379
+@6435
 Para que não, talvez. A mulher troca o "certamente morrerás" por este "para que não morrais".
 > Êx 13:17 | "Para que o povo não se arrependa" | Receio.
 > Dt 8:12 | "Para que não aconteça que comas e te fartes… e te esqueças" | Alerta contra o esquecimento.
@@ -676,7 +676,7 @@ Sabá, reino do atual Iêmen, rico em incenso. Está nas listas de Cam e de Sem.
 @5248
 Soa como "rebelemo-nos", e daí a sua má fama. O texto, porém, só diz que era caçador e rei. Já foi comparado a Sargão de Acade, a Naram-Sin e ao deus Ninurta.
 > Mq 5:6 | "A terra de Ninrode, nas suas entradas" | A Assíria.
-@5210 | 3535, 3536
+@5210 | 3536
 Capital assíria, junto à atual Mossul. Destruída em 612 a.C.
 > Jn 3:5 | "Os homens de Nínive creram em Deus" | A cidade que muda.
 > Na 3:7 | "Devastada está Nínive; quem terá pena dela?" | A cidade que cai.

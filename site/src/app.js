@@ -10,7 +10,7 @@ var html = document.documentElement, V = $('#v'), KEY = 'genesis-estudo:v3', S =
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; if (!localStorage.getItem(KEY)) { var ant = JSON.parse(localStorage.getItem('genesis-estudo:v2')) || {}; S = { ult: ant.ult, tam: ant.tam, heb: ant.heb }; } } catch (e) {}
 function salva() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 var cap = {}, verso = {};
-D.caps.forEach(function (c) { cap[c.n] = c; c.cenas.forEach(function (s) { s.v.forEach(function (v) { verso[v[0]] = { n: c.n, t: v[1].join(' ') }; }); }); });
+D.caps.forEach(function (c) { cap[c.n] = c; c.cenas.forEach(function (s) { s.v.forEach(function (v) { verso[v[0]] = { n: c.n, t: v[1].join(' ').replace(/<\/?button[^>]*>/g, '') }; }); }); });
 
 var ARTE = {
  1: ['c1_blake', 'retrato', '50% 24%', 'William Blake, O Ancião dos Dias, 1794'], 2: ['c2_cole', 'larga', '50% 40%', 'Thomas Cole, O jardim do Éden, 1828'],
@@ -23,33 +23,54 @@ var LIVROS = [['Torá', 'Gênesis,Êxodo,Levítico,Números,Deuteronômio'], ['H
  ['Profetas', 'Isaías,Jeremias,Lamentações,Ezequiel,Daniel,Oseias,Joel,Amós,Obadias,Jonas,Miqueias,Naum,Habacuque,Sofonias,Ageu,Zacarias,Malaquias'], ['Evangelhos e Atos', 'Mateus,Marcos,Lucas,João,Atos'],
  ['Cartas e Apocalipse', 'Romanos,1 e 2 Coríntios,Gálatas,Efésios,Filipenses,Colossenses,1 e 2 Tessalonicenses,1 e 2 Timóteo,Tito,Filemom,Hebreus,Tiago,1 e 2 Pedro,1 a 3 João,Judas,Apocalipse']];
 
+/* ---------- cores: a palavra e o texto que a explica têm sempre a mesma ---------- */
+var vk = {};
+D.caps.forEach(function (c) { c.cenas.forEach(function (s) { s.v.forEach(function (v) { vk[v[0]] = s.k.concat(c.k0); }); }); });
+function corDe(l) { var c = /^g(\d+)$/.exec(atual || ''); c = c && cap[+c[1]].cor[l]; return c != null ? c : (l * 7 + (l >> 3)) % 8; }
+function colore(r) { $$('[data-k]', r).forEach(function (e) { e.classList.add('k' + corDe(e.dataset.k)); }); $$('.t[data-l]', r).forEach(function (e) { if (!e.closest('.ex')) e.classList.add('kt', 'k' + corDe(e.dataset.l)); }); }
+/* aproxima: acende juntas a palavra, a tradução e a explicação */
+function acende(l) { $$('.liga').forEach(function (e) { e.classList.remove('liga'); }); if (l) $$('#v [data-k="' + l + '"]').forEach(function (e) { e.classList.add('liga'); }); }
+
 /* ---------- palavras ---------- */
 function glosa(w) { return w[2].map(function (i) { return D.lex[i] ? D.lex[i][0].split(/[,;(|]/)[0].trim() || 'objeto' : (D.pre[i] || '').split(',')[0]; }).filter(Boolean).join(' + '); }
-function botoes(ref) { return D.heb[ref].map(function (w, i) { return '<button data-w="' + ref + '/' + i + '">' + w[0] + '</button>' + (/־$/.test(w[0]) ? '' : ' '); }).join(''); }
+function botoes(ref) { return D.heb[ref].map(function (w, i) { var k = w[2].filter(function (x) { return vk[ref].indexOf(x) >= 0; })[0]; return '<button data-w="' + ref + '/' + i + '"' + (k ? ' class="kh k' + cap[verso[ref].n].cor[k] + '" data-k="' + k + '"' : '') + '>' + w[0] + '</button>' + (/־$/.test(w[0]) ? '' : ' '); }).join(''); }
 function abrePalavra(lema, ref, i, de) {
   var L = D.lex[lema]; if (!L) return;
   var w = ref ? D.heb[ref][i] : null, h = '';
   h += '<span class="hb" lang="he">' + (w ? w[0].replace(/[־׃]/g, '') : L[2]) + '</span>';
   if (w) h += '<p class="tr">' + esc(w[1]) + '</p>';
   h += '<p class="sn">' + esc(L[0]) + '</p>' + (L[1] ? '<p class="so">' + esc(L[1]) + '</p>' : '');
+  h += '<h4>Na Bíblia inteira</h4><p class="bs">' + L[4] + '</p>' + grafico(L);
+  if (L[5].length) h += '<h4>A mesma palavra em outros textos</h4>' + L[5].map(function (c) { return '<div class="cp">' + (c[3] ? '<a class="cr2" href="#g' + verso[c[3]].n + '-' + c[3].replace(':', '-') + '">' + livro(c[0]) + '</a>' : '<b class="cr2">' + livro(c[0]) + '</b>') + '<q>' + c[1].replace(/^“|”$/g, '') + '</q><p>' + c[2] + '</p></div>'; }).join('');
   if (w) {
     if (w[2].length > 1) h += '<h4>Como a palavra se forma</h4><p>' + w[2].map(function (x) { return D.lex[x] ? '<b lang="he">' + D.lex[x][2] + '</b> ' + esc(D.lex[x][0].split(/[,;]/)[0]) : esc(D.pre[x] || ''); }).join(' + ') + '</p>';
     h += '<h4>Gramática em ' + ref + '</h4><p>' + esc(w[3]) + '</p>';
     if (L[2]) h += '<p class="so">Forma de dicionário: <b lang="he">' + L[2] + '</b></p>';
   }
   var oc = L[3], k = 0;
-  h += '<h4>' + (oc.length === 1 ? 'Só aparece neste versículo de Gênesis 1–10' : 'Aparece em ' + oc.length + ' versículos de Gênesis 1–10') + '</h4>';
-  oc.slice(0, 40).forEach(function (r) { k++; h += '<a class="oc" href="#g' + verso[r].n + '-' + r.replace(':', '-') + '"><b>' + r + '</b>' + verso[r].t + '</a>'; });
-  if (oc.length > k) h += '<p class="so">e mais ' + (oc.length - k) + '.</p>';
+  h += '<h4>' + (oc.length === 1 ? 'Só aparece neste versículo de Gênesis 1 a 10' : 'Em Gênesis 1 a 10: ' + oc.length + ' versículos') + '</h4>';
   var aqui = atual && /^g/.test(atual) ? $$('.vs .he [data-w]').filter(function (b) { return lemas(b).indexOf(lema) >= 0; }).length : 0;
-  if (aqui > 1) h = h.replace('<h4>Aparece em', '<button type="button" class="ir fio" data-fio="' + lema + '">Seguir esta palavra no capítulo (' + aqui + ')</button><h4>Aparece em');
-  h = h.replace(/class="oc"/g, 'class="oc" data-lem="' + lema + '"');
+  if (aqui > 1) h += '<button type="button" class="ir fio" data-fio="' + lema + '">Seguir esta palavra no capítulo (' + aqui + ')</button>';
+  oc.slice(0, 40).forEach(function (r) { k++; h += '<a class="oc" data-lem="' + lema + '" href="#g' + verso[r].n + '-' + r.replace(':', '-') + '"><b>' + r + '</b>' + verso[r].t + '</a>'; });
+  if (oc.length > k) h += '<p class="so">e mais ' + (oc.length - k) + '.</p>';
+  $('#palc').className = 'k' + corDe(lema); acende(lema);
   var P = $('#pal'), novo = P.hidden; if (novo && de) ancora(function () { P.hidden = false; html.classList.add('compal'); }); $('#palc').innerHTML = h; P.hidden = false; P.scrollTop = 0;
   if (novo) { P.classList.remove('vem'); void P.offsetWidth; P.classList.add('vem'); $('.fx').focus({ preventScroll: true }); }
   if (de && innerWidth <= 720) { var lim = innerHeight - P.offsetHeight - 24, y = de.getBoundingClientRect().bottom; if (y > lim) scrollBy({ top: y - lim, behavior: 'smooth' }); }
 }
+/* em que livros dos 66 a palavra aparece */
+var NOMES = 'Gênesis,Êxodo,Levítico,Números,Deuteronômio,Josué,Juízes,Rute,1 Samuel,2 Samuel,1 Reis,2 Reis,1 Crônicas,2 Crônicas,Esdras,Neemias,Ester,Jó,Salmos,Provérbios,Eclesiastes,Cântico dos Cânticos,Isaías,Jeremias,Lamentações,Ezequiel,Daniel,Oseias,Joel,Amós,Obadias,Jonas,Miqueias,Naum,Habacuque,Sofonias,Ageu,Zacarias,Malaquias,Mateus,Marcos,Lucas,João,Atos,Romanos,1 Coríntios,2 Coríntios,Gálatas,Efésios,Filipenses,Colossenses,1 Tessalonicenses,2 Tessalonicenses,1 Timóteo,2 Timóteo,Tito,Filemom,Hebreus,Tiago,1 Pedro,2 Pedro,1 João,2 João,3 João,Judas,Apocalipse'.split(',');
+function livro(r) { var p = r.split(' '), i = D.liv.indexOf(p[0]); return (NOMES[i] || p[0]) + ' ' + p[1]; }
+function mil(n) { return String(n).replace(/(\d)(?=(\d{3})+$)/g, '$1.'); }
+function grafico(L) {
+  var c = [], th = 0, tg = 0, nh = L[7].length, gs = L[6].filter(function (g) { return D.gr[g]; }); for (var i = 0; i < 66; i++) c[i] = 0;
+  L[7].forEach(function (x) { c[x[0]] += x[1]; th += x[1]; }); gs.forEach(function (g) { D.gr[g][1].forEach(function (x) { c[x[0]] += x[1]; tg += x[1]; }); });
+  if (!th) return ''; var mh = Math.max.apply(null, c.slice(0, 39)), mg = Math.max.apply(null, c.slice(39)) || 1, top = L[7].slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3).map(function (x) { return NOMES[x[0]] + ' (' + mil(x[1]) + ')'; });
+  var bar = function (a, b, m, k) { return '<div class="gb ' + k + '" style="flex:' + (b - a) + '">' + c.slice(a, b).map(function (n, j) { return '<i data-n="' + NOMES[a + j] + ': ' + (n ? mil(n) + (n > 1 ? ' vezes' : ' vez') : 'não aparece') + '"><s style="height:' + (n ? Math.max(4, n / m * 100) : 0) + '%"></s></i>'; }).join('') + '</div>'; };
+  return '<figure class="gf"><div class="gx">' + bar(0, 39, mh, 'gh') + (gs.length ? bar(39, 66, mg, 'gg') : '') + '</div><div class="gl"><span style="flex:39">Antigo Testamento</span>' + (gs.length ? '<span style="flex:27">Novo Testamento</span>' : '') + '</div><p class="gn" aria-live="polite">' + (th === 1 ? 'Uma única vez em toda a Bíblia hebraica.' : mil(th) + ' vezes na Bíblia hebraica, em ' + (nh > 1 ? nh + ' livros. ' + (nh > 3 ? 'Mais em ' : '') + top.join(', ') : '1 livro, ' + NOMES[L[7][0][0]]) + '.') + (gs.length ? ' Em grego, no Novo Testamento, corresponde a <em lang="el">' + gs.map(function (g) { return D.gr[g][0]; }).join('</em> e <em lang="el">') + '</em>, ' + mil(tg) + (tg > 1 ? ' vezes.' : ' vez.') : '') + '</p></figure>';
+}
 function lemas(b) { var p = b.dataset.w.split('/'); return D.heb[p[0]][+p[1]][2]; }
-function fechaPalavra() { var P = $('#pal'); if (!P.hidden) ancora(function () { P.hidden = true; html.classList.remove('compal'); }); $$('.he .on').forEach(function (b) { b.classList.remove('on'); }); }
+function fechaPalavra() { var P = $('#pal'); if (!P.hidden) ancora(function () { P.hidden = true; html.classList.remove('compal'); }); $$('.he .on').forEach(function (b) { b.classList.remove('on'); }); acende(null); }
 /* mantém no lugar o trecho que está no meio da tela enquanto f() muda o tamanho da página */
 function ancora(f) { var x = Math.min(innerWidth / 2, 400), e = null; [.45, .35, .55, .65, .25].some(function (k) { var q = document.elementFromPoint(x, innerHeight * k); q = q && q.closest && q.closest('#v p, #v h3, #v .vs, #v .fig, #v .obra, #v button'); if (q) e = q; return q; }); var a = e ? e.getBoundingClientRect().top : 0; f(); if (e && e.isConnected) { var d = e.getBoundingClientRect().top - a; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: 'instant' }); } }
 
@@ -70,7 +91,7 @@ function inicio() {
   h += '<section class="abert"><div class="d3 mar" aria-hidden="true"></div><div class="at"><h1>Gênesis, lido a partir do hebraico</h1><p>O texto hebraico inteiro ao lado de uma tradução nova. Comentário versículo por versículo. E, para cada capítulo, o que dizem a arqueologia, a história, a filosofia e as religiões.</p>' +
     (c0 ? '<a class="ir" href="#g' + S.pos.n + '-' + S.pos.r.replace(':', '-') + '">Continuar em ' + S.pos.r + (S.pos.c ? ', ' + S.pos.c : '') + '</a>' : '<a class="ir" href="#g1">Começar a ler</a>') + '</div><p class="pala" aria-live="polite"></p></section>';
   h += '<nav class="friso" id="capitulos" aria-label="Capítulos">' + D.caps.map(function (c) { var a = ARTE[c.n], li = c.cenas.filter(function (x, i) { return (S.lidas || {})[c.n + '.' + i]; }).length; return '<a href="#g' + c.n + '" data-n="' + c.n + '"' + (c.n === at ? ' class="on"' : '') + '><i style="background-image:url(img/' + a[0] + '_p.jpg);background-position:' + a[2] + '"></i><b>' + c.n + '</b><div><strong>' + c.title + '</strong><span>' + c.thesis + '</span>' + (li ? '<span class="li">' + (li === c.cenas.length ? 'Lido' : li + ' de ' + c.cenas.length + ' cenas lidas') + '</span>' : '') + '</div></a>'; }).join('') + '</nav>';
-  h += '<section class="faixa amostra"><div class="in"><h2>Toque numa palavra</h2><p class="sub">Esta é a primeira frase da Bíblia, da direita para a esquerda. As 3.400 palavras hebraicas de Gênesis 1 a 10 respondem assim: leitura, sentido, gramática e todos os outros lugares em que aparecem.</p><div class="vgr">' +
+  h += '<section class="faixa amostra"><div class="in"><h2>Toque numa palavra</h2><p class="sub">Esta é a primeira frase da Bíblia, da direita para a esquerda. As 3.400 palavras hebraicas de Gênesis 1 a 10 respondem assim: leitura, sentido na Bíblia inteira, comparações em outros livros e gramática.</p><div class="vgr">' +
     D.heb['1:1'].map(function (w, i) { return '<button data-w="1:1/' + i + '"><span lang="he">' + w[0].replace('׃', '') + '</span><em>' + esc(w[1]) + '</em><small>' + esc(['no princípio', 'criou', 'Deus', '(objeto)', 'os céus', 'e (objeto)', 'a terra'][i]) + '</small></button>'; }).join('') + '</div></div></section>';
   h += '<section class="faixa"><div class="in duo"><div><h2>' + D.origem.title + '</h2><p class="sub">' + D.origem.thesis + ' Autoria e data, os rolos do mar Morto, as cidades desenterradas, os modos judaico, cristão, islâmico e crítico de ler.</p><a class="ir" href="#origem">Ler antes de começar</a></div><img loading="lazy" src="img/x_leningrad.jpg" alt="Detalhe do Códice de Leningrado, do ano 1008"></div></section>';
   V.innerHTML = h + livrosHtml() + pe();
@@ -83,7 +104,7 @@ function inicio() {
 function livrosHtml() {
   return '<section class="faixa" id="livros" style="background:var(--tint)"><div class="in"><h2>Os livros</h2><p class="sub">Gênesis 1 a 10 está completo. Os demais entram na biblioteca à medida que ficam prontos.</p><div class="livros">' + LIVROS.map(function (g) { return '<div><h3>' + g[0] + '</h3><p>' + g[1].split(',').map(function (b) { return b === 'Gênesis' ? '<a href="#g1">Gênesis</a>' : b; }).join('<br>') + '</p></div>'; }).join('') + '</div></div></section>';
 }
-function pe() { return '<footer class="pe"><p>Texto hebraico: Westminster Leningrad Codex, com análise morfológica da Open Scriptures Hebrew Bible (CC BY 4.0). Mapas: Natural Earth. As obras de arte estão em domínio público ou em acesso aberto (CC0).</p><p>Pesquisa e redação assistidas por inteligência artificial. As referências dos dossiês devem ser conferidas nas obras citadas.</p></footer>'; }
+function pe() { return '<footer class="pe"><p>Texto hebraico: Westminster Leningrad Codex, com análise morfológica da Open Scriptures Hebrew Bible (CC BY 4.0). Novo Testamento grego: Nestle 1904, texto de Diego Renato dos Santos, morfologia de Ulrik Sandborg-Petersen (CC0). A contagem segue os números de Strong. Mapas: Natural Earth. As obras de arte estão em domínio público ou em acesso aberto (CC0).</p><p>Pesquisa e redação assistidas por inteligência artificial. As referências dos dossiês devem ser conferidas nas obras citadas.</p></footer>'; }
 
 function capitulo(n, alvo) {
   var c = cap[n], a = ARTE[n]; html.setAttribute('data-cap', n); document.title = 'Gênesis ' + n + ': ' + c.title;
@@ -103,7 +124,7 @@ function capitulo(n, alvo) {
   h += dossieHtml(c.dossie, 'Dossiê', 'O mesmo texto visto por quem escava, por quem pensa e por quem reza. Escolha por onde entrar.');
   var ant = cap[n - 1], pro = cap[n + 1];
   h += '<nav class="pg">' + (ant ? link(ant, 'Capítulo anterior') : '<a class="cp1" href="#origem"><span><small>Antes de tudo</small><b>Origem do livro</b></span></a>') + (pro ? link(pro, 'Próximo capítulo') : '<a class="cp1" href="#capitulos"><span><small>Fim do que está pronto</small><b>Voltar aos capítulos</b></span></a>') + '</nav>';
-  V.innerHTML = h + pe(); figuras(); ligaDossie(c.dossie); espia(c); vida(n); S.ult = n; salva();
+  V.innerHTML = h + pe(); colore(V); figuras(); ligaDossie(c.dossie); espia(c); vida(n); S.ult = n; salva();
 }
 function minutos(h) { var w = h.replace(/<[^>]+>/g, ' ').split(/\s+/).length; return 'cerca de ' + Math.max(1, Math.round(w / 190)) + ' min'; }
 /* a pintura respira: clima, profundidade e escurecimento ao rolar */
@@ -131,7 +152,7 @@ function origem() { html.removeAttribute('data-cap'); document.title = D.origem.
 function lexico() {
   html.removeAttribute('data-cap'); document.title = 'Léxico hebraico';
   var ks = Object.keys(D.lex).filter(function (k) { return D.lex[k][2]; }).sort(function (a, b) { return D.lex[a][2].replace(/[\u0591-\u05C7]/g, '') < D.lex[b][2].replace(/[\u0591-\u05C7]/g, '') ? -1 : 1; });
-  V.innerHTML = '<section class="faixa"><div class="in"><h2>Léxico</h2><p class="sub">As ' + ks.length + ' palavras de Gênesis 1 a 10, na ordem do alfabeto hebraico, com o sentido básico. Toque para ver onde cada uma aparece.</p><input class="cx" id="lq" type="search" placeholder="Filtrar: sopro, pó, aliança" aria-label="Filtrar o léxico"><p class="vaz" hidden>Nenhuma palavra com esse sentido em Gênesis 1 a 10.</p><div class="lx">' + ks.map(function (k) { return '<button type="button" data-l="' + k + '"><span>' + esc(D.lex[k][0]) + '</span><b lang="he">' + D.lex[k][2] + '</b></button>'; }).join('') + '</div></div></section>' + pe();
+  V.innerHTML = '<section class="faixa"><div class="in"><h2>Léxico</h2><p class="sub">As ' + ks.length + ' palavras de Gênesis 1 a 10, na ordem do alfabeto hebraico. Toque numa delas para ver o que significa ao longo dos 66 livros da Bíblia, com comparações de outros textos.</p><input class="cx" id="lq" type="search" placeholder="Filtrar: sopro, pó, aliança" aria-label="Filtrar o léxico"><p class="vaz" hidden>Nenhuma palavra com esse sentido em Gênesis 1 a 10.</p><div class="lx">' + ks.map(function (k) { return '<button type="button" class="k' + corDe(k) + '" data-l="' + k + '"><span>' + esc(D.lex[k][0]) + '</span><b lang="he">' + D.lex[k][2] + '</b></button>'; }).join('') + '</div></div></section>' + pe();
   $('#lq').addEventListener('input', function () { var q = nz(this.value); $$('.lx button').forEach(function (b) { b.hidden = q && nz(b.textContent).indexOf(q) < 0; }); $('.vaz').hidden = $$('.lx button:not([hidden])').length > 0; });
 }
 function figuras() { $$('.fig').forEach(function (el) { var f = window.FIG[el.dataset.fig]; if (!f) return; try { var g = f(el); if (typeof g === 'function') limpa.push(g); } catch (e) { console.error(e); el.remove(); } }); }
@@ -153,8 +174,8 @@ function espia(c) {
   var visto = {}, f = function () { if (!raf) raf = requestAnimationFrame(marca); }; obs = { disconnect: function () { removeEventListener('scroll', f); clearTimeout(sv); cancelAnimationFrame(raf); mao.hidden = true; html.classList.remove('desce'); $('#prog').style.transform = 'scaleX(0)'; } }; addEventListener('scroll', f, { passive: true }); marca();
 }
 function guarda() { try { history.replaceState({ y: scrollY, t: S.tam || 100, w: innerWidth }, ''); } catch (e) {} }
-var lemaAlvo = null, buscaAlvo = null;
-function vaiVerso(r) { var e = $('#v' + r.replace(':', '-')); if (!e) return; e.scrollIntoView({ block: 'center' }); if (lemaAlvo) { $$('[data-w]', e).forEach(function (b) { if (lemas(b).indexOf(lemaAlvo) >= 0) { b.classList.add('on'); setTimeout(function () { b.classList.remove('on'); }, 4000); } }); lemaAlvo = null; } e.classList.remove('lz'); void e.offsetWidth; e.classList.add('lz'); setTimeout(function () { e.classList.remove('lz'); }, 2400); }
+var lemaAlvo = null, buscaAlvo = null, achAlvo = null;
+function vaiVerso(r) { if (achAlvo) { var q = $('.gr .ach[data-v="' + achAlvo + '"]'); achAlvo = null; if (q) { q.open = true; q.scrollIntoView({ block: innerWidth < 720 ? 'start' : 'center' }); return; } } var e = $('#v' + r.replace(':', '-')); if (!e) return; e.scrollIntoView({ block: 'center' }); if (lemaAlvo) { $$('[data-w]', e).forEach(function (b) { if (lemas(b).indexOf(lemaAlvo) >= 0) { b.classList.add('on'); setTimeout(function () { b.classList.remove('on'); }, 4000); } }); lemaAlvo = null; } e.classList.remove('lz'); void e.offsetWidth; e.classList.add('lz'); setTimeout(function () { e.classList.remove('lz'); }, 2400); }
 
 var atual = null;
 try { history.scrollRestoration = 'manual'; } catch (e) {}
@@ -174,7 +195,7 @@ function rota(ev) {
 }
 function retoma(st) { scrollTo(0, st.y); requestAnimationFrame(function () { scrollTo(0, st.y); }); setTimeout(function () { if (Math.abs(scrollY - st.y) < 400) scrollTo(0, st.y); }, 160); }
 /* resultado da busca: vai ao parágrafo exato e marca o trecho */
-function achaTrecho() { var b = buscaAlvo; buscaAlvo = null; if (b.d) mostraLente(b.d); setTimeout(function () { var k = b.t.slice(0, 70), e = $$('.gr p,.gr h3,.gr blockquote,.intro p,.fecho p,.fecho h3,#dp p,#dp h3,#dp figcaption').filter(function (p) { var c = p.cloneNode(true), v = $('.vm', c); if (v) v.remove(); return c.textContent.slice(0, 70) === k; })[0]; if (!e) return; e.scrollIntoView({ block: 'center' }); e.classList.remove('lz'); void e.offsetWidth; e.classList.add('lz'); setTimeout(function () { e.classList.remove('lz'); }, 3200); }, 60); }
+function achaTrecho() { var b = buscaAlvo; buscaAlvo = null; if (b.d) mostraLente(b.d); setTimeout(function () { var k = b.t.slice(0, 70), e = $$('.gr p,.gr h3,.gr blockquote,.intro p,.fecho p,.fecho h3,#dp p,#dp h3,#dp figcaption').filter(function (p) { var c = p.cloneNode(true), v = $('.vm', c); if (v) v.remove(); return c.textContent.slice(0, 70) === k; })[0]; if (!e) return; if (e.closest('details')) e.closest('details').open = true; e.scrollIntoView({ block: 'center' }); e.classList.remove('lz'); void e.offsetWidth; e.classList.add('lz'); setTimeout(function () { e.classList.remove('lz'); }, 3200); }, 60); }
 function troca(x) { atual = x; fechaPalavra(); limpa.splice(0).forEach(function (f) { try { f(); } catch (e) {} }); if (obs) { obs.disconnect(); obs = null; } V.classList.remove('entra'); void V.offsetWidth; V.classList.add('entra'); }
 
 /* ---------- busca ---------- */
@@ -226,7 +247,8 @@ document.addEventListener('click', function (e) {
   if ((b = e.target.closest('[data-fio]'))) { abreFio(b.dataset.fio); return; }
   if ((b = e.target.closest('[data-mao]'))) { var ab = $('#mao').classList.toggle('ab'); b.setAttribute('aria-expanded', ab); return; }
   if ((b = e.target.closest('[data-obra]')) || (b = e.target.closest('.obra img'))) { abreObra(b.dataset.obra ? 'img/' + b.dataset.obra + '.jpg' : b.getAttribute('src'), b.alt || ($('.capa .arte') || {}).alt); return; }
-  if ((b = e.target.closest('a[href^="#"]')) && !b.dataset.s && !b.dataset.c) { if (b.dataset.lem) lemaAlvo = b.dataset.lem; if (!b.closest('#pal') || innerWidth < 1200) fechaPalavra(); guarda(); if (b.getAttribute('href') === (location.hash || '#')) { e.preventDefault(); rota(); } return; }
+  if ((b = e.target.closest('a[href^="#"]')) && !b.dataset.s && !b.dataset.c) { if (b.dataset.lem) lemaAlvo = b.dataset.lem; if (b.dataset.ach) achAlvo = b.dataset.ach; if (!b.closest('#pal') || innerWidth < 1200) fechaPalavra(); guarda(); if (b.getAttribute('href') === (location.hash || '#')) { e.preventDefault(); rota(); } return; }
+  if ((b = e.target.closest('.gx i'))) { mostraLivro(b); return; }
   if ((b = e.target.closest('[data-l]'))) { abrePalavra(b.dataset.l, null, null, b); return; }
   if ((b = e.target.closest('[data-d]'))) { mostraLente(b.dataset.d, true); return; }
   if ((b = e.target.closest('[data-s]'))) { e.preventDefault(); $('#' + b.dataset.s).scrollIntoView(); return; }
@@ -238,6 +260,10 @@ document.addEventListener('click', function (e) {
   if (!e.target.closest('#pal,.bt,#top')) fechaPalavra();
 });
 document.addEventListener('keydown', function (e) { if (fio && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); passaFio(e.key === 'ArrowRight' ? 1 : -1); } if (e.key === 'Escape') { fechaObra(); fechaFio(); fechaPalavra(); fechaBusca(); $('#ajustes').hidden = true; } if (e.key === '/' && e.target.tagName !== 'INPUT') { e.preventDefault(); $('#bBusca').click(); } });
+
+function mostraLivro(b) { var f = b.closest('.gf'), n = $('.gn', f); if (!f._t) f._t = n.innerHTML; $$('.on', f).forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); n.textContent = b.dataset.n; }
+document.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var b = e.target.closest('.gx i'); if (b) { mostraLivro(b); return; } var f = $('.gf'); if (f && f._t) { $('.gn', f).innerHTML = f._t; f._t = null; $$('.on', f).forEach(function (x) { x.classList.remove('on'); }); } if (!$('#pal').hidden) return; b = e.target.closest('.kp,.kh,.t'); var k = b && (b.dataset.k || b.dataset.l) || null; if (k !== lig) { lig = k; acende(k); } });
+var lig = null;
 
 /* ---------- proteção ---------- */
 var ta; function aviso(t) { var a = $('#aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(ta); ta = setTimeout(function () { a.classList.remove('on'); }, 2400); }
