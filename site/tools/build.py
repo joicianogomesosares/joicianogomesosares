@@ -328,6 +328,8 @@ def main():
     lex = {k: [LEX[k][0], LEX[k][1], STRONG.get(k, ''), v] + bib.get(k, ['', [], []]) + [B['h'].get(k, [])] for k, v in occ.items()}
     pre = {k: LEX[k][0] for k in LEX if not k.isdigit()}
     data = {'caps': caps, 'origem': {'title': m0['title'], 'thesis': m0['thesis'], 's': d0}, 'heb': HEB, 'lex': lex, 'pre': pre, 'liv': B['livros'], 'gr': B['g'], 'pas': PASC, 'pav': PASV, 'tex': tex}
+    fj = os.path.join(SITE, 'video', 'filmes.json')
+    if os.path.exists(fj): data['film'] = json.loads(rd(fj))
     if errors:
         print('\n'.join('ERRO ' + e for e in errors)); sys.exit(1)
     key = 'bereshit-%d' % len(HEB)
@@ -342,6 +344,10 @@ def main():
     shutil.rmtree(dist, ignore_errors=True); os.makedirs(dist)
     open(os.path.join(dist, 'index.html'), 'w', encoding='utf-8').write(tpl)
     for d in ('img', 'fonts'): shutil.copytree(os.path.join(SITE, d), os.path.join(dist, d))
+    if 'film' in data:
+        os.makedirs(os.path.join(dist, 'video'))
+        for k in data['film']:
+            for e in ('mp4', 'jpg'): shutil.copy(os.path.join(SITE, 'video', k + '.' + e), os.path.join(dist, 'video'))
     shutil.copy(os.path.join(SITE, 'vendor', 'three.min.js'), dist)
     shutil.copy(os.path.join(SITE, 'src', 'tex.js'), dist)
     print('ok', len(caps), 'capítulos', len(HEB), 'versículos', len(lex), 'raízes', sum(len(c['dossie']) for c in caps) + len(d0), 'seções de dossiê', os.path.getsize(os.path.join(dist, 'index.html')) // 1024, 'KB')

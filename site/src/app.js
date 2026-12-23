@@ -102,12 +102,13 @@ function inicio() {
   html.removeAttribute('data-cap'); document.title = 'Gênesis lido a partir do hebraico';
   var at = S.ult && cap[S.ult] ? S.ult : 1, c0 = S.pos && verso[S.pos.r] && cap[S.pos.n], h = '';
   h += '<section class="abert"><div class="d3 mar" aria-hidden="true"></div><div class="at"><h1>Gênesis, lido a partir do hebraico</h1><p>O texto hebraico inteiro ao lado de uma tradução nova. Comentário versículo por versículo. E, para cada capítulo, o que dizem a arqueologia, a história, a filosofia e as religiões.</p>' +
-    (c0 ? '<a class="ir" href="#g' + S.pos.n + '-' + S.pos.r.replace(':', '-') + '">Continuar em ' + S.pos.r + (S.pos.c ? ', ' + S.pos.c : '') + '</a>' : '<a class="ir" href="#g1">Começar a ler</a>') + '</div><p class="pala" aria-live="polite"></p></section>';
+    (c0 ? '<a class="ir" href="#g' + S.pos.n + '-' + S.pos.r.replace(':', '-') + '">Continuar em ' + S.pos.r + (S.pos.c ? ', ' + S.pos.c : '') + '</a>' : '<a class="ir" href="#g1">Começar a ler</a>') + ((D.film || {}).livro ? ' <a class="ir vaz" href="#video">Ver o resumo em vídeo</a>' : '') + '</div><p class="pala" aria-live="polite"></p></section>';
+  h += filme('livro', '<p>Veja o livro inteiro em pouco mais de um minuto. Depois, comece a ler. Cada capítulo também abre com o seu resumo.</p>');
   h += '<nav class="friso" id="capitulos" aria-label="Capítulos">' + D.caps.map(function (c) { var a = ARTE[c.n], li = c.cenas.filter(function (x, i) { return (S.lidas || {})[c.n + '.' + i]; }).length; return '<a href="#g' + c.n + '" data-n="' + c.n + '"' + (c.n === at ? ' class="on"' : '') + '><i style="background-image:url(img/' + a[0] + '_p.jpg);background-position:' + a[2] + '"></i><b>' + c.n + '</b><div><strong>' + c.title + '</strong><span>' + c.thesis + '</span>' + (li ? '<span class="li">' + (li === c.cenas.length ? 'Lido' : li + ' de ' + c.cenas.length + ' cenas lidas') + '</span>' : '') + '</div></a>'; }).join('') + '</nav>';
   h += '<section class="faixa amostra"><div class="in"><h2>Toque numa palavra</h2><p class="sub">Esta é a primeira frase da Bíblia, da direita para a esquerda. As 3.400 palavras hebraicas de Gênesis 1 a 10 respondem assim: leitura, sentido na Bíblia inteira, comparações em outros livros e gramática.</p><div class="vgr">' +
     D.heb['1:1'].map(function (w, i) { return '<button data-w="1:1/' + i + '"><span lang="he">' + w[0].replace('׃', '') + '</span><em>' + esc(w[1]) + '</em><small>' + esc(['no princípio', 'criou', 'Deus', '(objeto)', 'os céus', 'e (objeto)', 'a terra'][i]) + '</small></button>'; }).join('') + '</div></div></section>';
   h += '<section class="faixa"><div class="in duo"><div><h2>' + D.origem.title + '</h2><p class="sub">' + D.origem.thesis + ' Autoria e data, os rolos do mar Morto, as cidades desenterradas, os modos judaico, cristão, islâmico e crítico de ler.</p><a class="ir" href="#origem">Ler antes de começar</a></div><img loading="lazy" src="img/x_leningrad.jpg" alt="Detalhe do Códice de Leningrado, do ano 1008"></div></section>';
-  V.innerHTML = h + listaTextos() + livrosHtml() + pe();
+  V.innerHTML = h + listaTextos() + livrosHtml() + pe(); ligaFilme();
   $$('.friso a').forEach(function (a) { var f = function () { $$('.friso a').forEach(function (x) { x.classList.toggle('on', x === a); }); }; a.addEventListener('mouseenter', f); a.addEventListener('focus', f); });
   var mar = $('.mar'), ab = window.ABERTURA(mar), pt = 0; limpa.push(function () { clearInterval(pt); ab.fim(); });
   mar.addEventListener('palavra', function (e) { var w = e.detail; $('.pala').innerHTML = '<b>' + w[1] + '</b> ' + w[2] + ' <a class="r" href="#g' + verso[w[3]].n + '-' + w[3].replace(':', '-') + '">' + w[3] + '</a>'; });
@@ -117,13 +118,29 @@ function inicio() {
 function livrosHtml() {
   return '<section class="faixa" id="livros" style="background:var(--tint)"><div class="in"><h2>Os livros</h2><p class="sub">Gênesis 1 a 10 está completo. Os demais entram na biblioteca à medida que ficam prontos.</p><div class="livros">' + LIVROS.map(function (g) { return '<div><h3>' + g[0] + '</h3><p>' + g[1].split(',').map(function (b) { return b === 'Gênesis' ? '<a href="#g1">Gênesis</a>' : b; }).join('<br>') + '</p></div>'; }).join('') + '</div></div></section>';
 }
-function pe() { return '<footer class="pe"><p>Texto hebraico: Westminster Leningrad Codex, com análise morfológica da Open Scriptures Hebrew Bible (CC BY 4.0). Novo Testamento grego: Nestle 1904, texto de Diego Renato dos Santos, morfologia de Ulrik Sandborg-Petersen (CC0). A contagem segue os números de Strong. Mapas: Natural Earth. As obras de arte estão em domínio público ou em acesso aberto (CC0).</p><p>Pesquisa e redação assistidas por inteligência artificial. As referências dos dossiês devem ser conferidas nas obras citadas.</p></footer>'; }
+function pe() { return '<footer class="pe"><p>Texto hebraico: Westminster Leningrad Codex, com análise morfológica da Open Scriptures Hebrew Bible (CC BY 4.0). Novo Testamento grego: Nestle 1904, texto de Diego Renato dos Santos, morfologia de Ulrik Sandborg-Petersen (CC0). A contagem segue os números de Strong. Mapas: Natural Earth. As obras de arte estão em domínio público ou em acesso aberto (CC0).</p>' + (D.film ? '<p>Vídeos: animação 3D feita para este site. Céus, terrenos, árvores e pedras de Poly Haven (CC0), corpo humano de base do MakeHuman (CC0), narração com voz sintética Kokoro (Apache 2.0).</p>' : '') + '<p>Pesquisa e redação assistidas por inteligência artificial. As referências dos dossiês devem ser conferidas nas obras citadas.</p></footer>'; }
+
+/* ---------- filmes: o resumo antes da leitura ---------- */
+function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+function filme(k, dep) {
+  var f = (D.film || {})[k]; if (!f) return '';
+  return '<section class="filme" id="video" aria-label="Resumo em vídeo"><div class="tela"><video preload="none" playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture poster="video/' + k + '.jpg" data-v="video/' + k + '.mp4" aria-label="' + esc(f.t) + '"></video><button type="button" class="play" data-play><i aria-hidden="true"></i><span><b>' + esc(f.t) + '</b><small>Vídeo de ' + mmss(f.d) + ', com narração e legendas</small></span></button></div><div class="fbx"><details><summary>Ler a narração</summary><p>' + f.f.map(esc).join('</p><p>') + '</p></details>' + (dep || '') + '</div></section>';
+}
+function ligaFilme() {
+  var v = $('.filme video'); if (!v) return; var b = $('.filme .play'), blob = 0;
+  function toca() { b.hidden = true; v.controls = true; if (!v.src) v.src = v.dataset.v; var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+  b.addEventListener('click', function () { toca(); v.focus(); });
+  v.addEventListener('error', function () { if (blob || !v.src) return; blob = 1; fetch(v.dataset.v).then(function (x) { if (!x.ok) throw 0; return x.blob(); }).then(function (x) { v.src = URL.createObjectURL(new Blob([x], { type: 'video/mp4' })); v.play().catch(function () {}); }).catch(function () { v.controls = false; b.hidden = false; $('small', b).textContent = 'O vídeo não abriu. Toque para tentar de novo.'; blob = 0; v.removeAttribute('src'); }); });
+  v.addEventListener('ended', function () { v.controls = false; b.hidden = false; v.removeAttribute('src'); v.load(); });
+  limpa.push(function () { v.pause(); v.removeAttribute('src'); v.load(); });
+}
 
 function capitulo(n, alvo) {
   var c = cap[n], a = ARTE[n]; html.setAttribute('data-cap', n); document.title = 'Gênesis ' + n + ': ' + c.title;
   var img = '<img class="arte" srcset="img/' + a[0] + '_m.webp 1080w, img/' + a[0] + '.jpg 1920w" sizes="' + (a[1] === 'retrato' && innerWidth > 720 ? '48vw' : '100vw') + '" src="img/' + a[0] + '.jpg" alt="' + a[3] + '" style="object-position:' + a[2] + '">';
   var h = '<section class="capa ' + a[1] + '">' + (a[1] === 'retrato' ? '<div class="mo">' + img + '</div>' : img) + '<div class="tx"><p class="num">Gênesis ' + c.range + '</p><h1>' + c.title + '</h1><p class="te">' + c.thesis + '</p></div><div class="cr">' + a[3] + ' <button type="button" data-obra="' + a[0] + '">Ver a obra inteira</button></div></section>';
   var r0 = c.cenas[0].v[0][0]; h += '<div class="col mod">' + modo(false, n, r0) + '</div>';
+  h += filme('c' + n);
   h += '<nav class="cbar" aria-label="Partes do capítulo">' + c.cenas.map(function (s, i) { return '<a href="#" data-s="cena' + i + '">' + s.nome + '</a>'; }).join('') + '<a class="ds" href="#" data-s="dossie">Dossiê</a></nav>';
   h += '<div class="col intro">' + c.intro + '</div>';
   c.cenas.forEach(function (s, i) {
@@ -139,7 +156,7 @@ function capitulo(n, alvo) {
   var ant = cap[n - 1], pro = cap[n + 1];
   h += '<div class="fimt"><p>Terminou o estudo? Leia o texto inteiro, de uma vez.</p>' + modo(false, n, r0) + '</div>';
   h += '<nav class="pg">' + (ant ? link(ant, 'Capítulo anterior') : '<a class="cp1" href="#origem"><span><small>Antes de tudo</small><b>Origem do livro</b></span></a>') + (pro ? link(pro, 'Próximo capítulo') : '<a class="cp1" href="#capitulos"><span><small>Fim do que está pronto</small><b>Voltar aos capítulos</b></span></a>') + '</nav>';
-  V.innerHTML = h + pe(); colore(V); figuras(); ligaDossie(c.dossie); espia(c); vida(n); S.ult = n; salva();
+  V.innerHTML = h + pe(); ligaFilme(); colore(V); figuras(); ligaDossie(c.dossie); espia(c); vida(n); S.ult = n; salva();
 }
 /* ---------- só o texto: leitura corrida pelas unidades do original ---------- */
 function uni(r) { return D.tex.filter(function (u) { return u.p.some(function (p) { return p.some(function (v) { return v[0] === r; }); }); })[0]; }
