@@ -17,7 +17,7 @@
 | Tradução e comentário | `genesis/estudo/NN.md` |
 | Dossiês | `genesis/estudo/NN-dossie.md` (`00` é "Origem do livro") |
 | Sentido das palavras hebraicas | `genesis/estudo/lexico.txt` |
-| Comparação de cada palavra na Bíblia inteira | `genesis/estudo/biblia/*.txt` (confira com `python3 site/tools/confere.py`) |
+| Comparação de cada palavra na Bíblia inteira | `genesis/estudo/biblia/*.txt` (confira com `python3 site/tools/confere.py <pasta com conc.json>`, gerado por `concordancia.py`) |
 | Achados arqueológicos | `genesis/estudo/achados.txt` (formato explicado no topo do arquivo) |
 | Visual e funcionamento | `site/src/app.css`, `site/src/app.js` |
 | Mapas, 3D e diagramas | `site/src/figuras.js` |
