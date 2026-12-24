@@ -93,6 +93,9 @@ def inline(t, refs=True):
     t = re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
     t = aspas(t)
     t = re.sub('\x01(\\d+)\x02', lambda m: '<span class="ex" data-k="%s">' % m.group(1), t).replace('\x03', '</span>')
+    def cola(m):  # o parêntese e a pontuação não se separam da referência na quebra de linha
+        return '<span class="nq">%s</span>' % m.group(0) if (m.group(1) or m.group(3)) and re.search('class="rx?"', hold[int(m.group(2))]) else m.group(0)
+    t = re.sub('(\\(?)\x00(\\d+)\x00([).,;:!?]*)', cola, t)
     return re.sub('\x00(\\d+)\x00', lambda m: hold[int(m.group(1))], t)
 
 
