@@ -1,52 +1,89 @@
 # "Só o texto": leitura corrida, dividida pelas unidades do original, e não pelos capítulos.
 # @número | de–até | título          linha "? ": por que a unidade começa e termina ali
 # "c:v texto" ; linha em branco = parágrafo novo ; " / " = quebra de verso ; "= c:v | palavra usual | o que o original diz" = decisão de sentido
+# ‹…› = sentido que não está escrito no hebraico: some quando se lê só a tradução; nunca entra dentro da fala de alguém
+# "~ c:v | …" = o que o versículo quer dizer: abre ao toque na leitura e fecha o versículo no estudo
 
 @1 | 1:1–2:3 | O começo de tudo
 ? As Bíblias cortam esta história no versículo 31, mas ela só termina três versículos depois, no sétimo dia. São 34 versículos, e não 31. No hebraico, a primeira pausa grande do livro vem depois de 2:3. Os números dos capítulos foram postos na Idade Média, no começo do século XIII. Os versículos 2:1, 2:2 e 2:3 fazem parte deste texto.
 
-1:1 No princípio, Deus criou tudo o que existe, do céu à terra.
-1:2 A terra era ainda um lugar sem forma e sem ninguém, onde nada podia viver. A escuridão cobria as águas profundas, e o sopro de Deus pairava, atento, sobre elas.
+1:1 No princípio, ‹quando nada ainda tinha começado,› Deus criou tudo o que existe, do céu à terra. ‹Ninguém o ajudou, e ninguém lutou contra ele.›
+1:2 A terra era ainda um lugar sem forma e sem ninguém, onde nada podia viver‹, como um deserto sem caminhos›. A escuridão cobria as águas profundas‹, que os povos daquele tempo temiam como a um monstro›, e o sopro de Deus pairava sobre elas‹, atento, como uma ave sobre os filhotes›.
 
-1:3 Deus disse: "Que haja luz." E houve luz.
-1:4 Deus viu como a luz era boa, e separou a luz da escuridão.
-1:5 À luz deu o nome de dia, e à escuridão, o nome de noite. Veio a tarde, veio a manhã: dia um.
+1:3 Deus disse: "Que haja luz." E houve luz. ‹Bastou ele falar. O sol ainda nem existia.›
+1:4 Deus viu como a luz era boa‹, própria para a vida›, e separou a luz da escuridão‹, para que cada uma tivesse o seu lugar›.
+1:5 À luz deu o nome de dia, e à escuridão, o nome de noite. ‹Quem dá nome é quem governa: até a escuridão passou a ter hora para chegar e para ir embora.› Veio a tarde, veio a manhã: dia um.
 
-1:6 Deus disse: "Que haja uma cúpula firme no meio das águas, para manter umas separadas das outras."
-1:7 Deus fez a cúpula e separou as águas que ficaram embaixo dela das águas que ficaram em cima. E assim ficou.
-1:8 À cúpula Deus deu o nome de céu. Veio a tarde, veio a manhã: segundo dia.
+1:6 ‹Tudo ainda era água.› Deus disse: "Que haja uma cúpula firme no meio das águas, para manter umas separadas das outras."
+1:7 Deus fez a cúpula e separou as águas que ficaram embaixo dela das águas que ficaram em cima‹, de onde vem a chuva›. E assim ficou. ‹Abriu-se um espaço onde se pudesse respirar.›
+1:8 À cúpula Deus deu o nome de céu. ‹O céu, que outros povos adoravam, era obra dele.› Veio a tarde, veio a manhã: segundo dia.
 
-1:9 Deus disse: "Que as águas debaixo do céu se juntem num só lugar, e que apareça o chão seco." E assim ficou.
-1:10 Ao chão seco Deus deu o nome de terra, e às águas reunidas, o nome de mares. E Deus viu como era bom.
-1:11 Deus disse: "Que a terra se cubra de verde: plantas que deem semente, e árvores que deem fruto com a semente dentro, cada uma conforme a sua espécie." E assim ficou.
-1:12 A terra fez brotar o verde: plantas que dão semente, conforme a sua espécie, e árvores que dão fruto com a semente dentro, conforme a sua espécie. E Deus viu como era bom.
+1:9 Deus disse: "Que as águas debaixo do céu se juntem num só lugar, e que apareça o chão seco." E assim ficou. ‹O mar recuou, e enfim havia onde pisar.›
+1:10 Ao chão seco Deus deu o nome de terra, e às águas reunidas, o nome de mares‹, agora com um limite›. E Deus viu como era bom.
+1:11 Deus disse: "Que a terra se cubra de verde: plantas que deem semente, e árvores que deem fruto com a semente dentro, cada uma conforme a sua espécie." E assim ficou. ‹A colheita não dependia de agradar a outro deus: foi Deus quem deu essa força à terra.›
+1:12 A terra fez brotar o verde: plantas que dão semente, conforme a sua espécie, e árvores que dão fruto com a semente dentro, conforme a sua espécie. E Deus viu como era bom. ‹A comida estava pronta antes de haver quem comesse.›
 1:13 Veio a tarde, veio a manhã: terceiro dia.
 
 1:14 Deus disse: "Que haja lâmpadas na cúpula do céu, para separar o dia da noite e para servir de sinal, marcando as festas, os dias e os anos.
 1:15 Que elas fiquem na cúpula do céu para iluminar a terra." E assim ficou.
-1:16 Deus fez as duas lâmpadas grandes, a maior para reger o dia e a menor para reger a noite. Fez também as estrelas.
+1:16 Deus fez as duas lâmpadas grandes, a maior‹, o sol,› para reger o dia e a menor‹, a lua,› para reger a noite. Fez também as estrelas. ‹Muitos povos se ajoelhavam diante delas. Aqui elas são só isto: luzes que Deus acendeu.›
 1:17 Colocou-as na cúpula do céu para iluminar a terra,
-1:18 para reger o dia e a noite e para separar a luz da escuridão. E Deus viu como era bom.
+1:18 para reger o dia e a noite e para separar a luz da escuridão. ‹Elas marcam o tempo. Não decidem a vida de ninguém.› E Deus viu como era bom.
 1:19 Veio a tarde, veio a manhã: quarto dia.
 
 1:20 Deus disse: "Que as águas fervilhem de seres vivos, e que as aves voem sobre a terra, diante da cúpula do céu."
-1:21 E Deus criou os grandes monstros do mar, e todos os seres vivos que se movem e fervilham nas águas, conforme as suas espécies, e todas as aves, conforme a sua espécie. E Deus viu como era bom.
-1:22 Deus os abençoou, dando-lhes força para gerar: "Deem frutos, tornem-se muitos e encham as águas dos mares. E que as aves se tornem muitas na terra."
+1:21 E Deus criou os grandes monstros do mar‹, que tanto medo davam: também eles eram criaturas suas›, e todos os seres vivos que se movem e fervilham nas águas, conforme as suas espécies, e todas as aves, conforme a sua espécie. E Deus viu como era bom.
+1:22 Deus os abençoou‹, dando-lhes força para gerar vida›: "Deem frutos, tornem-se muitos e encham as águas dos mares. E que as aves se tornem muitas na terra." ‹Foi a primeira bênção do mundo.›
 1:23 Veio a tarde, veio a manhã: quinto dia.
 
 1:24 Deus disse: "Que a terra produza seres vivos conforme a sua espécie: rebanhos, bichos que andam rente ao chão e animais selvagens." E assim ficou.
-1:25 Deus fez os animais selvagens, os rebanhos e todos os bichos que andam rente ao chão, cada um conforme a sua espécie. E Deus viu como era bom.
+1:25 Deus fez os animais selvagens, os rebanhos e todos os bichos que andam rente ao chão, cada um conforme a sua espécie. E Deus viu como era bom. ‹Eles vieram no mesmo dia que nós, para viver no mesmo chão.›
 
-1:26 Então Deus disse: "Façamos o ser humano como imagem nossa, parecido conosco. Que eles governem os peixes do mar, as aves do céu, os rebanhos, a terra inteira e todos os bichos que andam rente ao chão."
-1:27 E Deus criou o ser humano como imagem sua; / como imagem de Deus o criou; / homem e mulher os criou.
-1:28 Deus os abençoou e lhes disse: "Deem frutos, tornem-se muitos, encham a terra e a ponham sob o seu governo. Reinem sobre os peixes do mar, as aves do céu e todos os animais que se movem sobre a terra."
+1:26 Então Deus disse: "Façamos o ser humano como imagem nossa, parecido conosco. Que eles governem os peixes do mar, as aves do céu, os rebanhos, a terra inteira e todos os bichos que andam rente ao chão." ‹Naquele tempo, quem se dizia imagem de um deus era o rei. Aqui, é todo ser humano.›
+1:27 E Deus criou o ser humano como imagem sua; / como imagem de Deus o criou; / homem e mulher os criou‹, os dois, sem que um fosse mais imagem do que o outro›.
+1:28 Deus os abençoou e lhes disse: "Deem frutos, tornem-se muitos, encham a terra e a ponham sob o seu governo. Reinem sobre os peixes do mar, as aves do céu e todos os animais que se movem sobre a terra." ‹Reinar, para um bom rei, era cuidar de quem dependia dele.›
 1:29 Deus disse: "Eu dou a vocês todas as plantas da terra que dão semente e todas as árvores que dão fruto com semente. Esse será o alimento de vocês.
-1:30 E a todos os animais da terra, a todas as aves do céu e a todos os que se movem no chão, a tudo o que respira, dou por alimento as plantas verdes." E assim ficou.
-1:31 Deus olhou para o conjunto de tudo o que tinha feito, e era muito bom. Veio a tarde, veio a manhã: o sexto dia.
+1:30 E a todos os animais da terra, a todas as aves do céu e a todos os que se movem no chão, a tudo o que respira, dou por alimento as plantas verdes." E assim ficou. ‹Havia comida para todos, e ninguém precisava matar para viver.›
+1:31 Deus olhou para o conjunto de tudo o que tinha feito, e era muito bom. ‹Cada parte era boa, e o conjunto era ainda melhor.› Veio a tarde, veio a manhã: o sexto dia.
 
 2:1 Assim ficaram completos o céu e a terra, com tudo o que os povoa.
-2:2 No sétimo dia, a obra que Deus tinha feito estava completa, e nesse dia ele parou. Nada mais faltava fazer.
-2:3 Deus abençoou o sétimo dia e o separou como santo, porque nele parou de toda a obra que tinha criado e feito.
+2:2 No sétimo dia, a obra que Deus tinha feito estava completa, e nesse dia ele parou. ‹Não foi por cansaço: nada mais faltava fazer.›
+2:3 Deus abençoou o sétimo dia e o separou como santo, porque nele parou de toda a obra que tinha criado e feito. ‹Dos outros dias se diz que veio a tarde e veio a manhã. Deste, não se diz: é um descanso que ficou aberto.›
+
+~ 1:1 | O mundo não nasceu de uma briga nem por acaso. Alguém quis que ele existisse. O verbo "criar", aqui, a Bíblia só usa para Deus. O versículo não explica como nem quando foi. Diz de quem é tudo o que você vê.
+~ 1:2 | Este versículo mostra o que faltava. A terra ainda não servia para morar: era vazia, escura e coberta de água. Mas não estava abandonada, porque o sopro de Deus já estava ali. O resto do capítulo vai resolver, uma por uma, essas três faltas.
+~ 1:3 | O versículo não ensina como a luz surgiu. Ensina de quem ela depende. Entre povos que adoravam o sol, dizer que a luz veio antes dele era dizer que o sol não é deus.
+~ 1:4 | Deus olha para o que fez e gosta. O mundo material não é um erro nem uma prisão. E separar é um cuidado: é dar a cada coisa o seu lugar, para que a vida caiba.
+~ 1:5 | Deus não destrói a escuridão. Dá a ela um nome e um horário. O dia da Bíblia não termina na noite: depois da tarde vem sempre a manhã. "Dia um" é a primeira vez que isso acontece.
+~ 1:6 | Os antigos viam o céu como um teto firme que segura a água lá em cima. O texto usa essa imagem, que era a de todos, para responder a um medo: o que impede aquela água de cair sobre nós? A ordem de Deus.
+~ 1:7 | Primeiro Deus fala, depois ele faz. O espaço aberto entre as águas é o lugar onde vamos viver. No dilúvio, no capítulo 7, essa separação se desfaz, e por isso o dilúvio é contado como o fim do mundo.
+~ 1:8 | O céu recebe um nome, como qualquer criatura. Ele não é Deus. E repare: hoje ninguém diz "era bom". O trabalho com as águas ainda não tinha terminado. Só termina amanhã.
+~ 1:9 | A terra já estava lá, debaixo da água. Deus manda o mar recuar, e aparece chão para pisar. A Bíblia usa a mesma palavra, "o seco", quando os escravos atravessam o mar fugindo do Egito. Quem salva é o mesmo que criou.
+~ 1:10 | O mar assustava todo mundo, e em outros povos era um deus. Aqui ele ganha um nome e um limite. O lugar onde se pode viver está garantido, e agora sim: "era bom".
+~ 1:11 | Deus dá à terra o poder de produzir, e à planta, o de se repetir pela semente. Para o lavrador antigo, isso era um alívio: a colheita não dependia de comprar o favor de um deus da chuva.
+~ 1:12 | A terra obedece, e o alimento fica pronto. Quem ainda vai nascer já tem o que comer. O cuidado de Deus chega antes da necessidade.
+~ 1:13 | Metade da obra está feita. Há luz, céu, chão e comida, e ainda não há quem more ali. Nos três dias seguintes, a casa vai receber os moradores.
+~ 1:14 | O texto não diz "sol" nem "lua". Diz "lâmpadas", porque para muita gente aqueles eram nomes de deuses. O trabalho delas é marcar o tempo: os dias, os anos e as festas em que o povo se encontra com Deus.
+~ 1:15 | Os astros foram feitos para nos servir, e não nós para servir a eles. Eles iluminam. É só isso, e já é muito.
+~ 1:16 | O sol e a lua governam apenas o dia e a noite. As pessoas, não. As estrelas, que na Babilônia decidiam o futuro, aqui aparecem de passagem, no fim da frase.
+~ 1:17 | Foi Deus quem pôs cada luz no lugar dela, como quem pendura uma lâmpada na porta de casa. Não é preciso ter medo do céu.
+~ 1:18 | No primeiro dia, Deus separou sozinho a luz da escuridão. Agora entrega esse trabalho aos astros. É o jeito dele: reparte com as criaturas o que podia fazer sem elas.
+~ 1:19 | O dia do meio da semana é dedicado ao tempo. Quem vivia como escravo não era dono das próprias horas. Saber que o tempo é de Deus, e não do patrão nem das estrelas, era uma forma de liberdade.
+~ 1:20 | O mar e o ar, abertos no segundo dia, agora se enchem. Peixes e aves são chamados "seres vivos", com a mesma expressão que será usada para nós no capítulo 2. Temos em comum com eles a vida e a necessidade.
+~ 1:21 | Os monstros do mar eram o símbolo de tudo o que dá medo, e os profetas chamavam assim os reis que esmagavam o povo. O texto diz que eles também são criaturas. O que assusta você não é maior do que Deus.
+~ 1:22 | Abençoar, na Bíblia, não é elogiar. É dar força para viver e gerar vida. A primeira bênção vai para os peixes e as aves. Deus se importa com eles antes de nós existirmos.
+~ 1:23 | O mundo já é bom, cheio e abençoado, e o ser humano ainda não chegou. Isso nos põe no lugar certo: somos importantes, mas o mundo não existe só para nós.
+~ 1:24 | Os animais saem da terra, como as plantas saíram e como nós sairemos no capítulo 2. O texto junta todos num parentesco simples: viemos do mesmo chão.
+~ 1:25 | Deus fez os bichos, um tipo de cada vez, e gostou deles. Quem maltrata um animal maltrata uma coisa que Deus achou boa.
+~ 1:26 | Ser imagem de Deus é representá-lo no mundo, como um filho se parece com o pai. O título que os reis guardavam para si é dado a todos. Sobre o "façamos", há leituras diferentes: para os judeus, Deus fala com os anjos; para os cristãos, já se ouve o Pai com o Filho e o Espírito.
+~ 1:27 | Homem e mulher são imagem de Deus, os dois, no mesmo verso e com o mesmo verbo. Nenhum deles vem depois. O valor de uma pessoa não depende do que ela faz, tem ou produz. Já vem com ela.
+~ 1:28 | Governar a terra não é poder fazer dela o que quiser. Na Bíblia, o bom rei protege o fraco, e o rei que domina com violência é condenado. Recebemos o mundo para cuidar em nome de quem o fez.
+~ 1:29 | Nas histórias da Babilônia, os deuses criavam as pessoas para que elas lhes dessem comida. Aqui é o contrário: a primeira coisa que Deus faz pelas pessoas, depois da bênção, é pôr a mesa.
+~ 1:30 | Animais e gente comem da mesma mesa, e ninguém precisa matar. O autor sabia que o leão come carne. Ele está dizendo como Deus queria o mundo, e os profetas vão esperar por esse dia.
+~ 1:31 | O "muito bom" não é dito do ser humano, e sim de tudo junto. O mal que vemos hoje não fazia parte da obra. O que aconteceu depois é o assunto dos próximos capítulos.
+~ 2:1 | A história continua aqui, embora as Bíblias mudem de capítulo. O mundo está pronto e cheio: nada foi esquecido e nada está fora do lugar.
+~ 2:2 | Deus para. Ele não precisa se recuperar; está mostrando que a obra está completa. Parar não é fraqueza nem preguiça. É a última parte de um trabalho bem feito.
+~ 2:3 | A primeira coisa santa da Bíblia não é um lugar nem um objeto. É um dia, e por isso cabe na vida de qualquer um, até de quem não tem nada. Todos os outros dias se fecham com a noite. Este fica aberto, como um convite.
 
 = 1:2 | "sem forma e vazia" | *Tohu vavohu* não é o nada. É um lugar onde não se pode viver, como um deserto.
 = 1:5 | "o primeiro dia" | O hebraico diz "dia um". Só os seguintes são "segundo", "terceiro"…
