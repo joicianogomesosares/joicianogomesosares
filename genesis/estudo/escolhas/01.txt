@@ -1,0 +1,224 @@
+# Por que cada acréscimo da leitura (‹…› em texto.txt) usa estas palavras e não outras.
+# "+ c:v" = próximo acréscimo do versículo, na ordem ; "+ c:v *2" = os dois próximos juntos ; "+ c:v | frase" = frase que é tradução, mas não literal
+# de: o que está escrito e de onde veio o sentido ; por: por que estas palavras ; nao: que outras foram pensadas ; quer: o que a escolha quer dizer
+Em hebraico, o primeiro versículo da Bíblia tem sete palavras. Quem as ouvia pela primeira vez já sabia muita coisa que nós não sabemos: que os vizinhos adoravam o sol, que o mar dava medo, que "imagem de um deus" era título de rei. O autor não explicou nada disso, porque ninguém precisava.
+
+Nós precisamos. Por isso pus na leitura algumas palavras que **não estão no hebraico**. Elas aparecem em outra cor, para você nunca confundir o que a Bíblia diz com o que eu acrescentei.
+
+Mas acrescentar é perigoso. Com meia dúzia de palavras se muda o sentido de um versículo. Então segui quatro regras:
+
+**1. Só entra o que o próprio texto sustenta.** O sentido tem que vir da palavra hebraica, do resto do capítulo ou de outro lugar da Bíblia que use a mesma palavra.
+
+**2. Só entra o que o primeiro ouvinte já entendia.** Nada de ciência de hoje, nem de doutrina que surgiu séculos depois.
+
+**3. Onde a fé de uns e de outros se divide, não escolho dentro do versículo.** Digo isso na explicação, com o nome de cada lado.
+
+**4. Nunca ponho palavras na boca de Deus.** Dentro das falas não há nenhum acréscimo.
+
+Abaixo está cada um deles. Toque na frase para ver de onde ela veio, por que usei essas palavras e que outras deixei de lado.
+
++ 1:1
+de: O hebraico diz só *bereshit*, "no princípio". A palavra marca o ponto de partida de alguma coisa: da colheita, de um reinado, da vida de alguém. Aqui não se diz de quê.
+por: "No princípio" virou uma frase tão conhecida que a gente passa por ela sem ouvir. "Quando nada ainda tinha começado" faz você parar e perceber que não é o começo de uma história no meio de outras. É o começo de todas.
+nao: Não escrevi "quando nada existia" nem "do nada", embora muita gente creia assim. O versículo não chega a dizer isso, e o seguinte já mostra água e escuridão. Também não escrevi "há bilhões de anos" nem "há seis mil anos", porque o texto não dá data. E não escrevi "na eternidade", que é uma ideia dos filósofos.
+quer: Que o texto fala de um começo, e não de como era antes dele. Sobre o antes, a Bíblia se cala aqui, e eu também.
+
++ 1:1 | tudo o que existe, do céu à terra
+de: Isto não é acréscimo, é tradução. O hebraico diz "os céus e a terra". Aquela língua não tinha uma palavra para "universo". Dizia as duas pontas para falar do conjunto, como nós dizemos "de ponta a ponta" ou "dia e noite".
+por: Quem lê "os céus e a terra" pode pensar em duas coisas: o céu e o chão. O ouvinte antigo entendia **tudo**. Pus "tudo o que existe" para dar o sentido, e mantive "do céu à terra" para não perder a imagem.
+nao: Não usei "universo" nem "cosmos". São palavras de quem já viu o céu por um telescópio, e trazem galáxias para uma frase que falava do mundo que se via da porta de casa.
+quer: Que não sobra nada fora da frase. O que você vê, e o que não vê, tem a mesma origem.
+
++ 1:1
+de: O hebraico não diz isso com palavras. Mostra. O verbo está no singular, e não aparece mais ninguém na cena. Em Isaías, Deus diz com todas as letras: "estendi os céus **sozinho**" (Is 44:24).
+por: Os povos vizinhos contavam que o mundo nasceu de uma guerra entre deuses. O primeiro ouvinte notava logo que aqui não havia guerra. Nós não notamos, porque não conhecemos aquelas histórias. A frase devolve esse espanto.
+nao: Pensei em pôr só "sozinho". Mas em 1:26 Deus dirá "façamos", e os cristãos leem em João que tudo foi feito por meio da Palavra (Jo 1:3). "Sozinho" parecia negar isso. "Ninguém o ajudou" fala de ajuda vinda de fora, e isso todos aceitam. Também não citei Marduk nem Tiamat: nomes estranhos no primeiro versículo assustam quem só quer ler. Eles estão no estudo.
+quer: Que o mundo não é sobra de uma briga. Ninguém o arrancou de ninguém.
+
++ 1:2
+de: O hebraico diz *tohu vavohu*. A primeira palavra é usada para o deserto onde não se acha caminho. Jó fala de gente perdida "num *tohu* **sem caminho**" (Jó 12:24).
+por: "Sem forma e vazia" faz pensar em uma massa ou em uma bola oca. "Um deserto sem caminhos" é uma coisa que se consegue ver, e é a comparação que a própria Bíblia faz (Dt 32:10).
+nao: Não usei "caos". A palavra é grega e sugere desordem ou uma força contrária a Deus, e nada aqui se opõe a ele. Também não escrevi "destruída", como quem acha que houve uma catástrofe antes. O texto fala de um lugar ainda não preparado, e não de um lugar estragado (Is 45:18).
+quer: Que o problema da terra era não servir para morar. O resto do capítulo resolve exatamente isso.
+
++ 1:2
+de: O hebraico diz *tehom*, a água funda. A palavra é parente do nome Tiamat, o mar que era monstro na história da Babilônia. Em Canaã, o mar também era um deus inimigo.
+por: Para nós, mar é praia. Para eles, era perigo. Sem saber desse medo, não se entende por que é tão forte dizer que o sopro de Deus pairava ali com calma.
+nao: Na primeira versão escrevi "que **os** povos temiam". Corrigi para "**muitos** povos", porque no Egito a água do começo não era um monstro. Também não escrevi "o monstro das águas", porque aí pareceria que o monstro está no texto. Ele está no medo de quem ouvia.
+quer: Que o autor conhecia o medo e não o alimentou. Onde os outros viam um inimigo, ele viu água.
+
++ 1:2
+de: O hebraico usa um verbo raro, *merahefet*. Nesta forma ele só aparece mais uma vez, em Dt 32:11: a águia que paira **sobre os filhotes**.
+por: Em vez de inventar uma comparação, usei a única que a Bíblia oferece. "Atento" é o que a águia faz naquele verso: cuida dos filhotes que ainda estão no ninho.
+nao: Não escrevi "chocando", como quem choca um ovo. É uma leitura antiga e bonita, mas vem de uma língua irmã, e não do hebraico. Não escrevi "pomba", porque ela só chega no batismo de Jesus. E não escrevi "vento forte", como algumas Bíblias traduzem: a palavra permite, mas vento não paira com cuidado.
+quer: Que antes de qualquer ordem já havia cuidado. A terra estava vazia, mas não abandonada.
+
++ 1:3
+de: O hebraico é curtíssimo: "Seja luz. E foi luz." O sol só aparece no quarto dia (1:14–16). E um salmo resume: "ele falou, e foi feito" (Sl 33:9).
+por: São as duas coisas que o ouvinte antigo notava e nós deixamos passar: a rapidez da frase e a falta do sol. Muita gente lê isso como um erro da Bíblia. Eu quis que você visse, na hora, que o autor fez de propósito.
+nao: Não expliquei **que luz era essa**. Já disseram que era o Big Bang, a glória de Deus, uma luz guardada para o futuro. O texto não diz, e escolher uma seria inventar. Também não escrevi "o sol não é deus". Isso é conclusão, e fica para quando você toca no versículo.
+quer: Que a luz depende da voz de Deus, e não do sol.
+
++ 1:4
+de: O hebraico diz *tov*, "bom". A palavra serve para o que é bonito, agradável e útil. O Eclesiastes diz da luz: "é **boa** para os olhos" (Ec 11:7).
+por: Em português, "boa" pode soar como nota de prova ou como o contrário de "má". Aqui é bom como se diz de uma terra boa ou de uma água boa: serve para viver. O capítulo inteiro prepara um lugar para a vida, e a luz é a primeira peça.
+nao: Não pus "bonita", que diria só metade. Nem "santa" ou "pura", que levariam a pensar que a escuridão é pecado.
+quer: Que Deus olha para uma coisa do mundo e gosta dela. A matéria não é inimiga.
+
++ 1:4
+de: O hebraico diz apenas que Deus "separou entre a luz e a escuridão". Jó completa a ideia ao perguntar: "a escuridão, onde é o **lugar** dela?" (Jó 38:19).
+por: Separar, para nós, lembra briga ou divórcio. Neste capítulo é arrumação. "Lugar" é a palavra que o próprio livro de Jó usa.
+nao: Não escrevi "porque a escuridão era má". Seria fácil e soaria religioso, mas o texto não chama a escuridão de má. Só não diz que ela é boa, e deixei esse silêncio como está. Também não a chamei de boa.
+quer: Que Deus não destrói a noite. Dá a ela um lugar.
+
++ 1:5
+de: O hebraico diz que Deus "chamou" a luz de dia e a escuridão de noite. Dar nome era o que fazia um rei ao pôr alguém sob o seu governo: o faraó dá nome a José (41:45), e o rei da Babilônia muda o nome do rei de Judá (2Rs 24:17).
+por: Sem isso, parece só uma aula de vocabulário. "Ter hora para chegar e para ir embora" mostra em coisa concreta o que muda para a escuridão: ela passa a ter limite.
+nao: Não escrevi que Deus "dominou" ou "venceu" a escuridão, porque não há luta. E devo um aviso: nem sempre quem dá nome manda. Agar, uma escrava, dá nome a Deus (16:13). Aqui, porém, quem nomeia é quem acabou de criar, e por isso mantive "governa".
+quer: Que a noite não é terra de ninguém. Ela tem dono e tem fim.
+
++ 1:6
+de: A frase não está neste versículo, mas a situação está em volta dele. Em 1:2 a escuridão cobre as águas, e só em 1:9 a terra aparece.
+por: Sem lembrar disso, a ordem "no meio das águas" parece estranha. De que águas se fala? Pus a cena de volta diante dos olhos.
+nao: Antes eu tinha escrito "tudo ainda era água". Troquei, porque dava a entender que não existia terra. Existia, só que debaixo da água, e a diferença importa três versículos depois.
+quer: Que Deus trabalha a partir do problema real: não havia onde ficar.
+
++ 1:7
+de: O hebraico só diz "as águas de cima". No dilúvio, "as janelas do céu se abriram" e dali caiu a chuva (7:11).
+por: É a primeira pergunta de quem lê: que água é essa em cima do céu? O ouvinte antigo não perguntava. Ele via chover.
+nao: Não escrevi "as nuvens". A Bíblia conhece as nuvens e fala delas em outros lugares, mas aqui descreve outra coisa: uma água guardada em cima. Também não expliquei o ciclo da água, porque seria trocar a imagem deles pela nossa.
+quer: Que o texto fala do céu como as pessoas o viam. Ele responde a um medo, e não a uma prova de ciências.
+
++ 1:7
+de: Este é um dos acréscimos em que fui mais longe, e você deve saber. O hebraico não fala em respirar. Cheguei a isso pelo fim da história: quando as águas se juntam de novo, morre "tudo o que tinha **fôlego**" (7:22).
+por: A separação das águas parece uma obra distante, lá no céu. Mas o resultado dela é o ar entre o chão e as nuvens, que é onde você está agora.
+nao: Não usei "atmosfera", que é palavra de ciência. E escrevi "se pudesse", porque naquele momento ainda não havia ninguém para respirar.
+quer: Que o segundo dia fez espaço. Antes de colocar alguém no mundo, Deus abriu lugar.
+
++ 1:8
+de: O hebraico só diz que Deus chamou a cúpula de céu. Quem adorava o céu eram os vizinhos: na Babilônia ele era o deus Anu, e em Canaã havia o "Senhor dos céus". A própria Bíblia proíbe esse culto (Dt 4:19).
+por: Hoje ninguém estranha que o céu tenha sido criado. Naquele tempo, a frase mexia com a religião de muita gente. O acréscimo devolve essa força.
+nao: Não citei os nomes dos deuses, para não travar a leitura. E não escrevi "falsos deuses", porque o capítulo não discute nem insulta. Ele apenas conta que o céu foi feito.
+quer: Que olhar para cima ainda não é olhar para Deus.
+
++ 1:9
+de: O hebraico chama a terra de *yabbashah*, "o seco". A mesma palavra volta quando o povo atravessa o mar "**no seco**" (Êx 14:22).
+por: "O seco" é palavra de quem estava na água e pôs o pé no chão. "Enfim havia onde pisar" traz esse alívio, que "apareça a porção seca" não traz.
+nao: Não escrevi "Deus criou a terra", porque aqui ela não é criada: aparece. Também não citei a travessia do mar dentro do versículo, porque ela ainda não aconteceu. A ligação está no estudo.
+quer: Que o chão debaixo dos seus pés é apresentado como um presente, e não como coisa óbvia.
+
++ 1:10
+de: O hebraico diz que Deus chamou de "mares" as águas ajuntadas. O limite aparece em outros textos: "puseste um **limite** que elas não passarão" (Sl 104:9), e a areia da praia em Jr 5:22.
+por: O que mudou para o mar naquele dia? Ele parou de cobrir tudo. "Limite" é a palavra que a Bíblia usa quando reconta esta cena.
+nao: Não escrevi "vencido" nem "derrotado". Alguns salmos falam assim, com Deus lutando contra o mar, mas este capítulo não. Também não escrevi "para sempre", porque no capítulo 7 as águas voltam.
+quer: Que o mar continua grande, mas não manda.
+
++ 1:11
+de: O hebraico manda a própria terra "fazer brotar". O resto vem da vida do lavrador. Oseias conta que o povo recebia o trigo de Deus e agradecia a Baal, o deus da chuva (Os 2:8).
+por: Para nós é botânica. Para quem plantava, era a grande pergunta do ano: quem faz a roça dar? A frase põe essa pergunta de volta.
+nao: Não escrevi o nome de Baal, porque ele não está no capítulo, e deixei só "outro deus". E não falei de evolução nem contra ela. "Conforme a sua espécie" quer dizer, na Bíblia, "de todo tipo", e não responde a essa discussão.
+quer: Que ninguém precisa comprar o favor de um deus para ter o que comer.
+
++ 1:12
+de: O hebraico não diz isso aqui. É a ordem dos dias que mostra: plantas no terceiro, animais no quinto e no sexto, gente no fim. Em 1:29, Deus entrega essas mesmas plantas como alimento.
+por: A ordem dos dias parece uma lista. Lida com fome, ela vira outra coisa: a despensa foi enchida antes de chegar a família.
+nao: Não escrevi "para o ser humano", porque a comida é também dos bichos (1:30). E não usei a palavra "providência", que é certa, mas pede explicação.
+quer: Que o cuidado veio antes do pedido.
+
++ 1:16 *2
+de: O hebraico diz "a lâmpada grande" e "a lâmpada pequena", e não diz os nomes. O silêncio é de propósito, porque a língua tinha as palavras. Um salmo que reconta este dia as usa (Sl 136:8).
+por: Se eu não dissesse nada, alguém poderia ficar sem saber de que lâmpadas se fala. Se eu simplesmente traduzisse "sol" e "lua", como se estivesse escrito, você nunca saberia que o autor calou os nomes. Pondo em outra cor, você entende e vê o que falta.
+nao: Não escondi os nomes para fazer mistério, nem os misturei ao texto. As duas saídas seriam mais fáceis, e as duas enganam.
+quer: Que às vezes o que a Bíblia deixa de dizer é a mensagem. Sol e lua eram nomes de deuses.
+
++ 1:16
+de: O hebraico só acrescenta, quase de passagem, "e as estrelas". Que havia gente ajoelhada diante delas, a própria Bíblia conta: a lei proíbe (Dt 4:19), e Jó jura que nunca mandou um beijo para a lua (Jó 31:26).
+por: Explica por que o autor escreve com tanto cuidado. "Só isto: luzes que Deus acendeu" imita o jeito dele, que gasta com as estrelas o mínimo de palavras.
+nao: Não escrevi "pagãos" nem "idólatras". São palavras de quem olha de cima, e havia gente de Jerusalém fazendo o mesmo. Também não disse "bolas de gás", que seria a resposta de hoje a uma pergunta de ontem.
+quer: Que nada que brilha no céu merece o seu joelho.
+
++ 1:18
+de: O hebraico diz que os astros governam **o dia e a noite**. Só isso: não diz que governam pessoas. Jeremias completa: "não tenham medo dos sinais do céu" (Jr 10:2).
+por: O verbo "reger" é forte e poderia dar a ideia de que os astros mandam em nós. O acréscimo põe o limite que a própria frase põe.
+nao: Não escrevi "horóscopo" nem "signo", embora seja disso que se trata para muita gente hoje. Seria um recado meu ao leitor, e não o sentido do texto para o primeiro ouvinte.
+quer: Que o seu destino não está escrito nas estrelas. Elas são calendário.
+
++ 1:21
+de: O hebraico diz *tanninim*, os monstros do mar das histórias antigas. E volta aqui o verbo "criar", o de 1:1, que não aparecia desde o primeiro versículo.
+por: O verbo especial guardado para os monstros é o detalhe mais surpreendente do quinto dia, e em português ele desaparece. "Também eles eram criaturas suas" mostra o que ele faz ali.
+nao: Não escrevi "baleias", como algumas Bíblias antigas, porque tira o susto. Não escrevi "dinossauros", que a palavra não conhece. E não disse que "não existiam": o texto não discute isso, só diz quem é o dono deles.
+quer: Que aquilo que mais assusta também está nas mãos de Deus.
+
++ 1:22
+de: O hebraico só diz "abençoou". O que é abençoar se vê logo depois: "deem frutos, tornem-se muitos". Na Bíblia, a bênção vem quase sempre junto de filhos, leite, chuva e colheita (49:25).
+por: No Brasil, "bênção" virou cumprimento, elogio ou coisa boa que aconteceu. Aqui é outra coisa: uma força que passa de um para o outro e faz a vida continuar.
+nao: Não troquei a palavra "abençoou", porque ela é importante demais. Só mostrei o que tem dentro. E não escrevi "desejando que", porque um desejo pode falhar, e a bênção de Deus é apresentada como algo que acontece.
+quer: Que a vida continua porque recebeu essa força, e não por conta própria.
+
++ 1:22
+de: Isto é só contar: a palavra "abençoar" aparece aqui pela primeira vez na Bíblia. Depois vêm a bênção do ser humano (1:28) e a do sétimo dia (2:3).
+por: O leitor não tem como saber que é a primeira, a não ser que alguém conte. E é bonito que ela não seja nossa.
+nao: Não escrevi "até os peixes Deus abençoa", porque o "até" já seria desprezo por eles. Deixei o fato, sem comentário.
+quer: Que os bichos foram abençoados antes de nós.
+
++ 1:25
+de: Este versículo e o próximo ficam no mesmo sexto dia: não há "tarde e manhã" entre eles. E o capítulo 2 diz que nós (2:7) e os bichos (2:19) fomos formados do mesmo chão.
+por: Costumamos dizer que Deus fez os animais "e depois" o ser humano, como duas obras separadas. O capítulo põe os dois no mesmo dia, e isso passa despercebido.
+nao: Não escrevi que somos "iguais" aos animais, porque a imagem de Deus vem no versículo seguinte e faz diferença. Também não escrevi que eles existem "para nos servir": o texto ainda não falou de nós.
+quer: Que dividimos com eles o dia, o chão e, daqui a pouco, a mesa.
+
++ 1:26
+de: O hebraico diz *tselem*, "imagem", a palavra das estátuas. Na Assíria e no Egito, quem levava o título de "imagem do deus" era o rei. O versículo dá esse título a *'adam*, a humanidade.
+por: Sem saber disso, "imagem de Deus" vira uma frase bonita e vaga. Quem ouvia naquele tempo levava um susto: o título do palácio estava sendo dado ao lavrador e à escrava.
+nao: Escrevi "**quase** sempre" porque há exceção: um texto egípcio, a *Instrução a Merikare*, diz que as pessoas em geral são imagens do deus. Não expliquei a imagem como "alma", "razão" ou "liberdade": são respostas de teólogos e filósofos, e o versículo não as dá. E não pus nada no "façamos". Judeus e cristãos o entendem de maneiras diferentes, e a frase é fala de Deus.
+quer: Que nenhuma pessoa vale menos do que um rei.
+
++ 1:27
+de: O hebraico diz "macho e fêmea criou **eles**", no plural, logo depois de falar da imagem. E 5:2 repete: Deus fez os dois, abençoou os dois e deu aos dois o mesmo nome, *'adam*.
+por: Durante séculos se ensinou que o homem era imagem de Deus mais do que a mulher. O versículo não dá base para isso, e achei necessário dizer na hora da leitura.
+nao: Não escrevi "iguais em tudo", porque a frase fala de valor, e não de tarefas ou de corpo. E aviso que há quem discorde, apoiado em Paulo, que escreve que o homem é "imagem e glória de Deus" e a mulher, "glória do homem" (1Co 11:7). Ele trata do culto em Corinto, e poucas linhas depois diz que um não existe sem o outro.
+quer: Que a imagem está inteira em cada um.
+
++ 1:28
+de: O verbo hebraico *radah* é duro, é verbo de rei. O que se espera de um rei a Bíblia explica: no salmo do rei ideal, dominar é salvar os filhos do pobre (Sl 72:8). E os reis que dominaram com dureza foram condenados (Ez 34:4).
+por: Este versículo já foi usado para justificar destruição. Trocar o verbo por um mais suave seria esconder o hebraico. Preferi manter "reinem" e dizer, em seguida, que tipo de rei a Bíblia aprova.
+nao: Não traduzi por "cuidem", como fazem alguns hoje. Eu gostaria que estivesse escrito assim, mas não está. O cuidado vem no capítulo 2, com outro verbo.
+quer: Que o poder foi dado de verdade, e que por isso haverá contas a prestar.
+
++ 1:30
+de: Deus dá só plantas, a gente e a bichos. A carne é entregue depois do dilúvio, com a frase: "como dei as plantas verdes, dou tudo a vocês" (9:3).
+por: Para notar que falta a carne é preciso conhecer o capítulo 9. Quem lê pela primeira vez não percebe a ausência, e ela é o ponto do versículo.
+nao: Não escrevi que era "proibido" matar, porque não há proibição escrita. Há quem entenda que a carne já era permitida e apenas não foi citada. Também não escrevi "todos eram vegetarianos", que puxaria a conversa para o que você deve comer hoje.
+quer: Que a violência não fazia parte do plano. O texto mostra um mundo em que a vida de um não custa a morte do outro.
+
++ 1:31
+de: O hebraico diz *tov me'od*, "bom, muito". Até aqui era só "bom". E desta vez Deus olha para "**tudo** o que tinha feito".
+por: Muita gente pensa que o "muito bom" é um elogio ao ser humano. O texto diz de que ele fala: do conjunto. Como a diferença está em uma palavra pequena, achei melhor mostrá-la.
+nao: Não escrevi "perfeito". O hebraico tinha palavra para isso e não a usou. "Muito bom" é um mundo que funciona e agrada, e não um mundo que não possa mudar.
+quer: Que somos parte da beleza, e não a beleza toda.
+
++ 2:2
+de: O verbo é *shavat*, que quer dizer "parar". Isaías afirma que Deus "não se cansa nem se fatiga" (Is 40:28). E o próprio versículo dá o motivo: a obra estava completa.
+por: Quase toda Bíblia diz "descansou", e a primeira ideia que vem é a de alguém exausto. A frase tira esse engano logo.
+nao: Não escondo o outro lado. Em Êx 31:17 se diz que Deus "tomou fôlego", como quem respira depois do trabalho. É uma maneira humana de falar, escrita para convencer gente cansada a parar também. Não a pus aqui porque é de outro livro e diria o contrário do que este versículo ressalta.
+quer: Que se pode parar porque está bom, e não só porque não se aguenta mais.
+
++ 2:3
+de: De novo, o sentido vem de um silêncio. Seis vezes o texto diz "veio a tarde, veio a manhã". No sétimo dia, não diz.
+por: É fácil não notar uma frase que falta. Ao apontá-la, deixo você ver o que leitores judeus e cristãos viram há muito tempo.
+nao: Não escrevi que o sétimo dia "dura até hoje" nem que é "o céu". São leituras feitas a partir daqui, como em Hb 4:9, e passam do que está escrito. Também não entrei na discussão entre sábado e domingo, que este texto não faz.
+quer: Que o texto não fecha a porta do descanso. "Aberto" é a palavra mais fiel que achei para uma frase que não termina.
+
+## Onde não acrescentei nada
+
+Dez versículos ficaram sem nenhum acréscimo: 1:13, 1:14, 1:15, 1:17, 1:19, 1:20, 1:23, 1:24, 1:29 e 2:1.
+
+Em 1:14, 1:20, 1:24 e 1:29 é Deus quem fala, e ali eu não entro. Os outros já se entendem sozinhos. Explicar o que está claro cansa, e dá a impressão de que a Bíblia precisa sempre de um intérprete ao lado.
+
+## O que essas escolhas dizem, juntas
+
+**Quase todas devolvem uma coisa que se perdeu com o tempo.** O medo do mar, os deuses do céu, o título dos reis, a roça que dependia de Baal. O autor escreveu para gente que vivia isso, e nós chegamos tarde à conversa.
+
+**Algumas apontam para o que falta.** Faltam o sol, os nomes dos astros, a carne, a última tarde. Este capítulo fala muito pelo que não diz, e silêncio é a primeira coisa que se perde numa leitura rápida.
+
+**E todas são minhas, não da Bíblia.** Escolhi destacar o cuidado, a mesa, o descanso e o valor de cada pessoa, porque é isso que encontro no texto. Outro leitor sério poderia destacar a ordem, a lei ou o poder de Deus, e também teria apoio. Por isso o botão "Sentido no texto" existe: com um toque os acréscimos somem, e você fica só com a tradução.

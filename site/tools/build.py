@@ -31,7 +31,7 @@ for ref, ws in WLC.items():
 STRONG = json.loads(rd(os.path.join(SITE, 'dados', 'raizes.json')))
 
 BOOKS = set('Gn Êx Lv Nm Dt Js Jz Rt Sm Rs Cr Ed Ne Et Jó Sl Pv Ec Ct Is Jr Lm Ez Dn Os Jl Am Ob Jn Mq Na Hc Sf Ag Zc Ml Mt Mc Lc Jo At Rm Co Gl Ef Fp Cl Ts Tm Tt Fm Hb Tg Pe Jd Ap Sb'.split())
-REF = re.compile(r'(?P<b>(?:[1-3] ?)?[A-ZÊ][a-zóêãíx]{1,2} )?(?P<c>\d{1,2}):(?P<v>\d{1,3})')
+REF = re.compile(r'(?P<b>(?:[1-3] ?)?[A-ZÊ][a-zóêãíx]{1,2} )?(?<!\d)(?P<c>\d{1,3}):(?P<v>\d{1,3})')
 errors = []
 
 # estudo das passagens de outros livros: o capítulo inteiro (PASC) e o versículo citado (PASV)
@@ -52,6 +52,13 @@ def passa(book, core, key, keep):
     USADAS.add(k)
     return keep('<button type="button" class="rx" data-p="%s">%s</button>' % (k, core.replace(' ', '&nbsp;')))
 USADAS = set()
+
+# títulos cujo capítulo:versículo não é da Bíblia de 66 livros: ficam sem link
+OBRAS = re.compile(r'((?:\*(?:Bereshit Rabbah|Pirkei Avot|Avot|Sanhedrin|Shabat|Nedarim|Bava Qamma)\*|Alcorão|Jubileus|Enoque|[1-4] Esdras|[134] Macabeus|Baruc) )(\d+:\d+(?:[-–]\d+)?(?:(?:, | e )\d+:\d+(?:[-–]\d+)?)*)')
+# livros escritos por extenso
+NOMES = {'Êxodo': 'Êx', 'Levítico': 'Lv', 'Números': 'Nm', 'Deuteronômio': 'Dt', 'Josué': 'Js', 'Juízes': 'Jz', 'Rute': 'Rt', 'Samuel': 'Sm', 'Reis': 'Rs', 'Crônicas': 'Cr', 'Salmo': 'Sl', 'Isaías': 'Is', 'Jeremias': 'Jr', 'Ezequiel': 'Ez', 'Mateus': 'Mt', 'Marcos': 'Mc', 'Lucas': 'Lc', 'João': 'Jo',
+         'Atos': 'At', 'Romanos': 'Rm', 'Coríntios': 'Co', 'Gálatas': 'Gl', 'Hebreus': 'Hb', 'Pedro': 'Pe', 'Judas': 'Jd', 'Macabeus': 'Mac'}
+EXTENSO = re.compile(r'\b([1-3] )?(%s) (\d{1,3}:\d+)' % '|'.join(NOMES))
 
 def inline(t, refs=True):
     """markdown mínimo + {palavra|lema} + links de referência"""
@@ -83,7 +90,8 @@ def inline(t, refs=True):
             if not cur[0]: return m.group(0)
             return pre + passa(book, core, key, keep)
         last = [0]
-        t = re.sub(r'\b(2 Macabeus|Hebreus|Romanos|Atos|Isaías|Judas) (\d+:\d+)', lambda m: passa({'2 Macabeus': '2Mac', 'Hebreus': 'Hb', 'Romanos': 'Rm', 'Atos': 'At', 'Isaías': 'Is', 'Judas': 'Jd'}[m.group(1)], m.group(0), m.group(2), keep), t)
+        t = OBRAS.sub(lambda m: m.group(1) + keep(m.group(2)), t)
+        t = EXTENSO.sub(lambda m: passa(((m.group(1) or '') + NOMES[m.group(2)]).replace(' ', ''), m.group(0), m.group(3), keep), t)
         t = REF.sub(ref, t)
         t = SOCAP.sub(lambda m: passa(m.group(1).replace(' ', ''), m.group(0), m.group(2), keep), t)
     t = html.escape(t, quote=False)
@@ -293,25 +301,53 @@ def glosa(h):
     if h.count('‹') != h.count('›'): errors.append('glosa aberta: ' + h[:50])
     return h.replace('‹', '<i class="glo">').replace('›', '</i>')
 
+CAMPOS = [('de', 'De onde veio'), ('por', 'Por que estas palavras'), ('nao', 'Por que não outras'), ('quer', 'O que essa escolha quer dizer')]
+def escolhas(u, cru):
+    """genesis/estudo/escolhas/NN.txt: por que cada acréscimo da leitura usa estas palavras e não outras"""
+    p = os.path.join(EST, 'escolhas', '%02d.txt' % u['n'])
+    if not os.path.exists(p): return
+    fila = {r: re.findall(r'‹([^›]*)›', t) for r, t in cru.items()}; ab, itens, fim, e = [], [], [], None
+    for l in rd(p).split('\n'):
+        l = l.strip()
+        if not l or re.match(r'# ', l): continue
+        m = re.match(r'^\+ (\d+:\d+)(?: \*(\d))?(?: \| (.+))?$', l); c = re.match(r'^(de|por|nao|quer): (.+)$', l)
+        if m:
+            r, k, frase = m.group(1), int(m.group(2) or 1), m.group(3)
+            if frase and frase not in cru.get(r, ''): errors.append('escolha %s: frase não está no versículo: %s' % (r, frase))
+            if not frase and len(fila.get(r, [])) < k: errors.append('escolha sem acréscimo: ' + r); continue
+            t = [frase] if frase else [fila[r].pop(0) for _ in range(k)]
+            e = {'r': r, 'g': 0 if frase else 1, 't': [aspas(x.strip(' ,')) for x in t]}; itens.append(e)
+        elif c and e is not None and not fim: e[c.group(1)] = inline(c.group(2))
+        elif l.startswith('## '): fim.append('<h3>%s</h3>' % inline(l[3:], False))
+        elif fim: fim.append('<p>%s</p>' % inline(l))
+        elif e is None: ab.append('<p>%s</p>' % inline(l))
+        else: errors.append('linha solta em escolhas: ' + l[:50])
+    for r, f in fila.items():
+        for x in f: errors.append('acréscimo sem explicação em %s: %s' % (r, x))
+    for e in itens:
+        for k, _ in CAMPOS:
+            if k not in e: errors.append('escolha %s sem "%s"' % (e['r'], k))
+    u['x'] = {'a': ''.join(ab), 'e': itens, 'f': ''.join(fim)}
+
 def texto():
     """genesis/estudo/texto.txt: o texto corrido, pelas unidades do original"""
     out, todos = [], []
     for bl in re.split(r'^@', rd(os.path.join(EST, 'texto.txt')), flags=re.M)[1:]:
         cab, corpo = bl.split('\n', 1); n, rng, tit = [x.strip() for x in cab.split('|')]
-        u = {'n': int(n), 'r': rng, 't': tit, 'nota': '', 'p': [], 'd': []}; par = []
+        u = {'n': int(n), 'r': rng, 't': tit, 'nota': '', 'p': [], 'd': []}; par = []; cru = {}
         for l in corpo.split('\n') + ['']:
             m = re.match(r'^(\d+:\d+) (.*)$', l)
             if l.startswith('~ '): u.setdefault('q', {})[l[2:].split(' |')[0]] = SENT[l[2:].split(' |')[0]]
             elif l.startswith('? '): u['nota'] = inline(l[2:], False)
             elif l.startswith('= '):
                 a, b, c = [x.strip() for x in l[2:].split('|', 2)]; u['d'].append([a, inline(b, False), inline(c)])
-            elif m: par.append([m.group(1), [glosa(inline(x.strip(), False)) for x in m.group(2).split(' / ')]]); todos.append(m.group(1))
+            elif m: cru[m.group(1)] = m.group(2); par.append([m.group(1), [glosa(inline(x.strip(), False)) for x in m.group(2).split(' / ')]]); todos.append(m.group(1))
             elif not l.strip():
                 if par: u['p'].append(par)
                 par = []
             elif l[0] != '#': errors.append('linha solta em texto.txt: ' + l[:50])
         if 'q' in u and set(u['q']) != {v[0] for p in u['p'] for v in p}: errors.append('unidade %d: faltam sentidos: %s' % (u['n'], {v[0] for p in u['p'] for v in p} ^ set(u['q'])))
-        out.append(u)
+        escolhas(u, cru); out.append(u)
     if todos != list(HEB): errors.append('texto.txt não tem os mesmos versículos do hebraico, na mesma ordem')
     return out
 

@@ -253,3 +253,16 @@ main.entra{animation:en .45s ease-out}@keyframes en{from{opacity:0}}#dp.entra{an
 .decs .nt{color:var(--ink);margin:0}.decs+.decs{padding-top:0}
 /* conclusão de cada versículo e gancho para o próximo, no estudo */
 .col .qdv{background:var(--tint);border-top:3px solid var(--a);padding:18px 22px 20px;margin:1.6em 0 2.2em;font:400 1em/1.6 var(--u)}.qdv b{display:block;font:700 15px var(--u);color:var(--a);margin-bottom:6px}.col .gan{font:500 1.18em/1.45 var(--d);margin:0 0 1.6em}
+
+/* por que estas palavras, e não outras */
+.lk{font:inherit;color:var(--a);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.pqs>p{color:var(--ink);margin:0 0 18px}.pqs .tg{margin:26px 0 10px}
+.pqs .tg button{font:600 15px var(--u);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.pq{border-top:1px solid var(--line)}.pq summary{display:grid;grid-template-columns:52px 1fr 20px;gap:4px;align-items:baseline;padding:16px 0;cursor:pointer;list-style:none}
+.pq summary::-webkit-details-marker{display:none}.pq summary b{font:600 15px var(--u);color:var(--soft)}.pq summary .glo,.sems .pq .glo{display:inline}
+.pq summary::after{content:"+";font:400 22px/1 var(--u);color:var(--soft);text-align:right}.pq[open] summary::after{content:"\2212"}
+.pq>div{padding:0 0 22px 56px}.pq h4{font:600 14px/1.4 var(--u);color:var(--soft);margin:16px 0 4px}.pq h4:first-child{margin-top:0}.pq div p{margin:0}
+.pq .vt0{margin-top:16px;font:400 15px var(--u)}.pqf{border-top:1px solid var(--line);padding-top:14px}.pqf h3{margin:26px 0 10px}.pqf p{margin:0 0 14px}
+.qd .lk{display:block;margin:0 0 8px}
+@media(max-width:640px){.pq>div{padding-left:0}}
+.fimt .lk{margin-top:14px;text-align:center;font:400 16px/1.5 var(--u)}

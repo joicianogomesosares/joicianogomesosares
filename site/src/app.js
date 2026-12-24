@@ -159,7 +159,7 @@ function capitulo(n, alvo) {
   h += '<div class="col fecho">' + c.fecho + '</div>';
   h += dossieHtml(c.dossie, 'Dossiê', 'O mesmo texto visto por quem escava, por quem pensa e por quem reza. Escolha por onde entrar.');
   var ant = cap[n - 1], pro = cap[n + 1];
-  h += '<div class="fimt"><p>Terminou o estudo? Agora leia o texto inteiro, de uma vez.</p>' + modo(false, n, r0) + '</div>';
+  h += '<div class="fimt"><p>Terminou o estudo? Agora leia o texto inteiro, de uma vez.</p>' + modo(false, n, r0) + (uni(r0).x ? '<p><button type="button" class="lk" data-pq="u' + uni(r0).n + '">Por que a leitura usa estas palavras, e não outras</button></p>' : '') + '</div>';
   h += '<nav class="pg">' + (ant ? link(ant, 'Capítulo anterior') : '<a class="cp1" href="#origem"><span><small>Antes de tudo</small><b>Origem do livro</b></span></a>') + (pro ? link(pro, 'Próximo capítulo') : '<a class="cp1" href="#capitulos"><span><small>Fim do que está pronto</small><b>Voltar aos capítulos</b></span></a>') + '</nav>';
   V.innerHTML = h + pe(); ligaFilme(); colore(V); figuras(); ligaDossie(c.dossie); espia(c); vida(n); S.ult = n; salva();
 }
@@ -169,22 +169,30 @@ function modo(txt, n, r) { var u = uni(r), v = r.replace(':', '-'), on = ' class
 function textoCorrido(n) {
   var u = D.tex[n - 1], r0 = u.p[0][0][0], c0 = '', a = D.tex[n - 2], b = D.tex[n]; html.setAttribute('data-cap', verso[r0].n); document.title = u.t + ' (Gênesis ' + u.r + ')';
   var h = '<article class="corr' + (S.nv === 'nao' ? ' semn' : '') + (S.ho === 'sim' ? ' comh' : '') + (S.se === 'nao' ? ' sems' : '') + '">' + modo(true, verso[r0].n, r0) + '<header><p class="num">Gênesis ' + u.r + '</p><h1>' + u.t + '</h1></header>' + 
-    (u.q ? '<p class="leg"><span class="ls">O que está <i class="glo">nesta cor</i> não foi escrito no hebraico. É o sentido que ajuda a entender a frase. </span>Toque num versículo para saber o que ele quer dizer.</p>' : '') + '<div class="opc">' + (u.q ? '<button type="button" data-op="se" aria-pressed="' + (S.se !== 'nao') + '">Sentido no texto</button>' : '') + '<button type="button" data-op="nv" aria-pressed="' + (S.nv !== 'nao') + '">Números</button><button type="button" data-op="ho" aria-pressed="' + (S.ho === 'sim') + '">Hebraico</button></div>';
+    (u.q ? '<p class="leg"><span class="ls">O que está <i class="glo">nesta cor</i> não foi escrito no hebraico. É o sentido que ajuda a entender a frase. ' + (u.x ? '<button type="button" class="lk" data-pq="">Por que escolhi estas palavras, e não outras</button>. ' : '') + '</span>Toque num versículo para saber o que ele quer dizer.</p>' : '') + '<div class="opc">' + (u.q ? '<button type="button" data-op="se" aria-pressed="' + (S.se !== 'nao') + '">Sentido no texto</button>' : '') + '<button type="button" data-op="nv" aria-pressed="' + (S.nv !== 'nao') + '">Números</button><button type="button" data-op="ho" aria-pressed="' + (S.ho === 'sim') + '">Hebraico</button></div>';
   u.p.forEach(function (p) {
     h += '<div class="pr"><p>' + p.map(function (v) { var q = v[0].split(':'), mk = q[0] !== c0 && c0 ? '<i class="corte">Nas Bíblias comuns, aqui começa o capítulo ' + q[0] + '</i>' : ''; c0 = q[0]; if (u.q) return mk + '<span class="vt vq" id="t' + q[0] + '-' + q[1] + '" data-q="' + v[0] + '"><button type="button" class="vn" aria-expanded="false" aria-label="O que quer dizer ' + v[0] + '">' + (q[1] === '1' ? v[0] : q[1]) + '</button>' + v[1].join('<br>') + '</span>'; return mk + '<span class="vt" id="t' + q[0] + '-' + q[1] + '"><a href="#g' + verso[v[0]].n + '-' + q[0] + '-' + q[1] + '" title="Abrir o estudo de ' + v[0] + '">' + (q[1] === '1' ? v[0] : q[1]) + '</a>' + v[1].join('<br>') + '</span>'; }).join(' ') + '</p><p class="hc" lang="he">' + p.map(function (v) { return D.heb[v[0]].map(function (w, i) { return '<button type="button" data-w="' + v[0] + '/' + i + '">' + w[0] + '</button>' + (/־$/.test(w[0]) ? '' : ' '); }).join(''); }).join('') + '</p></div>';
   });
-  h += '</article>';
+  h += '</article>' + porque(u);
   if (u.nota) h += '<section class="decs"><h2>Por que o texto começa e termina aqui</h2><p class="nt">' + u.nota + '</p></section>';
-  if (u.d.length) h += '<section class="decs"><h2>Por que escolhi estas palavras</h2><p>O texto acima não é tradução literal. Ele diz, em português de hoje, o que a frase queria dizer no seu tempo. Estes são os pontos em que a palavra costumeira engana.</p><dl>' + u.d.map(function (d) { return '<div><dt><a class="r" href="#t' + n + '-' + d[0].replace(':', '-') + '">' + d[0] + '</a> ' + d[1] + '</dt><dd>' + d[2] + '</dd></div>'; }).join('') + '</dl></section>';
+  if (u.d.length) h += '<section class="decs"><h2>Onde a tradução de costume engana</h2><p>O texto acima não é tradução literal. Ele diz, em português de hoje, o que a frase queria dizer no seu tempo. Estes são os pontos em que a palavra costumeira engana.</p><dl>' + u.d.map(function (d) { return '<div><dt><a class="r" href="#t' + n + '-' + d[0].replace(':', '-') + '">' + d[0] + '</a> ' + d[1] + '</dt><dd>' + d[2] + '</dd></div>'; }).join('') + '</dl></section>';
   h += '<div class="fimt">' + modo(true, verso[r0].n, r0) + '</div><nav class="pg">' + (a ? lt(a, 'Texto anterior') : '<a class="cp1" href="#texto"><span><small>Voltar</small><b>Todos os textos</b></span></a>') + (b ? lt(b, 'Próximo texto') : '<a class="cp1" href="#texto"><span><small>Fim do que está pronto</small><b>Todos os textos</b></span></a>') + '</nav>';
   V.innerHTML = h + pe();
   var sv, f = function () { clearTimeout(sv); sv = setTimeout(function () { var e = $$('.vt').filter(function (x) { return x.getBoundingClientRect().bottom > 90; })[0]; if (e && scrollY > 200) { S.lei = e.id.slice(1).replace('-', ':'); salva(); } guarda(); }, 350); };
   addEventListener('scroll', f, { passive: true }); limpa.push(function () { removeEventListener('scroll', f); clearTimeout(sv); });
 }
+/* por que cada acréscimo da leitura usa estas palavras, e não outras */
+function porque(u) {
+  if (!u.x) return ''; var nm = [['de', 'De onde veio'], ['por', 'Por que estas palavras'], ['nao', 'Por que não outras'], ['quer', 'O que essa escolha quer dizer']];
+  return '<section class="decs pqs" id="porque"><h2>Por que estas palavras, e não outras</h2>' + u.x.a + '<p class="tg"><button type="button" data-pqt aria-pressed="false">Abrir todas</button></p>' + u.x.e.map(function (e, i) {
+    return '<details class="pq" data-r="' + e.r + '"' + (i ? '' : ' open') + '><summary><b>' + e.r + '</b><span>' + e.t.map(function (t) { return e.g ? '<i class="glo">' + t + '</i>' : t; }).join(' e ') + '</span></summary><div>' + nm.map(function (k) { return '<h4>' + k[1] + '</h4><p>' + e[k[0]] + '</p>'; }).join('') + '<p class="vt0"><a href="#t' + u.n + '-' + e.r.replace(':', '-') + '">Voltar ao versículo ' + e.r + '</a></p></div></details>';
+  }).join('') + '<div class="pqf">' + u.x.f + '</div></section>';
+}
+function vaiPorque(r) { if (!$('#porque')) { location.hash = 't' + r.slice(1); setTimeout(function () { vaiPorque(''); }, 350); return; } var d = r ? $$('.pq[data-r="' + r + '"]') : []; d.forEach(function (x) { x.open = true; }); var e = d[0] || $('#porque'); scrollTo({ top: e.getBoundingClientRect().top + scrollY - 80, behavior: suave() }); if (d[0]) $('summary', d[0]).focus({ preventScroll: true }); }
 /* toque no versículo: o que ele quer dizer, ali mesmo, e o caminho para o estudo */
 function abreSentido(e) {
   var a = $('.qd', e), o = $('.vt.ab'); if (o) { $('.qd', o).remove(); o.classList.remove('ab'); $('.vn', o).setAttribute('aria-expanded', 'false'); } if (a) return;
-  var r = e.dataset.q, s = document.createElement('span'); s.className = 'qd'; s.innerHTML = '<b>O que quer dizer</b><span>' + uni(r).q[r] + '</span><a href="#g' + verso[r].n + '-' + r.replace(':', '-') + '">Estudar este versículo a fundo</a>';
+  var r = e.dataset.q, s = document.createElement('span'); s.className = 'qd'; s.innerHTML = '<b>O que quer dizer</b><span>' + uni(r).q[r] + '</span>' + ($('.pq[data-r="' + r + '"]') ? '<button type="button" class="lk" data-pq="' + r + '">Por que estas palavras, e não outras</button>' : '') + '<a href="#g' + verso[r].n + '-' + r.replace(':', '-') + '">Estudar este versículo a fundo</a>';
   e.appendChild(s); e.classList.add('ab'); $('.vn', e).setAttribute('aria-expanded', 'true'); var b = s.getBoundingClientRect().bottom - innerHeight + 20; if (b > 0) scrollBy({ top: b, behavior: suave() });
 }
 function lt(u, s) { return '<a href="#t' + u.n + '" style="background-image:url(img/' + ARTE[verso[u.p[0][0][0]].n][0] + '_p.jpg)"><span><small>' + s + '</small><b>' + u.t + '</b></span></a>'; }
@@ -310,6 +318,8 @@ document.addEventListener('click', function (e) {
   var b;
   if ((b = e.target.closest('[data-w]'))) { var p = b.dataset.w.split('/'), w = D.heb[p[0]][+p[1]], m = w[2].filter(function (i) { return D.lex[i]; }); fechaPalavra(); if (b.closest('.he')) b.classList.add('on'); abrePalavra(m[m.length - 1], p[0], +p[1], b); return; }
   if ((b = e.target.closest('[data-op]'))) { var op = b.dataset.op, li2 = b.getAttribute('aria-pressed') !== 'true'; S[op] = li2 ? 'sim' : 'nao'; salva(); b.setAttribute('aria-pressed', li2); ancora(function () { $('.corr').classList.toggle({ nv: 'semn', ho: 'comh', se: 'sems' }[op], op === 'ho' ? li2 : !li2); }); return; }
+  if ((b = e.target.closest('[data-pq]'))) { vaiPorque(b.dataset.pq); return; }
+  if ((b = e.target.closest('[data-pqt]'))) { var ab = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', ab); b.textContent = ab ? 'Fechar todas' : 'Abrir todas'; $$('.pq').forEach(function (x) { x.open = ab; }); return; }
   if ((b = e.target.closest('.vq')) && !e.target.closest('.qd')) { abreSentido(b); return; }
   if ((b = e.target.closest('[data-fio]'))) { abreFio(b.dataset.fio); return; }
   if ((b = e.target.closest('[data-mao]'))) { var ab = $('#mao').classList.toggle('ab'); b.setAttribute('aria-expanded', ab); return; }
