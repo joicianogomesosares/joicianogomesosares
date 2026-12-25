@@ -30,8 +30,8 @@ for ref, ws in WLC.items():
     HEB[ref] = row
 STRONG = json.loads(rd(os.path.join(SITE, 'dados', 'raizes.json')))
 
-BOOKS = set('Gn Êx Lv Nm Dt Js Jz Rt Sm Rs Cr Ed Ne Et Jó Sl Pv Ec Ct Is Jr Lm Ez Dn Os Jl Am Ob Jn Mq Na Hc Sf Ag Zc Ml Mt Mc Lc Jo At Rm Co Gl Ef Fp Cl Ts Tm Tt Fm Hb Tg Pe Jd Ap Sb'.split())
-REF = re.compile(r'(?P<b>(?:[1-3] ?)?[A-ZÊ][a-zóêãíx]{1,2} )?(?<!\d)(?P<c>\d{1,3}):(?P<v>\d{1,3})')
+BOOKS = set('Gn Êx Lv Nm Dt Js Jz Rt Sm Rs Cr Ed Ne Et Jó Sl Pv Ec Ct Is Jr Lm Ez Dn Os Jl Am Ob Jn Mq Na Hc Sf Ag Zc Ml Mt Mc Lc Jo At Rm Co Gl Ef Fp Cl Ts Tm Tt Fm Hb Tg Pe Jd Ap Sb Br Eclo'.split())
+REF = re.compile(r'(?P<b>(?:[1-3] ?)?[A-ZÊ][a-zóêãíx]{1,3} )?(?<!\d)(?P<c>\d{1,3}):(?P<v>\d{1,3})')
 errors = []
 
 # estudo das passagens de outros livros: o capítulo inteiro (PASC) e o versículo citado (PASV)

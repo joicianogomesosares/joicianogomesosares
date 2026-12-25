@@ -65,7 +65,7 @@ function chave(r) { return r.replace(/^([1-3]) /, '$1'); }
 function capDe(r) { return chave(r).split(':')[0]; }
 function contexto(r) { var c = D.pas[capDe(r)]; return c ? '<details class="ctx"><summary>O que diz ' + livro(capDe(r)) + ' inteiro</summary><p>' + c + '</p></details>' : ''; }
 function abrePassagem(k, de) {
-  var c = D.pas[capDe(k)], v = D.pav[k], gr = D.liv.indexOf(k.split(' ')[0]) > 38, h = '<p class="pas">' + livro(k) + '</p>'; if (!c && !v) return;
+  var c = D.pas[capDe(k)], v = D.pav[k], gr = v && /[\u0370-\u03ff\u1f00-\u1fff]/.test(v[2]), h = '<p class="pas">' + livro(k) + '</p>'; if (!c && !v) return;
   if (v) h += (v[2] ? '<p class="ori' + (gr ? ' ogr' : '') + '" lang="' + (gr ? 'el' : 'he') + '">' + v[2] + '</p>' : '') + '<h4>A ideia no texto original</h4><p>' + v[0] + '</p><h4>Por que aparece aqui, e até onde vai</h4><p>' + v[1] + '</p>';
   h += '<h4>O texto inteiro: ' + livro(capDe(k)) + '</h4><p>' + c + '</p>';
   if (!v) { var ou = Object.keys(D.pav).filter(function (x) { return capDe(x) === capDe(k); }); if (ou.length) h += '<p class="ous">Neste capítulo, também estudados: ' + ou.map(function (x) { return '<button type="button" class="rx" data-p="' + x + '">' + (x.split(':')[1] ? 'versículo ' + x.split(':')[1] : 'o conjunto') + '</button>'; }).join(', ') + '</p>'; }
@@ -78,7 +78,7 @@ function mostraPainel(h, de, cl) {
 }
 /* em que livros dos 66 a palavra aparece */
 var NOMES = 'Gênesis,Êxodo,Levítico,Números,Deuteronômio,Josué,Juízes,Rute,1 Samuel,2 Samuel,1 Reis,2 Reis,1 Crônicas,2 Crônicas,Esdras,Neemias,Ester,Jó,Salmos,Provérbios,Eclesiastes,Cântico dos Cânticos,Isaías,Jeremias,Lamentações,Ezequiel,Daniel,Oseias,Joel,Amós,Obadias,Jonas,Miqueias,Naum,Habacuque,Sofonias,Ageu,Zacarias,Malaquias,Mateus,Marcos,Lucas,João,Atos,Romanos,1 Coríntios,2 Coríntios,Gálatas,Efésios,Filipenses,Colossenses,1 Tessalonicenses,2 Tessalonicenses,1 Timóteo,2 Timóteo,Tito,Filemom,Hebreus,Tiago,1 Pedro,2 Pedro,1 João,2 João,3 João,Judas,Apocalipse'.split(',');
-function livro(r) { var p = chave(r).split(' '), i = D.liv.indexOf(p[0]); return (NOMES[i] || { Sb: 'Sabedoria', '2Mac': '2 Macabeus' }[p[0]] || p[0]) + ' ' + (p[0] === 'Jd' ? p[1].replace('1:', '') : p[1]); }
+function livro(r) { var p = chave(r).split(' '), i = D.liv.indexOf(p[0]); return (NOMES[i] || { Sb: 'Sabedoria', Br: 'Baruc', Eclo: 'Eclesiástico', '2Mac': '2 Macabeus' }[p[0]] || p[0]) + ' ' + (p[0] === 'Jd' ? p[1].replace('1:', '') : p[1]); }
 function mil(n) { return String(n).replace(/(\d)(?=(\d{3})+$)/g, '$1.'); }
 function grafico(L) {
   var c = [], th = 0, tg = 0, nh = L[7].length, gs = L[6].filter(function (g) { return D.gr[g]; }); for (var i = 0; i < 66; i++) c[i] = 0;
