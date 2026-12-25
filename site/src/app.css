@@ -220,7 +220,7 @@ main.entra{animation:en .45s ease-out}@keyframes en{from{opacity:0}}#dp.entra{an
 
 /* passagens de outros livros */
 .rx{position:relative;font:inherit;color:inherit;padding:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--borda);cursor:pointer}.rx:hover{color:var(--a);text-decoration-color:currentColor}
-#palc.pas .pas{font:800 clamp(28px,3vw,36px)/1.05 var(--d);margin:0 0 14px}#palc .ori{font:500 24px/1.7 var(--d);direction:rtl;margin:0 0 6px}#palc .ori.gr2{direction:ltr;font:400 19px/1.6 "Gentium Plus","Palatino Linotype",Palatino,Georgia,serif}
+#palc.pas .pas{font:800 clamp(28px,3vw,36px)/1.05 var(--d);margin:0 0 14px}#palc .ori{font:500 24px/1.7 var(--d);direction:rtl;margin:0 0 6px}#palc .ori.ogr{direction:ltr;font:400 19px/1.6 "Gentium Plus","Palatino Linotype",Palatino,Georgia,serif}
 .ctx{margin:8px 0 0;font:400 15px/1.55 var(--u);color:var(--soft)}.ctx summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--ink)}.ctx p{margin:0 0 6px}
 /* só o texto */
 .modo{display:inline-flex;border:1px solid var(--borda);border-radius:4px;overflow:hidden}.modo a{font:600 15px var(--u);color:var(--ink);text-decoration:none;padding:12px 18px;min-height:44px;display:flex;align-items:center}.modo a+a{border-left:1px solid var(--borda)}.modo a.on{background:var(--ink);color:var(--bg)}

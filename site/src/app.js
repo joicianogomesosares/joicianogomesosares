@@ -66,7 +66,7 @@ function capDe(r) { return chave(r).split(':')[0]; }
 function contexto(r) { var c = D.pas[capDe(r)]; return c ? '<details class="ctx"><summary>O que diz ' + livro(capDe(r)) + ' inteiro</summary><p>' + c + '</p></details>' : ''; }
 function abrePassagem(k, de) {
   var c = D.pas[capDe(k)], v = D.pav[k], gr = D.liv.indexOf(k.split(' ')[0]) > 38, h = '<p class="pas">' + livro(k) + '</p>'; if (!c && !v) return;
-  if (v) h += (v[2] ? '<p class="ori' + (gr ? ' gr2' : '') + '" lang="' + (gr ? 'el' : 'he') + '">' + v[2] + '</p>' : '') + '<h4>A ideia no texto original</h4><p>' + v[0] + '</p><h4>Por que aparece aqui, e até onde vai</h4><p>' + v[1] + '</p>';
+  if (v) h += (v[2] ? '<p class="ori' + (gr ? ' ogr' : '') + '" lang="' + (gr ? 'el' : 'he') + '">' + v[2] + '</p>' : '') + '<h4>A ideia no texto original</h4><p>' + v[0] + '</p><h4>Por que aparece aqui, e até onde vai</h4><p>' + v[1] + '</p>';
   h += '<h4>O texto inteiro: ' + livro(capDe(k)) + '</h4><p>' + c + '</p>';
   if (!v) { var ou = Object.keys(D.pav).filter(function (x) { return capDe(x) === capDe(k); }); if (ou.length) h += '<p class="ous">Neste capítulo, também estudados: ' + ou.map(function (x) { return '<button type="button" class="rx" data-p="' + x + '">' + (x.split(':')[1] ? 'versículo ' + x.split(':')[1] : 'o conjunto') + '</button>'; }).join(', ') + '</p>'; }
   mostraPainel(h, de, 'pas');
