@@ -98,7 +98,7 @@ O que a biologia confirma sem hesitar é a intuição da Mishná: somos todos pa
 # perguntas | Para refletir, sozinho ou em grupo
 **1.** "Pó e fôlego." Em qual das duas metades você costuma esquecer de acreditar?
 
-**2.** O ser humano é posto em repouso e só então trabalha. Como seria uma semana sua nessa ordem?
+**2.** O ser humano recebe o lugar primeiro e a tarefa depois. O que você recebeu antes de ter feito alguma coisa para merecer?
 
 **3.** Que limite, na sua vida, você já entendeu como falta de amor e depois como cuidado?
 
