@@ -54,7 +54,7 @@ def passa(book, core, key, keep):
 USADAS = set()
 
 # títulos cujo capítulo:versículo não é da Bíblia de 66 livros: ficam sem link
-OBRAS = re.compile(r'((?:\*(?:Bereshit Rabbah|Pirkei Avot|Avot|Sanhedrin|Shabat|Nedarim|Bava Qamma)\*|Alcorão|Jubileus|Enoque|[1-4] Esdras|[134] Macabeus|Baruc) )(\d+:\d+(?:[-–]\d+)?(?:(?:, | e )\d+:\d+(?:[-–]\d+)?)*)')
+OBRAS = re.compile(r'((?:\*(?:Bereshit Rabbah|Pirkei Avot|Avot|Sanhedrin|Makkot|Sotah|Yoma|Shabat|Nedarim|Bava Qamma)\*|Alcorão|Jubileus|Enoque|[1-4] Esdras|[134] Macabeus|Baruc) )(\d+:\d+(?:[-–]\d+)?(?:(?:, | e )\d+:\d+(?:[-–]\d+)?)*)')
 # livros escritos por extenso
 NOMES = {'Êxodo': 'Êx', 'Levítico': 'Lv', 'Números': 'Nm', 'Deuteronômio': 'Dt', 'Josué': 'Js', 'Juízes': 'Jz', 'Rute': 'Rt', 'Samuel': 'Sm', 'Reis': 'Rs', 'Crônicas': 'Cr', 'Salmo': 'Sl', 'Isaías': 'Is', 'Jeremias': 'Jr', 'Ezequiel': 'Ez', 'Mateus': 'Mt', 'Marcos': 'Mc', 'Lucas': 'Lc', 'João': 'Jo',
          'Atos': 'At', 'Romanos': 'Rm', 'Coríntios': 'Co', 'Gálatas': 'Gl', 'Hebreus': 'Hb', 'Pedro': 'Pe', 'Judas': 'Jd', 'Macabeus': 'Mac'}
@@ -101,9 +101,9 @@ def inline(t, refs=True):
     t = re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
     t = aspas(t)
     t = re.sub('\x01(\\d+)\x02', lambda m: '<span class="ex" data-k="%s">' % m.group(1), t).replace('\x03', '</span>')
-    def cola(m):  # o parêntese e a pontuação não se separam da referência na quebra de linha
-        return '<span class="nq">%s</span>' % m.group(0) if (m.group(1) or m.group(3)) and re.search('class="rx?"', hold[int(m.group(2))]) else m.group(0)
-    t = re.sub('(\\(?)\x00(\\d+)\x00([).,;:!?]*)', cola, t)
+    def cola(m):  # o parêntese, o fim do intervalo e a pontuação não se separam da referência (nem da palavra colorida) na quebra de linha
+        return '<span class="nq">%s</span>' % m.group(0) if (m.group(1) or m.group(3)) and re.search('class="(?:rx?|t)"', hold[int(m.group(2))]) else m.group(0)
+    t = re.sub('([“(]*)\x00(\\d+)\x00((?:[–-]\\d+(?![\\d:]))?[).,;:!?”…]*)', cola, t)
     return re.sub('\x00(\\d+)\x00', lambda m: hold[int(m.group(1))], t)
 
 # ------------------------------------------------------------- a palavra e o texto que a explica
