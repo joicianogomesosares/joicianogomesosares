@@ -9,7 +9,7 @@ M = {
  'c5_enoch': ('c5_enoch', (.02, .015, .98, .985), 1200), 'c6_main': ('c6_main', None, 1920), 'c7_dore': ('c7_dore', (.045, .035, .955, .925), 1500), 'c8_aiva': ('c8_aiva', None, 1920),
  'c9_main': ('c9_main', (.035, .02, .965, .975), 1920), 'c10_main': ('c10_main', None, 1920),
  'c1_blake': ('c1_blake', None, 1500), 'c2_brueghel': ('c2_brueghel', None, 1920), 'c2_michel': ('c2_michel', None, 1600), 'c3_masaccio': ('c3_masaccio', None, 1000), 'c3_durer': ('c3_durer', None, 1100),
- 'c4_dore': ('dore_abel', (.02, .015, .98, .985), 800), 'c7_martin': ('c7_martin', None, 1920), 'c9_brocos': ('c9_brocos', None, 1100), 'c9_dore': ('dore_ham', (.02, .015, .98, .985), 800),
+ 'c4_dore': ('dore_abel', (.02, .015, .98, .985), 800), 'c7_martin': ('c7_martin', None, 1920), 'c7_catacumba': ('c7_catacumba', None, 646), 'c9_brocos': ('c9_brocos', None, 1100), 'c9_dore': ('dore_ham', (.02, .015, .98, .985), 800),
  'c11_main': ('x_babel', None, 1920), 'c12_main': ('c12_main', None, 1920), 'c13_main': ('c17_rob', (.02, .02, .985, .975), 1920), 'c14_main': ('r14', (.01, .01, .99, .99), 1300), 'c15_main': ('r12', None, 1600),
  'c16_main': ('r16', (.005, .005, .995, .99), 1920), 'c17_main': ('c18_guardi', (.01, .01, .99, .99), 1920), 'c18_main': ('c18_guardi2', (.01, .01, .99, .99), 1920), 'c19_main': ('r19', (.151, .183, .833, .75), 1920), 'c20_main': ('r20', (.005, .005, .995, .995), 1920),
  'x_gilg': ('x_gilg', None, 1000), 'x_leningrad': ('x_leningrad', None, 900),

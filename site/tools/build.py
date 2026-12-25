@@ -145,6 +145,14 @@ def pinta(vs, regs):
                 v[1] = [''.join(x if x.startswith('<') else rx.sub(lambda m: '\x05%s\x06%s\x07' % (k, m.group(1)), x) for x in re.split(r'(\x05.*?\x07|<[^>]+>)', l)) if '\x05' not in l else ''.join(x if x.startswith(('<', '\x05')) else rx.sub(lambda m: '\x05%s\x06%s\x07' % (k, m.group(1)), x) for x in re.split(r'(\x05.*?\x07|<[^>]+>)', l)) for l in v[1]]
     for v in vs: v[1] = [re.sub('\x05(\\d+)\x06', r'<button class="kp" data-k="\1" data-l="\1">', l).replace('\x07', '</button>') for l in v[1]]
 
+JUNTO = re.compile(r'([“‘(\[]*)(<button[^>]*class="(?:kp|t|rx)"[^>]*>[^<]*</button>)([,.;:!?”’)\]…]*)')
+def junta(o):
+    """prende a pontuação à palavra tocável, para a vírgula não cair sozinha na linha de baixo"""
+    if isinstance(o, str): return JUNTO.sub(lambda m: '<nobr>%s</nobr>' % m.group(0) if m.group(1) or m.group(3) else m.group(0), o) if '<button' in o else o
+    if isinstance(o, dict): return {k: junta(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)): return [junta(v) for v in o]
+    return o
+
 def cores(ordem, usa):
     """uma cor por palavra no capítulo; repete a que foi usada há mais tempo"""
     ult = [-(8 - i) for i in range(8)]
@@ -380,6 +388,7 @@ def main():
     lex = {k: [LEX[k][0], LEX[k][1], STRONG.get(k, ''), v] + bib.get(k, ['', [], []]) + [B['h'].get(k, [])] for k, v in occ.items()}
     pre = {k: LEX[k][0] for k in LEX if not k.isdigit()}
     data = {'caps': caps, 'origem': {'title': m0['title'], 'thesis': m0['thesis'], 's': d0}, 'heb': HEB, 'lex': lex, 'pre': pre, 'liv': B['livros'], 'gr': B['g'], 'pas': PASC, 'pav': PASV, 'tex': tex}
+    for k in ('caps', 'origem', 'pas', 'pav', 'tex'): data[k] = junta(data[k])
     fj = os.path.join(SITE, 'video', 'filmes.json')
     if os.path.exists(fj): data['film'] = json.loads(rd(fj))
     if errors:
