@@ -1,0 +1,1305 @@
+# "Só o texto": leitura corrida, dividida pelas unidades do original, e não pelos capítulos.
+# @número | de–até | título          linha "? ": por que a unidade começa e termina ali
+# "c:v texto" ; linha em branco = parágrafo novo ; " / " = quebra de verso ; "= c:v | palavra usual | o que o original diz" = decisão de sentido
+# ‹…› = sentido que não está escrito no hebraico: some quando se lê só a tradução; nunca entra dentro da fala de alguém
+# "~ c:v | …" = o que o versículo quer dizer: abre ao toque na leitura e fecha o versículo no estudo
+
+@1 | 1:1–2:3 | O começo de tudo
+? As Bíblias cortam esta história no versículo 31, mas ela só termina três versículos depois, no sétimo dia. São 34 versículos, e não 31. No hebraico, a primeira pausa grande do livro vem depois de 2:3. Os números dos capítulos foram postos na Idade Média, no começo do século XIII. Os versículos 2:1, 2:2 e 2:3 fazem parte deste texto.
+
+1:1 No princípio, ‹quando nada ainda tinha começado,› Deus criou tudo o que existe, do céu à terra. ‹Ninguém o ajudou, e ninguém lutou contra ele.›
+1:2 A terra era ainda um lugar sem forma e sem ninguém, onde nada podia viver‹, como um deserto sem caminhos›. A escuridão cobria as águas profundas‹, que muitos povos daquele tempo temiam como a um monstro›, e o sopro de Deus pairava sobre elas‹, atento, como uma ave sobre os filhotes›.
+
+1:3 Deus disse: "Que haja luz." E houve luz. ‹Bastou ele falar. O sol ainda nem existia.›
+1:4 Deus viu como a luz era boa‹, própria para a vida›, e separou a luz da escuridão‹, para que cada uma tivesse o seu lugar›.
+1:5 À luz deu o nome de dia, e à escuridão, o nome de noite. ‹Quem dá nome é quem governa: até a escuridão passou a ter hora para chegar e para ir embora.› Veio a tarde, veio a manhã: dia um.
+
+1:6 ‹A água ainda cobria tudo.› Deus disse: "Que haja uma cúpula firme no meio das águas, para manter umas separadas das outras."
+1:7 Deus fez a cúpula e separou as águas que ficaram embaixo dela das águas que ficaram em cima‹, de onde vem a chuva›. E assim ficou. ‹Abriu-se um espaço onde se pudesse respirar.›
+1:8 À cúpula Deus deu o nome de céu. ‹O céu, que outros povos adoravam, era obra dele.› Veio a tarde, veio a manhã: segundo dia.
+
+1:9 Deus disse: "Que as águas debaixo do céu se juntem num só lugar, e que apareça o chão seco." E assim ficou. ‹O mar recuou, e enfim havia onde pisar.›
+1:10 Ao chão seco Deus deu o nome de terra, e às águas reunidas, o nome de mares‹, agora com um limite›. E Deus viu como era bom.
+1:11 Deus disse: "Que a terra se cubra de verde: plantas que deem semente, e árvores que deem fruto com a semente dentro, cada uma conforme a sua espécie." E assim ficou. ‹A colheita não dependia de agradar a outro deus: foi Deus quem deu essa força à terra.›
+1:12 A terra fez brotar o verde: plantas que dão semente, conforme a sua espécie, e árvores que dão fruto com a semente dentro, conforme a sua espécie. E Deus viu como era bom. ‹A comida estava pronta antes de haver quem comesse.›
+1:13 Veio a tarde, veio a manhã: terceiro dia.
+
+1:14 Deus disse: "Que haja lâmpadas na cúpula do céu, para separar o dia da noite e para servir de sinal, marcando as festas, os dias e os anos.
+1:15 Que elas fiquem na cúpula do céu para iluminar a terra." E assim ficou.
+1:16 Deus fez as duas lâmpadas grandes, a maior‹, o sol,› para reger o dia e a menor‹, a lua,› para reger a noite. Fez também as estrelas. ‹Muitos povos se ajoelhavam diante delas. Aqui elas são só isto: luzes que Deus acendeu.›
+1:17 Colocou-as na cúpula do céu para iluminar a terra,
+1:18 para reger o dia e a noite e para separar a luz da escuridão. ‹Elas marcam o tempo. Não decidem a vida de ninguém.› E Deus viu como era bom.
+1:19 Veio a tarde, veio a manhã: quarto dia.
+
+1:20 Deus disse: "Que as águas fervilhem de seres vivos, e que as aves voem sobre a terra, diante da cúpula do céu."
+1:21 E Deus criou os grandes monstros do mar‹, que tanto medo davam: também eles eram criaturas suas›, e todos os seres vivos que se movem e fervilham nas águas, conforme as suas espécies, e todas as aves, conforme a sua espécie. E Deus viu como era bom.
+1:22 Deus os abençoou‹, dando-lhes força para gerar vida›: "Deem frutos, tornem-se muitos e encham as águas dos mares. E que as aves se tornem muitas na terra." ‹Foi a primeira bênção do mundo.›
+1:23 Veio a tarde, veio a manhã: quinto dia.
+
+1:24 Deus disse: "Que a terra produza seres vivos conforme a sua espécie: rebanhos, bichos que andam rente ao chão e animais selvagens." E assim ficou.
+1:25 Deus fez os animais selvagens, os rebanhos e todos os bichos que andam rente ao chão, cada um conforme a sua espécie. E Deus viu como era bom. ‹Eles vieram no mesmo dia que nós, para viver no mesmo chão.›
+
+1:26 Então Deus disse: "Façamos o ser humano como imagem nossa, parecido conosco. Que eles governem os peixes do mar, as aves do céu, os rebanhos, a terra inteira e todos os bichos que andam rente ao chão." ‹Naquele tempo, quem se dizia imagem de um deus era quase sempre o rei. Aqui, é todo ser humano.›
+1:27 E Deus criou o ser humano como imagem sua; / como imagem de Deus o criou; / homem e mulher os criou‹, os dois, sem que um fosse mais imagem do que o outro›.
+1:28 Deus os abençoou e lhes disse: "Deem frutos, tornem-se muitos, encham a terra e a ponham sob o seu governo. Reinem sobre os peixes do mar, as aves do céu e todos os animais que se movem sobre a terra." ‹Reinar, para um bom rei, era cuidar de quem dependia dele.›
+1:29 Deus disse: "Eu dou a vocês todas as plantas da terra que dão semente e todas as árvores que dão fruto com semente. Esse será o alimento de vocês.
+1:30 E a todos os animais da terra, a todas as aves do céu e a todos os que se movem no chão, a tudo o que respira, dou por alimento as plantas verdes." E assim ficou. ‹Havia comida para todos, e ninguém precisava matar para viver.›
+1:31 Deus olhou para o conjunto de tudo o que tinha feito, e era muito bom. ‹Cada parte era boa, e o conjunto era ainda melhor.› Veio a tarde, veio a manhã: o sexto dia.
+
+2:1 Assim ficaram completos o céu e a terra, com tudo o que os povoa.
+2:2 No sétimo dia, a obra que Deus tinha feito estava completa, e nesse dia ele parou. ‹Não foi por cansaço: nada mais faltava fazer.›
+2:3 Deus abençoou o sétimo dia e o separou como santo, porque nele parou de toda a obra que tinha criado e feito. ‹Dos outros dias se diz que veio a tarde e veio a manhã. Deste, não se diz: é um descanso que ficou aberto.›
+
+~ 1:1 | O mundo não nasceu de uma briga nem por acaso. Alguém quis que ele existisse. O verbo "criar", aqui, a Bíblia só usa para Deus. O versículo não explica como nem quando foi. Diz de quem é tudo o que você vê.
+~ 1:2 | Este versículo mostra o que faltava. A terra ainda não servia para morar: era vazia, escura e coberta de água. Mas não estava abandonada, porque o sopro de Deus já estava ali. O resto do capítulo vai resolver, uma por uma, essas três faltas.
+~ 1:3 | O versículo não ensina como a luz surgiu. Ensina de quem ela depende. Entre povos que adoravam o sol, dizer que a luz veio antes dele era dizer que o sol não é deus.
+~ 1:4 | Deus olha para o que fez e gosta. O mundo material não é um erro nem uma prisão. E separar é um cuidado: é dar a cada coisa o seu lugar, para que a vida caiba.
+~ 1:5 | Deus não destrói a escuridão. Dá a ela um nome e um horário. O dia da Bíblia não termina na noite: depois da tarde vem sempre a manhã. "Dia um" é a primeira vez que isso acontece.
+~ 1:6 | Os antigos viam o céu como um teto firme que segura a água lá em cima. O texto usa essa imagem, que era a de todos, para responder a um medo: o que impede aquela água de cair sobre nós? A ordem de Deus.
+~ 1:7 | Primeiro Deus fala, depois ele faz. O espaço aberto entre as águas é o lugar onde vamos viver. No dilúvio, no capítulo 7, essa separação se desfaz, e por isso o dilúvio é contado como o fim do mundo.
+~ 1:8 | O céu recebe um nome, como qualquer criatura. Ele não é Deus. E repare: hoje ninguém diz "era bom". O trabalho com as águas ainda não tinha terminado. Só termina amanhã.
+~ 1:9 | A terra já estava lá, debaixo da água. Deus manda o mar recuar, e aparece chão para pisar. A Bíblia usa a mesma palavra, "o seco", quando os escravos atravessam o mar fugindo do Egito. Quem salva é o mesmo que criou.
+~ 1:10 | O mar assustava todo mundo, e em outros povos era um deus. Aqui ele ganha um nome e um limite. O lugar onde se pode viver está garantido, e agora sim: "era bom".
+~ 1:11 | Deus dá à terra o poder de produzir, e à planta, o de se repetir pela semente. Para o lavrador antigo, isso era um alívio: a colheita não dependia de comprar o favor de um deus da chuva.
+~ 1:12 | A terra obedece, e o alimento fica pronto. Quem ainda vai nascer já tem o que comer. O cuidado de Deus chega antes da necessidade.
+~ 1:13 | Metade da obra está feita. Há luz, céu, chão e comida, e ainda não há quem more ali. Nos três dias seguintes, a casa vai receber os moradores.
+~ 1:14 | O texto não diz "sol" nem "lua". Diz "lâmpadas", porque para muita gente aqueles eram nomes de deuses. O trabalho delas é marcar o tempo: os dias, os anos e as festas em que o povo se encontra com Deus.
+~ 1:15 | Os astros foram feitos para nos servir, e não nós para servir a eles. Eles iluminam. É só isso, e já é muito.
+~ 1:16 | O sol e a lua governam apenas o dia e a noite. As pessoas, não. As estrelas, que na Babilônia decidiam o futuro, aqui aparecem de passagem, no fim da frase.
+~ 1:17 | Foi Deus quem pôs cada luz no lugar dela, como quem pendura uma lâmpada na porta de casa. Não é preciso ter medo do céu.
+~ 1:18 | No primeiro dia, Deus separou sozinho a luz da escuridão. Agora entrega esse trabalho aos astros. É o jeito dele: reparte com as criaturas o que podia fazer sem elas.
+~ 1:19 | O dia do meio da semana é dedicado ao tempo. Quem vivia como escravo não era dono das próprias horas. Saber que o tempo é de Deus, e não do patrão nem das estrelas, era uma forma de liberdade.
+~ 1:20 | O mar e o ar, abertos no segundo dia, agora se enchem. Peixes e aves são chamados "seres vivos", com a mesma expressão que será usada para nós no capítulo 2. Temos em comum com eles a vida e a necessidade.
+~ 1:21 | Os monstros do mar eram o símbolo de tudo o que dá medo, e os profetas chamavam assim os reis que esmagavam o povo. O texto diz que eles também são criaturas. O que assusta você não é maior do que Deus.
+~ 1:22 | Abençoar, na Bíblia, não é elogiar. É dar força para viver e gerar vida. A primeira bênção vai para os peixes e as aves. Deus se importa com eles antes de nós existirmos.
+~ 1:23 | O mundo já é bom, cheio e abençoado, e o ser humano ainda não chegou. Isso nos põe no lugar certo: somos importantes, mas o mundo não existe só para nós.
+~ 1:24 | Os animais saem da terra, como as plantas saíram e como nós sairemos no capítulo 2. O texto junta todos num parentesco simples: viemos do mesmo chão.
+~ 1:25 | Deus fez os bichos, um tipo de cada vez, e gostou deles. Quem maltrata um animal maltrata uma coisa que Deus achou boa.
+~ 1:26 | Ser imagem de Deus é representá-lo no mundo, como um filho se parece com o pai. O título que os reis guardavam para si é dado a todos. Sobre o "façamos", há leituras diferentes: para os judeus, Deus fala com os anjos; para os cristãos, já se ouve o Pai com o Filho e o Espírito.
+~ 1:27 | Homem e mulher são imagem de Deus, os dois, no mesmo verso e com o mesmo verbo. Nenhum deles vem depois. O valor de uma pessoa não depende do que ela faz, tem ou produz. Já vem com ela.
+~ 1:28 | Governar a terra não é poder fazer dela o que quiser. Na Bíblia, o bom rei protege o fraco, e o rei que domina com violência é condenado. Recebemos o mundo para cuidar em nome de quem o fez.
+~ 1:29 | Nas histórias da Babilônia, os deuses criavam as pessoas para que elas lhes dessem comida. Aqui é o contrário: a primeira coisa que Deus faz pelas pessoas, depois da bênção, é pôr a mesa.
+~ 1:30 | Animais e gente comem da mesma mesa, e ninguém precisa matar. O autor sabia que o leão come carne. Ele está dizendo como Deus queria o mundo, e os profetas vão esperar por esse dia.
+~ 1:31 | O "muito bom" não é dito do ser humano, e sim de tudo junto. O mal que vemos hoje não fazia parte da obra. O que aconteceu depois é o assunto dos próximos capítulos.
+~ 2:1 | A história continua aqui, embora as Bíblias mudem de capítulo. O mundo está pronto e cheio: nada foi esquecido e nada está fora do lugar.
+~ 2:2 | Deus para. Ele não precisa se recuperar; está mostrando que a obra está completa. Parar não é fraqueza nem preguiça. É a última parte de um trabalho bem feito.
+~ 2:3 | A primeira coisa santa da Bíblia não é um lugar nem um objeto. É um dia, e por isso cabe na vida de qualquer um, até de quem não tem nada. Todos os outros dias se fecham com a noite. Este fica aberto, como um convite.
+
+= 1:2 | "sem forma e vazia" | *Tohu vavohu* não é o nada. É um lugar onde não se pode viver, como um deserto.
+= 1:5 | "o primeiro dia" | O hebraico diz "dia um". Só os seguintes são "segundo", "terceiro"…
+= 1:6 | "firmamento", "expansão" | A palavra vem de bater metal até virar chapa. Os antigos viam o céu como uma cobertura sólida.
+= 1:14 | "luminares", "luzeiros" | São lâmpadas, a palavra usada para o candelabro do santuário. O texto evita dizer "sol" e "lua", nomes que eram também de deuses.
+= 1:21 | "baleias" | São os monstros marinhos das histórias da época. O texto diz que Deus os criou.
+= 1:22 | "frutificai" | A bênção, em hebraico, é força de vida que se transmite. Não é um elogio nem um voto.
+= 1:26 | "domine" | O verbo é o de um rei. Quem governa é imagem de Deus, e deve governar como ele.
+= 1:27 | "homem" | *'Adam* é a humanidade, mulheres e homens. Por isso, "ser humano".
+= 2:2 | "descansou" | *Shavat* quer dizer parar, cessar. Deus não estava cansado: a obra estava completa.
+
+@2 | 2:4–3:24 | O jardim
+? O capítulo 3 não é outra história. As pessoas, o jardim, a árvore e a ordem são os mesmos, e o que se promete em 2:17 só se resolve em 3:24. O texto começa com a fórmula "esta é a história de…", que abre as grandes partes do livro, e termina quando a porta do jardim se fecha.
+
+2:4 Esta é a história do que nasceu do céu e da terra, depois de criados. ‹O começo é contado de novo, agora de perto.› Quando o SENHOR Deus fez a terra e o céu,
+2:5 ainda não havia arbusto nenhum no campo, nem planta nenhuma tinha brotado. O SENHOR Deus não tinha feito chover sobre a terra, e não havia ser humano para cultivar o solo‹: a terra esperava pelas duas coisas›.
+2:6 Só uma água subia da terra e molhava toda a superfície do solo.
+2:7 Então o SENHOR Deus moldou o ser humano com o pó do solo‹, como o oleiro faz com o barro,› e soprou em suas narinas o fôlego da vida. E o ser humano se tornou um ser vivo. ‹"Ser vivo" é também o nome dos peixes e dos bichos. A diferença é que nele Deus mesmo soprou.›
+
+2:8 O SENHOR Deus plantou um jardim ‹cercado e bem regado, como os dos reis,› no Éden, do lado do nascer do sol, e ali pôs o ser humano que tinha moldado.
+2:9 Do solo, o SENHOR Deus fez brotar toda espécie de árvore bonita de ver e boa para comer. No meio do jardim estava a árvore da vida, e havia a árvore do conhecimento do bem e do mal.
+2:10 Um rio nascia no Éden e regava o jardim. Dali ele se dividia e formava quatro braços.
+2:11 O primeiro se chama Pisom. É o que contorna toda a terra de Havilá, onde há ouro.
+2:12 O ouro dessa terra é bom, e lá também há resina perfumada e pedra de ônix.
+2:13 O segundo rio se chama Giom. É o que contorna toda a terra de Cuxe.
+2:14 O terceiro se chama Tigre e corre a leste da Assíria. O quarto é o Eufrates. ‹Os dois últimos todos conheciam. Os dois primeiros, ninguém sabe onde ficam.›
+2:15 O SENHOR Deus levou o ser humano e o instalou no jardim do Éden, para cultivá-lo e cuidar dele. ‹O trabalho já existia, e era bom.›
+2:16 E lhe deu esta ordem: "Você pode comer à vontade de todas as árvores do jardim.
+2:17 Mas da árvore do conhecimento do bem e do mal, não coma. No dia em que comer dela, você certamente morrerá." ‹Conhecer o bem e o mal era ter a última palavra sobre o que é certo, como um rei. Isso Deus guardou para si.›
+
+2:18 O SENHOR Deus disse: "Não é bom que o ser humano esteja só. Vou fazer para ele uma força que o socorra, alguém à altura dele, que fique diante dele." ‹É a primeira coisa que não é boa no mundo: a solidão.›
+2:19 Do solo, o SENHOR Deus moldou todos os animais do campo e todas as aves do céu, e os levou até o ser humano para ver que nome ele lhes daria. O nome que ele desse a cada ser vivo seria o seu nome.
+2:20 O ser humano deu nome a todos os rebanhos, às aves do céu e a todos os animais do campo. Mas não encontrou, para si, ninguém à sua altura que o socorresse. ‹Os bichos eram companhia, mas não respondiam.›
+2:21 Então o SENHOR Deus fez cair sobre ele um sono profundo. Enquanto dormia, tirou um dos seus lados‹, uma parte inteira dele,› e fechou a carne naquele lugar.
+2:22 Do lado que tinha tirado do ser humano, o SENHOR Deus construiu uma mulher, e a levou até ele.
+2:23 E ele disse: / "Esta, sim! Finalmente! / Osso dos meus ossos, / carne da minha carne! / Ela se chamará mulher, / porque do homem foi tirada."
+2:24 É por isso que o homem deixa pai e mãe e se une à sua mulher‹, com um laço que não se desfaz,› e os dois se tornam uma só família, um só corpo.
+2:25 Os dois estavam nus, o homem e sua mulher, e não sentiam vergonha um do outro.
+
+3:1 A serpente era o mais esperto dos animais do campo que o SENHOR Deus tinha feito. ‹Era um bicho, criado por Deus como os outros.› Ela disse à mulher: "Então Deus disse que vocês não podem comer de nenhuma árvore do jardim?" ‹Não era verdade: Deus tinha dado todas, menos uma.›
+3:2 A mulher respondeu: "Nós comemos do fruto das árvores do jardim.
+3:3 Só do fruto da árvore que está no meio do jardim é que Deus disse: 'Não comam dele, nem toquem nele, para não morrerem.'" ‹De não tocar, Deus não tinha falado.›
+3:4 A serpente disse: "De jeito nenhum! Vocês não vão morrer.
+3:5 É que Deus sabe: no dia em que comerem desse fruto, os olhos de vocês se abrirão, e vocês serão como Deus, capazes de decidir o que é bom e o que é mau."
+
+3:6 A mulher viu que a árvore era boa para comer, que atraía os olhos e que era desejável para dar entendimento. Pegou do fruto e comeu. Deu também ao marido, que estava com ela, e ele comeu‹, sem dizer nada›.
+3:7 Então se abriram os olhos dos dois, e eles perceberam que estavam nus. ‹Antes, isso não os envergonhava.› Costuraram folhas de figueira e fizeram faixas para cobrir a cintura.
+
+3:8 Quando ouviram o som do SENHOR Deus, que passeava pelo jardim na brisa da tarde, o homem e sua mulher se esconderam da presença dele, no meio das árvores.
+3:9 Mas o SENHOR Deus chamou o homem: "Onde você está?" ‹Ele sabia. Perguntou para dar ao homem a chance de responder.›
+3:10 Ele respondeu: "Ouvi os teus passos no jardim e tive medo, porque estou nu. Por isso me escondi."
+3:11 Deus perguntou: "Quem lhe contou que você está nu? Você comeu da árvore de que eu lhe tinha proibido comer?"
+3:12 O homem disse: "A mulher que tu puseste ao meu lado, foi ela que me deu do fruto, e eu comi."
+3:13 O SENHOR Deus disse à mulher: "O que foi que você fez?" Ela respondeu: "A serpente me enganou, e eu comi."
+
+3:14 Então o SENHOR Deus disse à serpente: / "Porque você fez isso, / maldita é você entre todos os rebanhos / e entre todos os animais do campo. / Você se arrastará sobre o ventre / e comerá pó / todos os dias da sua vida.
+3:15 Porei inimizade entre você e a mulher, / entre a sua descendência e a dela. / A descendência dela ferirá você na cabeça, / e você a ferirá no calcanhar." / ‹"Comer pó" era o que se dizia de um inimigo derrotado.›
+3:16 À mulher ele disse: / "Farei crescer muito o seu sofrimento e a sua gravidez: / com dor você dará à luz filhos. / O seu desejo a levará para o seu marido, / e ele mandará em você." / ‹No jardim, os dois tinham sido postos um diante do outro.›
+3:17 E ao homem disse: "Porque você deu ouvidos à sua mulher / e comeu da árvore que eu lhe tinha proibido, / o solo está amaldiçoado por sua causa. / Com sofrimento você tirará dele o alimento / todos os dias da sua vida.
+3:18 Ele lhe dará espinhos e mato bravo, / e você comerá o que o campo produzir.
+3:19 Com o suor do rosto / você comerá o seu pão, / até voltar para o solo, / porque dele foi tirado. / Você é pó, / e ao pó voltará." / ‹O chão e a serpente foram amaldiçoados. O homem e a mulher, não.›
+
+3:20 O homem deu à sua mulher o nome de Eva‹, que em hebraico lembra "vida"›, porque ela seria a mãe de todos os que vivem.
+3:21 O SENHOR Deus fez roupas de pele para o homem e sua mulher, e ele mesmo os vestiu. ‹Foi o último gesto antes de mandá-los embora: cuidar da vergonha deles.›
+3:22 Depois disse: "Agora o ser humano se tornou como um de nós, decidindo o que é bom e o que é mau. Que ele não estenda a mão, pegue também da árvore da vida, coma e viva para sempre…"
+3:23 E o SENHOR Deus o mandou para fora do jardim do Éden, para cultivar o solo de onde tinha sido tirado.
+3:24 Expulsou o ser humano e pôs, do lado do nascer do sol, os querubins‹, os guardas dos lugares santos,› e uma espada de fogo que girava sem parar, para guardar o caminho da árvore da vida. ‹O jardim não foi destruído. Foi fechado.›
+
+~ 2:4 | Começa outra vez a história do começo, contada de outro jeito. Lá, Deus era visto de longe, dando ordens ao mundo inteiro. Aqui ele tem nome e chega perto.
+~ 2:5 | A terra estava pronta, mas vazia, e faltavam duas coisas: a chuva, que vem de Deus, e alguém que trabalhasse nela. O texto põe as duas lado a lado. O mundo conta com a nossa parte.
+~ 2:6 | Antes de haver chuva, a água subia do chão. A terra já estava sendo cuidada quando ainda não havia ninguém para agradecer.
+~ 2:7 | Somos feitos de duas coisas: chão e sopro. O chão explica por que somos frágeis. O sopro explica por que temos valor. O texto não diz que recebemos uma alma guardada dentro do corpo; diz que ficamos vivos.
+~ 2:8 | Deus planta um jardim e põe dentro dele o ser que fez do pó. O melhor lugar da terra não era para deuses nem para reis. Era para gente.
+~ 2:9 | Havia fartura e beleza, porque as árvores também eram bonitas de ver. E havia duas árvores especiais. Uma dava vida. A outra vai ser o assunto do capítulo.
+~ 2:10 | A água do jardim não ficava só nele. Saía dali e se repartia pelo mundo.
+~ 2:11 | O primeiro rio leva a uma terra de ouro. Ninguém sabe onde fica. O autor está dizendo que o jardim era a nascente de toda riqueza.
+~ 2:12 | O ouro e a pedra citados aqui voltarão nas roupas do sacerdote e no santuário. Para muitos leitores, é um sinal de que o jardim já é descrito como um lugar santo.
+~ 2:13 | Cuxe costuma ser a terra ao sul do Egito. O mapa junta lugares muito distantes, como quem diz que o mundo inteiro bebia daquela fonte.
+~ 2:14 | O Tigre e o Eufrates são os rios da Assíria e da Babilônia, as potências que mais fizeram Israel sofrer. Até a água delas, diz o texto, nasce no jardim de Deus.
+~ 2:15 | Deus dá primeiro o lugar e depois a tarefa. O trabalho não nasceu como castigo. Nasceu como confiança: "cuide disto para mim".
+~ 2:16 | A primeira ordem de Deus é uma permissão: coma, e coma à vontade. Quem só lembra da proibição esquece que ela veio depois de um jardim inteiro.
+~ 2:17 | Só uma coisa ficou de fora: decidir sozinho o que é certo e o que é errado. É o limite que lembra ao ser humano que ele não é Deus. Quem passa por cima dele escolhe a morte.
+~ 2:18 | Nem o jardim perfeito resolve a solidão. O ser humano precisa de alguém forte como ele e diferente dele, que o olhe de frente.
+~ 2:19 | Deus deixa o ser humano dar nome aos bichos e aceita os nomes que ele escolhe. É uma parceria: Deus faz, e nós participamos.
+~ 2:20 | Ao conhecer todos os animais, o homem descobre o que lhe falta. Às vezes é preciso olhar em volta com calma para saber de que se sente falta.
+~ 2:21 | O homem não ajuda, não escolhe e nem vê: está dormindo. A mulher não é obra dele nem ideia dele. É presente.
+~ 2:22 | O verbo usado para a mulher é "construir", como se constrói uma casa. E é o próprio Deus que a leva até o homem, como o pai leva a noiva.
+~ 2:23 | São as primeiras palavras humanas da Bíblia, e são um poema de alegria. Ele não diz "ela é minha". Diz "ela é igual a mim".
+~ 2:24 | É daí que vem a família nova. Naquele tempo, a mulher é que deixava a casa dos pais. O texto diz isso do homem, e o surpreendente é justamente isso: ele também deixa, ele também se liga.
+~ 2:25 | Nus e sem vergonha: nada a esconder um do outro. É como a relação foi pensada. O capítulo seguinte conta como isso se perdeu.
+~ 3:1 | A tentação começa com uma pergunta mal feita sobre Deus. Antes de alguém desobedecer, passa a desconfiar.
+~ 3:2 | A mulher responde e corrige a serpente. Ela conhece a ordem e sabe que o jardim é farto.
+~ 3:3 | Ela aumenta um pouco a proibição. É um detalhe pequeno, mas mostra que Deus já começa a parecer mais duro do que foi.
+~ 3:4 | Agora a serpente nega de frente o que Deus disse. A dúvida virou mentira.
+~ 3:5 | A isca é boa: vocês serão como Deus. A ironia é que eles já eram parecidos com Deus desde a criação (1:26). A serpente oferece como roubo o que tinham recebido de presente.
+~ 3:6 | Ela viu, quis, pegou, comeu e deu. É assim, passo a passo, que quase todo erro acontece. O marido estava ao lado e não disse nada.
+~ 3:7 | A promessa se cumpre pela metade. Os olhos se abrem, mas o que eles enxergam é a própria fraqueza. E a primeira coisa que fazem é se cobrir.
+~ 3:8 | Deus vem passear, como quem vem todo dia. Eles é que se escondem. A distância entre Deus e o ser humano começa do nosso lado.
+~ 3:9 | Deus não chega gritando. Pergunta. A pergunta não é sobre o lugar no jardim, e sim sobre a pessoa: em que ponto você está?
+~ 3:10 | É a primeira vez que o medo aparece na Bíblia. Antes, o som de Deus era companhia. Agora assusta.
+~ 3:11 | Deus dá outra chance de contar a verdade. Bastava um "sim, comi".
+~ 3:12 | O homem culpa a mulher e, de quebra, culpa Deus: "a mulher que **tu** me deste". Poucos versículos antes, ele tinha feito um poema para ela.
+~ 3:13 | A mulher também aponta para outro. Mas ela diz a verdade sobre o que houve: foi enganada, e comeu.
+~ 3:14 | A serpente é a única a quem Deus não faz pergunta nenhuma. "Rastejar e comer pó" quer dizer derrota. O texto não está ensinando sobre cobras.
+~ 3:15 | A luta contra o mal vai ser longa e vai machucar os dois lados. Mas os golpes não são iguais: um é no calcanhar, e o outro, na cabeça. Os cristãos leem aqui a primeira promessa de um salvador.
+~ 3:16 | A dor no parto e o homem mandando na mulher aparecem na mesma lista. Por isso muitos leem aqui o retrato do que se estragou, e não uma ordem para o casamento. Há igrejas que leem de outro modo. O que o texto não dá a ninguém é o direito de machucar.
+~ 3:17 | O chão, que era parceiro, vira adversário. O castigo do homem não é trabalhar. É trabalhar muito e colher pouco.
+~ 3:18 | O jardim dava fruta de graça. Agora o campo dá espinho sem ninguém plantar.
+~ 3:19 | A morte é dita com calma: você veio do chão e volta para ele. É triste, mas é também uma verdade que nos põe no nosso lugar.
+~ 3:20 | Logo depois de ouvir que vai morrer, o homem chama a mulher de "vida". É um ato de esperança: haverá filhos.
+~ 3:21 | Deus costura roupa para quem o desobedeceu. O castigo não acabou com o cuidado.
+~ 3:22 | Viver para sempre com medo e se escondendo seria um castigo pior do que morrer. Muitos leitores antigos entenderam a expulsão assim, também como misericórdia.
+~ 3:23 | O ser humano volta para o chão de onde foi tirado, com o mesmo trabalho que já tinha: cultivar. Perdeu o jardim, mas não perdeu a tarefa.
+~ 3:24 | A história termina com uma porta fechada e bem guardada. Tudo o que vem depois na Bíblia pode ser lido como a procura do caminho de volta.
+
+= 2:4 | "o SENHOR" | O original traz o nome próprio de Deus, quatro letras: YHWH. Os judeus não o pronunciam e dizem "o SENHOR" no lugar. Por isso, nesta leitura, toda vez que aparece **SENHOR** em maiúsculas, o hebraico traz esse nome.
+= 2:7 | "alma vivente" | É a mesma expressão usada para os peixes em 1:20. O texto não diz que o ser humano recebeu uma alma. Diz que ficou vivo.
+= 2:15 | "o pôs" | É o verbo de colocar uma coisa com cuidado no lugar onde ela deve ficar. É parente da palavra descanso, e os rabinos aproveitaram a semelhança.
+= 2:17 | "ciência do bem e do mal" | "Conhecer o bem e o mal" é ter o poder de decidir, como o de um adulto ou de um rei.
+= 2:18 | "ajudadora idônea" | *'Ezer* é socorro forte, palavra dita quase sempre de Deus. *Kenegdo* é "à altura dele, frente a frente".
+= 2:21 | "costela" | A palavra quer dizer lado, como o lado de uma casa ou da arca da aliança.
+= 2:24 | "uma só carne" | "Carne", em hebraico, inclui o corpo e o parentesco: passam a ser família um do outro.
+= 3:8 | "a voz" | *Qol* é voz e também barulho. Aqui, o som de alguém que anda.
+= 3:14 | "comerás pó" | Comer pó é a imagem da derrota e da humilhação. O texto não ensina o que as cobras comem.
+= 3:16 | "teu desejo", "te governará" | Está na mesma lista dos espinhos e do suor. Muitos leem aqui a descrição do que se estragou, e não um mandamento. Outros leem uma ordem que já existia.
+
+@3 | 4:1–26 | Os dois irmãos
+? Aqui o capítulo das nossas Bíblias coincide com a unidade do texto. Ela abre e fecha com a mesma frase, "conheceu sua mulher, e ela deu à luz": primeiro Caim, no fim Sete.
+
+4:1 O homem se uniu a Eva, sua mulher. Ela engravidou, deu à luz Caim e disse: "Com o SENHOR, eu produzi um homem!"
+4:2 Depois deu à luz o irmão dele, Abel‹, nome que quer dizer sopro, coisa que passa logo›. Abel se tornou pastor de ovelhas, e Caim, lavrador.
+4:3 Passado um tempo, Caim trouxe ao SENHOR uma oferta dos produtos do solo.
+4:4 Abel também trouxe a sua: as primeiras crias do rebanho, e delas as melhores partes‹: o que ele tinha de melhor›. O SENHOR olhou com agrado para Abel e para a sua oferta,
+4:5 mas não olhou para Caim nem para a oferta dele. ‹O texto não explica por quê.› Caim ficou ardendo de raiva, e andava de rosto caído.
+4:6 O SENHOR disse a Caim: "Por que você está com tanta raiva? Por que anda de rosto caído?
+4:7 Se você agir bem, não poderá levantar a cabeça? Mas, se não agir bem, o pecado está deitado à sua porta. É a você que ele quer, mas você pode dominá-lo." ‹A imagem é a de um bicho agachado, pronto para o bote.›
+
+4:8 Caim falou com Abel, seu irmão… ‹O que ele disse, o hebraico não conta.› E, quando estavam no campo, Caim se atirou contra o irmão e o matou.
+4:9 O SENHOR disse a Caim: "Onde está Abel, seu irmão?" Ele respondeu: "Não sei. Por acaso eu tenho de tomar conta do meu irmão?"
+4:10 E Deus disse: "O que você fez? O sangue derramado do seu irmão grita do chão para mim.
+4:11 Agora você está amaldiçoado, longe do solo, que abriu a boca para receber da sua mão o sangue do seu irmão.
+4:12 Quando você cultivar o solo, ele não lhe dará mais a sua força. Você andará pelo mundo sem rumo e sem pouso." ‹Era o pior castigo para um lavrador: perder a terra.›
+4:13 Caim disse ao SENHOR: "Minha culpa e o castigo dela são mais do que posso carregar.
+4:14 Hoje tu me expulsas desta terra, e terei de me esconder da tua presença. Vou andar pelo mundo sem rumo e sem pouso, e quem me encontrar vai me matar."
+4:15 O SENHOR lhe disse: "Não será assim. Quem matar Caim sofrerá vingança sete vezes." E pôs em Caim um sinal, para que ninguém que o encontrasse o matasse.
+4:16 Caim saiu da presença do SENHOR e foi morar na terra de Node‹, que quer dizer andança sem rumo›, a leste do Éden.
+
+4:17 Caim se uniu à sua mulher. ‹De onde ela veio, o texto não diz.› Ela engravidou e deu à luz Enoque. Caim estava construindo uma cidade e lhe deu o nome do filho, Enoque.
+4:18 A Enoque nasceu Irade. Irade foi pai de Meujael, Meujael foi pai de Metusael, e Metusael foi pai de Lameque.
+4:19 Lameque tomou duas mulheres. Uma se chamava Ada, e a outra, Zilá.
+4:20 Ada deu à luz Jabal, o primeiro dos que vivem em tendas e criam rebanhos.
+4:21 O irmão dele se chamava Jubal, o primeiro dos que tocam lira e flauta.
+4:22 Zilá, por sua vez, deu à luz Tubalcaim, que forjava todo tipo de ferramenta de bronze e de ferro. A irmã de Tubalcaim era Naamá. ‹O gado, a música e o metal nasceram na família do assassino.›
+4:23 Lameque disse às suas mulheres: / "Ada e Zilá, escutem a minha voz! / Mulheres de Lameque, ouçam o que eu digo! / Matei um homem porque me feriu, / matei um menino porque me machucou.
+4:24 Se Caim é vingado sete vezes, / Lameque será vingado setenta e sete!" / ‹O que Deus tinha dito para acabar com a vingança, ele usa para aumentá-la.›
+
+4:25 Adão se uniu de novo à sua mulher. Ela deu à luz um filho e o chamou de Sete, "porque Deus me deu outro filho no lugar de Abel, que Caim matou".
+4:26 Sete também teve um filho, e o chamou de Enos‹, nome que lembra como o ser humano é frágil›. Foi então que se começou a chamar por Deus pelo nome de YHWH.
+
+~ 4:1 | A vida continua fora do jardim. Eva tem um filho e reconhece que não o fez sozinha: foi "com" Deus. A primeira frase dela depois da expulsão é de gratidão.
+~ 4:2 | Dois irmãos, dois trabalhos. O texto não diz que um é melhor do que o outro. O pastor e o lavrador precisam da mesma terra, e em muitos povos eles viviam brigando.
+~ 4:3 | Ninguém mandou trazer oferta. Caim teve a ideia primeiro. É bom lembrar disso antes de fazer dele um monstro.
+~ 4:4 | Abel dá o primeiro e o melhor. E repare na ordem: Deus olha para **Abel** e depois para a oferta. A pessoa vem antes do presente.
+~ 4:5 | Todo mundo já sentiu isto: o outro foi reconhecido, e eu não. O texto não diz que Caim estava errado em sentir. O problema vai ser o que ele faz com o que sente.
+~ 4:6 | Deus vai atrás de Caim, e não de Abel. Quem está com raiva recebe a visita, e ela começa com uma pergunta.
+~ 4:7 | É a primeira vez que a palavra "pecado" aparece na Bíblia, e ela vem junto com uma promessa: você consegue vencê-lo. Sentir raiva não é o crime. Abrir a porta para ela é que é.
+~ 4:8 | O primeiro crime da Bíblia acontece entre irmãos. A palavra "irmão" aparece sete vezes nesta história, para ninguém esquecer.
+~ 4:9 | Deus pergunta onde está o irmão, e Caim responde com desprezo. A Bíblia inteira pode ser lida como a resposta à pergunta dele: sim, você tem de cuidar do seu irmão.
+~ 4:10 | Quem foi calado ainda tem voz. O sangue de um inocente chega a Deus mesmo quando ninguém viu, ninguém contou e ninguém reclamou.
+~ 4:11 | O chão que Caim cultivava bebeu o sangue do irmão. Agora os dois não se entendem mais. A violência estraga também a terra.
+~ 4:12 | Ele perde o trabalho, a casa e o descanso. Não é um raio do céu: é a consequência chegando em cada parte da vida.
+~ 4:13 | Caim finalmente sente o peso. A frase pode ser lida como queixa ("é castigo demais") ou como remorso ("minha culpa é grande demais"). O hebraico permite as duas.
+~ 4:14 | O homem que matou agora tem medo de ser morto. Ele entendeu o que fez ao imaginar que alguém pode fazer o mesmo com ele.
+~ 4:15 | Deus não aceita que se mate nem o assassino. O sinal não marca Caim como maldito: avisa a todos que ele está sob proteção. Quem usou este versículo contra pessoas negras mentiu sobre a Bíblia.
+~ 4:16 | Ele vai morar longe, num lugar chamado "andança". Está vivo e protegido, mas longe de Deus. É assim que o texto descreve a solidão de quem fez mal a alguém.
+~ 4:17 | O homem condenado a vagar constrói uma cidade e lhe dá o nome do filho. Pode ser teimosia, e pode ser recomeço. O texto não julga.
+~ 4:18 | Uma lista de nomes. A família cresce, geração após geração, e a história do crime vai com ela.
+~ 4:19 | É a primeira vez que um homem toma duas mulheres. O texto só registra, sem elogio nem ordem de Deus.
+~ 4:20 | Jabal é lembrado como o primeiro dos que vivem em tendas e criam gado. É o modo de vida que Abraão terá.
+~ 4:21 | Jubal traz a música. No meio de uma família marcada pela violência, alguém inventa a lira e a flauta.
+~ 4:22 | O metal serve para o arado e para a espada. O texto não diz qual dos dois Tubalcaim fazia. A fala do pai dele, logo a seguir, dá o que pensar.
+~ 4:23 | Lameque mata porque foi ferido e faz disso uma canção para as mulheres ouvirem. O assassino Caim escondeu o que fez. Lameque se exibe.
+~ 4:24 | Deus tinha usado o número sete para parar a violência. Lameque o usa para se gabar. Séculos depois, Jesus pega o número dele e o vira pelo avesso, falando de perdão.
+~ 4:25 | Eva perdeu dois filhos de uma vez: um morto e o outro expulso. Agora tem mais um. Ela não diz que Sete apaga Abel; diz o nome de Abel mais uma vez.
+~ 4:26 | O capítulo começou com um assassinato e termina com uma oração. Entre os que fazem cidades e armas, há quem comece a chamar por Deus pelo nome.
+
+= 4:1 | "conheceu" | Em hebraico, conhecer é também a intimidade do casal.
+= 4:2 | "Abel" | O nome é a palavra comum para vapor, sopro, a mesma da "vaidade" do Eclesiastes.
+= 4:4 | "atentou" | Deus olha para a pessoa primeiro, e só depois para a oferta.
+= 4:9 | "guardador" | É o verbo de cuidar do jardim (2:15). Caim recusa o ofício humano mais antigo.
+= 4:13 | "maldade", "castigo" | A palavra hebraica é uma só, e junta a culpa e a consequência. Por isso as duas estão no texto.
+= 4:15 | "marca de Caim" | É um sinal de proteção. O texto não diz o que era, e não fala de pele.
+= 4:26 | "invocar o nome" | Chamar pelo nome é começar o culto, a oração dirigida a alguém.
+
+@4 | 5:1–6:8 | O livro da família humana
+? Este texto abre com um título próprio, "este é o livro das gerações de Adão", e o próximo título, "estas são as gerações de Noé", só aparece em 6:9. O que as Bíblias chamam de 6:1–8 é, portanto, o fim desta parte. A leitura semanal das sinagogas também termina em 6:8. Lida inteira, ela vai do ser humano feito à semelhança de Deus até Deus ferido por causa dele.
+
+5:1 Este é o livro da família de Adão, o ser humano. Quando Deus criou o ser humano, ele o fez parecido com Deus.
+5:2 Homem e mulher os criou. Abençoou-os e deu aos dois, no dia em que foram criados, o mesmo nome: Ser Humano.
+
+5:3 Adão viveu cento e trinta anos e teve um filho parecido com ele, à sua imagem, e lhe deu o nome de Sete.
+5:4 Depois que Sete nasceu, Adão viveu oitocentos anos e teve outros filhos e filhas.
+5:5 Ao todo, Adão viveu novecentos e trinta anos. E morreu. ‹Os povos vizinhos também contavam que os antigos viveram muito mais do que nós. Mas o fim é o de todos nós.›
+5:6 Sete viveu cento e cinco anos e foi pai de Enos.
+5:7 Depois que Enos nasceu, Sete viveu oitocentos e sete anos e teve outros filhos e filhas.
+5:8 Ao todo, Sete viveu novecentos e doze anos. E morreu.
+5:9 Enos viveu noventa anos e foi pai de Cainã.
+5:10 Depois que Cainã nasceu, Enos viveu oitocentos e quinze anos e teve outros filhos e filhas.
+5:11 Ao todo, Enos viveu novecentos e cinco anos. E morreu.
+5:12 Cainã viveu setenta anos e foi pai de Maalalel.
+5:13 Depois que Maalalel nasceu, Cainã viveu oitocentos e quarenta anos e teve outros filhos e filhas.
+5:14 Ao todo, Cainã viveu novecentos e dez anos. E morreu.
+5:15 Maalalel viveu sessenta e cinco anos e foi pai de Jarede.
+5:16 Depois que Jarede nasceu, Maalalel viveu oitocentos e trinta anos e teve outros filhos e filhas.
+5:17 Ao todo, Maalalel viveu oitocentos e noventa e cinco anos. E morreu.
+5:18 Jarede viveu cento e sessenta e dois anos e foi pai de Enoque.
+5:19 Depois que Enoque nasceu, Jarede viveu oitocentos anos e teve outros filhos e filhas.
+5:20 Ao todo, Jarede viveu novecentos e sessenta e dois anos. E morreu.
+
+5:21 Enoque viveu sessenta e cinco anos e foi pai de Matusalém.
+5:22 Depois que Matusalém nasceu, Enoque caminhou em companhia de Deus‹, como dois amigos que andam juntos,› por trezentos anos e teve outros filhos e filhas.
+5:23 Ao todo, Enoque viveu trezentos e sessenta e cinco anos‹, tantos quantos são os dias de um ano›.
+5:24 Enoque caminhava em companhia de Deus, e um dia já não estava aqui, porque Deus o levou consigo. ‹Dele não se diz "e morreu".›
+
+5:25 Matusalém viveu cento e oitenta e sete anos e foi pai de Lameque.
+5:26 Depois que Lameque nasceu, Matusalém viveu setecentos e oitenta e dois anos e teve outros filhos e filhas.
+5:27 Ao todo, Matusalém viveu novecentos e sessenta e nove anos. E morreu. ‹Somando os anos do texto, foi no ano do dilúvio.›
+5:28 Lameque viveu cento e oitenta e dois anos e teve um filho.
+5:29 Deu-lhe o nome de Noé, dizendo: "Este vai nos trazer alívio do nosso trabalho e do sofrimento das nossas mãos, neste solo que o SENHOR amaldiçoou." ‹O nome Noé soa como a palavra descanso.›
+5:30 Depois que Noé nasceu, Lameque viveu quinhentos e noventa e cinco anos e teve outros filhos e filhas.
+5:31 Ao todo, Lameque viveu setecentos e setenta e sete anos. E morreu.
+5:32 Noé, com quinhentos anos, foi pai de Sem, Cam e Jafé.
+
+6:1 Quando os seres humanos começaram a se tornar muitos sobre a terra e lhes nasceram filhas,
+6:2 os filhos de Deus‹, nome que a Bíblia dá a seres do céu,› viram como eram belas as filhas dos homens, e tomaram para si como mulheres todas as que quiseram.
+6:3 O SENHOR disse: "O meu sopro não ficará para sempre no ser humano, porque ele é frágil, é mortal. Seus dias serão cento e vinte anos." ‹Pode ser o limite da vida humana ou o tempo que faltava para o dilúvio.›
+6:4 Naqueles dias, e também depois, havia na terra os nefilins. ‹Quem eram, o texto não explica.› Foi quando os filhos de Deus se uniam às filhas dos homens e elas lhes davam filhos. Esses são os guerreiros dos tempos antigos, os homens de fama.
+
+6:5 O SENHOR viu como era grande a maldade humana na terra: tudo o que o ser humano tramava no coração, o tempo todo, era só o mal.
+6:6 E o SENHOR lamentou ter feito o ser humano na terra, e isso lhe doeu no coração. ‹É a mesma dor de que ele tinha falado à mulher e ao homem no jardim.›
+6:7 O SENHOR disse: "Vou apagar da face da terra o ser humano que criei, e com ele os animais, os bichos que andam rente ao chão e as aves do céu, porque lamento tê-los feito."
+6:8 Mas Noé encontrou bondade nos olhos do SENHOR. ‹Até aqui, não se disse que ele tivesse feito alguma coisa para merecer.›
+
+~ 5:1 | O livro abre a árvore da família de todos. E começa lembrando o que ninguém deve esquecer ao ler uma lista de nomes: cada um deles foi feito parecido com Deus.
+~ 5:2 | O nome "Ser Humano" é dado aos dois, homem e mulher. Quem diz que só o homem representa a humanidade precisa parar neste versículo.
+~ 5:3 | O filho se parece com o pai, com as mesmas palavras usadas para Deus e nós (1:26). É a melhor explicação de "imagem de Deus" que o livro dá: é parecido como um filho.
+~ 5:4 | A vida se espalha. Os muitos filhos e filhas sem nome lembram que a história é feita também de gente que não entrou na lista.
+~ 5:5 | Novecentos e trinta anos, e o fim é o mesmo. O que Deus tinha avisado no jardim se cumpre, sem pressa.
+~ 5:6 | Sete é o filho que veio depois da morte de Abel. A família da humanidade passa por ele, e não por Caim.
+~ 5:7 | O padrão se repete: viver, gerar, continuar. É a vida comum, que não vira notícia, e sem ela não haveria história nenhuma.
+~ 5:8 | "E morreu", pela segunda vez. Sete foi o filho do recomeço, dado no lugar de Abel, e também ele passa.
+~ 5:9 | Enos, o do nome que lembra a nossa fragilidade, também passa a vida adiante.
+~ 5:10 | Mais filhos e filhas. A bênção de se multiplicar, dada no começo, continua funcionando fora do jardim.
+~ 5:11 | "E morreu", pela terceira vez. O texto não conta como nem diz quem chorou. Só marca que uma vida acabou e outra continua.
+~ 5:12 | Cainã tem nome parecido com o de Caim. As duas famílias, a de Caim e a de Sete, têm vários nomes quase iguais. O que muda é o rumo de cada uma.
+~ 5:13 | Oitocentos e quarenta anos cabem numa linha. O texto não conta o que ele fez.
+~ 5:14 | "E morreu", pela quarta vez. A frase já virou um ritmo, como passos num corredor.
+~ 5:15 | O nome Maalalel contém a palavra "louvor" e termina com "El", Deus. No meio da lista, alguém deu ao filho um nome de oração.
+~ 5:16 | A vida segue, e novas gerações nascem enquanto as antigas ainda estão ali. Pelas contas do texto, quase todos estes homens se conheceram.
+~ 5:17 | "E morreu", pela quinta vez. Quase novecentos anos, e ainda assim um fim.
+~ 5:18 | Jarede é o pai de Enoque. Está para acontecer alguma coisa diferente.
+~ 5:19 | Ainda o padrão de sempre. O leitor já se acostumou, e é por isso que o próximo nome surpreende.
+~ 5:20 | "E morreu", pela sexta vez. O leitor já sabe como cada parágrafo vai acabar. No próximo, não vai acabar assim.
+~ 5:21 | Enoque é o sétimo depois de Adão, contando com ele. Do outro lado da família, o sétimo é Lameque, o que se gabava de matar.
+~ 5:22 | De todos os outros se diz que "viveram". De Enoque, que "caminhou com Deus". Ele também tinha filhos e casa. Fez isso no meio da vida comum.
+~ 5:23 | É a vida mais curta da lista, e a mais lembrada.
+~ 5:24 | No lugar em que se esperava "e morreu", está "Deus o levou". É a primeira fresta na parede da morte.
+~ 5:25 | O filho do homem que andava com Deus será o que mais viverá.
+~ 5:26 | Matusalém tem muitos filhos e vê muita coisa. O texto não diz se ele seguiu os passos do pai.
+~ 5:27 | Nem o recorde de anos muda o final. A frase volta, depois de ter faltado uma vez.
+~ 5:28 | Este Lameque não é o mesmo do capítulo 4. Aquele cantou a vingança. Este vai pedir descanso.
+~ 5:29 | Um pai segura o filho e deseja que ele alivie a vida dura de todos. É a única fala humana de toda a lista.
+~ 5:30 | Ele não viu o que o filho faria. Pelas contas do texto, morreu cinco anos antes do dilúvio.
+~ 5:31 | Setecentos e setenta e sete anos. O outro Lameque tinha contado setenta e sete vinganças. O número pode ser uma resposta.
+~ 5:32 | A lista para em Noé e seus três filhos. A história vai deixar de ser contada em séculos e passar a ser contada em dias.
+~ 6:1 | A humanidade cresce, como Deus tinha abençoado. Mas junto com ela alguma coisa vai crescer errado.
+~ 6:2 | Eles **viram** que era bom e **tomaram** quantas quiseram. São as palavras do fruto no jardim. Agora se faz com mulheres o que se tinha feito com a fruta, e ninguém pergunta a elas.
+~ 6:3 | O sopro que nos mantém vivos é de Deus e não fica conosco para sempre. Diante de tanto abuso de poder, ele põe um limite.
+~ 6:4 | Outros povos admiravam esses heróis antigos, meio deuses e meio homens. A Bíblia lembra que eles eram famosos e, na frase seguinte, diz como o mundo estava: cheio de maldade.
+~ 6:5 | No começo, Deus olhava e via que era bom. Agora ele olha e vê isto. O problema não está em um ato ou outro, mas no lugar onde se decide: o coração.
+~ 6:6 | Deus sofre. O texto não o mostra como um juiz frio, e sim como alguém que amou o que fez e vê aquilo se destruir.
+~ 6:7 | A sentença é dura e alcança também os bichos. A Bíblia não esconde esse peso, e quem se incomoda com ele está lendo direito.
+~ 6:8 | Uma frase curta muda tudo. No meio de uma humanidade que machuca Deus, há alguém para quem ele olha com bondade.
+
+= 5:1 | "gerações" | *Toledot* é "o que nasceu de": a família e a sua história.
+= 5:2 | "Adão" | Aqui a palavra é o nome dos dois, homem e mulher. Por isso, "Ser Humano".
+= 5:22 | "andou com Deus" | A forma do verbo indica ir e vir em companhia, um costume, e não um passeio só.
+= 5:29 | "consolará" | O verbo inclui respirar de novo, ter alívio.
+= 6:2 | "filhos de Deus" | O hebraico usa a expressão para seres celestes. O texto não explica quem eram, e esta leitura também não.
+= 6:3 | "carne" | Em hebraico, "carne" aqui é fraqueza, vida que acaba. Não é sexo nem pecado.
+= 6:4 | "gigantes" | "Gigantes" vem da tradução grega. O hebraico só dá o nome, *nefilim*, e deixa o mistério.
+= 6:5 | "imaginação do coração" | O coração, em hebraico, é onde se pensa e se decide.
+= 6:6 | "arrependeu-se" | O verbo é de dor e de mudança. Não diz que Deus tivesse pecado ou errado.
+= 6:8 | "achou graça" | É favor recebido, não salário. "Encontrar graça nos olhos de alguém" é ser olhado com bondade.
+
+@5 | 6:9–9:17 | As grandes águas
+? Quatro capítulos das nossas Bíblias repartem uma história só. Ela começa com o título "estas são as gerações de Noé" (6:9) e termina quando Deus declara o sinal da aliança (9:17). No hebraico há uma pausa grande depois de 9:17. Lida sem cortes, a história tem um centro, 8:1, "Deus se lembrou de Noé", e tudo o que vem antes volta depois, em ordem contrária.
+
+6:9 Esta é a história da família de Noé. Noé era um homem justo e correto entre a gente do seu tempo. Ele caminhava em companhia de Deus.
+6:10 E teve três filhos: Sem, Cam e Jafé.
+6:11 A terra estava arruinada diante de Deus, cheia de violência.
+6:12 Deus olhou para a terra e a viu em ruínas, porque todos os seres tinham arruinado a sua maneira de viver sobre ela. ‹"Arruinar" é também a palavra que ele vai usar para o que está por vir.›
+6:13 Então Deus disse a Noé: "Decidi que chegou o fim de todos os seres, porque por causa deles a terra está cheia de violência. Vou levar à ruína a eles e à terra.
+6:14 Faça para você uma grande caixa de madeira de gofer. Divida-a em compartimentos e vede-a com betume por dentro e por fora.
+6:15 Faça assim: cento e trinta e cinco metros de comprimento, vinte e dois de largura e treze de altura.
+6:16 Faça uma abertura para a luz, terminando-a meio metro abaixo do alto. Ponha a porta do lado, e faça um andar de baixo, um segundo e um terceiro.
+6:17 Eu vou trazer o dilúvio, águas sobre a terra, para acabar com tudo o que respira debaixo do céu. Tudo o que há na terra vai perecer.
+6:18 Mas com você eu firmo o meu compromisso. Você entrará na caixa com seus filhos, sua mulher e as mulheres dos seus filhos.
+6:19 De tudo o que vive, leve para dentro um casal de cada, macho e fêmea, para que sobrevivam com você.
+6:20 Aves, rebanhos e bichos que andam rente ao chão, cada um conforme a sua espécie: um casal de cada virá até você para continuar vivo.
+6:21 E junte e guarde todo tipo de alimento, para você e para eles comerem."
+6:22 Noé fez tudo exatamente como Deus lhe tinha mandado‹, sem dizer uma palavra. O que ele fez não era um navio: era uma caixa, sem vela e sem leme›.
+
+7:1 O SENHOR disse a Noé: "Entre na caixa com toda a sua família, porque vi que você é justo diante de mim, no meio desta gente.
+7:2 De todos os animais próprios para o altar, leve sete pares, o macho e sua fêmea. Dos que não são próprios, um par, o macho e sua fêmea.
+7:3 Das aves do céu, também sete pares, macho e fêmea, para que a vida continue sobre a terra.
+7:4 Porque daqui a sete dias farei chover sobre a terra durante quarenta dias e quarenta noites, e apagarei da face da terra tudo o que fiz e que está de pé."
+7:5 E Noé fez tudo como o SENHOR lhe tinha mandado.
+
+7:6 Noé tinha seiscentos anos quando as águas do dilúvio vieram sobre a terra.
+7:7 Ele entrou na caixa, com seus filhos, sua mulher e as mulheres dos seus filhos, para escapar das águas.
+7:8 Os animais próprios e os não próprios para o altar, as aves e todos os que andam rente ao chão
+7:9 vieram a Noé, dois a dois, macho e fêmea, e entraram na caixa, como Deus tinha mandado.
+7:10 E, passados os sete dias, as águas do dilúvio vieram sobre a terra.
+
+7:11 No ano seiscentos da vida de Noé, no dia dezessete do segundo mês, nesse dia, se arrebentaram todas as fontes das águas profundas, e as comportas do céu se abriram. ‹As águas de cima e as de baixo, que Deus tinha separado no segundo dia, se juntaram de novo.›
+7:12 A chuva caiu sobre a terra quarenta dias e quarenta noites.
+7:13 Naquele mesmo dia, Noé entrou na caixa com seus filhos, Sem, Cam e Jafé, sua mulher e as três mulheres dos seus filhos.
+7:14 Com eles entraram todos os animais selvagens, os rebanhos, os bichos que andam rente ao chão e tudo o que voa, pássaros e seres de asa, cada um conforme a sua espécie.
+7:15 De tudo o que respira, um casal de cada veio até Noé e entrou na caixa.
+7:16 Entraram macho e fêmea de todos os seres, como Deus lhe tinha mandado. E o SENHOR fechou a porta por trás dele. ‹Quem estava dentro ficou guardado. Quem ficou fora, ficou fora.›
+
+7:17 O dilúvio durou quarenta dias sobre a terra. As águas cresceram e levantaram a caixa, e ela subiu acima do chão.
+7:18 As águas ganharam força e cresceram muito sobre a terra, e a caixa ia flutuando na superfície.
+7:19 Ganharam força, mais e mais, até cobrir todas as montanhas altas debaixo do céu inteiro.
+7:20 As águas passaram quase sete metros acima das montanhas, e as cobriram.
+7:21 Morreram todos os seres que se moviam sobre a terra: aves, rebanhos, animais selvagens, tudo o que fervilha no chão, e toda a humanidade.
+7:22 Tudo o que tinha o sopro da vida nas narinas, tudo o que vivia em terra seca, morreu.
+7:23 Foi apagado tudo o que estava de pé sobre a terra: o ser humano, os animais, os bichos do chão e as aves do céu. Foram apagados da terra. Só restou Noé, e os que estavam com ele na caixa. ‹De toda a vida que enchia a terra, sobrou isso.›
+7:24 E as águas dominaram a terra durante cento e cinquenta dias.
+
+8:1 Então Deus se lembrou de Noé, e de todos os animais selvagens e rebanhos que estavam com ele na caixa‹, e agiu em favor deles›. Deus fez passar um sopro sobre a terra, ‹como no começo de tudo,› e as águas se acalmaram.
+8:2 Fecharam-se as fontes das águas profundas e as comportas do céu, e a chuva parou.
+8:3 As águas foram se retirando da terra, pouco a pouco. Ao fim de cento e cinquenta dias tinham baixado,
+8:4 e no dia dezessete do sétimo mês a caixa pousou nas montanhas da região de Ararate. ‹É o nome de um país, e não de um monte só.›
+8:5 As águas continuaram baixando até o décimo mês. No primeiro dia desse mês apareceram os picos das montanhas.
+
+8:6 Quarenta dias depois, Noé abriu a janela que tinha feito na caixa
+8:7 e soltou o corvo, que ficou indo e voltando até as águas secarem sobre a terra.
+8:8 Depois soltou a pomba, para ver se as águas já tinham baixado no solo.
+8:9 Mas a pomba não achou onde pousar o pé e descansar, porque ainda havia água sobre toda a terra, e voltou para ele. Noé estendeu a mão, pegou a pomba e a recolheu junto de si.
+8:10 Esperou mais sete dias e soltou a pomba outra vez.
+8:11 Ao entardecer, ela voltou, e trazia no bico uma folha verde de oliveira, arrancada havia pouco. Assim Noé soube que as águas tinham baixado.
+8:12 Esperou ainda outros sete dias e soltou a pomba. Dessa vez ela não voltou mais.
+8:13 No ano seiscentos e um, no primeiro dia do primeiro mês, as águas tinham secado sobre a terra. Noé tirou a cobertura da caixa, olhou, e a superfície do solo estava secando.
+8:14 No dia vinte e sete do segundo mês, a terra estava seca. ‹Mesmo assim, Noé esperou a ordem para sair.›
+
+8:15 Então Deus disse a Noé:
+8:16 "Saia da caixa, você, sua mulher, seus filhos e as mulheres deles.
+8:17 Faça sair também todos os seres vivos que estão com você: aves, rebanhos e bichos que andam rente ao chão. Que eles fervilhem pela terra, deem frutos e se tornem muitos."
+8:18 Noé saiu, com seus filhos, sua mulher e as mulheres dos seus filhos.
+8:19 E todos os animais, os bichos do chão e as aves, tudo o que se move sobre a terra, saíram da caixa, família por família.
+
+8:20 Noé construiu um altar para o SENHOR. Tomou de todos os animais e de todas as aves próprios para o altar e os ofereceu inteiros no fogo.
+8:21 O SENHOR sentiu o aroma que lhe trouxe sossego e disse no seu coração: "Nunca mais amaldiçoarei o solo por causa do ser humano, porque o que ele trama no coração é mau desde a juventude. E nunca mais ferirei tudo o que vive, como fiz.
+8:22 Enquanto a terra durar, / plantio e colheita, / frio e calor, / verão e inverno, / dia e noite / nunca vão parar." / ‹O coração humano era o mesmo de antes do dilúvio. A resposta de Deus é que mudou.›
+
+9:1 Deus abençoou Noé e seus filhos e lhes disse: "Deem frutos, tornem-se muitos e encham a terra.
+9:2 Todos os animais da terra, todas as aves do céu, tudo o que se move no chão e todos os peixes do mar terão medo e pavor de vocês. Eles estão entregues nas suas mãos.
+9:3 Tudo o que se move e vive poderá ser alimento de vocês. Assim como lhes dei as plantas verdes, agora lhes dou tudo.
+9:4 Só não comam carne com a vida dentro dela, isto é, com o sangue.
+9:5 E do sangue de vocês, da vida de vocês, eu cobrarei contas. Cobrarei de qualquer animal, e cobrarei de cada ser humano a vida do outro, que é seu irmão.
+9:6 Quem derramar o sangue do ser humano, / pelo ser humano terá o seu sangue derramado, / porque o ser humano foi feito / como imagem de Deus.
+9:7 E vocês, deem frutos e tornem-se muitos; espalhem-se pela terra e cresçam nela." ‹A carne foi permitida. O sangue, não: ele é a vida, e a vida pertence a Deus.›
+
+9:8 Deus disse a Noé e aos seus filhos:
+9:9 "Eu assumo agora o meu compromisso com vocês, com os seus descendentes,
+9:10 e com todos os seres vivos que estão com vocês: as aves, os rebanhos e todos os animais selvagens que saíram da caixa, todos os seres vivos da terra.
+9:11 Este é o meu compromisso: nunca mais as águas de um dilúvio acabarão com tudo o que vive, e nunca mais um dilúvio arruinará a terra."
+9:12 E Deus disse: "Este é o sinal do compromisso que assumo com vocês e com todos os seres vivos que os acompanham, para todas as gerações:
+9:13 pus nas nuvens o meu arco. Ele será o sinal do compromisso entre mim e a terra.
+9:14 Quando eu cobrir a terra de nuvens e o arco aparecer nelas,
+9:15 eu me lembrarei do compromisso que tenho com vocês e com todos os seres vivos, e as águas nunca mais se tornarão um dilúvio que acabe com a vida.
+9:16 O arco estará nas nuvens, e eu olharei para ele e me lembrarei do compromisso sem fim entre Deus e todos os seres que vivem sobre a terra."
+9:17 E Deus disse a Noé: "Este é o sinal do compromisso que firmei entre mim e tudo o que vive na terra." ‹"Arco" é também o nome da arma de guerra. É como se Deus pendurasse a arma nas nuvens, à vista de todos.›
+
+~ 6:9 | Noé é descrito com as palavras de quem é inteiro, sem duas caras. O texto diz "no seu tempo". Leitores antigos já discutiam se isso é elogio (foi bom apesar do seu tempo) ou limite (foi bom só para o seu tempo).
+~ 6:10 | Os três filhos são apresentados antes da água. Deles virão todos os povos do capítulo 10.
+~ 6:11 | O motivo do dilúvio é dito com uma palavra: violência. Não é falta de culto nem de orações. É o que as pessoas faziam umas com as outras.
+~ 6:12 | Deus olha e vê ruína, no mesmo mundo em que tinha visto que tudo era muito bom.
+~ 6:13 | Deus conta a Noé o que vai fazer. O texto insiste no motivo: a terra está cheia de violência.
+~ 6:14 | Deus manda fazer uma caixa. Ela não vai a lugar nenhum. Serve para guardar a vida enquanto a tempestade passa.
+~ 6:15 | As medidas são enormes e exatas. Quem recebe um pedido tão grande só pode fazê-lo tábua por tábua.
+~ 6:16 | Há uma abertura para a luz e uma porta. Mesmo no pior momento, a caixa é pensada para gente viver nela.
+~ 6:17 | A palavra é direta: tudo o que respira vai morrer. O texto não ameniza, e o leitor não deve fingir que não leu.
+~ 6:18 | No meio da ameaça aparece, pela primeira vez na Bíblia, a palavra "aliança". Deus se compromete com alguém antes de a chuva começar.
+~ 6:19 | Os bichos entram para sobreviver. Salvar a vida inclui salvar as outras vidas.
+~ 6:20 | Eles virão até Noé. Ele não precisa caçar ninguém. A tarefa dele é abrir espaço.
+~ 6:21 | É preciso levar comida. A fé de Noé tem despensa: confiar em Deus não dispensa planejar.
+~ 6:22 | Noé não pergunta e não discute. Faz. A resposta dele a Deus são anos de trabalho.
+~ 7:1 | Deus diz "entre", como quem convida. E reconhece Noé pelo que vê nele, no meio de uma gente violenta.
+~ 7:2 | Vão mais animais dos que servem para o altar. Será preciso deles no fim, para a oferta, e o texto já está pensando no dia seguinte ao dilúvio.
+~ 7:3 | O motivo é dito com clareza: para que a vida continue. A caixa é um banco de sementes.
+~ 7:4 | Sete dias de aviso. É o tamanho de uma semana da criação. O que foi feito em sete dias tem mais sete para se despedir.
+~ 7:5 | Outra vez, Noé faz tudo. A frase repetida é o retrato dele.
+~ 7:6 | O texto marca a idade de Noé, porque o mundo vai ser contado de novo a partir dele.
+~ 7:7 | A família entra inteira: oito pessoas. A humanidade recomeçará de uma casa só.
+~ 7:8 | Os animais chegam de todo tipo, os que servem para a oferta e os que não servem. Há lugar para todos.
+~ 7:9 | Eles vêm de dois em dois, e em paz. Por um tempo, a caixa parece o jardim.
+~ 7:10 | Os sete dias acabam, e a palavra se cumpre.
+~ 7:11 | A água vem de baixo e de cima. As duas águas que Deus tinha separado se encontram, e o mundo volta a ser o que era antes da luz.
+~ 7:12 | Quarenta, na Bíblia, é o tempo de uma mudança grande. O povo passará quarenta anos no deserto, e Moisés, quarenta dias no monte.
+~ 7:13 | O texto conta de novo a entrada, com os nomes. É o jeito antigo de dizer: preste atenção, este é o momento.
+~ 7:14 | A lista repete as palavras do primeiro capítulo, "conforme a sua espécie". A criação inteira está embarcando.
+~ 7:15 | Entra "tudo o que respira". O que se salva na caixa é o sopro.
+~ 7:16 | Deus fecha a porta. Quem está dentro está seguro, e não por mérito de saber fechar bem.
+~ 7:17 | A mesma água que afoga o mundo levanta a caixa. É a mesma água para todos.
+~ 7:18 | A caixa não tem leme. Quem está dentro não escolhe o rumo, só é levado. Estar a salvo, às vezes, é isso.
+~ 7:19 | As montanhas somem. O texto fala como quem está no meio daquilo: até onde a vista alcança, só há água.
+~ 7:20 | A água passa dos pontos mais altos. Não sobra lugar para onde fugir.
+~ 7:21 | A lista de quem morre segue a ordem em que foram criados, das aves até o ser humano. É como se a criação passasse outra vez diante de nós, agora para se despedir.
+~ 7:22 | Morre quem tinha o sopro nas narinas, com as palavras de 2:7. O que Deus deu no jardim volta para ele.
+~ 7:23 | O versículo diz duas vezes "foram apagados". E então a frase para num homem só, e nos que estavam com ele.
+~ 7:24 | Cento e cinquenta dias de água e silêncio. O texto não conta nada do que se passou lá dentro.
+~ 8:1 | É o centro de tudo. Deus se lembra de Noé e **dos bichos**. Lembrar, para Deus, é vir ajudar.
+~ 8:2 | O que tinha se aberto se fecha. O mundo começa a ser arrumado outra vez.
+~ 8:3 | A água baixa devagar. As grandes crises não acabam de um dia para o outro.
+~ 8:4 | A caixa pousa. O verbo é da mesma raiz do nome de Noé, "descansar". O descanso que o pai dele tinha pedido começa a chegar.
+~ 8:5 | Aparecem os picos. É o terceiro dia da criação acontecendo de novo: a terra sai da água.
+~ 8:6 | Pela primeira vez, Noé toma uma iniciativa: abre a janela. A esperança começa por querer ver.
+~ 8:7 | O corvo sai e fica dando voltas. Ele come o que encontra e não precisa voltar. Não traz notícia.
+~ 8:8 | Agora a pomba, que só pousa em lugar limpo. Ela dirá se dá para viver lá fora.
+~ 8:9 | Ela não acha descanso, e Noé estende a mão e a recolhe. É o gesto mais delicado do dilúvio.
+~ 8:10 | Mais sete dias. Esperar também é trabalho.
+~ 8:11 | Uma folha verde no bico. Ainda não é a terra firme, mas já é prova de que a vida voltou. Por isso esta imagem virou, no mundo todo, o sinal da paz.
+~ 8:12 | A pomba não volta, e é uma boa notícia. Às vezes a resposta vem na forma de uma ausência.
+~ 8:13 | É o primeiro dia do primeiro mês. O mundo ganha um ano novo.
+~ 8:14 | A terra está seca. Passou um ano e pouco desde o começo da chuva.
+~ 8:15 | Deus fala de novo. Desde que a porta se fechou, Noé não tinha ouvido nada.
+~ 8:16 | "Saia." A caixa salvou, mas não era para morar nela. Há quem se acostume tanto com o abrigo que tem medo da terra.
+~ 8:17 | A bênção do quinto dia é repetida para os bichos. O mundo pode se encher outra vez.
+~ 8:18 | A família sai. O texto não descreve alegria nem choro. Imagine o silêncio lá fora.
+~ 8:19 | Os animais saem "por famílias". A palavra é a mesma usada para gente.
+~ 8:20 | A primeira coisa que Noé faz em terra firme não é uma casa. É um altar. E ele tinha pouco para oferecer: o rebanho do mundo inteiro cabia ali.
+~ 8:21 | Deus decide que não fará isso de novo, e não porque as pessoas ficaram boas. Ele sabe que o coração continua o mesmo.
+~ 8:22 | É um poema com o ritmo das estações. Toda vez que o dia nasce e que a colheita vem depois do plantio, a promessa está sendo cumprida.
+~ 9:1 | A bênção do primeiro capítulo é dada outra vez, com as mesmas palavras. Deus não desistiu de nós.
+~ 9:2 | Alguma coisa se perdeu. Antes os bichos vinham ao homem para receber nome. Agora fogem dele com medo.
+~ 9:3 | A carne é permitida. No começo, só as plantas tinham sido dadas. É uma concessão a um mundo que já não é o jardim.
+~ 9:4 | Pode comer, mas não com o sangue. O limite existe para que ninguém trate a vida como uma coisa qualquer.
+~ 9:5 | Deus vai cobrar cada vida humana. E chama a vítima de "irmão". É a resposta atrasada à pergunta de Caim.
+~ 9:6 | O motivo vale para todos os tempos: toda pessoa é imagem de Deus. Quem fere alguém toca nele. Sobre a pena de morte, judeus e cristãos leem este verso de maneiras diferentes até hoje.
+~ 9:7 | "Encham a terra" é o contrário da violência que a tinha enchido. A resposta de Deus à morte é mais vida.
+~ 9:8 | Deus fala com Noé e também com os filhos. O que vem agora não é só para os adultos daquela família: é para quem vier depois.
+~ 9:9 | Deus se compromete, e não pede nada em troca. Só ele assume uma obrigação.
+~ 9:10 | A aliança inclui os animais. Está escrito com todas as letras, e quase nunca se comenta.
+~ 9:11 | Nunca mais. O mundo ainda terá enchentes, guerras e dores, mas o fim de tudo pela água não voltará.
+~ 9:12 | A promessa ganha um sinal que qualquer pessoa pode ver, de qualquer povo, sem precisar saber ler.
+~ 9:13 | O arco está nas nuvens, justo no lugar de onde veio o medo.
+~ 9:14 | As nuvens vão voltar, e Deus não promete que não haverá tempestade. Promete que ela não será a última palavra.
+~ 9:15 | O sinal é para **Deus** se lembrar. Quando você vê o arco-íris, diz o texto, ele também está olhando.
+~ 9:16 | É um compromisso sem prazo, e com tudo o que vive.
+~ 9:17 | A história que começou com a terra cheia de violência termina com um sinal de paz sobre a terra inteira.
+
+= 6:9 | "perfeito" | *Tamim* é inteiro, íntegro, sem duplicidade. Não quer dizer sem pecado.
+= 6:11 | "corrupta" | A mesma palavra hebraica descreve o que os homens fizeram com a terra e o que Deus fará: arruinar.
+= 6:14 | "arca" | *Tevah* é uma caixa. Não tem leme nem vela. Só o cesto de Moisés recebe o mesmo nome.
+= 6:15 | "trezentos côvados" | O côvado é a medida do cotovelo à ponta dos dedos, uns 45 centímetros. As medidas em metros são aproximadas.
+= 6:18 | "pacto", "aliança" | *Berit* é um compromisso solene, que obriga quem o assume.
+= 7:2 | "limpos", "puros" | Não é higiene nem bondade. É servir ou não para o altar. O hebraico diz "sete, sete"; entendi sete pares, como a maioria, mas há quem leia sete animais.
+= 8:1 | "lembrou-se" | Deus não tinha esquecido. Lembrar, em hebraico, é voltar-se para alguém e agir por ele.
+= 8:21 | "cheiro suave" | O aroma que traz repouso. A palavra tem o som do nome de Noé.
+= 9:4 | "sua alma" | *Nefesh* aqui é a vida do animal, que o hebraico vê no sangue.
+= 9:13 | "arco-íris" | O hebraico só diz "arco", a palavra da arma. Não havia outra. O ouvinte da época percebia a arma antes das cores.
+
+@6 | 9:18–29 | A vinha e a tenda
+? O texto muda de assunto: as águas acabaram, e agora importam os filhos. Por isso esta cena é uma unidade própria, embora esteja no capítulo 9. Ela fecha a vida de Noé com a frase que faltava desde o capítulo 5: "e morreu".
+
+9:18 Os filhos de Noé que saíram da caixa eram Sem, Cam e Jafé. Cam é o pai de Canaã.
+9:19 Eram esses os três filhos de Noé, e deles veio toda a gente que se espalhou pela terra.
+
+9:20 Noé, homem da terra, foi o primeiro a plantar uma vinha.
+9:21 Bebeu do vinho, ficou bêbado e se despiu dentro da sua tenda. ‹Ninguém tinha feito vinho antes. O texto não o condena nem o desculpa.›
+9:22 Cam, o pai de Canaã, viu o pai nu e foi contar aos dois irmãos, lá fora. ‹Se foi só isso ou se houve algo mais grave, o hebraico não esclarece.›
+9:23 Sem e Jafé pegaram o manto, puseram-no sobre os ombros, foram andando de costas e cobriram o pai. Estavam de rosto virado, e não viram a nudez dele.
+
+9:24 Quando Noé acordou do vinho e soube o que o filho mais novo lhe tinha feito,
+9:25 disse: / "Maldito seja Canaã! / Que ele seja o último dos servos dos seus irmãos." / ‹Canaã era filho de Cam. Por que o castigo caiu no neto, o texto não explica.›
+9:26 E disse mais: / "Bendito seja o SENHOR, o Deus de Sem! / Que Canaã seja servo dele.
+9:27 Que Deus dê espaço a Jafé, / e que ele habite nas tendas de Sem. / E que Canaã seja servo dele." / ‹Canaã é o povo que vivia na terra que seria de Israel. Os povos da África vêm de outros filhos de Cam, e deles não se diz nada aqui.›
+
+9:28 Noé viveu ainda trezentos e cinquenta anos depois do dilúvio.
+9:29 Ao todo, Noé viveu novecentos e cinquenta anos. E morreu. ‹É a frase que faltava para fechar a lista que começou com Adão.›
+
+~ 9:18 | O texto apresenta os filhos e já avisa que Cam é pai de Canaã. Está preparando o leitor para a frase dura que vem depois.
+~ 9:19 | De três irmãos vem toda a gente da terra. Para este livro, não há povo que não seja parente.
+~ 9:20 | Depois da tempestade, a vida comum: Noé planta. É o descanso que o pai dele tinha desejado, tirado do mesmo solo que cansava.
+~ 9:21 | O herói do dilúvio bebe demais e fica exposto. A Bíblia não esconde a fraqueza dos seus melhores personagens.
+~ 9:22 | Cam vê o pai numa situação de vergonha e, em vez de ajudar, vai contar para os outros. O que se faz com a queda de alguém mostra quem somos.
+~ 9:23 | Os irmãos não discutem nem comentam. Cobrem. Há uma forma de amor que é não olhar.
+~ 9:24 | Noé acorda e fica sabendo. O texto não diz quem contou.
+~ 9:25 | É a primeira fala de Noé na Bíblia, e é uma maldição, dita depois de uma bebedeira. O livro a registra, mas não diz que Deus a aprovou.
+~ 9:26 | Ele bendiz o Deus de Sem, e não o próprio Sem. Dessa família virá Abraão.
+~ 9:27 | Jafé recebe espaço e um lugar na casa do irmão. A frase imagina povos diferentes morando perto.
+~ 9:28 | Mais trezentos e cinquenta anos, sobre os quais o texto não conta nada. A vida continuou depois daquele dia ruim.
+~ 9:29 | Noé morre, e fecha-se a primeira parte da história do mundo. A próxima vai falar de povos.
+
+= 9:20 | "começou Noé a ser lavrador" | O verbo "começar" vai com a vinha: foi ele quem plantou a primeira.
+= 9:22 | "viu a nudez" | Pode ser só olhar e zombar. Em outros textos, a expressão cobre algo mais grave. O texto não esclarece.
+= 9:25 | "maldição de Cam" | O amaldiçoado é Canaã. Cam não é amaldiçoado, e o texto não fala de cor de pele nem de África.
+= 9:25 | "servo de servos" | É o modo hebraico de dizer "o mais baixo dos servos".
+
+@7 | 10:1–32 | A família das nações
+? Esta parte abre com o título "estas são as gerações dos filhos de Noé". A rigor, ela continua até 11:9, com a torre de Babel, que explica como os povos daqui se espalharam. Essa cena virá com os capítulos 11 a 20.
+
+10:1 Esta é a história da família dos filhos de Noé, Sem, Cam e Jafé. Depois do dilúvio, eles tiveram filhos.
+
+10:2 Os filhos de Jafé: Gômer, Magogue, Madai‹, que são os medos›, Javã‹, que são os gregos›, Tubal, Meseque e Tirás.
+10:3 Os filhos de Gômer: Asquenaz, Rifate e Togarma.
+10:4 Os filhos de Javã: Elisá, Társis, os de Quitim‹, que é Chipre,› e os de Dodanim.
+10:5 Deles saíram os povos que se espalharam pelo litoral e pelas ilhas, cada um na sua terra, com a sua língua, suas famílias e sua nação. ‹Como as línguas se separaram, a próxima história é que vai contar.›
+
+10:6 Os filhos de Cam: Cuxe‹, o país ao sul do Egito›, Mizraim‹, o próprio Egito›, Pute e Canaã.
+10:7 Os filhos de Cuxe: Sebá, Havilá, Sabtá, Raamá e Sabtecá. Os filhos de Raamá: Sabá e Dedã.
+10:8 Cuxe foi pai de Ninrode, o primeiro homem a se fazer poderoso na terra.
+10:9 Ele era um caçador poderoso diante do SENHOR. Daí vem o ditado: "Como Ninrode, caçador poderoso diante do SENHOR." ‹Naquele tempo, os reis se gabavam das suas caçadas.›
+10:10 Seu reino começou com Babel, Ereque, Acade e Calné, na terra de Sinar‹, a Babilônia›.
+10:11 Dali ele saiu para a Assíria e construiu Nínive, Reobote-Ir, Calá
+10:12 e Resém, entre Nínive e Calá. Essa é a grande cidade. ‹Nínive e Babel seriam, um dia, as capitais dos impérios que destruiriam Israel e Judá.›
+10:13 De Mizraim‹, o Egito,› vieram os povos de Lude, de Anã, de Leabe, de Naftu,
+10:14 de Patros, os casluítas, de quem saíram os filisteus, e os de Caftor‹, que é Creta›.
+10:15 Canaã foi pai de Sidom, o mais velho, e de Hete,
+10:16 e dele vieram os jebuseus, os amorreus, os girgaseus,
+10:17 os heveus, os arqueus, os sineus,
+10:18 os de Arvade, os de Zemar e os de Hamate. Depois as famílias dos cananeus se espalharam.
+10:19 A terra dos cananeus ia de Sidom, na direção de Gerar, até Gaza, e, na direção de Sodoma, Gomorra, Admá e Zeboim, até Lasa.
+10:20 Esses são os filhos de Cam, por famílias e línguas, em suas terras e nações.
+
+10:21 Sem, o irmão mais velho de Jafé, também teve filhos. Ele é o antepassado de todos os filhos de Héber‹, nome que lembra a palavra hebreu›.
+10:22 Os filhos de Sem: Elão, Assur‹, a Assíria›, Arfaxade, Lude e Arã‹, a Síria›.
+10:23 Os filhos de Arã: Uz, Hul, Geter e Más.
+10:24 Arfaxade foi pai de Salá, e Salá foi pai de Héber.
+10:25 Héber teve dois filhos. Um se chamava Pelegue‹, que quer dizer divisão›, porque no seu tempo a terra foi dividida. O irmão dele se chamava Joctã.
+10:26 De Joctã vieram Almodá, Selefe, Hazarmavé, Jerá,
+10:27 Adorão, Uzal, Dicla,
+10:28 Obal, Abimael, Sabá,
+10:29 Ofir, Havilá e Jobabe. Todos esses são filhos de Joctã.
+10:30 Eles moravam desde Messa, na direção de Sefar, até a montanha do leste.
+10:31 Esses são os filhos de Sem, por famílias e línguas, em suas terras e nações.
+
+10:32 Essas são as famílias dos filhos de Noé, com as suas gerações, em suas nações. Delas se separaram os povos da terra depois do dilúvio. ‹Contados, os nomes dão uns setenta: um modo de dizer todos. E Israel não está entre eles.›
+
+~ 10:1 | Depois da tragédia, a vida se multiplica. Os três irmãos têm filhos, e o mundo começa a ter nomes outra vez.
+~ 10:2 | Os povos do norte e do oeste, os mais distantes de Israel. O texto começa por quem está longe.
+~ 10:3 | Povos da região entre o mar Negro e a atual Turquia. Israel quase não tinha contato com eles, e mesmo assim os chama de parentes.
+~ 10:4 | Gente de ilhas e de navios. O comércio pelo mar fez esses nomes chegarem até Israel.
+~ 10:5 | Cada povo tem terra, língua e família. O texto trata a diferença como coisa natural, e não como defeito.
+~ 10:6 | Agora os povos do sul: Egito, Cuxe e Canaã. São os que mais vão aparecer no restante da Bíblia.
+~ 10:7 | Nomes do sul da Arábia e dos dois lados do mar Vermelho. De Sabá virá, séculos depois, a rainha que visita Salomão.
+~ 10:8 | A lista para e conta de um homem. Ninrode é o primeiro a ser conhecido pelo poder que tem sobre os outros.
+~ 10:9 | A fama dele virou ditado. Todo mundo dizia "forte como Ninrode", e o autor explica de onde vinha a expressão.
+~ 10:10 | É a primeira vez que a palavra "reino" aparece na Bíblia, e o primeiro reino é Babel.
+~ 10:11 | Do sul ele sobe para a Assíria e constrói cidades. O poder quer sempre mais espaço.
+~ 10:12 | "A grande cidade" lembra Nínive, que o profeta Jonas visitará. Deus vai se preocupar com ela (Jn 4:11).
+~ 10:13 | Os povos ligados ao Egito. Quase todos ficam no vale do Nilo ou perto dele.
+~ 10:14 | Entre tantos nomes estão os filisteus, o povo do gigante Golias.
+~ 10:15 | Sidom, cidade de navegadores, é chamada de filha mais velha de Canaã. Hete lembra os hititas, de quem Abraão comprará um túmulo.
+~ 10:16 | Os jebuseus moravam em Jerusalém antes de Davi. A cidade santa já teve outros donos, e a Bíblia não esconde isso.
+~ 10:17 | Pequenos povos das cidades do Líbano e de Canaã.
+~ 10:18 | Mais cidades do litoral e do norte. A família se espalha até ocupar toda a região.
+~ 10:19 | O texto traça os limites da terra de Canaã. É a terra que será prometida a Abraão. Sodoma e Gomorra ainda estão de pé.
+~ 10:20 | O fecho é igual para todos: famílias, línguas, terras e nações.
+~ 10:21 | Sem ficou para o fim, porque é a família que o livro vai seguir. O mais importante, nestas listas, costuma vir por último.
+~ 10:22 | São povos do oriente. Elão fica no atual Irã; a Assíria, no norte do Iraque; Arã, na Síria.
+~ 10:23 | Uz é também o nome da terra de Jó, o homem justo que sofreu. Ele não era israelita.
+~ 10:24 | A linha que leva a Abraão passa por aqui, sem chamar a atenção.
+~ 10:25 | Dois irmãos, e de um deles a história guarda uma separação. A família de Abraão virá de Pelegue.
+~ 10:26 | Tribos do sul da Arábia. Hazarmavé é o atual Hadramaute, no Iêmen, que guarda o nome até hoje.
+~ 10:27 | A lista de povos da Arábia continua. São nomes de lugares de caravanas.
+~ 10:28 | Sabá aparece outra vez, agora na família de Sem. Um mesmo povo podia ser contado por dois lados.
+~ 10:29 | Ofir era famosa pelo ouro que chegava ao rei Salomão.
+~ 10:30 | O texto indica onde moravam. Os nomes já não se localizam com certeza, mas para o autor eram lugares reais.
+~ 10:31 | O fecho se repete pela terceira vez. Os três irmãos têm o mesmo tratamento.
+~ 10:32 | Todos os povos do mundo cabem numa só família. É a frase que o capítulo inteiro prepara. Para este livro, estrangeiro é um parente que mora longe.
+
+= 10:2 | nomes de pessoas | Quase todos são nomes de povos, cidades e países, contados como se fossem parentes. Expliquei só os que se identificam com segurança.
+= 10:5 | "gentios" | *Goyim* são as nações, os povos. Aqui a palavra não tem nada de pejorativo.
+= 10:8 | "poderoso" | É a palavra dos guerreiros de 6:4.
+= 10:21 | "o mais velho" | O hebraico permite entender "irmão mais velho de Jafé" ou "irmão de Jafé, o mais velho".
+
+@8 | 11:1–9 | A cidade que quis um nome
+? Esta história começa antes do ponto em que a anterior terminou. O capítulo 10 já contou os povos espalhados, cada um com a sua língua. Agora o livro volta atrás e conta como isso aconteceu. São nove versículos, com começo e fim próprios: abrem com "toda a terra" e fecham com "toda a terra".
+
+11:1 Toda a terra falava uma só língua e usava as mesmas palavras.
+11:2 Indo para o leste, as pessoas encontraram uma planície na terra de Sinar‹, a Babilônia,› e se instalaram ali.
+11:3 Disseram umas às outras: "Vamos! Vamos fazer tijolos e queimá-los bem no forno." O tijolo lhes serviu de pedra, e o betume lhes serviu de argamassa. ‹Em Israel se construía com pedra. O tijolo cozido era a grande técnica da Babilônia.›
+11:4 E disseram: "Vamos! Vamos construir uma cidade, com uma torre que chegue ao céu, e fazer um nome para nós. Senão, acabaremos espalhados pela terra inteira." ‹As cidades de lá tinham torres de templo, em degraus, e se dizia delas que tocavam o céu.›
+
+11:5 O SENHOR desceu para ver a cidade e a torre que aqueles seres humanos tinham construído. ‹Vista do céu, era tão pequena que foi preciso descer para enxergá-la.›
+11:6 E disse: "São um povo só e falam todos a mesma língua, e isto é só o começo. Daqui para a frente, nada do que planejarem lhes será impossível.
+11:7 Vamos! Vamos descer e misturar a língua deles, para que um não entenda o que o outro diz." ‹Vamos, vamos: Deus responde com as palavras deles.›
+
+11:8 Assim o SENHOR os espalhou dali pela terra inteira‹, que era justamente o que eles temiam›, e eles pararam de construir a cidade.
+11:9 Por isso ela se chama Babel‹, nome que em hebraico soa como misturar›, porque ali o SENHOR misturou a língua de toda a terra. E dali ele os espalhou pela terra inteira.
+
+~ 11:1 | Todos se entendem. Parece o melhor dos mundos. O texto vai mostrar que falar igual não é o mesmo que querer o bem.
+~ 11:2 | Eles param numa planície e decidem ficar. A ordem de Deus era encher a terra, e eles preferem um lugar só.
+~ 11:3 | Primeiro vem a técnica. Eles aprendem a fazer tijolo, e só depois decidem o que fazer com ele.
+~ 11:4 | Agora aparece o motivo: ter um nome e não se espalhar. A obra nasce do medo e da vaidade, duas coisas que costumam andar juntas.
+~ 11:5 | O texto chama os construtores de "filhos de Adão", gente feita de pó. Eles queriam chegar ao céu, e foi o céu que desceu.
+~ 11:6 | Deus não tem medo deles. Ele vê o que acontece quando ninguém mais discorda: não há limite para o que se pode fazer, nem para o mal.
+~ 11:7 | A solução não é fogo nem água. É só a língua. Eles vão ter de aprender a escutar.
+~ 11:8 | A cidade fica pela metade. O texto não diz que a torre caiu. Diz que eles pararam.
+~ 11:9 | A história que começa com um plano de fama termina com um nome que virou piada. E a terra fica cheia de gente e de línguas, como Deus queria desde o começo.
+
+= 11:1 | "língua" | O hebraico diz "lábio". Na Mesopotâmia, "uma só boca" queria dizer também um só comando.
+= 11:4 | "torre" | Quem ouvia pensava nos templos em degraus das cidades da Babilônia. O texto não diz que queriam invadir o céu nem fugir de outro dilúvio. Diz o que queriam: um nome e não se espalhar.
+= 11:9 | "confusão" | O verbo é *balal*, "misturar", que soa parecido com *Bavel*. Para os babilônios, o nome da cidade queria dizer "porta do deus".
+
+@9 | 11:10–26 | Do Nome até Abrão
+? É uma lista completa, com título próprio: "esta é a história dos descendentes de Sem". Tem dez gerações, como a que foi de Adão a Noé, e também acaba num pai de três filhos.
+
+11:10 Esta é a descendência de Sem‹, que em hebraico é a palavra nome›. Dois anos depois do dilúvio, quando Sem tinha cem anos, nasceu seu filho Arfaxade.
+11:11 Depois disso Sem viveu mais quinhentos anos, e teve outros filhos e filhas. ‹Na lista de antes do dilúvio, de quase todos se dizia que morreram. Aqui, isso não é dito de ninguém.›
+11:12 Aos trinta e cinco anos, Arfaxade foi pai de Salá.
+11:13 Depois disso viveu mais quatrocentos e três anos, e teve outros filhos e filhas.
+11:14 Aos trinta anos, Salá foi pai de Héber.
+11:15 Depois disso viveu mais quatrocentos e três anos, e teve outros filhos e filhas.
+11:16 Aos trinta e quatro anos, Héber foi pai de Pelegue.
+11:17 Depois disso viveu mais quatrocentos e trinta anos, e teve outros filhos e filhas.
+11:18 Aos trinta anos, Pelegue foi pai de Reú.
+11:19 Depois disso viveu mais duzentos e nove anos, e teve outros filhos e filhas.
+11:20 Aos trinta e dois anos, Reú foi pai de Serugue.
+11:21 Depois disso viveu mais duzentos e sete anos, e teve outros filhos e filhas.
+11:22 Aos trinta anos, Serugue foi pai de Naor.
+11:23 Depois disso viveu mais duzentos anos, e teve outros filhos e filhas.
+11:24 Aos vinte e nove anos, Naor foi pai de Terá.
+11:25 Depois disso viveu mais cento e dezenove anos, e teve outros filhos e filhas.
+11:26 Aos setenta anos, Terá já era pai de Abrão, de Naor e de Harã. ‹Dez gerações, como de Adão até Noé. O livro parou de falar do mundo inteiro. Agora vai falar de uma casa.›
+
+~ 11:10 | A história do mundo passa agora por uma família. Tudo o que vem depois sai destes nomes.
+~ 11:11 | Sem vive muito. Pelas contas do texto, ainda estava vivo quando Abrão nasceu. Os antigos imaginavam avós e netos distantes conversando.
+~ 11:12 | Repare na idade: trinta e cinco anos. Antes do dilúvio, os homens da lista eram pais com mais de sessenta, e alguns com mais de cem.
+~ 11:13 | A vida é longa, mas já não chega aos novecentos anos.
+~ 11:14 | O próximo é Héber, o nome que lembra os hebreus.
+~ 11:15 | Quatro séculos numa linha. O livro tem pressa de chegar a Abrão, e por isso só guarda o que leva até ele.
+~ 11:16 | Pelegue, "divisão", é o filho nascido no tempo em que a terra se separou. Por ele a linha continua.
+~ 11:17 | Héber é o que mais vive depois de Sem nesta lista.
+~ 11:18 | Os pais são cada vez mais jovens, e as gerações andam mais rápido.
+~ 11:19 | A partir de Pelegue, a vida cai quase pela metade. O texto não explica o motivo.
+~ 11:20 | Reú e Serugue são nomes sem história. A promessa passou pela casa deles sem que soubessem.
+~ 11:21 | Mais filhos e filhas que não têm nome no texto, mas existiram.
+~ 11:22 | Serugue e Naor são também nomes de lugares no norte da Síria, perto da cidade de Harã. A família é daquela região.
+~ 11:23 | Serugue é o bisavô de Abrão. Pelas contas do texto, os dois se conheceram.
+~ 11:24 | Naor é pai aos vinte e nove, o mais novo da lista. Dele nasce Terá.
+~ 11:25 | Cento e quarenta e oito anos ao todo. Já é um número que se consegue imaginar.
+~ 11:26 | Terá esperou setenta anos por um filho. Um deles, Abrão, vai esperar ainda mais.
+
+= 11:10 | "gerações" | É a palavra que abre cada parte do livro, *toledot*: o que veio de alguém.
+= 11:26 | "gerou" | O texto não quer dizer que os três nasceram juntos. Abrão vem primeiro por importância, e não por certeza de idade.
+
+@10 | 11:27–12:9 | Vai
+? A divisão em capítulos separa a ordem "vai" da família a quem ela foi dada. No original, a história começa em 11:27, com Terá, um título novo. Quem lê desde ali sabe quem Abrão está deixando, e sabe que Sarai não podia ter filhos quando ele ouviu falar em descendência.
+
+11:27 Esta é a história da família de Terá. Terá foi pai de Abrão, de Naor e de Harã, e Harã foi pai de Ló.
+11:28 Harã morreu antes do pai, em Ur dos caldeus, a terra onde tinha nascido.
+11:29 Abrão e Naor se casaram. A mulher de Abrão se chamava Sarai. A de Naor se chamava Milca, e era filha de Harã, que foi pai de Milca e de Iscá.
+11:30 Sarai era estéril. Não tinha filhos. ‹Está dito duas vezes, para ninguém esquecer.›
+11:31 Terá tomou o filho, Abrão, o neto, Ló, filho de Harã, e a nora, Sarai, mulher de Abrão, e saiu com eles de Ur dos caldeus, para ir à terra de Canaã. Mas, quando chegaram à cidade de Harã, ficaram por lá. ‹A viagem para Canaã começou com o pai e parou no meio.›
+11:32 Terá viveu duzentos e cinco anos, e morreu em Harã. ‹Pelas idades do texto, ele ainda vivia quando Abrão foi embora.›
+
+12:1 O SENHOR disse a Abrão: "Vá. Deixe a sua terra, a sua gente e a casa do seu pai, e vá para a terra que eu vou lhe mostrar.
+12:2 Farei de você um grande povo. Vou abençoar você e tornar grande o seu nome. Seja uma bênção!
+12:3 Abençoarei quem abençoar você, e amaldiçoarei quem o tratar com desprezo. Por meio de você serão abençoadas todas as famílias da terra." ‹Em Babel, quiseram fazer um nome para si. A Abrão, o nome é dado, e para o bem de todos.›
+
+12:4 Abrão foi‹, sem saber para onde e sem a proteção da família, que era tudo o que alguém tinha›, como o SENHOR lhe tinha dito, e Ló foi com ele. Abrão tinha setenta e cinco anos quando saiu de Harã.
+12:5 Levou Sarai, sua mulher, Ló, seu sobrinho, tudo o que tinham juntado e as pessoas que passaram a viver com eles em Harã. Partiram para a terra de Canaã, e chegaram lá.
+12:6 Abrão atravessou a terra até o lugar sagrado de Siquém, até a grande árvore de Moré. Naquele tempo os cananeus moravam ali. ‹A terra tinha dono.›
+12:7 O SENHOR apareceu a Abrão e disse: "É à sua descendência que vou dar esta terra." ‹E ele ainda não tinha filho nenhum.› E Abrão construiu ali um altar ao SENHOR, que lhe tinha aparecido.
+12:8 Dali seguiu para a montanha a leste de Betel, e armou a tenda entre Betel, a oeste, e Ai, a leste. Construiu ali um altar ao SENHOR e invocou o nome dele. ‹Ele não construiu casa. O que deixava pelo caminho eram altares.›
+12:9 Depois foi andando, de parada em parada, na direção do Neguebe, no sul.
+
+~ 11:27 | Começa a história de uma família. Ló já aparece, e ele vai ser importante.
+~ 11:28 | Harã, irmão de Abrão, morre cedo e deixa um filho, Ló. Um pai enterra o filho. A família de Abraão começa com um luto.
+~ 11:29 | Dois casamentos. De Milca virá Rebeca, a futura mulher de Isaque. De Iscá não se diz mais nada, e uma tradição judaica acha que ela é a própria Sarai.
+~ 11:30 | Sarai não pode ter filhos. Toda a história que vem agora depende desta frase curta.
+~ 11:31 | Uma família de mudança, sonhando com uma terra, para no meio do caminho e se acomoda.
+~ 11:32 | Terá morre no lugar onde parou. O livro fecha a vida dele antes de abrir a do filho.
+~ 12:1 | Deus pede três renúncias, cada uma mais perto do coração: o país, os parentes, a casa do pai. E não diz o destino. Só promete mostrar.
+~ 12:2 | Abrão recebe três presentes: um povo, um nome e a bênção. O último vem como tarefa: "**seja** uma bênção". O que ele recebe é para passar adiante.
+~ 12:3 | Nestes dois versículos, a palavra "bênção" aparece cinco vezes. Nos capítulos anteriores, houve cinco maldições. É como se Deus começasse a responder uma por uma. E o alvo é claro: todas as famílias da terra.
+~ 12:4 | Ele tem setenta e cinco anos e vai. Não é uma aventura de juventude. Nunca é tarde para começar.
+~ 12:5 | Abrão não vai sozinho: leva a mulher, o sobrinho e muita gente que vive com ele. O pai saiu para Canaã e não chegou. Dele se diz: "e chegaram lá".
+~ 12:6 | A terra prometida já é habitada e tem os seus lugares de culto. Abrão chega como estrangeiro.
+~ 12:7 | É a primeira vez que o texto diz que Deus **apareceu** a alguém. E a promessa é para os filhos que ele não tem. A resposta de Abrão é um altar.
+~ 12:8 | Tenda para ele, altar para Deus. A tenda se desmonta. As pedras do altar ficam.
+~ 12:9 | Ele atravessa a terra inteira, de norte a sul, sem ser dono de nenhum pedaço dela.
+
+= 12:1 | "sai da tua terra" | O hebraico diz *lekh lekha*, "vai para ti" ou "vai-te". A segunda palavra dá força à ordem. A leitura "vai para dentro de ti" é bonita e muito posterior.
+= 12:3 | "amaldiçoarei os que te amaldiçoarem" | São dois verbos diferentes. O primeiro é "tratar como coisa leve", desprezar.
+= 12:3 | "serão benditas" | Também pode ser "se abençoarão por ti": usarão o nome dele quando desejarem o bem a alguém.
+= 12:5 | "as almas que fizeram" | *Nefesh* é a pessoa viva inteira. São os empregados e escravos da casa.
+
+@11 | 12:10–13:18 | Descer e subir
+? O corte entre os capítulos 12 e 13 cai no meio da viagem. O texto desce ao Egito e sobe de volta, até "o lugar onde a tenda estava no começo". A história só descansa em Hebrom, com outro altar. A riqueza que o Faraó deu é a causa da briga com Ló, e isso se perde quando se para em 12:20.
+
+12:10 Houve fome naquela terra, e Abrão desceu ao Egito para viver ali um tempo, porque a fome era muito pesada. ‹Na terra prometida não havia o que comer.›
+12:11 Quando estava para entrar no Egito, disse a Sarai, sua mulher: "Eu sei que você é uma mulher bonita.
+12:12 Quando os egípcios virem você, vão dizer: 'É a mulher dele.' Vão me matar e deixar você viva.
+12:13 Diga, por favor, que é minha irmã. Assim eles me tratarão bem por sua causa, e graças a você eu continuarei vivo." ‹Se Sarai respondeu alguma coisa, o texto não conta.›
+12:14 E, quando Abrão entrou no Egito, os egípcios viram que a mulher era muito bonita.
+12:15 Os oficiais do Faraó a viram e a elogiaram diante dele, e ela foi levada para o palácio‹, para ser mulher do rei›.
+12:16 Por causa dela, o Faraó tratou bem a Abrão, que ganhou ovelhas, bois, jumentos, escravos e escravas, jumentas e camelos. ‹Era assim que se fazia: a família da noiva recebia presentes.›
+
+12:17 Mas o SENHOR feriu o Faraó e a sua casa com grandes pragas, por causa de Sarai, mulher de Abrão.
+12:18 O Faraó mandou chamar Abrão e disse: "O que foi que você me fez? Por que não me contou que ela é sua mulher?
+12:19 Por que disse 'é minha irmã', e deixou que eu a tomasse como esposa? Aqui está a sua mulher. Leve-a e vá embora!"
+12:20 E deu ordens a seus homens, que o puseram para fora, com a mulher e tudo o que tinha. ‹Às perguntas do Faraó, Abrão não respondeu.›
+
+13:1 Abrão subiu do Egito para o Neguebe, com a mulher e tudo o que tinha, e Ló foi com ele.
+13:2 Abrão tinha ficado muito rico em gado, em prata e em ouro.
+13:3 De parada em parada, foi do Neguebe até Betel, até o lugar onde a sua tenda tinha estado no começo, entre Betel e Ai,
+13:4 onde antes tinha feito o altar. Ali Abrão invocou o nome do SENHOR.
+
+13:5 Ló, que ia com Abrão, também tinha ovelhas, bois e tendas.
+13:6 A terra não dava para os dois morarem juntos. Tinham bens demais, e já não conseguiam viver lado a lado.
+13:7 Os pastores de Abrão e os pastores de Ló começaram a brigar. Nesse tempo os cananeus e os ferezeus moravam na terra.
+13:8 Abrão disse a Ló: "Por favor, que não haja briga entre mim e você, nem entre os meus pastores e os seus. Somos irmãos.
+13:9 A terra toda não está aí, à sua frente? Separe-se de mim, por favor. Se você for para a esquerda, eu vou para a direita. Se for para a direita, eu vou para a esquerda." ‹Como mais velho e chefe da família, a escolha era dele. Ele a deu ao sobrinho.›
+
+13:10 Ló olhou em volta e viu toda a planície do Jordão, bem regada até Zoar, como o jardim do SENHOR, como a terra do Egito. Isso foi antes de o SENHOR destruir Sodoma e Gomorra. ‹Quem ouvia a história conhecia aquele lugar como um deserto de sal.›
+13:11 Ló escolheu para si a planície toda e partiu para o leste. Assim os dois parentes se separaram.
+13:12 Abrão ficou na terra de Canaã, e Ló foi morar entre as cidades da planície, armando as tendas ‹cada vez mais› perto de Sodoma.
+13:13 E os homens de Sodoma eram maus, e pecavam muito contra o SENHOR.
+
+13:14 Depois que Ló se separou dele, o SENHOR disse a Abrão: "Agora olhe você. Daí onde está, olhe para o norte e para o sul, para o leste e para o oeste.
+13:15 Toda a terra que você está vendo eu darei a você e à sua descendência, para sempre.
+13:16 Farei a sua descendência ser como o pó da terra. Só quem puder contar o pó da terra poderá contar os seus descendentes.
+13:17 Levante-se e ande por esta terra, de ponta a ponta, porque é a você que vou dá-la." ‹Percorrer um terreno a pé era um modo de tomar posse dele.›
+13:18 Abrão foi levando as tendas, até se instalar junto às grandes árvores de Mamre, em Hebrom. E construiu ali um altar ao SENHOR. ‹Foi ali que ele ficou, e é ali que um dia será enterrado.›
+
+~ 12:10 | Mal chegou, Abrão tem de sair. O Egito, com o rio Nilo, era para onde se corria quando não chovia em Canaã. A família dele fará o mesmo caminho muitos anos depois.
+~ 12:11 | A beleza de Sarai aparece na história não como elogio, mas como perigo. É assim que Abrão a vê naquele momento.
+~ 12:12 | O medo dele tem fundamento, porque um rei podia fazer isso. Mas ele fala como se Deus não tivesse prometido nada.
+~ 12:13 | "Para que **me** tratem bem, para que **eu** viva." Ele não pergunta o que vai acontecer com ela.
+~ 12:14 | Tudo acontece como ele temia. O plano começa a funcionar, e isso é o pior.
+~ 12:15 | Sarai é vista, elogiada e levada. Os verbos são todos dos outros.
+~ 12:16 | Abrão enriquece enquanto a mulher está no palácio. O texto põe as duas coisas na mesma frase.
+~ 12:17 | O marido não a defendeu, e Deus a defende. São as mesmas palavras usadas para as pragas do Egito no livro do Êxodo.
+~ 12:18 | Quem faz a pergunta certa é o estrangeiro. Às vezes a correção vem de quem achamos que não conhece Deus.
+~ 12:19 | O Faraó devolve a mulher e manda embora. Está zangado e tem razão.
+~ 12:20 | Eles saem do Egito escoltados e ricos, como sairá o povo de Israel séculos mais tarde.
+~ 13:1 | Ele volta pelo mesmo caminho. Errar o caminho não cancelou a promessa.
+~ 13:2 | "Rico", em hebraico, é "pesado", a mesma palavra usada para a fome. A riqueza também vai pesar.
+~ 13:3 | Ele volta para onde a tenda estava no começo. Depois de um erro, voltar ao ponto de partida é um bom passo.
+~ 13:4 | No Egito, não se conta que ele tenha feito altar nem oração. Aqui ele volta a chamar por Deus.
+~ 13:5 | Ló também enriqueceu. Os dois têm muito, e aí começa o problema.
+~ 13:6 | A fome não os separou. A fartura, sim.
+~ 13:7 | A briga começa entre os empregados, por pasto e água. E o texto lembra que havia outros povos olhando.
+~ 13:8 | "Somos irmãos." Abrão põe a relação acima do negócio. Desde Caim, a palavra "irmão" pesa neste livro.
+~ 13:9 | Ele propõe a separação para evitar a guerra. Há momentos em que a distância é a forma de continuar em paz.
+~ 13:10 | Ló olha e vê um paraíso. A comparação com o Egito é um aviso para quem acabou de ler o capítulo anterior.
+~ 13:11 | Ele escolhe o melhor e não oferece nada ao tio. O texto não comenta.
+~ 13:12 | Um fica na terra prometida. O outro vai chegando perto da cidade.
+~ 13:13 | Ló viu a água e o verde. O narrador nos diz o que ele não viu, ou não quis perguntar: como eram os vizinhos.
+~ 13:14 | Só agora, quando Abrão ficou com a parte que sobrou, Deus manda que ele também olhe. E ele vê muito mais longe.
+~ 13:15 | A terra de que ele abriu mão lhe é prometida inteira.
+~ 13:16 | O homem sem filhos ouve falar em pó da terra, que ninguém conta. É do pó que somos feitos, e dele Deus sabe tirar vida.
+~ 13:17 | Deus manda andar. A promessa se conhece com os pés.
+~ 13:18 | A história para em Hebrom, debaixo de árvores, com mais um altar. É lá que, um dia, chegarão três visitantes.
+
+= 12:13 | "irmã" | Em 20:12 ele dirá que ela era filha do mesmo pai. Aqui o narrador não o defende.
+= 12:13 | "viva a minha alma" | *Nefesh*, outra vez, é a vida dele.
+= 12:17 | "pragas" | É a mesma palavra da última praga do Êxodo. Entram por fome, a mulher é tomada, o Faraó é ferido e saem ricos: é o Êxodo em miniatura.
+= 13:8 | "irmãos" | Ló é sobrinho. Em hebraico, irmão é qualquer parente próximo.
+= 13:14 | "ocidente" | O hebraico diz "para o mar": em Canaã, o oeste é o Mediterrâneo.
+
+@12 | 14:1–24 | A guerra dos reis
+? Aqui o capítulo e o texto combinam. É um relato à parte, com estilo de crônica, nomes de lugares antigos e explicados, e um Abrão diferente, chefe de homens armados. Liga-se ao resto por Ló, por Sodoma e pela riqueza recusada.
+
+14:1 No tempo de Anrafel, rei de Sinar, de Arioque, rei de Elasar, de Quedorlaomer, rei de Elão, e de Tidal, rei de Goim,
+14:2 esses quatro fizeram guerra contra Bera, rei de Sodoma, Birsa, rei de Gomorra, Sinabe, rei de Admá, Semeber, rei de Zeboim, e o rei de Belá, que hoje é Zoar.
+14:3 Os cinco juntaram as forças no vale de Sidim, que hoje é o mar Salgado‹, o mar Morto›.
+14:4 Por doze anos tinham sido súditos de Quedorlaomer, e no décimo terceiro se rebelaram‹, isto é, pararam de pagar o tributo›.
+14:5 No décimo quarto ano chegou Quedorlaomer com os reis seus aliados. No caminho derrotaram os refains em Asterote-Carnaim, os zuzins em Hã, os emins na planície de Quiriataim
+14:6 e os horeus na sua montanha de Seir, até El-Parã, na beira do deserto.
+14:7 Depois deram a volta e chegaram a En-Mispate, que hoje é Cades. Arrasaram todo o território dos amalequitas, e também os amorreus que moravam em Hazazom-Tamar.
+14:8 Então os reis de Sodoma, de Gomorra, de Admá, de Zeboim e de Belá, que é Zoar, saíram e se puseram em linha de batalha no vale de Sidim,
+14:9 contra Quedorlaomer, rei de Elão, Tidal, rei de Goim, Anrafel, rei de Sinar, e Arioque, rei de Elasar: quatro reis contra cinco.
+14:10 O vale de Sidim era cheio de poços de betume. Na fuga, os reis de Sodoma e de Gomorra caíram neles, e os outros escaparam para a montanha.
+14:11 Os vencedores levaram todos os bens de Sodoma e de Gomorra, e toda a comida, e foram embora.
+14:12 Levaram também Ló, o sobrinho de Abrão, que ‹agora já› morava em Sodoma, com tudo o que era dele.
+
+14:13 Um homem que tinha escapado veio contar a Abrão, o hebreu‹, como os outros povos o chamavam›. Ele morava junto às grandes árvores de Mamre, o amorreu, irmão de Escol e de Aner, que eram aliados de Abrão.
+14:14 Quando Abrão soube que o seu parente era prisioneiro, reuniu os homens treinados, nascidos em sua casa, trezentos e dezoito, e saiu atrás dos reis até Dã.
+14:15 De noite dividiu os seus homens, atacou, venceu e perseguiu os inimigos até Hobá, ao norte de Damasco.
+14:16 Trouxe de volta todos os bens, e também Ló, seu parente, com o que era dele, as mulheres e o resto do povo. ‹Quatro reis tinham vencido cinco. Um homem que vivia em tendas venceu os quatro.›
+
+14:17 Quando Abrão voltava, depois de derrotar Quedorlaomer e os reis que estavam com ele, o rei de Sodoma saiu ao seu encontro no vale de Savé, que hoje é o vale do Rei.
+14:18 E Melquisedeque, rei de Salém‹, provavelmente Jerusalém,› trouxe pão e vinho. Ele era sacerdote do Deus Altíssimo. ‹Não era da família de Abrão. De onde conhecia esse Deus, o texto não conta.›
+14:19 Abençoou Abrão, dizendo: / "Que Abrão seja abençoado pelo Deus Altíssimo, / dono do céu e da terra. /
+14:20 E bendito seja o Deus Altíssimo, / que pôs os seus inimigos na sua mão." / E Abrão lhe deu a décima parte de tudo.
+
+14:21 O rei de Sodoma disse a Abrão: "Devolva-me as pessoas, e fique com os bens." ‹Pelo costume da guerra, tudo já era de Abrão. O rei negocia o que não é mais dele.›
+14:22 Abrão respondeu: "Levanto a mão e juro pelo SENHOR, o Deus Altíssimo, dono do céu e da terra:
+14:23 não aceito nada do que é seu, nem um fio, nem a correia de uma sandália. Assim você nunca poderá dizer: 'Fui eu que enriqueci Abrão.'
+14:24 Para mim, nada. Só o que os rapazes já comeram, e a parte dos que foram comigo, Aner, Escol e Mamre. Esses, que recebam o que lhes cabe." ‹Um rei trouxe pão e bênção. O outro trouxe um negócio. Abrão aceitou só o primeiro.›
+
+~ 14:1 | A história de uma família esbarra na dos grandes reis. Estes vêm de longe, da região de onde Abrão saiu.
+~ 14:2 | Cinco reis de cidades pequenas contra quatro de longe. Sodoma e Gomorra estão entre as pequenas.
+~ 14:3 | O campo de batalha é perto do lugar mais baixo da terra, à beira de um lago onde nada vive.
+~ 14:4 | Doze anos pagando, e no décimo terceiro ninguém aguentou mais.
+~ 14:5 | O castigo vem no ano seguinte. No caminho, os reis derrotam povos de fama assustadora, para mostrar força.
+~ 14:6 | O exército desce até o deserto do sul. Ninguém consegue pará-lo.
+~ 14:7 | O nome antigo do lugar quer dizer "fonte do julgamento". Eles arrasam tudo à volta antes de chegar às cinco cidades.
+~ 14:8 | Os cinco reis decidem lutar. Conhecem o terreno, mas isso não vai ajudar.
+~ 14:9 | O texto faz a conta: quatro contra cinco. E os quatro vencem.
+~ 14:10 | Eles caem nos poços da própria terra. O que tinham de riqueza, o betume, vira armadilha.
+~ 14:11 | Os vencedores levam os bens e a comida. Para quem ficou, sobra a fome.
+~ 14:12 | Agora a guerra chega à família. Ló é levado por morar onde morava.
+~ 14:13 | A notícia chega por um fugitivo. Abrão tem aliados entre os povos da terra, gente que lutará ao lado dele.
+~ 14:14 | Ele não pergunta se Ló merece. É parente e está preso, e isso basta. Os dois tinham se separado, mas não deixaram de ser família.
+~ 14:15 | Com pouca gente, ele usa a noite e a surpresa. O homem que teve medo no Egito aqui não tem.
+~ 14:16 | Traz de volta todos, e não só o sobrinho. Quem foi buscar um salvou uma cidade.
+~ 14:17 | O vencedor volta, e um rei vem recebê-lo. É a hora mais perigosa, a do elogio.
+~ 14:18 | Antes que o rei de Sodoma fale, chega outro, com pão e vinho. Um sacerdote que não é israelita, muito antes de haver Israel.
+~ 14:19 | Ele abençoa Abrão e lembra quem é o dono de tudo: do céu e da terra.
+~ 14:20 | "Foi Deus que entregou os seus inimigos." A frase é dita na hora certa, quando um homem poderia achar que venceu sozinho. Abrão entende e dá a décima parte.
+~ 14:21 | O rei de Sodoma fala como quem dá ordens: "devolve-me". Quer as pessoas de volta. Para ele, elas eram súditos.
+~ 14:22 | Abrão junta o nome que Melquisedeque usou ao do SENHOR. Para ele, é o mesmo Deus.
+~ 14:23 | Nem um fio, nem uma correia de sandália. Ele não quer dever nada a Sodoma.
+~ 14:24 | Ele abre mão da própria parte, mas não da parte dos outros. Generosidade é dar o que é meu, e não o que é dos amigos.
+
+= 14:1 | "rei de nações" | *Goyim* quer dizer "nações", mas aqui parece nome de lugar ou de povo.
+= 14:14 | "Dã" | No tempo de Abrão a cidade se chamava Laís (Jz 18:29). O nome é do tempo de quem escreveu.
+= 14:15 | "esquerda de Damasco" | Quem olha para o leste tem o norte à esquerda.
+= 14:19 | "criador dos céus" | O verbo *qanah* é "adquirir, possuir" e, às vezes, "produzir". "Dono" guarda o mais seguro.
+= 14:20 | "deu-lhe o dízimo" | O hebraico não diz o sujeito. Pelo contexto, é Abrão quem dá.
+= 14:21 | "almas" | *Nefesh* no singular: as pessoas.
+
+@13 | 15:1–21 | O fogo passa entre os pedaços
+? É uma cena só, da noite estrelada à escuridão com fogo. Tem duas metades iguais: Deus promete, Abrão pergunta, e Deus responde com um sinal. A primeira é sobre filhos (15:1–6) e a segunda, sobre a terra (15:7–21).
+
+15:1 Depois disso, a palavra do SENHOR veio a Abrão numa visão: "Não tenha medo, Abrão. Eu sou o seu escudo. A sua recompensa será muito grande." ‹Ele acabava de recusar a riqueza de Sodoma.›
+15:2 Abrão respondeu: "Senhor DEUS, o que me darás? Vou indo embora desta vida sem filhos, e quem vai herdar a minha casa é Eliezer, de Damasco."
+15:3 E disse ainda: "Não me deste descendência. Um empregado nascido em minha casa é que vai ser o meu herdeiro." ‹É a primeira vez que Abrão responde a Deus.›
+15:4 Mas veio a ele a palavra do SENHOR: "Não será esse o seu herdeiro. O seu herdeiro sairá do seu próprio corpo."
+15:5 Levou-o para fora e disse: "Olhe para o céu e conte as estrelas, se é que consegue." E acrescentou: "Assim será a sua descendência."
+15:6 Abrão confiou no SENHOR, e o SENHOR considerou isso como justiça. ‹Nada tinha mudado. Ele continuava sem filho e com a mesma idade.›
+
+15:7 Disse-lhe também: "Eu sou o SENHOR, que tirei você de Ur dos caldeus para lhe dar esta terra como sua."
+15:8 Abrão perguntou: "Senhor DEUS, como vou saber que ela será minha?"
+15:9 Ele respondeu: "Traga-me uma novilha, uma cabra e um carneiro, de três anos cada um, e mais uma rola e um pombinho."
+15:10 Abrão trouxe todos, cortou-os ao meio e pôs cada metade em frente da outra‹, como se fazia num juramento: quem passava pelo meio dizia "que me aconteça o mesmo, se eu faltar com a palavra"›. Só não cortou as aves.
+15:11 As aves de rapina desceram sobre os animais mortos, e Abrão as enxotou.
+
+15:12 Quando o sol ia se pondo, um sono profundo caiu sobre Abrão. Um terror, uma grande escuridão, desceu sobre ele. ‹É o mesmo sono pesado do homem no jardim. Quem dorme não participa.›
+15:13 E foi dito a Abrão: "Fique sabendo que os seus descendentes serão estrangeiros numa terra que não é deles. Serão escravizados e oprimidos por quatrocentos anos.
+15:14 Mas eu julgarei a nação que os escravizar, e depois eles sairão com muitos bens.
+15:15 Quanto a você, irá em paz para junto dos seus pais, e será sepultado depois de uma velhice feliz.
+15:16 Só na quarta geração eles voltarão para cá, porque a culpa dos amorreus ainda não chegou ao limite." ‹O povo que ali vivia também teria o seu tempo.›
+
+15:17 O sol se pôs, e ficou tudo escuro. Então um forno fumegante e uma tocha acesa‹, sinal da presença de Deus,› passaram entre os pedaços dos animais. ‹Só ele passou. Abrão, não.›
+15:18 Naquele dia o SENHOR fez uma aliança com Abrão: "Dou esta terra aos seus descendentes, desde o rio do Egito até o grande rio, o Eufrates:
+15:19 a terra dos queneus, dos quenezeus, dos cadmoneus,
+15:20 dos heteus, dos ferezeus, dos refains,
+15:21 dos amorreus, dos cananeus, dos girgaseus e dos jebuseus."
+
+~ 15:1 | "Não tenha medo" é dito aqui pela primeira vez na Bíblia. Será dito a muita gente. Quase sempre vem antes de alguém entender o que está acontecendo.
+~ 15:2 | Abrão diz o que está preso na garganta. Tem tudo, menos o que mais quer. Pode falar assim com Deus.
+~ 15:3 | Ele repete, como quem não foi bem ouvido. Um empregado de confiança podia herdar de quem não tinha filhos. É uma solução, mas não é a que ele espera.
+~ 15:4 | Deus responde ao ponto exato. Não diz "confie e espere". Diz: será um filho seu, do seu corpo.
+~ 15:5 | Deus o tira da tenda. Às vezes é preciso sair do lugar onde se está chorando para enxergar o tamanho da promessa.
+~ 15:6 | Ele se apoia na palavra de Deus sem nenhuma prova. Judeus, cristãos e muçulmanos olham para este momento quando falam de fé.
+~ 15:7 | Deus se apresenta pela história que os dois já têm: "eu tirei você de Ur". As mesmas palavras abrirão os Dez Mandamentos, com o Egito no lugar de Ur.
+~ 15:8 | Depois de confiar, ele pergunta de novo. Confiança e pergunta cabem na mesma noite.
+~ 15:9 | Deus manda buscar animais. Abrão não precisa de explicação: ele sabe o que se faz com eles.
+~ 15:10 | Está montado o corredor do juramento. Agora falta alguém passar por ele.
+~ 15:11 | Deus demora, e chegam os urubus. Abrão passa o dia espantando as aves. Guardar uma promessa enquanto ela não se cumpre também dá trabalho.
+~ 15:12 | O sol se põe, e o medo vem. A promessa inclui coisas difíceis de ouvir.
+~ 15:13 | Os netos dele serão escravos. Deus não esconde o lado escuro do futuro.
+~ 15:14 | A opressão tem fim, e quem oprime vai responder por isso. É o Êxodo anunciado antes de acontecer.
+~ 15:15 | Ele mesmo terá uma vida longa e uma morte em paz. Mas vai morrer sem ver tudo cumprido.
+~ 15:16 | Há uma demora que é justiça com os outros. A terra não será tirada de ninguém antes da hora.
+~ 15:17 | No escuro, o fogo atravessa sozinho o caminho do juramento. Deus se obriga, e Abrão dorme.
+~ 15:18 | A aliança está feita. No hebraico, o verbo está no passado, "**dei** esta terra", como se já fosse fato.
+~ 15:19 | Começa a lista dos povos que vivem ali. São dez, e o texto dá o nome de todos.
+~ 15:20 | A terra prometida é uma terra cheia de gente.
+~ 15:21 | O último nome é o dos jebuseus, os moradores de Jerusalém.
+
+= 15:2 | "o damasceno Eliezer" | A frase hebraica está estragada ou usa uma palavra que ninguém mais entende. A tradução segue o sentido geral, que o versículo 3 confirma.
+= 15:6 | "creu em Deus" | *He'emin* é apoiar-se em alguém firme. Não é achar que Deus existe. É contar com ele.
+= 15:6 | "imputou-lhe" | O verbo é de conta e avaliação: Deus pôs aquilo na coluna da justiça.
+= 15:18 | "fez aliança" | O hebraico diz "cortou uma aliança". Quem passava entre os pedaços aceitava o mesmo destino se quebrasse a palavra. Aqui só o fogo passa. Abrão dorme.
+
+@14 | 16:1–16 | A que viu Deus
+? O texto e o capítulo coincidem. Começa com Sarai sem dar à luz e termina com Agar dando à luz. No meio estão uma fuga, uma fonte e o único nome que uma pessoa dá a Deus na Bíblia inteira.
+
+16:1 Sarai, mulher de Abrão, não lhe tinha dado filhos. Ela tinha uma escrava egípcia chamada Agar.
+16:2 E disse a Abrão: "O SENHOR não me deixou ter filhos. Deite-se, por favor, com a minha escrava. Talvez por meio dela eu tenha uma família." ‹Era costume: a criança seria contada como filha da senhora.› Abrão fez o que Sarai pediu.
+16:3 Fazia dez anos que Abrão morava em Canaã, quando Sarai, sua mulher, tomou Agar, sua escrava egípcia, e a deu ao marido como mulher. ‹O que Agar queria, ninguém perguntou.›
+16:4 Ele se deitou com Agar, e ela engravidou. Quando se viu grávida, a senhora perdeu valor aos olhos dela.
+16:5 Sarai disse a Abrão: "A culpa do que estou sofrendo é sua! Fui eu que pus a minha escrava nos seus braços e, desde que se viu grávida, ela me despreza. Que o SENHOR julgue entre mim e você!"
+16:6 Abrão respondeu: "A escrava é sua, está nas suas mãos. Faça com ela o que achar melhor." Sarai a maltratou‹, como um dia os egípcios maltratariam os hebreus›, e Agar fugiu dela.
+
+16:7 O Anjo do SENHOR a encontrou no deserto, junto a uma fonte, a que fica no caminho de Sur‹, a estrada para o Egito. Ela estava voltando para casa›.
+16:8 E perguntou: "Agar, escrava de Sarai, de onde você vem e para onde vai?" Ela respondeu: "Estou fugindo de Sarai, minha senhora." ‹Foi a primeira vez, na história, que alguém a chamou pelo nome.›
+16:9 O Anjo do SENHOR disse: "Volte para a sua senhora e aguente o domínio dela."
+16:10 E disse mais: "Vou multiplicar tanto os seus descendentes que ninguém poderá contá-los."
+16:11 E disse ainda: / "Você está grávida, e vai ter um filho. / Você lhe dará o nome de Ismael, / porque o SENHOR ouviu o seu sofrimento. /
+16:12 Ele será livre como um jumento selvagem. / Vai enfrentar todos, e todos vão enfrentá-lo, / e viverá diante de todos os seus irmãos." / ‹Ismael quer dizer "Deus ouve". E o jumento selvagem era o animal que ninguém conseguia pôr no cabresto.›
+16:13 Agar deu um nome ao SENHOR, que falava com ela: "Tu és o Deus que vê." Porque ela dizia: "Será que aqui eu vi, depois que ele me viu?" ‹Na Bíblia inteira, não se conta de mais ninguém que tenha dado um nome a Deus.›
+16:14 Por isso aquele poço se chama Beer-Laai-Roí‹, que quer dizer poço do Vivente que me vê›. Fica entre Cades e Berede.
+
+16:15 Agar deu um filho a Abrão, e Abrão pôs no menino que ela teve o nome de Ismael‹, o que Agar tinha ouvido no deserto›.
+16:16 Abrão tinha oitenta e seis anos quando Agar lhe deu Ismael.
+
+~ 16:1 | Volta a frase de 11:30: Sarai não tem filhos. E aparece uma mulher que veio do Egito, talvez entre os presentes do Faraó.
+~ 16:2 | Sarai cansou de esperar e procura uma saída. Abrão aceita sem perguntar nada, nem a ela, nem a Deus, nem a Agar.
+~ 16:3 | "Tomou… deu… ao marido." São os gestos do fruto no jardim. O autor avisa, sem dizer, que a história não vai acabar bem.
+~ 16:4 | O plano dá certo e cria um problema novo. Pela primeira vez, Agar tem alguma coisa que a senhora não tem.
+~ 16:5 | Sarai culpa Abrão. Tem um pouco de razão e um pouco não. Quando dói, a gente procura alguém para acusar.
+~ 16:6 | Abrão lava as mãos. A frase dele deixa uma mulher grávida sem defesa.
+~ 16:7 | Deus não espera que Agar o procure. Ele a encontra, junto à água, no meio do nada.
+~ 16:8 | "De onde vens e para onde vais?" Ela só sabe responder à primeira pergunta. É a resposta de quem foge.
+~ 16:9 | O caminho de volta é difícil. O texto não finge que é justo. Mas, naquele deserto, era o que mantinha vivos a mãe e o filho.
+~ 16:10 | A escrava recebe a mesma promessa que Abrão: descendentes que ninguém consegue contar. É a primeira mulher da Bíblia a ouvir isso de Deus.
+~ 16:11 | Deus ouviu "o seu sofrimento". O texto não diz que ela tivesse orado. A dor já é uma voz.
+~ 16:12 | O filho dela não vai ser escravo de ninguém. A vida dele será de luta, mas será dele.
+~ 16:13 | Durante a história toda, olharam para Agar como quem olha um objeto. Ela descobre um Deus que a **vê**.
+~ 16:14 | O lugar ganha o nome da experiência dela. Quem bebesse ali lembraria que Deus vive e enxerga.
+~ 16:15 | Nasce o primeiro filho de Abrão, e ele se chama "Deus ouve".
+~ 16:16 | Abrão tem oitenta e seis anos. Depois disso, o livro fica treze anos em silêncio.
+
+= 16:2 | "terei filhos" | O hebraico diz "serei construída". Filhos fazem uma casa.
+= 16:6 | "maltratou" | É o mesmo verbo usado para o que o Egito fará aos israelitas (15:13). Aqui a hebreia oprime a egípcia.
+= 16:7 | "anjo" | *Mal'akh* é mensageiro. Em 16:13 o próprio narrador diz que quem falava era o SENHOR.
+= 16:12 | "homem bravo" | O animal é o onagro, que ninguém domava. Para uma escrava, a imagem é de liberdade, embora traga conflito.
+= 16:13 | "vi aquele que me vê" | A frase hebraica é obscura, e nenhuma tradução é segura.
+
+@15 | 17:1–27 | Nomes novos
+? Treze anos de silêncio separam esta cena da anterior. O texto e o capítulo coincidem. São cinco falas de Deus, e em todas elas o assunto é a aliança. No fim, Abraão cumpre a ordem no mesmo dia.
+
+17:1 Quando Abrão tinha noventa e nove anos, o SENHOR lhe apareceu‹, depois de treze anos sem nenhuma palavra que o texto conte,› e disse: "Eu sou El Shadday. Viva na minha presença, e seja íntegro.
+17:2 Farei a minha aliança com você, e lhe darei muitíssimos descendentes."
+17:3 Abrão se curvou até o chão, e Deus continuou:
+17:4 "Da minha parte, esta é a aliança com você: será pai de uma multidão de povos.
+17:5 Você já não se chamará Abrão. O seu nome será Abraão, porque eu faço de você pai de uma multidão de povos.
+17:6 Tornarei os seus descendentes muito numerosos. De você farei nações, e de você sairão reis.
+17:7 Manterei a minha aliança com você e com os seus descendentes, geração após geração, uma aliança para sempre: serei o seu Deus e o Deus dos que vierem depois de você.
+17:8 E darei a você e a eles, como posse para sempre, a terra onde você vive como estrangeiro, toda a terra de Canaã. E serei o Deus deles." ‹Abrão quer dizer "o pai é grande". No nome novo, Abraão, se ouve "pai de multidão".›
+
+17:9 Deus disse ainda a Abraão: "E você, da sua parte, guardará a minha aliança, você e os seus descendentes, geração após geração.
+17:10 Esta é a aliança que vocês devem guardar: todo homem entre vocês será circuncidado.
+17:11 Vocês cortarão a pele do prepúcio, e esse será o sinal da aliança entre mim e vocês.
+17:12 Em cada geração, todo menino será circuncidado aos oito dias, tanto o que nasceu em casa como o que foi comprado de um estrangeiro e não é seu descendente.
+17:13 Terá de ser circuncidado o que nasceu em sua casa e o que você comprou com o seu dinheiro. Assim a minha aliança ficará na carne de vocês, uma aliança para sempre.
+17:14 O homem que não for circuncidado será cortado do seu povo: ele quebrou a minha aliança." ‹Outros povos da região também circuncidavam, em geral rapazes. Aqui é um bebê, que ainda não fez nada para merecer.›
+
+17:15 Deus disse também a Abraão: "Não chame mais a sua mulher de Sarai. O nome dela é Sara.
+17:16 Eu a abençoarei, e dela também darei a você um filho. Eu a abençoarei, e ela dará origem a nações, e reis de povos sairão dela." ‹Sara quer dizer princesa. É a única mulher da Bíblia a quem Deus dá um nome novo.›
+17:17 Abraão se curvou até o chão, e riu. Pensou consigo: "Um homem de cem anos vai ter um filho? E Sara, aos noventa, vai dar à luz?"
+17:18 E disse a Deus: "Quem me dera que Ismael vivesse sob o teu olhar!" ‹Ele já tinha um filho, e o amava.›
+17:19 Deus respondeu: "Mas é Sara, sua mulher, que vai lhe dar um filho, e você o chamará Isaque. É com ele que manterei a minha aliança, para sempre, e com os descendentes dele.
+17:20 Quanto a Ismael, eu ouvi você. Eu o abençoo, e lhe darei muitíssimos descendentes. Ele será pai de doze chefes, e farei dele um grande povo.
+17:21 Mas a minha aliança será com Isaque, o filho que Sara vai lhe dar no ano que vem, por esta época." ‹Isaque quer dizer "ele ri". O riso do pai virou o nome do filho.›
+17:22 Quando acabou de falar com Abraão, Deus subiu e o deixou.
+
+17:23 Naquele mesmo dia, Abraão tomou seu filho Ismael, os que tinham nascido em sua casa e os que tinha comprado, todos os homens da casa, e os circuncidou, como Deus lhe tinha dito. ‹Não esperou nem o dia seguinte.›
+17:24 Abraão tinha noventa e nove anos quando foi circuncidado,
+17:25 e seu filho Ismael tinha treze.
+17:26 No mesmo dia foram circuncidados Abraão e seu filho Ismael,
+17:27 e com ele todos os homens da casa, os nascidos ali e os comprados de estrangeiros.
+
+~ 17:1 | Depois de treze anos, Deus volta a falar e pede uma vida inteira diante dele, sem metades. Abrão tem noventa e nove anos. Não é tarde.
+~ 17:2 | A promessa continua a mesma. Quem mudou nesse tempo foi Abrão, mais velho e com menos chance de vê-la acontecer.
+~ 17:3 | Ele se curva até o chão e não diz nada. Há momentos em que o corpo responde primeiro.
+~ 17:4 | "Da minha parte": Deus começa pelo que **ele** vai fazer. O que cabe a Abraão vem depois.
+~ 17:5 | Um homem com um filho só passa a se chamar "pai de multidão". Imagine-o dizendo o nome novo aos vizinhos.
+~ 17:6 | Sairão reis dele, e ele vive numa tenda. A promessa vai muito além do que ele pode ver.
+~ 17:7 | O centro da aliança não é terra nem número. É uma relação: "serei o seu Deus". E passa de pais para filhos.
+~ 17:8 | A terra onde ele vive como estrangeiro será dos descendentes. Por enquanto, ele continua sendo hóspede.
+~ 17:9 | Agora a parte dele: guardar. A palavra é a mesma usada para o jardim, em 2:15.
+~ 17:10 | O sinal é feito no corpo, e na parte do corpo que gera filhos. A promessa era sobre isso.
+~ 17:11 | O arco-íris era um sinal no céu, para todos os seres vivos. Este é um sinal na carne, para uma família.
+~ 17:12 | Aos oito dias, e sem diferença entre filho e escravo. O sinal da aliança não separa patrão de empregado.
+~ 17:13 | A ordem é repetida para não deixar dúvida: todos os da casa entram.
+~ 17:14 | A palavra é dura e faz um jogo: quem não se corta será cortado. Entrar na aliança é coisa séria.
+~ 17:15 | Sara também recebe um nome. A promessa não é só do marido.
+~ 17:16 | Pela primeira vez, Deus diz com clareza que a mãe será ela. Já tinham se passado vinte e quatro anos desde a saída de Harã.
+~ 17:17 | Abraão se curva e ri, as duas coisas ao mesmo tempo. A fé dele tem espaço para achar graça do impossível.
+~ 17:18 | Ele pede pelo filho que já tem. Teme que, com a chegada do outro, este seja esquecido.
+~ 17:19 | "Mas é Sara." Deus não aceita o atalho. E dá ao menino o nome da risada.
+~ 17:20 | "Quanto a Ismael, eu ouvi você", diz Deus, brincando com o nome dele. Ismael não herda esta aliança, mas é abençoado e terá doze príncipes, como Jacó terá doze filhos.
+~ 17:21 | Agora há uma data: daqui a um ano. A promessa sai do "um dia" e entra no calendário.
+~ 17:22 | A conversa termina, e Deus se retira. Fica o homem com a tarefa.
+~ 17:23 | Ele faz tudo no mesmo dia. Riu, perguntou e obedeceu.
+~ 17:24 | O texto lembra a idade. Nunca é tarde para começar de novo com Deus.
+~ 17:25 | Ismael também leva o sinal. Muitos povos muçulmanos, que se consideram herdeiros dele, circuncidam os meninos mais velhos, e não aos oito dias.
+~ 17:26 | Pai e filho, no mesmo dia. O texto põe os dois lado a lado.
+~ 17:27 | E todos os outros da casa. A aliança começa numa família que inclui estrangeiros.
+
+= 17:1 | "Deus Todo-Poderoso" | *Shadday* é um nome antigo, de sentido incerto. "Todo-Poderoso" vem das traduções grega e latina. Por isso ficou em hebraico.
+= 17:1 | "perfeito" | *Tamim* é inteiro, sem divisão. A mesma palavra foi dita de Noé.
+= 17:5 | "Abraão" | O texto explica pelo som: *'av hamon*, "pai de multidão". Em hebraico, a mudança é de uma letra só.
+= 17:14 | "será eliminado" | O verbo é "cortar". Quem não corta é cortado. Pode querer dizer exclusão ou morte sem descendência.
+
+@16 | 18:1–19:38 | A mesa e o fogo
+? O corte no fim do capítulo 18 separa o que foi escrito junto. Os mesmos visitantes comem com Abraão ao meio-dia e chegam a Sodoma ao entardecer. As duas recepções foram feitas para ser comparadas, gesto por gesto, e a pergunta de Abraão ("o justo com o culpado?") só tem resposta no capítulo seguinte. É a unidade mais longa desta parte: 71 versículos, do calor do dia até a manhã depois do fogo, e daí à caverna.
+
+18:1 O SENHOR apareceu a Abraão junto às grandes árvores de Mamre. Ele estava sentado à entrada da tenda, na hora mais quente do dia‹, quando ninguém viaja›.
+18:2 Levantou os olhos e viu três homens de pé, perto dele. Assim que os viu, correu da entrada da tenda ao encontro deles e se curvou até o chão. ‹Nós já sabemos quem é. Ele, ao que parece, ainda não.›
+18:3 E disse: "Meu Senhor, por favor, se mereço a sua atenção, não passe sem parar na casa do seu servo.
+18:4 Vou mandar trazer um pouco de água para vocês lavarem os pés. Descansem debaixo da árvore.
+18:5 Vou buscar um pedaço de pão, para vocês recuperarem as forças antes de seguir viagem. Foi para isso que passaram por aqui." Eles responderam: "Está bem. Faça como disse."
+
+18:6 Abraão entrou correndo na tenda e disse a Sara: "Depressa! Três medidas da melhor farinha. Amasse e faça uns pães."
+18:7 Depois correu até o gado, escolheu um bezerro novo e macio, e o deu ao rapaz, que se apressou a prepará-lo.
+18:8 Pegou coalhada, leite e a carne já pronta, e serviu tudo a eles. E ficou de pé ao lado, debaixo da árvore, enquanto comiam. ‹Tinha prometido um pedaço de pão. Deu um banquete, e ele mesmo serviu, como um empregado.›
+
+18:9 "Onde está Sara, sua mulher?", perguntaram. "Ali, na tenda", respondeu ele.
+18:10 Um deles disse: "No ano que vem, por esta época, vou voltar aqui, e Sara, sua mulher, terá um filho." Sara estava escutando na entrada da tenda, atrás dele.
+18:11 Abraão e Sara já eram velhos, de idade avançada, e Sara tinha parado de menstruar.
+18:12 Ela riu por dentro, e pensou: "Agora que estou gasta, vou ter prazer? E o meu senhor também está velho!"
+18:13 O SENHOR perguntou a Abraão: "Por que Sara riu e disse: 'Será mesmo que vou dar à luz, velha como estou?'
+18:14 Existe alguma coisa difícil demais para o SENHOR? No ano que vem, por esta época, volto aqui, e Sara terá um filho."
+18:15 Sara ficou com medo e negou: "Eu não ri." E ele disse: "Riu, sim." ‹E a conversa parou aí. Não houve castigo.›
+
+18:16 Os homens se levantaram para partir e olharam na direção de Sodoma. Abraão foi com eles, para acompanhá-los um pedaço do caminho.
+18:17 O SENHOR pensou: "Vou esconder de Abraão o que estou para fazer?
+18:18 Ele vai se tornar um povo grande e forte, e por meio dele serão abençoados todos os povos da terra.
+18:19 Eu o escolhi para que ensine os filhos e a sua casa depois dele a seguir o caminho do SENHOR, praticando a justiça e o direito. E assim o SENHOR fará por Abraão tudo o que lhe prometeu."
+18:20 E o SENHOR disse: "O grito que vem de Sodoma e Gomorra é grande demais, e o pecado deles é muito pesado.
+18:21 Vou descer e ver se fizeram mesmo tudo o que diz o grito que chegou até mim. Se não fizeram, ficarei sabendo." ‹"Grito", na Bíblia, é o de quem está sendo maltratado e pede socorro.›
+
+18:22 Os homens saíram dali e foram para Sodoma, mas Abraão continuou de pé diante do SENHOR.
+18:23 Chegou mais perto e disse: "Vais mesmo destruir o justo junto com o culpado?
+18:24 Talvez haja cinquenta justos na cidade. Vais destruí-la assim mesmo? Não vais perdoar o lugar por causa dos cinquenta justos que estão lá?
+18:25 Longe de ti fazer uma coisa dessas, matar o justo com o culpado, como se fossem iguais! Longe de ti! O juiz de toda a terra não vai fazer justiça?" ‹Ló não foi citado, mas morava lá.›
+18:26 O SENHOR respondeu: "Se eu encontrar cinquenta justos na cidade de Sodoma, perdoarei o lugar inteiro por causa deles."
+18:27 Abraão insistiu: "Eu, que sou pó e cinza, me atrevi a falar com o meu Senhor.
+18:28 Talvez faltem cinco para os cinquenta. Vais destruir a cidade toda por causa de cinco?" Ele respondeu: "Não a destruirei, se encontrar lá quarenta e cinco."
+18:29 Abraão tornou a falar: "Talvez se encontrem quarenta." "Por causa dos quarenta, não farei nada."
+18:30 "Que o meu Senhor não se zangue se eu falar ainda. Talvez se encontrem trinta." "Não farei nada, se encontrar lá trinta."
+18:31 "Já que me atrevi a falar com o meu Senhor: talvez se encontrem vinte." "Por causa dos vinte, não a destruirei."
+18:32 "Que o meu Senhor não se zangue se eu falar só mais esta vez. Talvez se encontrem dez." "Por causa dos dez, não a destruirei." ‹Ele parou em dez. Por quê, o texto não conta.›
+18:33 Quando acabou de falar com Abraão, o SENHOR foi embora, e Abraão voltou para casa.
+
+19:1 Ao entardecer, os dois mensageiros chegaram a Sodoma. Ló estava sentado junto ao portão da cidade‹, onde se faziam os negócios e os julgamentos›. Quando os viu, levantou-se, foi ao encontro deles e se curvou com o rosto no chão.
+19:2 E disse: "Por favor, meus senhores, venham para a casa deste seu servo. Passem a noite, lavem os pés, e amanhã cedo seguirão o seu caminho." Eles responderam: "Não. Vamos passar a noite na praça."
+19:3 Mas ele insistiu tanto que foram com ele e entraram em sua casa. Ló lhes preparou um jantar, assou pães sem fermento‹, os que se fazem quando há pressa›, e eles comeram.
+
+19:4 Ainda não tinham se deitado, quando os homens de Sodoma cercaram a casa, dos moços aos velhos, todo o povo, de todos os lados.
+19:5 Gritaram para Ló: "Onde estão os homens que entraram na sua casa esta noite? Traga-os aqui fora, que queremos nos deitar com eles!" ‹Não era um convite. Era violência, para humilhar os de fora.›
+19:6 Ló saiu até a entrada, fechou a porta atrás de si
+19:7 e disse: "Meus irmãos, por favor, não façam essa maldade!
+19:8 Escutem: tenho duas filhas que nunca estiveram com homem. Eu as trago para fora, e façam com elas o que quiserem. Mas não façam nada a estes homens, porque eles estão sob a proteção do meu teto." ‹Proteger o hóspede era um dever sagrado. As filhas ele não protegeu, e o texto não diz que fez bem.›
+19:9 Eles responderam: "Saia da frente!" E diziam: "Esse aí veio para cá como estrangeiro, e já quer ser juiz! Agora vamos tratar você pior do que a eles." Empurraram Ló com violência e avançaram para arrombar a porta.
+19:10 Mas os visitantes estenderam as mãos, puxaram Ló para dentro e fecharam a porta.
+19:11 E feriram de cegueira os homens que estavam na entrada, dos menores aos maiores, de modo que se cansaram de procurar a porta.
+
+19:12 Os visitantes disseram a Ló: "Quem mais você tem aqui? Genros, filhos, filhas, quem quer que seja seu na cidade, tire-os deste lugar.
+19:13 Nós vamos destruí-lo. O grito contra esta gente chegou tão forte ao SENHOR que ele nos mandou destruir a cidade."
+19:14 Ló saiu e falou com os genros, os que iam se casar com as filhas: "Levantem-se! Saiam daqui, porque o SENHOR vai destruir a cidade!" Mas eles acharam que estava brincando. ‹Riram do aviso, como Sara tinha rido da promessa.›
+
+19:15 Quando clareou, os mensageiros apressaram Ló: "Levante-se! Leve a sua mulher e as suas duas filhas que estão aqui, para não ser varrido por causa da culpa da cidade."
+19:16 Ele demorava. Então, pela compaixão que o SENHOR teve dele, os homens o pegaram pela mão, a ele, à mulher e às duas filhas, e os puseram fora da cidade.
+19:17 Quando já estavam fora, um deles disse: "Fuja, se quer viver! Não olhe para trás, e não pare em nenhum lugar da planície. Fuja para a montanha, ou será varrido."
+19:18 Ló respondeu: "Não, por favor, meu Senhor!
+19:19 Foste bom com o teu servo, e me trataste com uma lealdade enorme, salvando a minha vida. Mas eu não consigo fugir até a montanha. A desgraça me alcança antes, e eu morro.
+19:20 Olha aquela cidade ali: é perto, dá para fugir para lá, e é uma coisinha de nada. Deixa-me fugir para lá. Não é mesmo pequena? E assim eu me salvo."
+19:21 Ele disse: "Está bem, também nisso eu atendo você. Não vou destruir a cidade de que falou.
+19:22 Fuja depressa para lá, porque não posso fazer nada enquanto você não chegar." Por isso a cidade se chama Zoar‹, que quer dizer pequena›.
+
+19:23 O sol já tinha nascido quando Ló chegou a Zoar.
+19:24 Então o SENHOR fez chover do céu enxofre e fogo sobre Sodoma e Gomorra.
+19:25 Virou do avesso aquelas cidades e toda a planície, com todos os que moravam nelas e tudo o que brotava do chão.
+19:26 E a mulher de Ló, que vinha atrás dele, olhou, e virou uma coluna de sal. ‹Por que ela olhou, o texto não diz.›
+19:27 De manhã cedo, Abraão foi ao lugar onde tinha estado diante do SENHOR.
+19:28 Olhou de cima para Sodoma e Gomorra e para toda a planície, e viu a fumaça subindo da terra, como a fumaça de uma fornalha. ‹Não disse nada. Nem dez tinham sido encontrados.›
+19:29 Assim, quando Deus destruiu as cidades da planície, lembrou-se de Abraão‹, como tinha se lembrado de Noé,› e tirou Ló do meio da catástrofe que virou do avesso as cidades onde ele morava.
+
+19:30 Ló teve medo de ficar em Zoar. Subiu com as duas filhas e foi morar na montanha, numa caverna.
+19:31 A mais velha disse à mais nova: "Nosso pai está velho, e não há homem nesta terra que se case conosco, como faz todo mundo.
+19:32 Venha, vamos dar vinho a nosso pai e nos deitar com ele, para que a família não acabe." ‹Falavam como se mais ninguém tivesse sobrado no mundo.›
+19:33 Naquela noite deram vinho ao pai, e a mais velha se deitou com ele. Ele não percebeu nem quando ela se deitou, nem quando se levantou.
+19:34 No dia seguinte, a mais velha disse à mais nova: "Ontem à noite eu me deitei com nosso pai. Vamos dar vinho a ele outra vez hoje, e você se deita com ele, para que a família não acabe."
+19:35 Também naquela noite deram vinho ao pai, e a mais nova se deitou com ele. Ele não percebeu nem quando ela se deitou, nem quando se levantou.
+19:36 Assim as duas filhas de Ló engravidaram do próprio pai.
+19:37 A mais velha teve um filho e o chamou Moabe‹, que soa como "do pai"›. É o antepassado dos moabitas de hoje.
+19:38 A mais nova também teve um filho, e o chamou Ben-Ami‹, que quer dizer filho da minha gente›. É o antepassado dos amonitas de hoje.
+
+~ 18:1 | Deus aparece no meio de um dia comum, a um homem sentado na sombra. Não há trovão. Há visita.
+~ 18:2 | Um velho corre no sol para receber desconhecidos. A fé dele, aqui, tem a forma de pressa em ajudar.
+~ 18:3 | Ele pede como se o favorecido fosse ele: "não passe sem parar". Recebe os outros como um presente.
+~ 18:4 | Água para os pés e sombra. Primeiro ele cuida do cansaço.
+~ 18:5 | Oferece pouco com palavras, para que eles não fiquem sem jeito de aceitar.
+~ 18:6 | A casa inteira se movimenta. Sara recebe um pedido enorme em cima da hora.
+~ 18:7 | O rico dono do gado corre outra vez e escolhe pessoalmente o melhor.
+~ 18:8 | O chefe da casa fica de pé e serve. Quem hospeda não ocupa o centro.
+~ 18:9 | Os visitantes perguntam por Sara, e pelo nome. A visita era também por causa dela.
+~ 18:10 | A promessa que Abraão já conhecia é dita agora para ela ouvir, atrás do pano da tenda.
+~ 18:11 | O texto diz com todas as letras que era impossível. Ele não quer que o leitor ache que era só um pouco tarde.
+~ 18:12 | Ela ri por dentro, com um riso cansado. A palavra que usa para "prazer" é da família de Éden: era do jardim que ela já tinha desistido.
+~ 18:13 | Deus ouve até o riso que ninguém ouviu. E, ao repetir a frase para Abraão, deixa de fora a parte em que ela o chamou de velho. Os rabinos viram nisso uma delicadeza para manter a paz em casa.
+~ 18:14 | "Existe alguma coisa difícil demais para o SENHOR?" É uma pergunta, e a história de Isaque será a resposta.
+~ 18:15 | Ela nega por medo, e ele só diz a verdade: "riu, sim". Um ano depois, ela vai rir de novo, e ninguém vai pedir que pare.
+~ 18:16 | Abraão os acompanha pela estrada. Hospedar é também caminhar um pouco com quem vai embora.
+~ 18:17 | Deus decide contar a Abraão o que vai fazer. É assim que se trata um amigo.
+~ 18:18 | A lembrança da promessa vem justo agora: todos os povos serão abençoados por meio dele. Inclusive o que está para ser julgado.
+~ 18:19 | Para que ele foi escolhido? Para ensinar justiça aos filhos. É das raras vezes em que Deus explica o motivo, e ele não fala de culto. Fala de como tratar os outros.
+~ 18:20 | Deus ouviu um grito. Quem sofre pode achar que ninguém escuta, e o texto diz o contrário.
+~ 18:21 | Antes de julgar, Deus vai ver. É uma lição para quem condena por ouvir dizer.
+~ 18:22 | Os outros partem, e Abraão fica. Ele podia ter voltado para a sombra.
+~ 18:23 | "Chegou mais perto." Para discutir com Deus, ele não se afasta. Aproxima-se.
+~ 18:24 | Ele não pede só que os justos escapem. Pede que a cidade inteira seja poupada por causa deles.
+~ 18:25 | Abraão cobra de Deus o que Deus lhe pediu que ensinasse: justiça. A fé, aqui, tem coragem de perguntar.
+~ 18:26 | Deus aceita na hora. A bondade de poucos pode proteger muitos.
+~ 18:27 | "Sou pó e cinza." Ele sabe com quem está falando, e mesmo assim continua.
+~ 18:28 | Ele pede com jeito, tirando só cinco. E Deus concorda.
+~ 18:29 | Quarenta. A resposta de Deus vem sempre antes que ele desista.
+~ 18:30 | Trinta. Ele tem medo de irritar, mas a pena dos outros é maior.
+~ 18:31 | Vinte. É um homem velho pechinchando pela vida de desconhecidos.
+~ 18:32 | Dez, e ele para. Deus não disse "chega" nenhuma vez.
+~ 18:33 | Cada um vai para o seu lado. Abraão volta sem saber o que vai acontecer.
+~ 19:1 | Ló também se levanta e se curva. Ele aprendeu com o tio. Mas é noite, e o lugar é outro.
+~ 19:2 | Ele insiste para que não fiquem na praça e saiam cedo. Conhece os vizinhos que tem.
+~ 19:3 | Ele os convence, dá comida e fecha a porta. Em Sodoma, a bondade precisa se esconder.
+~ 19:4 | Vieram todos, de todas as idades. O texto está respondendo à pergunta de Abraão: não havia dez.
+~ 19:5 | A cidade quer machucar quem veio de fora. É o contrário exato da tenda de Abraão.
+~ 19:6 | Ló sai sozinho e fecha a porta atrás de si. Põe o próprio corpo no meio.
+~ 19:7 | Ele chama os agressores de "irmãos". Eles não vão retribuir.
+~ 19:8 | Para salvar os hóspedes, oferece as filhas. É um horror, e o texto o deixa à mostra. Quem vive muito tempo no meio da violência pode perder a noção dela.
+~ 19:9 | "Esse aí é estrangeiro." Depois de tantos anos, ele nunca foi um deles. Bastou discordar uma vez.
+~ 19:10 | Quem queria proteger precisa ser protegido. Os visitantes o puxam para dentro.
+~ 19:11 | Mesmo cegos, eles continuam procurando a porta. A maldade deles já não enxergava antes.
+~ 19:12 | Primeiro vem a pergunta: quem mais podemos salvar?
+~ 19:13 | O grito das vítimas chegou a Deus. É ele, e não a curiosidade, o motivo do que vai acontecer.
+~ 19:14 | Os genros riem. Às vezes o aviso mais sério é o que parece piada.
+~ 19:15 | Amanhece, e o tempo acabou. Os mensageiros têm pressa. Ló, não.
+~ 19:16 | Ele demora, e eles o pegam pela mão. Há salvações que acontecem quase à força, por compaixão.
+~ 19:17 | "Não olhe para trás." Para sair de certos lugares, é preciso ir de uma vez.
+~ 19:18 | Salvo, Ló ainda discute. O texto o mostra confuso e com medo, como fica quem perdeu tudo.
+~ 19:19 | Ele reconhece a bondade que recebeu e, na mesma frase, diz que não consegue confiar nela até o fim.
+~ 19:20 | Pede uma cidadezinha. Abraão tinha pedido por uma cidade inteira. Ló pede por si, e sem querer salva um lugar.
+~ 19:21 | O pedido é aceito. Deus atende também à oração pequena e medrosa.
+~ 19:22 | "Não posso fazer nada enquanto não chegares." O juízo espera por um homem lento.
+~ 19:23 | O sol nasce sobre um homem salvo por pouco.
+~ 19:24 | A destruição vem do céu. O texto usa duas linhas para ela, sem prazer nenhum.
+~ 19:25 | A planície que parecia o jardim do SENHOR vira um deserto. Foi ela que Ló escolheu pela beleza.
+~ 19:26 | Ela olhou para trás e ficou ali. Há quem consiga sair de um lugar sem conseguir largá-lo.
+~ 19:27 | Abraão volta cedo ao ponto da conversa. Quem pediu pelos outros quer saber deles.
+~ 19:28 | Ele vê a fumaça e fica em silêncio. Há perguntas que Deus não responde na hora.
+~ 19:29 | Abraão talvez nem tenha ficado sabendo, mas foi por ele que Ló escapou. Uma oração pode dar fruto sem que a gente veja.
+~ 19:30 | O homem que tinha tanto gado que a terra não bastava termina numa caverna.
+~ 19:31 | As filhas acham que estão sozinhas no mundo. O medo fala por elas.
+~ 19:32 | Elas decidem sem falar com o pai. Querem que a família não acabe, e o caminho que escolhem é terrível.
+~ 19:33 | O vinho, a nudez, o pai que não sabe: é a história de Noé outra vez, e mais grave.
+~ 19:34 | A mais velha convence a mais nova. O erro repetido parece mais fácil.
+~ 19:35 | O texto repete tudo com as mesmas palavras, seco, sem comentário.
+~ 19:36 | Assim termina a história de Ló. Depois disso, ele desaparece do livro.
+~ 19:37 | Nasce Moabe. Deste começo virá, muito depois, Rute, uma das mulheres mais admiradas da Bíblia.
+~ 19:38 | Nasce o pai dos amonitas. Israel terá guerras com os dois povos, e a Torá lembrará que são parentes (Dt 2:9).
+
+= 18:3 | "meu Senhor" | As vogais postas pelos escribas fazem dele um título de Deus. Sem elas, poderia ser apenas "meus senhores". Abraão talvez ainda não soubesse com quem falava.
+= 18:12 | "prazer" | É a palavra *'ednah*, da família de Éden.
+= 18:19 | "eu o conheço" | "Conhecer", aqui, é escolher, criar vínculo.
+= 18:22 | "Abraão estava diante do SENHOR" | Uma tradição de escribas diz que o texto teria sido "o SENHOR estava diante de Abraão", mudado por respeito. Nenhum manuscrito conhecido traz a outra leitura.
+= 19:5 | "conheçamos" | Neste contexto é ato sexual, e a cena é de violência coletiva contra hóspedes. Ezequiel 16:49 resume o pecado de Sodoma de outro modo: fartura, orgulho e nenhuma mão estendida ao pobre.
+= 19:8 | "à sombra do meu teto" | A proposta de Ló é um horror também dentro do livro. O narrador não a elogia, e o que a impede são os hóspedes.
+= 19:14 | "zombando" | É o verbo do riso de Sara. Lá se ri da vida que vem. Aqui, da morte.
+= 19:26 | "estátua" | A palavra é "coluna, coisa posta de pé".
+
+@17 | 20:1–18 | Outra vez a irmã
+? O capítulo começa com Abraão deixando o lugar de onde viu a fumaça. A história se fecha em si, mas a última linha, ventres trancados e abertos, prepara a primeira do capítulo 21: "o SENHOR visitou Sara".
+
+20:1 Dali Abraão partiu para a região do Neguebe e morou entre Cades e Sur. Enquanto vivia em Gerar como estrangeiro,
+20:2 dizia de Sara, sua mulher: "É minha irmã." E Abimeleque, rei de Gerar, mandou buscá-la. ‹Era a mesma mentira do Egito. E Deus tinha prometido que, em um ano, Sara seria mãe.›
+20:3 De noite, Deus veio a Abimeleque num sonho e disse: "Você vai morrer por causa da mulher que tomou. Ela é casada."
+20:4 Abimeleque não tinha tocado nela. ‹O filho que ia nascer era mesmo de Abraão.› E disse: "Meu Senhor, matarias um povo inocente?
+20:5 Foi ele mesmo que me disse: 'É minha irmã.' E ela também disse: 'É meu irmão.' Fiz isso com o coração sincero e as mãos limpas."
+20:6 Deus lhe disse no sonho: "Eu também sei que você fez isso com o coração sincero. Fui eu que o impedi de pecar contra mim. Por isso não deixei você tocar nela.
+20:7 Agora devolva a mulher ao marido. Ele é profeta, vai orar por você, e você viverá. Mas, se não a devolver, fique sabendo que morrerá, você e todos os seus."
+
+20:8 De manhã cedo, Abimeleque chamou todos os seus homens e lhes contou tudo. Eles ficaram com muito medo‹ de Deus. É o que Abraão achava que não existia ali›.
+20:9 Depois mandou chamar Abraão e lhe disse: "O que você fez conosco? Que mal eu lhe fiz, para você trazer sobre mim e o meu reino um pecado tão grande? O que você fez comigo não se faz."
+20:10 E perguntou: "O que foi que você viu, para fazer isso?"
+20:11 Abraão respondeu: "Pensei comigo: neste lugar com certeza ninguém teme a Deus, e vão me matar por causa da minha mulher.
+20:12 Além disso, ela é mesmo minha irmã, filha do meu pai, mas não da minha mãe, e se casou comigo.
+20:13 Quando Deus me fez andar sem rumo, longe da casa do meu pai, eu disse a ela: 'Faça-me este favor, por lealdade: em todo lugar aonde chegarmos, diga que sou seu irmão.'" ‹O livro não tinha contado esse parentesco. E, pelo que ele diz, faziam isso em todo lugar.›
+
+20:14 Abimeleque deu a Abraão ovelhas, bois, escravos e escravas, e lhe devolveu Sara, sua mulher.
+20:15 E disse: "A minha terra está à sua disposição. More onde quiser."
+20:16 A Sara disse: "Estou dando mil peças de prata ao seu irmão. É uma reparação diante de todos os que estão com você. Ninguém poderá duvidar da sua honra." ‹Era uma quantia enorme. Um trabalhador não a ganharia na vida inteira.›
+20:17 Abraão orou a Deus, e Deus curou Abimeleque, a mulher dele e as escravas, e elas voltaram a ter filhos. ‹Pela oração de um homem cuja mulher ainda não tinha nenhum.›
+20:18 Porque o SENHOR tinha fechado o ventre de todas as mulheres da casa de Abimeleque, por causa de Sara, mulher de Abraão.
+
+~ 20:1 | Abraão sai da região de onde viu a fumaça. O texto não diz por quê. Volta a ser estrangeiro em terra de outros.
+~ 20:2 | O velho medo volta, e a velha mentira também. Vencer uma vez não impede de cair de novo no mesmo ponto.
+~ 20:3 | Deus aparece em sonho a um rei que não é do seu povo. E, desta vez, é ele quem conta a verdade que Abraão escondeu.
+~ 20:4 | O rei faz a pergunta que Abraão tinha feito por Sodoma: vais matar um inocente? O estrangeiro também conhece a justiça.
+~ 20:5 | Ele se defende com fatos. Foi enganado pelos dois.
+~ 20:6 | "Eu também sei", responde Deus. Ele tinha protegido Sara, e protegido o rei de fazer um mal sem saber.
+~ 20:7 | Quem errou vai orar por quem foi enganado. Ser profeta, aqui, não é ser perfeito. É falar com Deus em favor de alguém.
+~ 20:8 | O rei não perde tempo: levanta cedo e conta tudo. Os homens dele levam Deus a sério.
+~ 20:9 | "O que você fez comigo não se faz." A bronca é justa, e vem de quem Abraão julgava sem Deus.
+~ 20:10 | O rei quer entender: o que você viu em nós? Abraão não tinha visto nada. Tinha imaginado.
+~ 20:11 | A resposta é sincera e feia: ele julgou um povo inteiro sem conhecê-lo. O medo quase sempre começa assim.
+~ 20:12 | Ela é meia-irmã, diz ele. Pode ser verdade. Mas o que importava saber era que ela era a mulher dele, e isso ele escondeu.
+~ 20:13 | Não foi um deslize: era um combinado antigo do casal. E ele chama isso de "lealdade", pedindo a ela que se arrisque por ele.
+~ 20:14 | O rei devolve Sara e ainda dá presentes. O Faraó tinha dado antes, para ficar com ela. Este dá depois, para reparar.
+~ 20:15 | "Mora onde quiseres." O Faraó expulsou. Este abre a porta.
+~ 20:16 | Ele se dirige a Sara, coisa que ninguém fez no Egito, e cuida para que ninguém fale mal dela.
+~ 20:17 | Abraão ora, e a vida volta àquela casa. A oração dele vale, apesar do que ele fez.
+~ 20:18 | A última frase fala de ventres fechados por causa de Sara. A próxima, no capítulo 21, vai contar que o dela se abriu.
+
+= 20:7 | "profeta" | É a primeira vez que a palavra aparece na Bíblia, e aqui profeta é quem ora por outro. O homem que mentiu vai interceder pelo que foi enganado.
+= 20:13 | "Deus me fez errar" | O verbo está no plural, como se fossem "os deuses". Falando a um estrangeiro, Abraão talvez use a linguagem dele.
+= 20:16 | "véu para os olhos" | O hebraico diz "cobertura de olhos" e é difícil. Parece uma indenização que faz os outros deixarem de olhar para o caso.
