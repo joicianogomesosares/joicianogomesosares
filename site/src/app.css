@@ -193,6 +193,7 @@ main.entra{animation:en .45s ease-out}@keyframes en{from{opacity:0}}#dp.entra{an
 @media(max-width:720px){.abert{height:min(calc(100svh - 60px - 52px),700px);min-height:500px}.at{left:20px;right:20px;bottom:64px;max-width:none}.at p{font-size:16px}.pala{left:20px;right:20px;bottom:22px;text-align:left}.pala b{font-size:20px}.capa .tx{padding-bottom:82px!important}.capa .cr button{margin-left:0!important}#mao{padding:0 20px}.vs .he button{padding:.2em .1em;min-height:44px}.vs>a{min-height:44px}.falas{grid-template-columns:minmax(0,1fr)}.fg.esc>:not(.d3){margin-left:20px;margin-right:20px}.fg.esc .d3{margin:0}.d3{height:52svh}.d3.alto{height:56svh}#pal{max-height:58svh}#pal.vem{animation-name:pb}@keyframes pb{from{transform:translateY(60px);opacity:0}}.tp{order:3}#bTema span{display:none}#bTema{min-width:44px;justify-content:center}.acoes{gap:12px}#fio span{display:none}.cr{max-width:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .fg.esc .d3 canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+@media(max-width:720px){.esp span,.esp span:nth-child(2){flex-direction:column-reverse;justify-content:flex-end;gap:2px;padding:10px 12px}}
 @media(max-width:720px){.fg.esc .d3 canvas{-webkit-mask-image:none;mask-image:none}}
 
 /* ---------- a palavra e o que a explica, na mesma cor ---------- */

@@ -196,7 +196,7 @@ def blocks(txt, reg=None):
         if p.startswith('→ '): out.append('<p class="gan">%s</p>' % inline(p[2:])); continue
         if p.startswith('## '): out.append('<h3>%s</h3>' % inline(p[3:], False)); continue
         if p.startswith('### '): out.append('<h4>%s</h4>' % inline(p[4:], False)); continue
-        if p.startswith('> '): out.append('<blockquote>%s</blockquote>' % inline(p[2:])); continue
+        if p.startswith('> '): out.append('<blockquote>%s</blockquote>' % inline(p[2:]).replace(' / ', '<br>')); continue
         m = re.match(r'^\[(\d+:\d+)\]\s*(.*)$', p, re.S)
         lab = ''
         if m:
