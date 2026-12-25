@@ -54,7 +54,7 @@ def passa(book, core, key, keep):
 USADAS = set()
 
 # títulos cujo capítulo:versículo não é da Bíblia de 66 livros: ficam sem link
-OBRAS = re.compile(r'((?:\*(?:Bereshit Rabbah|Vayikra Rabbah|Pirkei Avot|Avot|Sanhedrin|Makkot|Sotah|Yoma|Shabat|Nedarim|Bava Qamma)\*|Alcorão|Jubileus|Enoque|[1-4] Esdras|[134] Macabeus|Baruc) )(\d+:\d+(?:[-–]\d+)?(?:(?:, | e )\d+:\d+(?:[-–]\d+)?)*)')
+OBRAS = re.compile(r'((?:\*(?:Bereshit Rabbah|Vayikra Rabbah|Pirkei Avot|Avot|Sanhedrin|Makkot|Sotah|Yoma|Shabat|Nedarim|Bava Qamma|Jubileus|Enoque)\*|Alcorão|Jubileus|Enoque|[1-4] Esdras|[134] Macabeus|Baruc) )(\d+:\d+(?:[-–]\d+)?(?:(?:, | e )\d+:\d+(?:[-–]\d+)?)*)')
 # livros escritos por extenso
 NOMES = {'Êxodo': 'Êx', 'Levítico': 'Lv', 'Números': 'Nm', 'Deuteronômio': 'Dt', 'Josué': 'Js', 'Juízes': 'Jz', 'Rute': 'Rt', 'Samuel': 'Sm', 'Reis': 'Rs', 'Crônicas': 'Cr', 'Salmo': 'Sl', 'Isaías': 'Is', 'Jeremias': 'Jr', 'Ezequiel': 'Ez', 'Mateus': 'Mt', 'Marcos': 'Mc', 'Lucas': 'Lc', 'João': 'Jo',
          'Atos': 'At', 'Romanos': 'Rm', 'Coríntios': 'Co', 'Gálatas': 'Gl', 'Hebreus': 'Hb', 'Pedro': 'Pe', 'Judas': 'Jd', 'Macabeus': 'Mac'}
