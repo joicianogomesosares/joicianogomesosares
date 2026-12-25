@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Junta o site inteiro (letras, imagens, 3D e vídeos mais leves) em um único HTML, que abre sem internet.
 Rode depois do build.py:  python3 site/tools/arquivo.py [saida.html]
-  --leve: menos de 10 MB, o limite do WhatsApp para abrir HTML. Só o vídeo do livro, imagens menores e textos comprimidos.
+  --leve: menos de 10 MB, o limite do WhatsApp para abrir HTML. Só o vídeo do livro, imagens menores, textos e 3D comprimidos,
+          e letras só com os sinais que o texto usa (precisa de fonttools e brotli).
 Cada arquivo vai em base64 num <script type="text/plain">, e ARQ() só o abre quando a página pede."""
 import base64, io, json, os, re, subprocess, sys, zlib
 from concurrent.futures import ThreadPoolExecutor
@@ -29,7 +30,7 @@ ARQ = r"""window.ARQ=(function(){var c={};function f(p){if(c[p])return c[p];var 
 if(!e){q=p.replace(/_m\.webp$|_p\.jpg$/,".jpg");if(c[q])return c[q];e=document.getElementById("arq:"+q)}if(!e)return p;
 if(e.hasAttribute("data-t")){return c[p]=URL.createObjectURL(new Blob([e.textContent],{type:e.getAttribute("data-m")}))}
 var s=atob(e.textContent),n=s.length,o=new Uint8Array(n);for(var i=0;i<n;i++)o[i]=s.charCodeAt(i);e.textContent="";
-return c[p]=c[q]=URL.createObjectURL(new Blob([o],{type:e.getAttribute("data-m")}))}return f})();"""
+if(e.hasAttribute("data-z"))o=inf(o,+e.getAttribute("data-z"));return c[p]=c[q]=URL.createObjectURL(new Blob([o],{type:e.getAttribute("data-m")}))}return f})();"""
 
 
 def leve(k):
@@ -60,6 +61,21 @@ def tag(nome, mime, dados):
     return '<script type="text/plain" id="arq:%s" data-m="%s">%s</script>\n' % (nome, mime, base64.b64encode(dados).decode())
 
 
+def deflate(b):
+    c = zlib.compressobj(9, zlib.DEFLATED, -15); return c.compress(b) + c.flush()
+
+
+def espremido(nome, mime, dados):
+    return tag(nome, mime, deflate(dados)).replace(' data-m=', ' data-z="%d" data-m=' % len(dados), 1)
+
+
+def letra(dados, sinais):
+    """a mesma letra, só com os sinais usados no texto (e tudo o que se digita na busca)"""
+    from fontTools import subset, ttLib
+    f = ttLib.TTFont(io.BytesIO(dados)); o = subset.Options(); o.layout_features = ['*']; o.notdef_outline = True; o.flavor = 'woff2'
+    s = subset.Subsetter(o); s.populate(unicodes=sinais); s.subset(f); f.flavor = 'woff2'; b = io.BytesIO(); f.save(b); return b.getvalue()
+
+
 def cru(nome, dados):
     t = dados.decode(); assert '</script' not in t and '<!--' not in t
     return '<script type="text/plain" id="arq:%s" data-m="text/javascript" data-t>%s</script>\n' % (nome, t)
@@ -70,10 +86,10 @@ def comprime(h, k='livro'):
     m = re.search(r'window\.__P="([^"]+)";window\.__K="([^"]+)";', h); ch = m.group(2).encode()
     xor = lambda b: bytes(x ^ ch[i % len(ch)] ^ ((i * 31) & 255) for i, x in enumerate(b))
     d = json.loads(xor(base64.b64decode(m.group(1)))); d['film'] = {k: d['film'][k]}
-    j = json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode(); c = zlib.compressobj(9, zlib.DEFLATED, -15); z = c.compress(j) + c.flush()
+    j = json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode(); z = deflate(j)
     h = h[:m.start(1)] + base64.b64encode(xor(z)).decode() + h[m.end(1):]
     a = 'return JSON.parse(new TextDecoder().decode(o)'; assert h.count(a) == 1
-    return h.replace(a, 'return JSON.parse(new TextDecoder().decode(inf(o,%d))' % len(j)).replace('function dec(b, k) {', INF + '\nfunction dec(b, k) {', 1)
+    return h.replace(a, 'return JSON.parse(new TextDecoder().decode(inf(o,%d))' % len(j)), {ord(x) for x in j.decode()}
 
 
 def troca(t, x, y):
@@ -82,10 +98,11 @@ def troca(t, x, y):
 
 def main():
     h = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read(); ler = lambda *p: open(os.path.join(DIST, *p), 'rb').read()
-    h = re.sub(r'url\((fonts/[^)]+)\)', lambda m: 'url(data:font/woff2;base64,%s)' % base64.b64encode(ler(m.group(1))).decode(), h)
     a = tag('three.min.js', 'text/javascript', ler('three.min.js')) + tag('tex.js', 'text/javascript', ler('tex.js'))
     if WPP: h = troca(h, ' Cada capítulo também abre com o seu resumo.', '')
-    if WPP: h = comprime(h); a = cru('three.min.js', ler('three.min.js')) + cru('tex.js', ler('tex.js'))
+    sinais = set(range(32, 256)) | {ord(x) for x in re.sub(r'__P="[^"]+"', '', h)}
+    if WPP: h, u = comprime(h); sinais |= u; a = espremido('three.min.js', 'text/javascript', ler('three.min.js')) + cru('tex.js', ler('tex.js'))
+    h = re.sub(r'url\((fonts/[^)]+)\)', lambda m: 'url(data:font/woff2;base64,%s)' % base64.b64encode(letra(ler(m.group(1)), sinais) if WPP else ler(m.group(1))).decode(), h)
     with ThreadPoolExecutor(4) as ex:
         im = sorted(f for f in os.listdir(os.path.join(DIST, 'img')) if not f.endswith(('_m.webp', '_p.jpg') if WPP else '_m.webp'))
         for f, d in zip(im, ex.map(lambda f: imagem(os.path.join(DIST, 'img', f), 700 if f.endswith('_p.jpg') else 1100 if WPP else 1600, 66 if WPP else 76), im)): a += tag('img/' + f, 'image/webp', d)
@@ -94,7 +111,7 @@ def main():
             if f.endswith('.jpg'): a += tag('video/' + f, 'image/webp', imagem(os.path.join(DIST, 'video', f), 1100, 74))
         os.makedirs(LEVE, exist_ok=True); mp = [f for f in vs if f.endswith('.mp4')]
         v = ''.join(tag('video/' + f, 'video/mp4', d) for f, d in zip(mp, ex.map(minimo if WPP else leve, mp)))
-    h = troca(h, '<script>window.ARQ=window.ARQ||function(p){return p};</script>', a + '<script>' + ARQ + '</script>')
+    h = troca(h, '<script>window.ARQ=window.ARQ||function(p){return p};</script>', a + '<script>' + (INF + '\n' if WPP else '') + ARQ + '</script>')
     h, k = re.subn(r'(return JSON\.parse\(new TextDecoder\(\)\.decode\((?:o|inf\(o,\d+\))\))\);', lambda m: m.group(1) + '.replace(/img\\/[a-z0-9_]+\\.jpg/g, function (m) { return ARQ(m); }));', h); assert k == 1
     h = troca(h, 'Este leitor precisa de JavaScript para mostrar o texto.', '<p style="padding:90px 24px;font:20px/1.5 sans-serif">Esta é só a prévia. Para ler o livro, toque nos três pontinhos ou no botão de compartilhar e escolha abrir no navegador (Chrome, Safari, Edge ou Firefox).</p>')
     h = troca(h, '</body>', v + '</body>')
