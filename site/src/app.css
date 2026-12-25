@@ -13,6 +13,9 @@
 [data-cap="6"]{--a:#8b2a3b;--c:#24131b}[data-cap="7"]{--a:#27567a;--c:#0c1116}[data-cap="8"]{--a:#1f6b7d;--c:#24434e}[data-cap="9"]{--a:#46701d;--c:#1e2b14}[data-cap="10"]{--a:#8a5418;--c:#241a10}
 [data-tema=escuro][data-cap="1"],[data-tema=escuro]:not([data-cap]){--a:#f0836f}[data-tema=escuro][data-cap="2"]{--a:#dd9acb}[data-tema=escuro][data-cap="3"]{--a:#d3bc58}[data-tema=escuro][data-cap="4"]{--a:#ef9a77}[data-tema=escuro][data-cap="5"]{--a:#d2ba7c}
 [data-tema=escuro][data-cap="6"]{--a:#ec8d9c}[data-tema=escuro][data-cap="7"]{--a:#83b6dc}[data-tema=escuro][data-cap="8"]{--a:#74c3d4}[data-tema=escuro][data-cap="9"]{--a:#a3cc74}[data-tema=escuro][data-cap="10"]{--a:#e2ac6c}
+/* capítulos 11 a 20: cada um com a sua cor, nos dois temas */
+[data-cap="11"]{--a:#96502a;--c:#24170f}[data-cap="12"]{--a:#7a5a12;--c:#221a0c}[data-cap="13"]{--a:#4f6a1f;--c:#1a2010}[data-cap="14"]{--a:#8c2f2f;--c:#231010}[data-cap="15"]{--a:#4a4f94;--c:#11132b}[data-cap="16"]{--a:#94551a;--c:#251709}[data-cap="17"]{--a:#6d4a8a;--c:#1c1226}[data-cap="18"]{--a:#7d5c10;--c:#231b0a}[data-cap="19"]{--a:#a03a1c;--c:#260e08}[data-cap="20"]{--a:#2f6a66;--c:#0c1f1e}
+[data-tema=escuro][data-cap="11"]{--a:#e8a27c}[data-tema=escuro][data-cap="12"]{--a:#dcbb6a}[data-tema=escuro][data-cap="13"]{--a:#b2cb7a}[data-tema=escuro][data-cap="14"]{--a:#ee9490}[data-tema=escuro][data-cap="15"]{--a:#a8adf0}[data-tema=escuro][data-cap="16"]{--a:#e9ae72}[data-tema=escuro][data-cap="17"]{--a:#c9a6e6}[data-tema=escuro][data-cap="18"]{--a:#dcbd62}[data-tema=escuro][data-cap="19"]{--a:#f39a78}[data-tema=escuro][data-cap="20"]{--a:#83ccc5}
 
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
@@ -266,3 +269,6 @@ main.entra{animation:en .45s ease-out}@keyframes en{from{opacity:0}}#dp.entra{an
 .qd .lk{display:block;margin:0 0 8px}
 @media(max-width:640px){.pq>div{padding-left:0}}
 .fimt .lk{margin-top:14px;text-align:center;font:400 16px/1.5 var(--u)}
+.rg{margin:0 0 18px}.rg summary{cursor:pointer;font:600 16px var(--u);color:var(--a);padding:6px 0}.rg p{margin:10px 0 0}
+/* o número não se separa da primeira palavra do versículo */
+.corr .nw{white-space:nowrap}

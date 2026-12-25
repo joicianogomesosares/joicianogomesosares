@@ -302,6 +302,7 @@ def glosa(h):
     return h.replace('‹', '<i class="glo">').replace('›', '</i>')
 
 CAMPOS = [('de', 'De onde veio'), ('por', 'Por que estas palavras'), ('nao', 'Por que não outras'), ('quer', 'O que essa escolha quer dizer')]
+REGRAS = '<details class="rg"><summary>As quatro regras que segui</summary><p><b>1. Só entra o que o texto sustenta.</b> O sentido tem que vir da palavra hebraica, do resto da história ou de outro lugar da Bíblia.</p><p><b>2. Só entra o que o primeiro ouvinte já entendia.</b> Nada de ciência de hoje, nem de doutrina que surgiu séculos depois.</p><p><b>3. Onde a fé de uns e de outros se divide, não escolho dentro do versículo.</b> Digo na explicação, com o nome de cada lado.</p><p><b>4. Nunca ponho palavras na boca de ninguém.</b> Dentro das falas não há acréscimo.</p><p>Alguns acréscimos fazem só um aviso: que o texto não conta alguma coisa, ou que uma palavra já tinha aparecido antes. É o que o ouvinte daquele tempo notava de ouvido, e que se perde em português.</p></details>'
 def escolhas(u, cru):
     """genesis/estudo/escolhas/NN.txt: por que cada acréscimo da leitura usa estas palavras e não outras"""
     p = os.path.join(EST, 'escolhas', '%02d.txt' % u['n'])
@@ -327,6 +328,7 @@ def escolhas(u, cru):
     for e in itens:
         for k, _ in CAMPOS:
             if k not in e: errors.append('escolha %s sem "%s"' % (e['r'], k))
+    if u['n'] > 1: ab.append(REGRAS)
     u['x'] = {'a': ''.join(ab), 'e': itens, 'f': ''.join(fim)}
 
 def texto():
