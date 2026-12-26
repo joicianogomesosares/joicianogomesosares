@@ -18,6 +18,12 @@ const { chromium } = require('playwright'), path = require('path'), A = require(
       vt += r.v; na += r.g; A(r.g > 0 && r.g === r.e, 'unidade ' + i + ': ' + r.g + ' acréscimos, ' + r.e + ' explicados'); A.strictEqual(r.c, r.n * 4); A.strictEqual(r.rg, i > 1 ? 1 : 0);
       await p.click('.corr .vq:last-of-type .vn'); A((await p.textContent('.qd > span')).length > 10); }
       A.strictEqual(vt, 514); ok('leitura: ' + vt + ' versículos com o que querem dizer, ' + na + ' acréscimos, todos explicados'); }, 400),
+    // a lista de capítulos da entrada, em três larguras: nenhum item cobre outro, nada passa por cima do que vem depois, e cada capítulo tem a sua palavra na abertura
+    percurso(async p => { for (const [w, h] of [[390, 760], [820, 1100], [1280, 860]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(350);
+      const r = await p.evaluate(() => { const c = [...document.querySelectorAll('.friso a')].map(e => e.getBoundingClientRect()), cobre = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+        const dep = document.querySelector('.frisos').nextElementSibling.getBoundingClientRect(); return { n: c.length, x: c.reduce((s, a, i) => s + c.slice(i + 1).filter(b => cobre(a, b)).length, 0), fim: Math.max(...c.map(q => q.bottom)) - dep.top, sobra: document.documentElement.scrollWidth - innerWidth }; });
+      A.strictEqual(r.x, 0, w + ' px: ' + r.x + ' capítulos uns por cima dos outros'); A(r.n >= 20 && r.fim < 2 && r.sobra <= 0, w + ' px ' + JSON.stringify(r)); }
+      const ditas = new Set(); for (const a of await p.$$('.friso a')) { await a.dispatchEvent('mouseenter'); ditas.add(await p.textContent('.pala')); } A.strictEqual(ditas.size, 20, 'palavras da abertura: ' + ditas.size); await p.waitForTimeout(400); ok('entrada: 20 capítulos sem se cobrir, em 3 larguras, cada um com a sua palavra'); }),
     // o estudo: friso, palavras, links, busca e dossiê
     percurso(async p => { const T = s => p.textContent(s);
       await p.click('.friso a:nth-child(3)'); await p.waitForSelector('.capa'); A(/Onde estás/.test(await T('.capa h1'))); ok('friso abre o capítulo 3');

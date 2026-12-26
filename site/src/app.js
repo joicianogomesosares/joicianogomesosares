@@ -117,7 +117,7 @@ function inicio() {
   $$('.friso a').forEach(function (a) { var f = function () { $$('.friso a').forEach(function (x) { x.classList.toggle('on', x === a); }); }; a.addEventListener('mouseenter', f); a.addEventListener('focus', f); });
   var mar = $('.mar'), ab = window.ABERTURA(mar), pt = 0; limpa.push(function () { clearInterval(pt); ab.fim(); });
   mar.addEventListener('palavra', function (e) { var w = e.detail; $('.pala').innerHTML = '<b>' + w[1] + '</b> ' + w[2] + ' <a class="r" href="#g' + verso[w[3]].n + '-' + w[3].replace(':', '-') + '">' + w[3] + '</a>'; });
-  ab.vai(0); var livre = true; pt = setInterval(function () { if (livre && !document.hidden && !CENA.calmo && scrollY < innerHeight * .8) { pal = (pal + 1) % 10; ab.vai(pal); } }, 8500); var pal = 0;
+  ab.vai(0); var livre = true; pt = setInterval(function () { if (livre && !document.hidden && !CENA.calmo && scrollY < innerHeight * .8) { pal = (pal + 1) % ab.PAL.length; ab.vai(pal); } }, 8500); var pal = 0;
   $$('.friso a').forEach(function (a) { var f = function () { livre = false; pal = a.dataset.n - 1; ab.vai(pal); }; a.addEventListener('mouseenter', f); a.addEventListener('focus', f); a.addEventListener('mouseleave', function () { livre = true; }); });
 }
 function livrosHtml() {
