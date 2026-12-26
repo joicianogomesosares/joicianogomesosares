@@ -60,8 +60,22 @@ NOMES = {'Êxodo': 'Êx', 'Levítico': 'Lv', 'Números': 'Nm', 'Deuteronômio': 
          'Atos': 'At', 'Romanos': 'Rm', 'Coríntios': 'Co', 'Gálatas': 'Gl', 'Hebreus': 'Hb', 'Pedro': 'Pe', 'Judas': 'Jd', 'Macabeus': 'Mac'}
 EXTENSO = re.compile(r'\b([1-3] )?(%s) (\d{1,3}:\d+)' % '|'.join(NOMES))
 
+# ------------------------------------------------------------- a trilha: o que se aprende num passo abre os seguintes
+CHAVES, CAP = {}, [0]   # '1.bom' -> {'n': nome, 't': texto, 'v': onde se aprende, 'u': versículos em que é usada, 'm': outros lugares}
+CHAVE = re.compile(r'\{#((?:\d+\.)?[a-z]+)\|([^{}]+)\}')
+TRI = re.compile(r'^=(>|lista|risca|meio|novo) (.+)$', re.M)
+def qual(k):
+    """nome completo da chave: a deste capítulo ou a do capítulo anterior mais próximo"""
+    if '.' in k: return k if k in CHAVES else None
+    return next(('%d.%s' % (n, k) for n in range(CAP[0], 0, -1) if '%d.%s' % (n, k) in CHAVES), None)
+
 def inline(t, refs=True):
-    """markdown mínimo + {palavra|lema} + links de referência"""
+    """markdown mínimo + {palavra|lema} + {#chave|texto} + links de referência"""
+    def chave(m):
+        k = qual(m.group(1))
+        if not k: errors.append('chave que ninguém ensinou: ' + m.group(0))
+        return '\x0e%s\x0f%s\x10' % (k, m.group(2))
+    t = CHAVE.sub(chave, t)
     hold = []
     def keep(h):
         hold.append(h); return '\x00%d\x00' % (len(hold) - 1)
@@ -101,13 +115,14 @@ def inline(t, refs=True):
     t = re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
     t = aspas(t)
     t = re.sub('\x01(\\d+)\x02', lambda m: '<span class="ex" data-k="%s">' % m.group(1), t).replace('\x03', '</span>')
+    t = re.sub('\x0e([^\x0f]+)\x0f', lambda m: '<a class="ch" href="#" data-ch="%s">' % m.group(1), t).replace('\x10', '</a>')
     def cola(m):  # o parêntese, o fim do intervalo e a pontuação não se separam da referência (nem da palavra colorida) na quebra de linha
         return '<span class="nq">%s</span>' % m.group(0) if (m.group(1) or m.group(3)) and re.search('class="(?:rx?|t)"', hold[int(m.group(2))]) else m.group(0)
     t = re.sub('([“(]*)\x00(\\d+)\x00((?:[–-]\\d+(?![\\d:]))?[).,;:!?”…]*)', cola, t)
     return re.sub('\x00(\\d+)\x00', lambda m: hold[int(m.group(1))], t)
 
 # ------------------------------------------------------------- a palavra e o texto que a explica
-FRASE = re.compile(r'(?<=[.!?:…])(?<!a\.C\.)(?<!d\.C\.)["”)*]*\s+(?=["“(*{\']*[A-ZÀ-Ú0-9])')
+FRASE = re.compile(r'(?<=[.!?:…])(?<!a\.C\.)(?<!d\.C\.)["”)*]*\s+(?=(?:["“(*{\']|#[\w.]+\|)*[A-ZÀ-Ú0-9])')
 TERMO = re.compile(r'\{([^|{}]+)\|(\d+)\|(\d+)\|([^{}]+)\}')
 
 def explica(p, reg):
@@ -162,7 +177,7 @@ def cores(ordem, usa):
     return usa
 
 def aspas(t):
-    ab = r'(^|[\s(\[—“\x02]|<(?:strong|em)>)'
+    ab = r'(^|[\s(\[—“\x02\x0f]|<(?:strong|em)>)'
     t = re.sub(ab + '"', r'\1“', t)
     t = t.replace('"', '”')
     t = re.sub(ab + r"'(?=\w)", r'\1‘', t)
@@ -187,7 +202,7 @@ def conclui(k): return '<p class="qdv"><b>O que este versículo diz</b> %s</p>' 
 
 def blocks(txt, reg=None):
     """parágrafos do comentário -> html, com rótulos de versículo na margem"""
-    out = []; at = None
+    out = []; at = ult = None
     for p in re.split(r'\n\s*\n', txt.strip()):
         p = p.strip()
         if not p: continue
@@ -198,9 +213,20 @@ def blocks(txt, reg=None):
                 if not os.path.exists(os.path.join(SITE, 'img', m.group(2) + '.jpg')): errors.append('imagem ausente ' + m.group(2))
                 out.append('<figure class="obra"><img loading="lazy" src="img/%s.jpg" %s alt="%s"><figcaption>%s</figcaption></figure>' % (m.group(2), 'width="%d" height="%d"' % dims(m.group(2)), html.escape(m.group(3)), inline(m.group(3), False)))
             continue
+        if p.startswith('[[lado:') and p.endswith(']]'):
+            a, x, b, y = [z.strip() for z in p[7:-2].split('|')]; x, y = x.split(' / '), y.split(' / ')
+            if len(x) != len(y): errors.append('comparação com linhas de mais: ' + p[:60])
+            out.append('<table class="lado"><thead><tr><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table>' % (inline(a, False), inline(b, False), ''.join('<tr><td>%s</td><td>%s</td></tr>' % (inline(m, False), inline(n, False)) for m, n in zip(x, y)))); continue
         nv = re.match(r'^\[(\d+:\d+)\]', p)
-        if reg is not None and at and (nv or p.startswith('## ') or p.startswith('→ ')): out.append(conclui(at)); at = None
-        if nv: at = nv.group(1)
+        if reg is not None and at and (nv or p.startswith('## ') or p.startswith('→ ') or p == '[[leva]]'): out.append(conclui(at)); at = None
+        if nv: at = ult = nv.group(1)
+        if reg is not None:
+            for m in CHAVE.finditer(p):
+                k = qual(m.group(1))
+                if not k: continue
+                if ult is None or list(HEB).index(ult) < list(HEB).index(CHAVES[k]['v']): errors.append('chave usada antes de ser aprendida: %s em %s' % (k, ult))
+                elif ult not in CHAVES[k]['u']: CHAVES[k]['u'].append(ult)
+        if p == '[[leva]]': out.append(p); continue
         if p.startswith('→ '): out.append('<p class="gan">%s</p>' % inline(p[2:])); continue
         if p.startswith('## '): out.append('<h3>%s</h3>' % inline(p[3:], False)); continue
         if p.startswith('### '): out.append('<h4>%s</h4>' % inline(p[4:], False)); continue
@@ -237,11 +263,30 @@ def capitulo(path):
     meta = dict(l.split(': ', 1) for l in head.split('\n') if ': ' in l)
     parts = re.split(r'^# ', body, flags=re.M)
     cenas, seen, r0 = [], [], {}
+    CAP[0] = int(meta['n']); aprende = [[] for _ in parts[1:]]; lista = {}; est = []
+    for i, p in enumerate(parts[1:]):
+        for a, x in TRI.findall(p):
+            if a == '>':
+                f = [y.strip() for y in x.split('|')]; k, v = f[0].split(); k = '%s.%s' % (meta['n'], k)
+                if k in CHAVES or not re.search(r'^\[%s\]' % v, p, re.M): errors.append('chave repetida ou fora do passo: ' + k)
+                CHAVES[k] = {'n': inline(f[1], False), 't': inline(f[2]), 'v': v, 'u': [], 'm': re.findall(r'\d+:\d+', f[3]) if len(f) > 3 else []}; aprende[i].append(k)
     intro = blocks(parts[0], r0); ordem = list(r0)
-    for p in parts[1:]:
+    for i, p in enumerate(parts[1:]):
         tl, rest = p.split('\n', 1)
-        nome, rng = [x.strip() for x in tl.split('|')]
+        nome, rng, per = ([x.strip() for x in tl.split('|')] + [''])[:3]
         vs, com = rest.split('~~~', 1)
+        # o que falta: a lista do capítulo, riscada passo a passo (0 falta, 1 pela metade, 2 resolvido, 3 entrou agora)
+        est = [[a, 2 if e == 3 else e] for a, e in est]; mudou = 0
+        for a, x in TRI.findall(com):
+            if a == '>': continue
+            mudou = 1
+            if a == 'lista': tit, its = x.split('|'); lista = {'t': inline(tit.strip(), False), 'k': aprende[i][-1]}; est = [[y.strip(), 0] for y in its.split(';')]; continue
+            for y in [z.strip() for z in x.split(';')]:
+                if a == 'novo': est.append([y, 3]); continue
+                alvo = [e for e in est if e[0] == y]
+                if not alvo: errors.append('fora da lista do que falta: ' + y); continue
+                alvo[0][1] = {'risca': 2, 'meio': 1}[a]
+        com = TRI.sub('', TRI.sub('\n\n[[leva]]\n\n', com, count=1))
         verses = []
         for l in vs.strip().split('\n'):
             m = re.match(r'^(\d+:\d+) (.*)$', l)
@@ -250,10 +295,17 @@ def capitulo(path):
             verses.append([m.group(1), linhas]); seen.append(m.group(1))
         reg = {}; hc = blocks(com, reg); ordem += [m.group(2) for m in TERMO.finditer(com)]; pinta(verses, [reg, {k: x for k, x in r0.items() if k not in reg}])
         hc = poe(hc, [a for a in reversed(ACH) if a['v'] in dict.fromkeys(v[0] for v in verses)]); cenas.append({'k': list(reg), 'nome': inline(nome, False), 'ref': rng.replace('-', '–'), 'v': verses, 'h': hc})
+        if per:
+            aqui = [k for l in aprende[i:] for k in l]; tem = [k for k in dict.fromkeys(filter(None, (qual(m.group(1)) for m in CHAVE.finditer(com)))) if k not in aqui]
+            cenas[-1].update({'q': inline(per, False), 'ap': aprende[i], 'us': tem, 'es': [list(e) for e in est], 'mu': mudou})
     # fecho: último "## " da última cena vai para um bloco próprio
     h = cenas[-1]['h']; i = h.rfind('<h3>') if int(meta['n']) != 7 else h.find('<h3>')
     fecho = h[i:] if i > 0 else ''
     if fecho: cenas[-1]['h'] = h[:i]
+    # o último "→" de cada passo é a ponte para o passo seguinte
+    for c in cenas:
+        j = c['h'].rfind('<p class="gan">')
+        if c.get('q') and j > 0 and 'class="cv"' not in c['h'][j:]: c['h'] = c['h'][:j] + '<p class="gan gfim">' + c['h'][j + 15:]
     n = int(meta['n'])
     want = [k for k in HEB if page_of(k) == n]
     if want != seen: errors.append('cap %d: versículos fora de ordem ou ausentes: %s' % (n, sorted(set(want) ^ set(seen))))
@@ -261,7 +313,7 @@ def capitulo(path):
     for d in ds:
         if d['id'] == 'arqueologia': d['h'] += '<h4>Peças ligadas a este capítulo</h4>' + ''.join(a['h'] for a in ACH if page_of(a['v']) == n)
     words = len(re.sub(r'<[^>]+>', ' ', ''.join(c['h'] for c in cenas) + fecho + ''.join(d['h'] for d in ds)).split())
-    return {'n': n, 'title': meta['title'], 'range': meta['range'], 'art': meta['art'], 'thesis': inline(meta['thesis'], False), 'intro': intro, 'k0': list(r0), 'cor': cores(ordem, {}), 'cenas': cenas, 'fecho': fecho, 'dossie': ds, 'min': round(words / 200)}
+    return {'n': n, 'title': meta['title'], 'range': meta['range'], 'art': meta['art'], 'thesis': inline(meta['thesis'], False), 'intro': intro, 'k0': list(r0), 'cor': cores(ordem, {}), 'cenas': cenas, 'fecho': fecho, 'dossie': ds, 'min': round(words / 200), 'li': lista}
 
 def achados():
     """genesis/estudo/achados.txt: peças arqueológicas presas a um versículo"""
@@ -387,8 +439,8 @@ def main():
         if k in ORI: PASV[k].append(ORI[k])
     lex = {k: [LEX[k][0], LEX[k][1], STRONG.get(k, ''), v] + bib.get(k, ['', [], []]) + [B['h'].get(k, [])] for k, v in occ.items()}
     pre = {k: LEX[k][0] for k in LEX if not k.isdigit()}
-    data = {'caps': caps, 'origem': {'title': m0['title'], 'thesis': m0['thesis'], 's': d0}, 'heb': HEB, 'lex': lex, 'pre': pre, 'liv': B['livros'], 'gr': B['g'], 'pas': PASC, 'pav': PASV, 'tex': tex}
-    for k in ('caps', 'origem', 'pas', 'pav', 'tex'): data[k] = junta(data[k])
+    data = {'caps': caps, 'origem': {'title': m0['title'], 'thesis': m0['thesis'], 's': d0}, 'heb': HEB, 'lex': lex, 'pre': pre, 'liv': B['livros'], 'gr': B['g'], 'pas': PASC, 'pav': PASV, 'tex': tex, 'ch': CHAVES}
+    for k in ('caps', 'origem', 'pas', 'pav', 'tex', 'ch'): data[k] = junta(data[k])
     fj = os.path.join(SITE, 'video', 'filmes.json')
     if os.path.exists(fj): data['film'] = json.loads(rd(fj))
     if errors:

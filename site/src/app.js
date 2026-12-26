@@ -76,6 +76,33 @@ function mostraPainel(h, de, cl) {
   if (novo) { P.classList.remove('vem'); void P.offsetWidth; P.classList.add('vem'); $('.fx').focus({ preventScroll: true }); }
   if (de && de.isConnected && innerWidth <= 720) { var lim = innerHeight - P.offsetHeight - 24, y = de.getBoundingClientRect().bottom; if (y > lim) scrollBy({ top: y - lim, behavior: 'smooth' }); }
 }
+/* a trilha: o que se aprende num passo abre os seguintes */
+function vl(r) { return '<a class="r" href="#g' + verso[r].n + '-' + r.replace(':', '-') + '">' + r + '</a>'; }
+function vls(a) { return a.map(vl).join(', ').replace(/, ([^,]*)$/, ' e $1'); }
+function falta(c, i) { /* a lista do que falta, como estava no fim do passo i */
+  var e = c.cenas[i] && c.cenas[i].es; if (!e || !e.length) return ''; var tx = ['ainda falta', 'pela metade', 'resolvido', 'novo'];
+  return '<div class="lf"><b>' + c.li.t + '</b><ul>' + e.map(function (x) { return '<li class="f' + x[1] + '"><span>' + x[0] + '</span><small>' + tx[x[1]] + '</small></li>'; }).join('') + '</ul></div>';
+}
+function abreChave(k, de) {
+  var x = D.ch[k], n = +k.split('.')[0], c = cap[n], g = de.closest('.gr'), r = '';
+  if (c.li && c.li.k === k) { /* quantos passos já foram vencidos: no último versículo do passo a lista já aparece riscada; antes dele, como o passo anterior a deixou */
+    var cv = g ? $$('.cv', g) : [], u = cv[cv.length - 1], q = atual !== 'g' + n ? c.cenas.length : g ? $$('.gr').indexOf(g) + (u === de.closest('.cv') || u.compareDocumentPosition(de) & 4 ? 1 : 0) : +de.closest('.jt').dataset.i;
+    r = falta(c, Math.max(0, q - 1)); }
+  mostraPainel('<p class="cho">Chave aprendida em ' + vl(x.v) + '</p><p class="pas">' + x.n + '</p><p>' + x.t + '</p>' + r + (x.u.length ? '<h4>Onde ela serve</h4><p>' + vls(x.u) + '.' + (x.m.length ? ' E, mais adiante no livro, em ' + vls(x.m) + '.' : '') + '</p>' : ''), de, 'pas cha');
+}
+function caminho(c) {
+  if (!c.cenas[0].q) return '';
+  return '<nav class="cam" aria-label="O caminho deste capítulo"><h2>O caminho deste capítulo</h2><p>Cada pergunta nasce da resposta anterior.</p><ol>' + c.cenas.map(function (s, i) { return '<li><a href="#" data-s="cena' + i + '"' + ((S.lidas || {})[c.n + '.' + i] ? ' class="lida"' : '') + '><i>' + (i + 1) + '</i><span>' + s.q + '</span><small>' + s.ref + '</small></a></li>'; }).join('') + '</ol></nav>';
+}
+function jaTem(s, i) { return s.us && s.us.length ? '<div class="col jt" data-i="' + i + '"><b>Para este passo, você já tem</b><ul>' + s.us.map(function (k) { return '<li><button type="button" data-ch="' + k + '">' + D.ch[k].n + '</button></li>'; }).join('') + '</ul></div>' : ''; }
+function leva(c, i) {
+  var s = c.cenas[i], aq = s.v.map(function (v) { return v[0]; });
+  return '<div class="lv">' + (s.ap.length ? '<b class="lvt">O que você leva daqui</b>' + s.ap.map(function (k) { var x = D.ch[k], u = x.u.filter(function (r) { return aq.indexOf(r) < 0; }); return '<div class="lc"><h5>' + x.n + '</h5><p>' + x.t + '</p>' + (u.length + x.m.length ? '<small>Vai servir em ' + vls(u.concat(x.m)) + '</small>' : '') + '</div>'; }).join('') : '') + (s.mu ? falta(c, i) : '') + '</div>';
+}
+function chaveiro(c) {
+  var ks = []; c.cenas.forEach(function (s) { ks = ks.concat(s.ap || []); }); if (!ks.length) return '';
+  return '<details class="col chv"><summary>As ' + ks.length + ' chaves que você leva deste capítulo</summary><ul>' + ks.map(function (k) { return '<li><b>' + D.ch[k].n + '</b> ' + D.ch[k].t + ' <small>' + vl(D.ch[k].v) + '</small></li>'; }).join('') + '</ul></details>';
+}
 /* em que livros dos 66 a palavra aparece */
 var NOMES = 'Gênesis,Êxodo,Levítico,Números,Deuteronômio,Josué,Juízes,Rute,1 Samuel,2 Samuel,1 Reis,2 Reis,1 Crônicas,2 Crônicas,Esdras,Neemias,Ester,Jó,Salmos,Provérbios,Eclesiastes,Cântico dos Cânticos,Isaías,Jeremias,Lamentações,Ezequiel,Daniel,Oseias,Joel,Amós,Obadias,Jonas,Miqueias,Naum,Habacuque,Sofonias,Ageu,Zacarias,Malaquias,Mateus,Marcos,Lucas,João,Atos,Romanos,1 Coríntios,2 Coríntios,Gálatas,Efésios,Filipenses,Colossenses,1 Tessalonicenses,2 Tessalonicenses,1 Timóteo,2 Timóteo,Tito,Filemom,Hebreus,Tiago,1 Pedro,2 Pedro,1 João,2 João,3 João,Judas,Apocalipse'.split(',');
 function livro(r) { var p = chave(r).split(' '), i = D.liv.indexOf(p[0]); return (NOMES[i] || { Sb: 'Sabedoria', Br: 'Baruc', Eclo: 'Eclesiástico', '2Mac': '2 Macabeus' }[p[0]] || p[0]) + ' ' + (p[0] === 'Jd' ? p[1].replace('1:', '') : p[1]); }
@@ -147,16 +174,16 @@ function capitulo(n, alvo) {
   var r0 = c.cenas[0].v[0][0]; h += '<div class="col mod">' + modo(false, n, r0) + '</div>';
   h += filme('c' + n);
   h += '<nav class="cbar" aria-label="Partes do capítulo">' + c.cenas.map(function (s, i) { return '<a href="#" data-s="cena' + i + '">' + s.nome + '</a>'; }).join('') + '<a class="ds" href="#" data-s="dossie">Dossiê</a></nav>';
-  h += '<div class="col intro">' + c.intro + '</div>';
+  h += '<div class="col intro">' + c.intro + '</div>' + caminho(c);
   c.cenas.forEach(function (s, i) {
-    h += '<section class="cena" id="cena' + i + '"><div class="in"><header><h2>' + s.nome + '</h2><span class="tp">' + minutos(s.h) + '</span><button type="button" data-il="' + i + '" aria-pressed="false">Mostrar palavra por palavra</button></header>';
+    h += '<section class="cena" id="cena' + i + '"><div class="in">' + (s.q ? '<p class="psn">Passo ' + (i + 1) + ' de ' + c.cenas.length + '</p>' : '') + '<header><h2>' + s.nome + '</h2>' + (s.q ? '<p class="per">' + s.q + '</p>' : '') + '<span class="tp">' + minutos(s.h) + '</span><button type="button" data-il="' + i + '" aria-pressed="false">Mostrar palavra por palavra</button></header>';
     s.v.forEach(function (v) {
       var r = v[0], p = r.split(':');
       h += '<div class="vs" id="v' + p[0] + '-' + p[1] + '"><a href="#c' + p[0] + '-' + p[1] + '" data-c="' + r + '" title="Ir ao comentário">' + (+p[0] !== n ? r : p[1]) + '</a><p class="pt">' + v[1].map(function (l) { return '<span>' + (n === 5 ? l.replace(/E morreu\./, '<b class="sino">E morreu.</b>') : l) + '</span>'; }).join('') + '</p><p class="he" lang="he">' + botoes(r) + '</p></div>';
     });
-    h += '</div></section><div class="col gr">' + s.h + '</div>';
+    h += '</div></section>' + jaTem(s, i) + '<div class="col gr">' + s.h.replace('[[leva]]', function () { return leva(c, i); }) + '</div>';
   });
-  h += '<div class="col fecho">' + c.fecho + '</div>';
+  h += '<div class="col fecho">' + c.fecho + '</div>' + chaveiro(c);
   h += dossieHtml(c.dossie, 'Dossiê', 'O mesmo texto visto por quem escava, por quem pensa e por quem reza. Escolha por onde entrar.');
   var ant = cap[n - 1], pro = cap[n + 1];
   h += '<div class="fimt"><p>Terminou o estudo? Agora leia o texto inteiro, de uma vez.</p>' + modo(false, n, r0) + (uni(r0).x ? '<p><button type="button" class="lk" data-pq="u' + uni(r0).n + '">Por que a leitura usa estas palavras, e não outras</button></p>' : '') + '</div>';
@@ -239,7 +266,7 @@ function espia(c) {
     var g = null, r = ''; grs.forEach(function (e) { var q = e.getBoundingClientRect(); if (q.top < 150 && q.bottom > 260) g = e; }); if (g) cvs.forEach(function (e) { if (g.contains(e) && e.getBoundingClientRect().top < 210) r = $('.vm', e).dataset.v; });
     var fg = g && $$('.fig,.obra', g).some(function (e) { var q = e.getBoundingClientRect(); return q.top < 190 && q.bottom > 130; }); if (r !== ref) { ref = r; if (r) { mao.innerHTML = '<button type="button" class="mv" aria-expanded="false" data-mao="' + r + '"><b>' + r + '</b><span>' + verso[r].t + '</span></button><p class="he" lang="he">' + botoes(r) + '</p><a class="r" href="#g' + c.n + '-' + r.replace(':', '-') + '">Ver na página</a>'; mao.classList.remove('ab'); } } mao.hidden = !r || !!fio; mao.classList.toggle('some', !!fg);
     /* cenas lidas e ponto de retomada */
-    grs.forEach(function (e, i) { var id = c.n + '.' + i; if (e.getBoundingClientRect().bottom < innerHeight * .8 && e.offsetHeight && !(S.lidas || {})[id] && visto[i]) { (S.lidas = S.lidas || {})[id] = 1; ls[i].classList.add('lida'); salva(); } if (g === e) visto[i] = 1; });
+    grs.forEach(function (e, i) { var id = c.n + '.' + i; if (e.getBoundingClientRect().bottom < innerHeight * .8 && e.offsetHeight && !(S.lidas || {})[id] && visto[i]) { (S.lidas = S.lidas || {})[id] = 1; ls[i].classList.add('lida'); var cm = $$('.cam a')[i]; if (cm) cm.classList.add('lida'); salva(); } if (g === e) visto[i] = 1; });
     clearTimeout(sv); sv = setTimeout(function () { var p = r; if (!p) $$('.vs').some(function (e) { var q = e.getBoundingClientRect(); if (q.top > 90 && q.top < innerHeight * .7) { p = e.id.slice(1).replace('-', ':'); return true; } }); if (p && (!dos || dos.getBoundingClientRect().top > 200)) { var ce = c.cenas.filter(function (s) { return s.v.some(function (v) { return v[0] === p; }); })[0]; S.pos = { n: c.n, r: p, c: ce ? ce.nome : '' }; salva(); } guarda(); }, 350);
   }
   var visto = {}, f = function () { if (!raf) raf = requestAnimationFrame(marca); }; obs = { disconnect: function () { removeEventListener('scroll', f); clearTimeout(sv); cancelAnimationFrame(raf); mao.hidden = true; html.classList.remove('desce'); $('#prog').style.transform = 'scaleX(0)'; } }; addEventListener('scroll', f, { passive: true }); marca();
@@ -318,6 +345,7 @@ document.addEventListener('click', function (e) {
   var b;
   if ((b = e.target.closest('[data-w]'))) { var p = b.dataset.w.split('/'), w = D.heb[p[0]][+p[1]], m = w[2].filter(function (i) { return D.lex[i]; }); fechaPalavra(); if (b.closest('.he')) b.classList.add('on'); abrePalavra(m[m.length - 1], p[0], +p[1], b); return; }
   if ((b = e.target.closest('[data-op]'))) { var op = b.dataset.op, li2 = b.getAttribute('aria-pressed') !== 'true'; S[op] = li2 ? 'sim' : 'nao'; salva(); b.setAttribute('aria-pressed', li2); ancora(function () { $('.corr').classList.toggle({ nv: 'semn', ho: 'comh', se: 'sems' }[op], op === 'ho' ? li2 : !li2); }); return; }
+  if ((b = e.target.closest('[data-ch]'))) { e.preventDefault(); fechaPalavra(); abreChave(b.dataset.ch, b); return; }
   if ((b = e.target.closest('[data-pq]'))) { vaiPorque(b.dataset.pq); return; }
   if ((b = e.target.closest('[data-pqt]'))) { var ab = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', ab); b.textContent = ab ? 'Fechar todas' : 'Abrir todas'; $$('.pq').forEach(function (x) { x.open = ab; }); return; }
   if ((b = e.target.closest('.vq')) && !e.target.closest('.qd')) { abreSentido(b); return; }
