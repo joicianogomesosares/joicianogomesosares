@@ -2,7 +2,8 @@
 Uso: python3 site/tools/confere.py      (precisa da bancada: python3 site/tools/prepara.py)"""
 import sys, re, json, glob, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comum import BIB, hebr
+from comum import BIB, bancada, hebr
+if len(sys.argv) < 2: bancada()
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); C = json.load(open(os.path.join(sys.argv[1] if len(sys.argv) > 1 else BIB, 'conc.json')))
 def tem(k, b, c, v, L):
     d = C[L].get(k, {}).get(b, []); r = '%s %d:%d' % (b, c, v)

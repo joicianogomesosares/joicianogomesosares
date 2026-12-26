@@ -6,11 +6,12 @@ Uso:
   fonte.py setenta "Gn 2" 18              a Septuaginta em grego (Elpenor): livro e capítulo, e o versículo se quiser
   fonte.py pagina https://… nome "regex"  qualquer página da internet, em texto corrido
   fonte.py acha "regex" [nome]            procura em tudo o que já foi baixado, ou só nos arquivos com esse nome
+  fonte.py usadas ["regex"]               o que o estudo já citou, e em que capítulo: tratados, midrash, autores. Uma história se conta uma vez só
 Regra: só entra no estudo o que foi lido aqui, na fonte. O que não abriu não se cita como fato. Se um site recusar, use outra fonte."""
 import glob, html, json, os, re, subprocess, sys, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comum import FONTES, hebr
+from comum import FONTES, capitulo, capitulos, hebr, limpo
 
 CMT = {'Rashi_on_Genesis': 'Rashi', 'Rashbam_on_Genesis': 'Rashbam', 'Ibn_Ezra_on_Genesis': 'Ibn Ezra', 'Ramban_on_Genesis': 'Nahmânides', 'Radak_on_Genesis': 'Radak', 'Sforno_on_Genesis': 'Sforno',
        'Onkelos_Genesis': 'Targum de Onkelos', 'Targum_Jonathan_on_Genesis': 'Targum chamado de Jônatas'}
@@ -92,8 +93,29 @@ def liga(r):
     return G
 
 
+AUTORES = r"Rashi|Rashbam|Ibn Ezra|Nahmânides|Radak|Sforno|Maimônides|Heschel|Cassuto|Buber|Sarna|Levinas|Fílon|Josefo|Basílio|Agostinho|Orígenes|Jerônimo|Crisóstomo|Ambrósio|Efrém|Gregório de Nissa|Tomás de Aquino|Lutero|Calvino|Kierkegaard|Bonhoeffer|Westermann|[Rr]abi [A-Z]\w+|Resh Laqish|Ben (?:Zoma|Azzai|Sira)|Rav [A-Z]\w+|Hillel|Shammai|Enuma Elish|Gilgamesh|Atrahasis|Hamurábi|Enoque etíope|Jubileus"
+def usadas(rx=''):
+    """título ou autor -> [(capítulo, versículo, a frase em volta)]"""
+    U = {}
+    for n in capitulos():
+        for p in capitulo(n)['passos']:
+            for v, ps in p['v'].items():
+                t = '\n\n'.join(ps); L = re.sub(r'\s+', ' ', limpo(t))
+                for x, y in re.findall(r'\*([^*\n]{3,40})\* (\d+[ab]?(?:[:,] ?\d+[ab]?)?)', t): U.setdefault(x + ' ' + y, []).append((n, v, L[max(0, L.find(x + ' ' + y) - 230):L.find(x + ' ' + y)]))
+                for x in dict.fromkeys(re.findall(AUTORES, L)): i = L.find(x); U.setdefault(x, []).append((n, v, L[max(0, i - 60):i + 170]))
+    if rx:
+        for k in sorted(U):
+            for n, v, f in U[k]:
+                if re.search(rx, k + ' ' + f, re.I): print('%s | %s | …%s…' % (k, v, f))
+        return
+    num = lambda s: [int(x) for x in re.findall(r'\d+', s)]; T = {}
+    for k in U: m = re.match(r'(.+?) (\d.*)$', k); T.setdefault(m.group(1) if m else k, []).append((m.group(2) if m else '', sorted({x[1] for x in U[k]}, key=num)))
+    for k in sorted(T, key=lambda k: -len(T[k])): print('%s: %s' % (k, '; '.join((a + ' ' if a else '') + '(' + ', '.join(b) + ')' for a, b in sorted(T[k], key=lambda x: num(x[0])))))
+
+
 def main():
     a = sys.argv[1:]
+    if a[:1] == ['usadas']: return usadas(*a[1:2])
     if len(a) < 2: sys.exit(__doc__)
     if a[0] == 'liga':
         for c, L in sorted(liga(a[1]).items()): print('%s (%d): %s' % (c, len(set(L)), '; '.join(dict.fromkeys(L))))

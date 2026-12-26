@@ -9,7 +9,7 @@
 
 **Manu** (Índia, *Shatapatha Brahmana*). Um peixinho pede proteção, cresce, avisa da enchente e puxa o barco de Manu até um monte do norte.
 
-**E nas Américas.** Há narrativas de grandes águas entre os maias (*Popol Vuh*) e entre povos tupis. O franciscano André Thevet registrou no século XVI, entre os tupinambás da costa do Brasil, a história de dois irmãos, Tamendonare e Aricute, que se salvam de uma inundação subindo em árvores no alto de um monte. Já se quis ver em tudo isso a prova de um só dilúvio mundial. É mais seguro dizer que povos que moram perto da água guardam a memória das suas piores cheias, e que o fim e o recomeço são uma pergunta de todos.
+**E nas Américas.** Há narrativas de grandes águas entre os maias (*Popol Vuh*) e entre povos tupis. O franciscano André Thevet registrou no século XVI, entre os tupinambás da costa do Brasil, a história de dois irmãos, Tamendonaré e Ariconte, que se salvam de uma inundação subindo em árvores no alto de um monte. Já se quis ver em tudo isso a prova de um só dilúvio mundial. É mais seguro dizer que povos que moram perto da água guardam a memória das suas piores cheias, e que o fim e o recomeço são uma pergunta de todos.
 
 # arqueologia | Lama, camadas e datas
 **Ur, 1929.** Leonard Woolley cavava um poço no cemitério real quando encontrou quase três metros de argila limpa, depositada por água, e, embaixo, vestígios de gente. Perguntou aos auxiliares o que era aquilo; ninguém respondeu. Sua mulher, Katharine, passou, olhou e disse com naturalidade: "É claro que é o Dilúvio." A notícia correu o mundo. Mas a camada, de cerca de 3500 a.C., não aparece em cidades vizinhas, e nem sequer cobriu Ur inteira.
@@ -42,7 +42,7 @@ Em 7:11, o hebraico põe o começo no dia **17** do segundo mês; a Septuaginta,
 
 **Deus de luto.** No Talmude, os sete dias antes das águas são também de luto do próprio Deus pelo seu mundo.
 
-**A escuridão moral.** "Quando se dá licença ao destruidor, ele não distingue entre justos e maus" (*Bava Kamma* 60a). Por isso a porta teve de ser fechada. A frase, dita sobre o Egito, é aplicada aqui por comentaristas.
+**A escuridão moral.** "Quando se dá licença ao destruidor, ele não distingue entre justos e maus" (*Bava Qamma* 60a). Por isso a porta teve de ser fechada. A frase, dita sobre o Egito, é aplicada aqui por comentaristas.
 
 # cristianismo | Leituras cristãs
 **A água do batismo.** A Primeira Carta de Pedro diz que as oito pessoas salvas "através da água" são figura do batismo (3:20–21). Daí tantas pias batismais antigas terem **oito** lados. O oito é também o dia da ressurreição, o primeiro depois do sábado.

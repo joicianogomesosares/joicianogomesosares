@@ -2,7 +2,7 @@
 
 *Documento para passar a outra pessoa ou a outra IA que vá continuar o projeto ou transformá-lo em produto. Ele explica o que existe, como foi feito, o que falta e quais cuidados tomar.*
 
-> **Atualização:** os capítulos 1 a 10 foram reescritos, e os capítulos 11 a 20 já nasceram neste formato. O texto que vale é o de `genesis/estudo/` (tradução e comentário em `NN.md`, dossiês em `NN-dossie.md`). O arquivo descrito abaixo como `genesis_01-10.md` é a versão anterior e está em `genesis/versao-anterior/`. O formato novo: tradução colada ao hebraico, comentário versículo por versículo com uma tese por capítulo, e um dossiê com história, arqueologia, filosofia e religiões. O site está em `site/`. Cada palavra explicada é comparada nos 66 livros (`genesis/estudo/biblia/`), as explicações têm a cor da palavra, e `genesis/estudo/achados.txt` reúne 52 peças arqueológicas com fontes. Os cuidados da seção 5 continuam valendo. O site também tem o modo "Só o texto" (leitura corrida nas unidades do original), passagens de outros livros explicadas ao toque e um filme curto em 3D para o livro e para cada capítulo (como refazer: `filmes/README.md`).
+> **Como escrever ou atualizar um capítulo está em [`ROTEIRO.md`](ROTEIRO.md).** Este documento conta de onde o projeto veio, o que existe e quais cuidados tomar antes de vender. Se os dois disserem coisas diferentes sobre o método ou o formato, vale o roteiro.
 
 ---
 
@@ -10,7 +10,7 @@
 
 Um estudo completo do livro de **Gênesis** (50 capítulos), capítulo por capítulo, escrito em **português do Brasil** para um leitor **cristão ou interessado, não judeu, sem formação teológica**.
 
-O dono do projeto pediu, com estas exigências:
+O pedido que deu origem ao projeto trazia estas exigências:
 
 - usar sempre **os textos originais** (hebraico, aramaico e grego);
 - fazer a exegese pela **filologia**: o que cada palavra significava **na época**, e não o que significa hoje;
@@ -20,16 +20,35 @@ O dono do projeto pediu, com estas exigências:
 
 ### Como foi produzido
 
-1. **Pesquisa**: dez agentes de IA, cada um responsável por 5 capítulos, produziram uma exegese técnica e longa (análise do hebraico, variantes da Septuaginta, dos Targumim e de Qumran, paralelos do antigo Oriente Próximo, tradição rabínica, Pais da Igreja, Reformadores, debates acadêmicos).
-2. **Redação**: um único redator (Claude) leu essa pesquisa, conciliou as informações e **reescreveu tudo em linguagem acessível**, num formato fixo. **O texto final não é o texto dos agentes.**
+1. **Pesquisa inicial**: dez agentes de IA, cada um responsável por 5 capítulos, produziram uma exegese técnica e longa (análise do hebraico, variantes da Septuaginta, dos Targumim e de Qumran, paralelos do antigo Oriente Próximo, tradição rabínica, Pais da Igreja, Reformadores, debates acadêmicos).
+2. **Primeira redação**: um único redator (Claude) leu essa pesquisa e reescreveu os capítulos 1 a 10 em linguagem acessível. Essa versão está em `versao-anterior/`.
+3. **Refação**: os capítulos 1 a 20 foram escritos de novo, a partir do hebraico, versículo por versículo, com um site próprio, léxico dos 66 livros, passagens explicadas, achados arqueológicos, dossiês e vídeos.
+4. **Aprofundamento**: os capítulos 1 a 10 ganharam comparação com todas as ocorrências das palavras na Bíblia. O capítulo 1 ganhou também a trilha que liga um versículo ao outro, e é hoje o modelo.
+
+**O texto final não é o texto dos agentes.**
 
 ---
 
 ## 2. O que já existe
 
+| Onde | O que é |
+|---|---|
+| `genesis/ROTEIRO.md` | O método, os formatos, as conferências: como fazer cada capítulo |
+| `genesis/estudo/NN.md` | Tradução e comentário dos capítulos 1 a 20 |
+| `genesis/estudo/NN-dossie.md` | Dossiês: vizinhos, arqueologia, manuscritos, judaísmo, cristianismo, islã, filosofia, ciência, arte, Brasil (`00` é "Origem do livro") |
+| `genesis/estudo/texto.txt`, `escolhas/` | A leitura corrida, com o sentido dentro do texto, e o porquê de cada acréscimo |
+| `genesis/estudo/lexico.txt`, `biblia/` | 920 palavras hebraicas comparadas nos 66 livros |
+| `genesis/estudo/passagens/` | As passagens de outros livros citadas no estudo, explicadas |
+| `genesis/estudo/achados.txt` | 52 peças arqueológicas, com fontes e o que cada uma não prova |
+| `site/`, `filmes/` | O site e os 21 vídeos |
+| `genesis/versao-anterior/` | A primeira versão dos capítulos 1 a 10. Não é mais o texto que vale |
+
+**Situação:** 20 de 50 capítulos escritos. O 1 está completo e serve de modelo. Os capítulos 2 a 10 têm a comparação profunda, sem a trilha. Os capítulos 11 a 20 têm um comentário mais curto. `python3 site/tools/regua.py` mostra os números de hoje. **Nada foi revisado por especialista humano.**
+
+A pesquisa inicial cobre cerca de 30 capítulos:
+
 | Arquivo | O que é | Situação |
 |---|---|---|
-| `genesis/genesis_01-10.md` | **Texto final** dos capítulos 1 a 10 (cerca de 42.600 palavras, 2.600 linhas) | **Pronto**, mas **não revisado por especialista humano** |
 | `genesis/exegese-bruta/exegese_01-05.md` | Pesquisa técnica dos capítulos 1–5 | Completa |
 | `genesis/exegese-bruta/exegese_06-10.md` | Pesquisa técnica dos capítulos 6–10 | Completa |
 | `genesis/exegese-bruta/exegese_11-15.md` | Pesquisa dos capítulos 11–15 | **Parcial**: vai até o cap. 13. Faltam 14 e 15 |
@@ -41,42 +60,19 @@ O dono do projeto pediu, com estas exigências:
 | `genesis/exegese-bruta/exegese_41-45.md` | Pesquisa dos capítulos 41–45 | **Parcial**: só o cap. 41. Faltam 42 a 45 |
 | `genesis/exegese-bruta/exegese_46-50.md` | Pesquisa dos capítulos 46–50 | **Parcial**: só o cap. 46. Faltam 47 a 50 |
 
-**Resumo**: 10 de 50 capítulos estão prontos (20%). A pesquisa bruta cobre cerca de 30 capítulos. Os arquivos de pesquisa bruta são **material de trabalho**, técnicos e repetitivos: **não são para o leitor final**.
+Esses arquivos são **material de trabalho**, técnicos e repetitivos: **não são para o leitor final**, e tudo o que vem deles tem de ser conferido na fonte.
 
 ---
 
-## 3. O formato de cada capítulo (manter igual nos próximos)
+## 3. O formato de cada capítulo
 
-Cada capítulo do texto final tem três partes, separadas por `---`:
-
-### 3.1 "O texto"
-- Tradução própria, versículo por versículo, com o número em negrito (**1**, **2**…).
-- Quando a palavra hebraica tem um sentido que o português esconde, esse sentido entra na frase ou aparece entre colchetes: "os **filhos de Deus** [*benê ha'Elohim*]".
-- Negrito nas palavras-chave que a interpretação vai explicar.
-- Não copia nenhuma tradução publicada (Almeida, NVI etc.).
-
-### 3.2 "As palavras do original"
-Uma tabela com três colunas: **Palavra** (em hebraico, com as letras) | **Pronúncia** (transliteração simples, em itálico) | **O que significava na época**.
-
-Regras de transliteração usadas: *h* para o ח (som de "rr" aspirado), apóstrofo para a pausa na garganta (א/ע), *sh* para o ש, sem sinais diacríticos complicados.
-
-### 3.3 "A interpretação"
-- Subtítulos `###` curtos e chamativos, muitas vezes uma citação do próprio versículo ("E o SENHOR fechou a porta atrás dele").
-- Ordem típica: estrutura literária, filologia, contexto do antigo Oriente Próximo, tradição judaica, tradição cristã, pontos debatidos.
-- Sempre termina com **"### Para a fé"**: uma lista numerada de 4 a 8 lições curtas.
-
-### 3.4 Regras de estilo (as mais importantes)
-1. **Separar sempre três coisas**: o que **o texto diz**, o que **a tradição interpretou** e o que é **hipótese de estudiosos**. Usar expressões como "a tradição judaica leu", "muitos estudiosos pensam", "é uma interpretação, o texto não diz".
-2. **Nunca inventar** fontes, citações, datas ou nomes de estudiosos.
-3. **Explicar tudo**: quem foi Rashi, o que é o Talmude, o que é a Septuaginta. O leitor não sabe.
-4. **Apresentar as posições, sem impor uma**, quando cristãos sérios discordam (os "dias" da criação, a extensão do dilúvio, quem são os "filhos de Deus").
-5. **Tom**: respeitoso com judeus e cristãos de todas as tradições (católicos, protestantes, ortodoxos).
-6. **Frases curtas, voz ativa, português do Brasil.**
-7. **Alertas éticos quando o texto foi usado para oprimir.** Exemplo: no cap. 9 há uma seção inteira mostrando que a "maldição de Cam", usada para justificar a escravidão de africanos (inclusive no Brasil), é uma falsificação do texto.
+Está em [`ROTEIRO.md`](ROTEIRO.md), partes 3 a 10, com o capítulo 1 como modelo: abertura com uma cena da época e uma pergunta, passos ligados entre si, tradução colada ao hebraico, comentário de cada versículo a partir de todas as ocorrências das palavras, chaves que voltam, fecho que responde à abertura, e em volta disso a leitura corrida, os porquês, o dossiê, os achados, as figuras e o vídeo.
 
 ---
 
 ## 4. Conteúdo dos capítulos 1 a 10 (para montar módulos, aulas e textos de venda)
+
+*Resumo feito sobre a primeira versão. Os temas continuam no estudo atual; a organização mudou.*
 
 - **Introdução "Antes de começar"**: as fontes (Texto Massorético, Septuaginta, Targumim, Pentateuco Samaritano, Manuscritos do Mar Morto), quem é quem na tradição judaica e cristã, como ler as transliterações.
 - **Cap. 1, a criação**: o capítulo construído com o número sete; o contraste com os mitos babilônicos (Enuma Elish); por que o dia judaico começa ao anoitecer; "Façamos o ser humano"; a imagem de Deus como o versículo mais revolucionário; a criação como templo; como os cristãos entendem os "dias".
@@ -98,7 +94,7 @@ Regras de transliteração usadas: *h* para o ח (som de "rr" aspirado), apóstr
 ## 5. Cuidados obrigatórios antes de vender
 
 ### 5.1 Revisão por especialista humano
-O texto **não foi conferido nas fontes primárias**. Ele cita muitas referências específicas: tratados do Talmude, capítulos do Midrash, autores modernos com ano (Wenham 1978, Finkel 2014, Bergsma e Hahn 2005), datas arqueológicas e versículos. **A maioria deve estar certa, mas pode haver erros.** Um produto vendido como "exegese a partir dos originais" precisa da revisão de alguém que leia hebraico e conheça a literatura (um teólogo, professor de seminário ou hebraísta). Essa revisão também é um argumento de venda.
+O texto foi conferido **só em parte**. As citações da Bíblia são comparadas com o original por programa, e muitas das citações rabínicas foram lidas na fonte. Mas ele traz muitas referências específicas: tratados do Talmude, capítulos do Midrash, autores modernos, datas arqueológicas. **A maioria deve estar certa, mas pode haver erros, e nenhum especialista humano leu o conjunto.** Um produto vendido como "exegese a partir dos originais" precisa da revisão de alguém que leia hebraico e conheça a literatura (um teólogo, professor de seminário ou hebraísta). Essa revisão também é um argumento de venda.
 
 ### 5.2 Direitos autorais
 - **Traduções da Bíblia**: as traduções brasileiras modernas (NVI, ARA, NAA, NTLH) têm direitos autorais. O texto final usa tradução própria, mas convém confirmar que nenhuma citação longa ficou idêntica a uma tradução protegida.
@@ -113,23 +109,19 @@ O material é **ecumênico e acadêmico**: apresenta a crítica das fontes (J e 
 
 ---
 
-## 6. Instruções para a IA que vai continuar o trabalho
+## 6. Instruções para quem vai continuar o trabalho
 
-**Faça:**
-- Use `genesis_01-10.md` como **modelo exato** de formato, tom e profundidade.
-- Para transformar em produto, **reorganize, recorte e reformate** (módulos, PDFs, roteiros de aula, posts), mas **preserve o conteúdo e as nuances** (as ressalvas "a tradição diz" e "é hipótese").
+**Para escrever ou atualizar capítulos:** siga [`ROTEIRO.md`](ROTEIRO.md) do começo ao fim, e use `python3 site/tools/roteiro.py N` para saber qual é a próxima etapa.
+
+**Para transformar em produto:**
+- **Reorganize, recorte e reformate** (módulos, PDFs, roteiros de aula, posts), mas **preserve o conteúdo e as nuances** (as ressalvas "a tradição diz" e "é hipótese").
 - Marque com **[VERIFICAR]** qualquer dado que você não consiga confirmar.
 
 **Não faça:**
 - **Não acrescente** fatos, citações, datas, nomes de estudiosos ou referências que não estejam no material ou que você não possa verificar. Ao reescrever, é fácil criar uma referência falsa que parece verdadeira.
 - **Não transforme hipóteses em certezas** nem apague as posições divergentes para "simplificar".
-- **Não remova** a seção sobre o uso racista da "maldição de Cam" (cap. 9).
+- **Não remova** a parte sobre o uso racista da "maldição de Cam" (cap. 9).
 - **Não publique** os arquivos de `exegese-bruta/` como produto: são notas técnicas de trabalho.
-
-**Para continuar os capítulos 11 a 50:**
-1. Completar a pesquisa que falta (ver a tabela da seção 2).
-2. Para cada bloco de 10 capítulos, ler a pesquisa e reescrever **no mesmo formato** de `genesis_01-10.md`.
-3. Nomear os arquivos `genesis_11-20.md`, `genesis_21-30.md` e assim por diante.
 
 ---
 

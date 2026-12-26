@@ -34,7 +34,7 @@ Qual é a original? Não há acordo. Uma explicação plausível é que alguém 
 
 **Por que não foram mortos?** O *Bereshit Rabbah* (38:6) compara duas gerações. A do dilúvio roubava-se uns aos outros, e não sobrou ninguém. A da torre se revoltou contra Deus, mas havia entre eles amor, "um só lábio", e por isso sobreviveram. A conclusão é ousada: a paz entre as pessoas pesa tanto que protege até quem ergue a mão contra o céu.
 
-**O tijolo e o homem.** Uma obra posterior, *Pirqê de-Rabbi Eliezer* (capítulo 24), conta que a torre tinha uma escada para subir e outra para descer. Se caía um homem e morria, ninguém prestava atenção. Se caía um tijolo, sentavam-se e choravam. Nenhum comentário explica melhor o que se torna uma sociedade em que a obra vale mais do que quem a faz.
+**O tijolo e o homem.** Uma obra posterior, *Pirkei de-Rabbi Eliezer* (capítulo 24), conta que a torre tinha uma escada para subir e outra para descer. Se caía um homem e morria, ninguém prestava atenção. Se caía um tijolo, sentavam-se e choravam. Nenhum comentário explica melhor o que se torna uma sociedade em que a obra vale mais do que quem a faz.
 
 **Ibn Ezra**, no século XII, achava infantil a ideia de que quisessem escalar o céu. Queriam ficar juntos, e a torre era um marco para ninguém se perder. Deus os espalhou porque tinha para eles um plano maior. **Abarbanel**, estadista expulso da Espanha em 1492, viu ali a crítica à cidade: antes viviam com simplicidade no campo, e trocaram a vida que tinham pelo poder, pelo luxo e pela propriedade.
 

@@ -6,7 +6,7 @@
 **A esposa-irmã.** Nos anos 1960, Ephraim Speiser propôs que em Nuzi, entre os hurritas, um homem podia adotar a esposa como irmã, o que lhe dava mais direitos. O Gênesis teria guardado o costume sem o entender. A tese apareceu em muitas Bíblias de estudo. Estudos posteriores dos contratos mostraram que não era isso: tratava-se de irmãos que cediam a outro o direito de casar a irmã. A explicação foi abandonada pela maioria.
 
 # arqueologia | Gerar e os filisteus
-**Tel Haror.** Gerar costuma ser identificada com Tel Haror, a noroeste de Bersebá, uma cidade grande e murada da Idade do Bronze Médio, entre 1800 e 1550 a.C. Lá foram achados um templo com cães e jumentos sepultados ritualmente, um deles com um freio de bronze, e um caco com sinais da escrita de Creta. Havia gente do Egeu, ou coisas dela, naquele canto do Neguebe, séculos antes dos filisteus.
+**Tel Haror.** Gerar costuma ser identificada com Tel Haror, a noroeste de Berseba, uma cidade grande e murada da Idade do Bronze Médio, entre 1800 e 1550 a.C. Lá foram achados um templo com cães e jumentos sepultados ritualmente, um deles com um freio de bronze, e um caco com sinais da escrita de Creta. Havia gente do Egeu, ou coisas dela, naquele canto do Neguebe, séculos antes dos filisteus.
 
 **Um anacronismo honesto.** O capítulo 20 não chama Abimeleque de filisteu. Os capítulos 21 e 26 chamam. Os filisteus se instalaram na costa por volta de 1175 a.C., muito depois de qualquer data proposta para Abraão. O narrador usou o nome que o povo da região tinha no seu tempo, como quem diz que "os índios do Brasil" receberam Cabral.
 

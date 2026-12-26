@@ -15,7 +15,7 @@
 **Hebrom.** Tell Rumeida, dentro da cidade atual, tinha muralhas no Bronze Médio, no começo do segundo milênio. A três quilômetros dali, em Ramat el-Khalil, um recinto de pedras gigantes, do tempo de Herodes, cercava o "carvalho de Abraão". Judeus, pagãos e cristãos faziam ali uma grande feira anual. Constantino, incomodado com a mistura, mandou construir uma igreja no meio.
 
 # manuscritos | Uma palavra no lugar do carvalho
-A tradução aramaica de Onkelos põe "**planícies** de Mamre" no lugar de "carvalhos", como fez em Moré. Árvore de culto lembrava idolatria, e a Torá as proíbe junto ao altar (Dt 16:21). A Septuaginta manteve a árvore, no singular: "o carvalho de Mambré".
+A tradução aramaica de Onkelos põe "**planícies** de Mamre" no lugar de "carvalhos", como fez em Moré. Árvore de culto lembrava idolatria, e a Torá as proíbe junto ao altar (Dt 16:21). A Septuaginta manteve a árvore, no singular: "o carvalho de Mamre".
 
 No versículo 7, a tradução grega diz que os cananeus "habitavam então" a terra, exatamente como o hebraico. No 13, o hebraico permite duas leituras, "maus e pecadores, muito, contra o SENHOR" ou "contra o SENHOR, muito". Onkelos escolheu uma terceira e explicou: maus **com os seus bens** e pecadores **com os seus corpos**.
 

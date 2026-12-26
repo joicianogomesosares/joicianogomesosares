@@ -1,7 +1,7 @@
 // Fotos para ler o site como o leitor lê, e contas de tela. As fotos saem em trabalho/fotos/, juntas em folhas.
 //   node site/tools/olha.js capitulo 2 [passo]            o capítulo inteiro (ou só um passo) no celular: leia todas as folhas, do começo ao fim
 //   node site/tools/olha.js trilha 2                      a trilha: mapa, passo, chave aberta, lista e "O que você leva daqui", no celular, no computador e no tema claro
-//   node site/tools/olha.js notas 2 "Sl 87:4|Jl 3:6"      abre cada passagem citada, como o leitor abriria
+//   node site/tools/olha.js notas 2 "Êx 1:14|Is 64:8"      abre cada passagem citada, como o leitor abriria
 //   node site/tools/olha.js trecho 2 "texto|outro" [claro]   computador, no ponto em que o texto aparece
 //   node site/tools/olha.js soltas 1-10 [390]             pontuação que caiu sozinha na linha de baixo, em cada capítulo
 //   node site/tools/olha.js inicio                        a entrada do site, em 3 larguras e nos dois temas

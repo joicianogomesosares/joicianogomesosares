@@ -2,6 +2,7 @@
 
 Lê genesis/estudo/NN.md (texto e comentário), NN-dossie.md (dossiês), lexico.txt e o texto hebraico
 (site/dados/genesis_wlc.json). Uso: python3 site/tools/build.py
+Com --confere, só diz o que falta e não monta nada (--confere 21 olha também o capítulo 21, se ele estiver em preparo).
 
 Tudo o que é de um capítulo só fica no arquivo dele. O cabeçalho de NN.md tem:
   n: 2   ·   title: …   ·   range: 2:4–25   ·   thesis: …
@@ -9,6 +10,7 @@ Tudo o que é de um capítulo só fica no arquivo dele. O cabeçalho de NN.md te
   abre: letras hebraicas | leitura | tradução | versículo      (a palavra da abertura do site)
   cor:  tema claro | tema escuro | fundo da capa | brilho da palavra na abertura
   clima: 12      (opcional: empresta o movimento da pintura de outro capítulo; sem ele vale o de site/src/atmos.js)
+  preparo: sim   (só enquanto o capítulo está sendo escrito: ele fica guardado, mas fora do site)
 Se algo faltar ou não bater, o site não é montado, e cada linha ERRO diz o quê e onde.
 """
 import base64, collections, glob, html, json, os, re, shutil, sys
@@ -26,8 +28,15 @@ for l in rd(os.path.join(EST, 'lexico.txt')).split('\n'):
         f = l.split('|')
         LEX[f[0]] = (f[1], f[2] if len(f) > 2 else '')
 WLC = json.loads(rd(os.path.join(SITE, 'dados', 'genesis_wlc.json')))
+# capítulos em preparo: ficam fora do site, com os seus versículos, até a linha "preparo" sair do cabeçalho
+PREP, FORA = set(), set()
+for p in sorted(glob.glob(os.path.join(EST, '[0-9][0-9].md'))):
+    h = rd(p).split('\n\n', 1)[0]; n = os.path.basename(p)[:2]; m = re.search(r'^range: (\d+:\d+)[–-](?:(\d+):)?(\d+)', h, re.M)
+    if re.search(r'^preparo: ', h, re.M) and m and not ('--confere' in sys.argv and str(int(n)) in sys.argv):
+        z = '%s:%s' % (m.group(2) or m.group(1).split(':')[0], m.group(3)); PREP.add(int(n)); FORA.update(list(WLC)[list(WLC).index(m.group(1)):list(WLC).index(z) + 1])
 occ, HEB, forms = collections.defaultdict(list), {}, {}
 for ref, ws in WLC.items():
+    if ref in FORA: continue
     row = []
     for w, lem, m in ws:
         ids = [re.match(r'\d+', p.strip()).group() if re.match(r'\d+', p.strip()) else p.strip() for p in lem.split('/')]
@@ -47,6 +56,7 @@ CAB, PAG = {}, {}   # capítulo -> as linhas do alto do arquivo; versículo -> c
 def cabecas():
     refs = list(HEB); so = lambda s: re.sub('[^א-ת]', '', s)
     for p in sorted(glob.glob(os.path.join(EST, '[0-9][0-9].md'))):
+        if int(os.path.basename(p)[:2]) in PREP: continue
         m = dict(l.split(': ', 1) for l in rd(p).split('\n\n', 1)[0].split('\n') if ': ' in l); n = int(m['n']); CAB[n] = m; e = lambda x: errors.append('cabeçalho do capítulo %d: %s' % (n, x))
         for k in ('title', 'thesis'):
             if not m.get(k, '').strip(): e('falta "%s"' % k)
@@ -313,12 +323,14 @@ def capitulo(path):
         for a, x in TRI.findall(com):
             if a == '>': continue
             mudou = 1
+            if a == 'lista' and not aprende[i]: errors.append('cap %s, passo "%s": a lista precisa de uma chave no mesmo passo, para o leitor poder voltar a ela' % (meta['n'], nome)); continue
             if a == 'lista': tit, its = x.split('|'); lista = {'t': inline(tit.strip(), False), 'k': aprende[i][-1]}; est = [[y.strip(), 0] for y in its.split(';')]; continue
             for y in [z.strip() for z in x.split(';')]:
                 if a == 'novo': est.append([y, 3]); continue
                 alvo = [e for e in est if e[0] == y]
                 if not alvo: errors.append('fora da lista do que falta: ' + y); continue
                 alvo[0][1] = {'risca': 2, 'meio': 1}[a]
+        if not per and (aprende[i] or mudou): errors.append('cap %s, passo "%s": tem chave ou lista, mas não tem pergunta (o terceiro campo do título)' % (meta['n'], nome))
         com = TRI.sub('', TRI.sub('\n\n[[leva]]\n\n', com, count=1))
         verses = []
         for l in vs.strip().split('\n'):
@@ -331,6 +343,8 @@ def capitulo(path):
         if per:
             aqui = [k for l in aprende[i:] for k in l]; tem = [k for k in dict.fromkeys(filter(None, (qual(m.group(1)) for m in CHAVE.finditer(com)))) if k not in aqui]
             cenas[-1].update({'q': inline(per, False), 'ap': aprende[i], 'us': tem, 'es': [list(e) for e in est], 'mu': mudou})
+    semq = [c['nome'] for c in cenas if not c.get('q')]
+    if 0 < len(semq) < len(cenas): print('aviso: capítulo %s com a trilha pela metade; o mapa do caminho só aparece quando todo passo tiver pergunta. Faltam: %s' % (meta['n'], '; '.join(semq)))
     # fecho: último "## " da última cena vai para um bloco próprio
     h = cenas[-1]['h']; i = h.rfind('<h3>')
     fecho = h[i:] if i > 0 else ''
@@ -354,6 +368,7 @@ def achados():
     out = []
     for bl in re.split(r'^@', rd(os.path.join(EST, 'achados.txt')), flags=re.M)[1:]:
         ls = bl.strip().split('\n'); f = [x.strip() for x in ls[0].split('|')]; ref, ano = [x.strip() for x in f[0].split('~')]
+        if ref in FORA: continue
         if len(f) != 6 or ref not in HEB: errors.append('achado malformado: ' + ls[0]); continue
         g = lambda c: next(l[len(c):].strip() for l in ls if l.startswith(c))
         fontes = [x.strip().split(' > ') for x in g('= ').split(' ; ')]
@@ -381,6 +396,7 @@ def biblia():
     for p in sorted(glob.glob(os.path.join(EST, 'biblia', '*.txt'))):
         for bl in re.split(r'^@', rd(p), flags=re.M)[1:]:
             ls = bl.strip().split('\n'); k, _, g = ls[0].partition('|')
+            if k.strip() not in occ: continue
             cmp, s = [], []
             for l in ls[1:]:
                 if l.startswith('> '):
@@ -430,6 +446,7 @@ def texto():
     out, todos = [], []
     for bl in re.split(r'^@', rd(os.path.join(EST, 'texto.txt')), flags=re.M)[1:]:
         cab, corpo = bl.split('\n', 1); n, rng, tit = [x.strip() for x in cab.split('|')]
+        if set(re.findall(r'^(\d+:\d+) ', corpo, re.M)) & FORA: continue
         u = {'n': int(n), 'r': rng, 't': tit, 'nota': '', 'p': [], 'd': []}; par = []; cru = {}
         for l in corpo.split('\n') + ['']:
             m = re.match(r'^(\d+:\d+) (.*)$', l)
@@ -475,7 +492,8 @@ def main():
     cabecas()
     if errors: print('\n'.join('ERRO ' + e for e in errors)); sys.exit(1)
     passagens(); sentidos(); ACH.extend(achados())
-    caps = [capitulo(p) for p in sorted(glob.glob(os.path.join(EST, '[0-9][0-9].md')))]
+    caps = [capitulo(p) for p in sorted(glob.glob(os.path.join(EST, '[0-9][0-9].md'))) if int(os.path.basename(p)[:2]) not in PREP]
+    if PREP: print('aviso: em preparo, fora do site: capítulo ' + ', '.join(map(str, sorted(PREP))))
     m0, d0 = dossie(os.path.join(EST, '00-dossie.md'))
     bib = biblia(); B = json.loads(rd(os.path.join(SITE, 'dados', 'biblia.json')))
     for k in occ:
@@ -500,6 +518,7 @@ def main():
     if os.path.exists(fj): data['film'] = json.loads(rd(fj))
     if errors:
         print('\n'.join('ERRO ' + e for e in errors)); sys.exit(1)
+    if '--confere' in sys.argv: return print('ok, nada falta para montar')
     key = 'bereshit-%d' % len(HEB)
     tpl = rd(os.path.join(SITE, 'src', 'app.html'))
     js = lambda p: rd(p).replace('</script', '<\\/script')

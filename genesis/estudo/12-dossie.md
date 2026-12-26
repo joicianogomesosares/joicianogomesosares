@@ -28,7 +28,7 @@ O texto também diz que, na noite em que ela foi levada, Abrão **rezou e chorou
 # judaismo | Leituras judaicas
 **O palácio iluminado.** O *Bereshit Rabbah* (39:1) explica o chamado com uma parábola. Um viajante vê um palácio iluminado, e a palavra hebraica também permite "em chamas". "Será possível que este palácio não tenha dono?", pergunta. E o dono aparece à janela: "Sou eu." Assim Abrão perguntava: "Será que este mundo não tem quem cuide dele?" Só então Deus lhe falou. A fé começa, nessa leitura, com alguém que vê o mundo pegando fogo e se recusa a passar reto.
 
-**As dez provas.** "Com dez provas foi provado Abraão, nosso pai, e resistiu a todas" (Mishná, *Avot* 5:3). As listas variam, mas quase todas incluem a partida, a fome e a tomada de Sarai: este capítulo teria três.
+**As dez provas.** "Com dez provas foi provado Abraão, nosso pai, e resistiu a todas" (Mishná, *Pirkei Avot* 5:3). As listas variam, mas quase todas incluem a partida, a fome e a tomada de Sarai: este capítulo teria três.
 
 **Um frasco de perfume.** Outro midrash compara Abraão a um vidro de perfume fechado num canto, que ninguém sente. Deus o tira do lugar para que o cheiro se espalhe (39:2). É uma boa resposta à pergunta de por que não podia ser abençoado em casa.
 

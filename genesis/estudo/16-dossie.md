@@ -6,7 +6,7 @@
 **O que os contratos não dizem.** Em nenhum deles a escrava assina, é consultada ou tem nome de família. O Gênesis é o único texto antigo que segue a moça até o deserto para saber o que ela tem a dizer.
 
 # arqueologia | O caminho de Sur
-**O muro.** O *Sinuhe* egípcio, por volta de 1900 a.C., menciona os "Muros do Governante, feitos para conter os asiáticos". Era uma linha de fortalezas na borda do Delta, perto do atual canal de Suez. Um caminho antigo cruzava o norte do Sinai dali até Bersebá, com poços a um ou dois dias de marcha um do outro. Agar estava na estrada certa.
+**O muro.** O *Sinuhe* egípcio, por volta de 1900 a.C., menciona os "Muros do Governante, feitos para conter os asiáticos". Era uma linha de fortalezas na borda do Delta, perto do atual canal de Suez. Um caminho antigo cruzava o norte do Sinai dali até Berseba, com poços a um ou dois dias de marcha um do outro. Agar estava na estrada certa.
 
 **Cades.** A região de Ain el-Qudeirat, no nordeste do Sinai, tem a fonte mais abundante do deserto. O poço de Agar ficava perto. A posição exata não é conhecida. Beduínos apontam mais de um.
 

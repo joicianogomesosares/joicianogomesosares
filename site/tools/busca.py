@@ -10,11 +10,11 @@ Uso (vários pedidos de uma vez; a numeração é a das nossas Bíblias; precisa
 import json, os, pickle, re, sys
 from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comum import AT, BIB, EST, NT, OSIS, bras, hebr, rd
+from comum import AT, BIB, EST, NT, OSIS, bancada, bras, hebr, rd
 from hebraico import translit
 
 DIC = dict(zip(OSIS, AT)); VOL = dict(zip(AT, OSIS))
-if not os.path.exists(os.path.join(BIB, 't.pkl')): sys.exit('Falta a bancada. Rode antes: python3 site/tools/prepara.py')
+bancada()
 T = pickle.load(open(os.path.join(BIB, 't.pkl'), 'rb'))
 limpa = lambda w: re.sub('[\u0591-\u05af\u05bd]', '', w)
 

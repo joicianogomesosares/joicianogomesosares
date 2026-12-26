@@ -33,7 +33,7 @@ As genealogias tinham função prática. Definiam herança, casamento, sacerdóc
 
 **Enoque, elevado e rebaixado.** O *Primeiro Livro de Enoque* foi muito lido no tempo do Segundo Templo; em Qumran acharam-se onze manuscritos em aramaico. Na mística posterior ele se transforma no anjo **Metatron**, escriba celeste, "o pequeno YHWH". Contra esse entusiasmo, o *Bereshit Rabbah* (25:1) diz que ora era justo, ora ímpio. A discrição do versículo 24 foi preenchida pelos dois lados, conforme o que temiam.
 
-**Dez gerações.** "Dez gerações de Adão a Noé, para mostrar quão longa é a paciência de Deus, pois todas o provocavam, até que ele trouxe sobre elas as águas" (*Avot* 5:2).
+**Dez gerações.** "Dez gerações de Adão a Noé, para mostrar quão longa é a paciência de Deus, pois todas o provocavam, até que ele trouxe sobre elas as águas" (*Pirkei Avot* 5:2).
 
 # cristianismo | Leituras cristãs
 **A lista de Lucas** (3:23–38) sobe de Jesus até Adão, passando por todos estes nomes, e termina "de Adão, de Deus". Mateus começara em Abraão, o pai de Israel. Lucas, que escrevia para gregos, foi até o pai de todos.

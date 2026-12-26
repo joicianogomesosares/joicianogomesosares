@@ -14,6 +14,11 @@ NT = dict(zip('Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2T
 rd = lambda p: open(p, encoding='utf-8').read()
 
 
+def bancada():
+    """para o programa, com o remédio, se a pesquisa ainda não foi preparada neste computador"""
+    if not all(os.path.exists(os.path.join(BIB, f)) for f in ('t.pkl', 'conc.json', 'strong.json')): raise SystemExit('Falta a bancada de pesquisa (trabalho/biblia/). Rode antes, uma vez só: python3 site/tools/prepara.py')
+
+
 def grava(p, t):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as f: f.write(t)
@@ -44,9 +49,9 @@ def capitulos():
 TRILHA = re.compile(r'^=(>|lista|risca|meio|novo) .*$', re.M)
 
 
-def capitulo(n):
-    """genesis/estudo/NN.md aberto em peças: cabeçalho, abertura, passos (com os versículos de cada um) e fecho"""
-    t = rd(os.path.join(EST, '%02d.md' % int(n))); head, body = t.split('\n\n', 1)
+def capitulo(n, t=None):
+    """genesis/estudo/NN.md (ou o texto t) aberto em peças: cabeçalho, abertura, passos (com os versículos de cada um) e fecho"""
+    t = t or rd(os.path.join(EST, '%02d.md' % int(n))); head, body = t.split('\n\n', 1)
     meta = dict(l.split(': ', 1) for l in head.split('\n') if ': ' in l); parts = re.split(r'^# ', body, flags=re.M); passos = []; fecho = ''
     for p in parts[1:]:
         tl, rest = p.split('\n', 1); nome, faixa, q = ([x.strip() for x in tl.split('|')] + [''])[:3]; vs, com = rest.split('~~~', 1)

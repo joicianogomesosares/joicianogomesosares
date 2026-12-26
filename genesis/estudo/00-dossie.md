@@ -56,7 +56,7 @@ Com Abraão, o quadro muda menos do que se imagina. Nenhum documento do seu temp
 Convém distinguir três perguntas que costumam ser misturadas: *aconteceu?*, *o que o autor quis dizer?* e *isso é verdade?* A arqueologia ajuda na primeira, às vezes. Ajuda muito na segunda. A terceira não se decide com pá.
 
 # modos | Os muitos modos de ler
-**Judaico.** A leitura rabínica distingue quatro níveis, lembrados pela sigla *PaRDeS* ("pomar"): o sentido simples (*peshat*), a alusão (*remez*), a busca que interroga cada detalhe (*derash*) e o segredo (*sod*). O texto é inesgotável: "revira-a e torna a revirá-la, que tudo está nela" (*Avot* 5:22).
+**Judaico.** A leitura rabínica distingue quatro níveis, lembrados pela sigla *PaRDeS* ("pomar"): o sentido simples (*peshat*), a alusão (*remez*), a busca que interroga cada detalhe (*derash*) e o segredo (*sod*). O texto é inesgotável: "revira-a e torna a revirá-la, que tudo está nela" (*Pirkei Avot* 5:22).
 
 **Cristão.** Os antigos também falavam de quatro sentidos: o literal, o que aponta para Cristo, o que orienta a conduta e o que aponta para o fim. Tomás de Aquino advertia que todos devem se apoiar no literal.
 

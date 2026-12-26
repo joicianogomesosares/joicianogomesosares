@@ -81,7 +81,7 @@ function abreChave(k, de) {
   mostraPainel('<p class="cho">Chave aprendida em ' + vl(x.v) + '</p><p class="pas">' + x.n + '</p><p>' + x.t + '</p>' + r + (x.u.length ? '<h4>Onde ela serve</h4><p>' + vls(x.u) + '.' + (x.m.length ? ' E, mais adiante no livro, em ' + vls(x.m) + '.' : '') + '</p>' : ''), de, 'pas cha');
 }
 function caminho(c) {
-  if (!c.cenas[0].q) return '';
+  if (!c.cenas.every(function (s) { return s.q; })) return '';
   return '<nav class="cam" aria-label="O caminho deste capítulo"><h2>O caminho deste capítulo</h2><p>Cada pergunta nasce da resposta anterior.</p><ol>' + c.cenas.map(function (s, i) { return '<li><a href="#" data-s="cena' + i + '"' + ((S.lidas || {})[c.n + '.' + i] ? ' class="lida"' : '') + '><i>' + (i + 1) + '</i><span>' + s.q + '</span><small>' + s.ref + '</small></a></li>'; }).join('') + '</ol></nav>';
 }
 function jaTem(s, i) { return s.us && s.us.length ? '<div class="col jt" data-i="' + i + '"><b>Para este passo, você já tem</b><ul>' + s.us.map(function (k) { return '<li><button type="button" data-ch="' + k + '">' + D.ch[k].n + '</button></li>'; }).join('') + '</ul></div>' : ''; }

@@ -4,7 +4,8 @@ Uso: python3 site/tools/originais.py      (precisa da bancada: python3 site/tool
 A numeração é a das nossas Bíblias. Os livros que só existem em grego, ou fora da Bíblia hebraica, vêm de genesis/estudo/originais.txt."""
 import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comum import BIB, EST, NT, SITE, hebr, rd
+from comum import BIB, EST, NT, SITE, bancada, hebr, rd
+bancada()
 
 at = json.loads(rd(os.path.join(BIB, 'conc.json')))['txt']; gr = {}
 for l in open(os.path.join(BIB, 'nt.csv'), encoding='utf-8-sig'):

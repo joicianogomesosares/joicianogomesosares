@@ -22,7 +22,7 @@ Os Targumim fizeram outra coisa: inventaram a conversa inteira. Caim diz: "Vejo 
 # judaismo | Leituras judaicas
 **Por que brigaram?** O *Bereshit Rabbah* (22:7) recolhe três opiniões. Dividiram o mundo, um ficou com a terra e o outro com as coisas móveis, e cada um expulsava o outro do que era seu: a **propriedade**. Ou discutiam em qual território seria construído o Templo: a **religião**. Ou disputavam uma mulher: o **desejo**. Em três linhas, os rabinos fizeram o inventário das guerras.
 
-**Deus no banco dos réus.** O rabino Shimon bar Yochai disse algo que ele mesmo achava difícil de pronunciar: é como dois gladiadores lutando diante do rei. Se o rei quisesse, os separaria. Não quis, e um matou o outro, que gritou: "Quem pedirá justiça por mim diante do rei?" (*Bereshit Rabbah* 22:9). Ele lia "clama a mim", *'elay*, como "clama **contra** mim", *'alay*. A tradição não apagou a queixa. Guardou-a, com a ressalva de que é duro dizê-la.
+**Deus no banco dos réus.** O rabino Shimon bar Yohai disse algo que ele mesmo achava difícil de pronunciar: é como dois gladiadores lutando diante do rei. Se o rei quisesse, os separaria. Não quis, e um matou o outro, que gritou: "Quem pedirá justiça por mim diante do rei?" (*Bereshit Rabbah* 22:9). Ele lia "clama a mim", *'elay*, como "clama **contra** mim", *'alay*. A tradição não apagou a queixa. Guardou-a, com a ressalva de que é duro dizê-la.
 
 **A morte de Caim.** Outro midrash conta que ele foi morto por engano na sétima geração, por seu descendente Lameque, cego, que caçava guiado por um menino. Isso explicaria o "homem" e o "menino" do canto.
 

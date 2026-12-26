@@ -33,11 +33,11 @@ O **monte Sodoma**, a sudoeste, tem uns onze quilômetros de comprimento e cente
 **Moabe em grego.** A Septuaginta acrescenta a tradução que faltava: "e chamou seu nome Moabe, dizendo: do meu pai".
 
 # judaismo | A medida de Sodoma
-**"O meu é meu, e o teu é teu."** Assim fala o homem comum, diz a Mishná. E acrescenta: "há quem diga que esta é a medida de Sodoma" (*Avot* 5:10). Não roubar nem dar. Para os rabinos, é assim que uma cidade começa a pegar fogo.
+**"O meu é meu, e o teu é teu."** Assim fala o homem comum, diz a Mishná. E acrescenta: "há quem diga que esta é a medida de Sodoma" (*Pirkei Avot* 5:10). Não roubar nem dar. Para os rabinos, é assim que uma cidade começa a pegar fogo.
 
 **Leis de Sodoma.** O Talmude inventou um código para a cidade (*Sanhedrin* 109). Havia uma cama única para hóspedes: quem fosse comprido era cortado, quem fosse curto era esticado. Os pobres ganhavam moedas marcadas com o nome do doador, que nenhuma padaria aceitava. Quando morriam de fome, cada um recolhia a sua moeda. Uma jovem que levava pão escondido no cântaro foi untada de mel e posta no muro para as abelhas. "Este é o clamor que subiu."
 
-**O sal.** A mulher de Ló, segundo o Midrash, pecou com sal: foi às vizinhas pedir um pouco, "porque temos visitas", e assim os denunciou. Outros foram mais gentis, e disseram que ela se virou por compaixão das filhas que ficaram (*Pirqê de-Rabi Eliezer* 25). Lá ela tem nome: Edite.
+**O sal.** A mulher de Ló, segundo o Midrash, pecou com sal: foi às vizinhas pedir um pouco, "porque temos visitas", e assim os denunciou. Outros foram mais gentis, e disseram que ela se virou por compaixão das filhas que ficaram (*Pirkei de-Rabbi Eliezer* 25). Lá ela tem nome: Edite.
 
 **As filhas.** O Talmude contrasta pai e filhas. Elas agiram "em nome do Céu", para que o mundo não acabasse. A mais velha foi recompensada, porque dela nasceu Rute (*Horayot* 10b; *Nazir* 23b).
 
