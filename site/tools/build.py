@@ -2,6 +2,14 @@
 
 Lê genesis/estudo/NN.md (texto e comentário), NN-dossie.md (dossiês), lexico.txt e o texto hebraico
 (site/dados/genesis_wlc.json). Uso: python3 site/tools/build.py
+
+Tudo o que é de um capítulo só fica no arquivo dele. O cabeçalho de NN.md tem:
+  n: 2   ·   title: …   ·   range: 2:4–25   ·   thesis: …
+  art:  arquivo em site/img | larga ou retrato | ponto da imagem que nunca é cortado | autor, título, ano e museu
+  abre: letras hebraicas | leitura | tradução | versículo      (a palavra da abertura do site)
+  cor:  tema claro | tema escuro | fundo da capa | brilho da palavra na abertura
+  clima: 12      (opcional: empresta o movimento da pintura de outro capítulo; sem ele vale o de site/src/atmos.js)
+Se algo faltar ou não bater, o site não é montado, e cada linha ERRO diz o quê e onde.
 """
 import base64, collections, glob, html, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -33,6 +41,34 @@ STRONG = json.loads(rd(os.path.join(SITE, 'dados', 'raizes.json')))
 BOOKS = set('Gn Êx Lv Nm Dt Js Jz Rt Sm Rs Cr Ed Ne Et Jó Sl Pv Ec Ct Is Jr Lm Ez Dn Os Jl Am Ob Jn Mq Na Hc Sf Ag Zc Ml Mt Mc Lc Jo At Rm Co Gl Ef Fp Cl Ts Tm Tt Fm Hb Tg Pe Jd Ap Sb Br Eclo'.split())
 REF = re.compile(r'(?P<b>(?:[1-3] ?)?[A-ZÊ][a-zóêãíx]{1,3} )?(?<!\d)(?P<c>\d{1,3}):(?P<v>\d{1,3})')
 errors = []
+
+# ------------------------------------------------------------- o cabeçalho de cada capítulo
+CAB, PAG = {}, {}   # capítulo -> as linhas do alto do arquivo; versículo -> capítulo do estudo em que ele está (2:1–3 fica no 1)
+def cabecas():
+    refs = list(HEB); so = lambda s: re.sub('[^א-ת]', '', s)
+    for p in sorted(glob.glob(os.path.join(EST, '[0-9][0-9].md'))):
+        m = dict(l.split(': ', 1) for l in rd(p).split('\n\n', 1)[0].split('\n') if ': ' in l); n = int(m['n']); CAB[n] = m; e = lambda x: errors.append('cabeçalho do capítulo %d: %s' % (n, x))
+        for k in ('title', 'thesis'):
+            if not m.get(k, '').strip(): e('falta "%s"' % k)
+        r = re.match(r'(\d+:\d+)[–-](?:(\d+):)?(\d+)$', m.get('range', '')); a, z = (r.group(1), '%s:%s' % (r.group(2) or r.group(1).split(':')[0], r.group(3))) if r else ('', '')
+        if a not in HEB or z not in HEB: e('faixa de versículos "%s" (o hebraico está na base? python3 site/tools/capitulo_novo.py %d)' % (m.get('range'), n)); continue
+        for v in refs[refs.index(a):refs.index(z) + 1]:
+            if v in PAG: e('%s já está no capítulo %d' % (v, PAG[v]))
+            PAG[v] = n
+        for k, q in (('art', 4), ('abre', 4), ('cor', 4)):
+            m[k] = [x.strip() for x in m.get(k, '').split('|')]
+            if len(m[k]) != q or not all(m[k]): e('"%s" precisa de %d partes separadas por |' % (k, q)); m[k] = (m[k] + [''] * q)[:q]
+        for s in ('.jpg', '_p.jpg', '_m.webp'):
+            if not os.path.exists(os.path.join(SITE, 'img', m['art'][0] + s)): e('falta a imagem site/img/%s%s (python3 site/tools/imagens.py)' % (m['art'][0], s))
+        if m['art'][1] not in ('larga', 'retrato'): e('a pintura é "larga" ou "retrato", e veio "%s"' % m['art'][1])
+        if not any(so(m['abre'][0]) and so(m['abre'][0]) in so(w[0]) for w in HEB.get(m['abre'][3], [])): e('a palavra de abertura %s não está em %s' % (m['abre'][0], m['abre'][3]))
+        if not all(re.match(r'#[0-9a-f]{6}$', x) for x in m['cor']): e('cor fora do formato #a3231b')
+    for v in refs:
+        if v not in PAG: errors.append('versículo sem capítulo: ' + v); PAG[v] = int(v.split(':')[0])
+
+def tons():
+    """as cores de cada capítulo, para app.css"""
+    return '\n'.join('[data-cap="%d"]{--a:%s;--c:%s}[data-tema=escuro][data-cap="%d"]{--a:%s}' % (n, m['cor'][0], m['cor'][2], n, m['cor'][1]) for n, m in CAB.items())
 
 # estudo das passagens de outros livros: o capítulo inteiro (PASC) e o versículo citado (PASV)
 PASC, PASV = {}, {}
@@ -81,7 +117,7 @@ def inline(t, refs=True):
         hold.append(h); return '\x00%d\x00' % (len(hold) - 1)
     def term(m):
         w, n = m.group(1), m.group(2)
-        if n not in occ: errors.append('lema fora de Gn 1–20: %s|%s' % (w, n)); return '*%s*' % w
+        if n not in occ: errors.append('raiz que não aparece nos capítulos prontos: {%s|%s}' % (w, n)); return '*%s*' % w
         return keep('<button class="t" data-l="%s">%s</button>' % (n, html.escape(w, quote=False).replace("'", '’')))
     t = re.sub(r'\{([^|{}]+)\|(\d+)(?:\|[^{}]*)?\}', term, t)
     if refs:
@@ -160,10 +196,11 @@ def pinta(vs, regs):
                 v[1] = [''.join(x if x.startswith('<') else rx.sub(lambda m: '\x05%s\x06%s\x07' % (k, m.group(1)), x) for x in re.split(r'(\x05.*?\x07|<[^>]+>)', l)) if '\x05' not in l else ''.join(x if x.startswith(('<', '\x05')) else rx.sub(lambda m: '\x05%s\x06%s\x07' % (k, m.group(1)), x) for x in re.split(r'(\x05.*?\x07|<[^>]+>)', l)) for l in v[1]]
     for v in vs: v[1] = [re.sub('\x05(\\d+)\x06', r'<button class="kp" data-k="\1" data-l="\1">', l).replace('\x07', '</button>') for l in v[1]]
 
-JUNTO = re.compile(r'([“‘(\[]*)(<button[^>]*class="(?:kp|t|rx)"[^>]*>[^<]*</button>)([,.;:!?”’)\]…]*)')
+_BT = r'<button[^>]*class="(?:kp|t|rx)"[^>]*>[^<]*</button>'
+JUNTO = re.compile(r'([“‘(\[]*)(<(strong|em)>%s</\3>|%s)([,.;:!?”’)\]…]*)' % (_BT, _BT))
 def junta(o):
     """prende a pontuação à palavra tocável, para a vírgula não cair sozinha na linha de baixo"""
-    if isinstance(o, str): return JUNTO.sub(lambda m: '<nobr>%s</nobr>' % m.group(0) if m.group(1) or m.group(3) else m.group(0), o) if '<button' in o else o
+    if isinstance(o, str): return JUNTO.sub(lambda m: '<nobr>%s</nobr>' % m.group(0) if m.group(1) or m.group(4) else m.group(0), o) if '<button' in o else o
     if isinstance(o, dict): return {k: junta(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)): return [junta(v) for v in o]
     return o
@@ -188,9 +225,7 @@ def dims(k):
     try: return Image.open(os.path.join(SITE, 'img', k + '.jpg')).size
     except Exception: return (4, 3)
 
-def page_of(key):
-    c, v = map(int, key.split(':'))
-    return 1 if c == 2 and v <= 3 else c
+def page_of(key): return PAG[key]
 
 SENT = {}
 def sentidos():
@@ -258,9 +293,7 @@ def dossie(path):
     return meta, secs
 
 def capitulo(path):
-    t = rd(path)
-    head, body = t.split('\n\n', 1)
-    meta = dict(l.split(': ', 1) for l in head.split('\n') if ': ' in l)
+    body = rd(path).split('\n\n', 1)[1]; meta = CAB[int(os.path.basename(path)[:2])]
     parts = re.split(r'^# ', body, flags=re.M)
     cenas, seen, r0 = [], [], {}
     CAP[0] = int(meta['n']); aprende = [[] for _ in parts[1:]]; lista = {}; est = []
@@ -299,9 +332,10 @@ def capitulo(path):
             aqui = [k for l in aprende[i:] for k in l]; tem = [k for k in dict.fromkeys(filter(None, (qual(m.group(1)) for m in CHAVE.finditer(com)))) if k not in aqui]
             cenas[-1].update({'q': inline(per, False), 'ap': aprende[i], 'us': tem, 'es': [list(e) for e in est], 'mu': mudou})
     # fecho: último "## " da última cena vai para um bloco próprio
-    h = cenas[-1]['h']; i = h.rfind('<h3>') if int(meta['n']) != 7 else h.find('<h3>')
+    h = cenas[-1]['h']; i = h.rfind('<h3>')
     fecho = h[i:] if i > 0 else ''
     if fecho: cenas[-1]['h'] = h[:i]
+    else: errors.append('cap %s: falta o fecho, um "## " depois do último passo' % meta['n'])
     # o último "→" de cada passo é a ponte para o passo seguinte
     for c in cenas:
         j = c['h'].rfind('<p class="gan">')
@@ -313,7 +347,7 @@ def capitulo(path):
     for d in ds:
         if d['id'] == 'arqueologia': d['h'] += '<h4>Peças ligadas a este capítulo</h4>' + ''.join(a['h'] for a in ACH if page_of(a['v']) == n)
     words = len(re.sub(r'<[^>]+>', ' ', ''.join(c['h'] for c in cenas) + fecho + ''.join(d['h'] for d in ds)).split())
-    return {'n': n, 'title': meta['title'], 'range': meta['range'], 'art': meta['art'], 'thesis': inline(meta['thesis'], False), 'intro': intro, 'k0': list(r0), 'cor': cores(ordem, {}), 'cenas': cenas, 'fecho': fecho, 'dossie': ds, 'min': round(words / 200), 'li': lista}
+    return {'n': n, 'title': meta['title'], 'range': meta['range'], 'art': meta['art'], 'abre': meta['abre'] + meta['cor'][3:], 'clima': int(meta.get('clima', 0)), 'thesis': inline(meta['thesis'], False), 'intro': intro, 'k0': list(r0), 'cor': cores(ordem, {}), 'cenas': cenas, 'fecho': fecho, 'dossie': ds, 'min': round(words / 200), 'li': lista}
 
 def achados():
     """genesis/estudo/achados.txt: peças arqueológicas presas a um versículo"""
@@ -409,9 +443,28 @@ def texto():
                 par = []
             elif l[0] != '#': errors.append('linha solta em texto.txt: ' + l[:50])
         if 'q' in u and set(u['q']) != {v[0] for p in u['p'] for v in p}: errors.append('unidade %d: faltam sentidos: %s' % (u['n'], {v[0] for p in u['p'] for v in p} ^ set(u['q'])))
+        fala = volta = 0   # nas falas não entra acréscimo; as aspas são seguidas de um versículo a outro
+        for k, x in cru.items():
+            for c in x:
+                if c == '"': fala ^= 1
+                elif c == '‹':
+                    if fala: errors.append('acréscimo dentro de uma fala em %s' % k)
+                    volta = fala
+                elif c == '›': fala = volta
+        if fala: errors.append('unidade %d da leitura: aspas que abrem e não fecham' % u['n'])
         escolhas(u, cru); out.append(u)
     if todos != list(HEB): errors.append('texto.txt não tem os mesmos versículos do hebraico, na mesma ordem')
     return out
+
+def espelha(vai, dist):
+    """deixa a pasta do site pronto só com estes arquivos (e o index.html), copiando apenas o que mudou"""
+    for r, a in vai.items():
+        b = os.path.join(dist, r); s = os.stat(a)
+        if not os.path.exists(b) or (os.stat(b).st_size, int(os.stat(b).st_mtime)) != (s.st_size, int(s.st_mtime)): os.makedirs(os.path.dirname(b), exist_ok=True); shutil.copy2(a, b)
+    for d, _, fs in os.walk(dist):
+        for f in fs:
+            r = os.path.relpath(os.path.join(d, f), dist).replace(os.sep, '/')
+            if r not in vai and r != 'index.html': os.remove(os.path.join(d, f)); print('saiu do site pronto:', r)
 
 def scramble(obj, key):
     raw = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode()
@@ -419,6 +472,8 @@ def scramble(obj, key):
     return base64.b64encode(bytes(b ^ k[i % len(k)] ^ ((i * 31) & 255) for i, b in enumerate(raw))).decode()
 
 def main():
+    cabecas()
+    if errors: print('\n'.join('ERRO ' + e for e in errors)); sys.exit(1)
     passagens(); sentidos(); ACH.extend(achados())
     caps = [capitulo(p) for p in sorted(glob.glob(os.path.join(EST, '[0-9][0-9].md')))]
     m0, d0 = dossie(os.path.join(EST, '00-dossie.md'))
@@ -448,21 +503,16 @@ def main():
     key = 'bereshit-%d' % len(HEB)
     tpl = rd(os.path.join(SITE, 'src', 'app.html'))
     js = lambda p: rd(p).replace('</script', '<\\/script')
-    rep = {'/*@CSS*/': rd(os.path.join(SITE, 'src', 'app.css')), '/*@BASEMAP*/': js(os.path.join(SITE, 'src', 'basemap.js')),
+    rep = {'@NCAPS': str(max(CAB)), '/*@CSS*/': rd(os.path.join(SITE, 'src', 'app.css')).replace('/*@CORES*/', tons()), '/*@BASEMAP*/': js(os.path.join(SITE, 'src', 'basemap.js')),
            '/*@LETRAS*/': js(os.path.join(SITE, 'src', 'letras.js')), '/*@CENAS*/': js(os.path.join(SITE, 'src', 'cenas.js')), '/*@MUNDO*/': js(os.path.join(SITE, 'src', 'mundo.js')), '/*@ATMOS*/': js(os.path.join(SITE, 'src', 'atmos.js')), '/*@INICIO*/': js(os.path.join(SITE, 'src', 'inicio3d.js')), '/*@FIG*/': js(os.path.join(SITE, 'src', 'figuras.js')), '/*@APP*/': js(os.path.join(SITE, 'src', 'app.js')), '@PAYLOAD': scramble(data, key), '@KEY': key}
     for a, b in rep.items():
         assert a in tpl, a
         tpl = tpl.replace(a, b)
-    dist = os.environ.get('SITE_DIST') or os.path.join(SITE, 'dist')
-    shutil.rmtree(dist, ignore_errors=True); os.makedirs(dist)
+    dist = os.environ.get('SITE_DIST') or os.path.join(SITE, 'dist'); vai = {}
+    for d in ('img', 'fonts'): vai.update({'%s/%s' % (d, f): os.path.join(SITE, d, f) for f in os.listdir(os.path.join(SITE, d))})
+    for k in data.get('film', {}): vai.update({'video/%s.%s' % (k, e): os.path.join(SITE, 'video', k + '.' + e) for e in ('mp4', 'jpg')})
+    vai['three.min.js'] = os.path.join(SITE, 'vendor', 'three.min.js'); vai['tex.js'] = os.path.join(SITE, 'src', 'tex.js'); espelha(vai, dist)
     open(os.path.join(dist, 'index.html'), 'w', encoding='utf-8').write(tpl)
-    for d in ('img', 'fonts'): shutil.copytree(os.path.join(SITE, d), os.path.join(dist, d))
-    if 'film' in data:
-        os.makedirs(os.path.join(dist, 'video'))
-        for k in data['film']:
-            for e in ('mp4', 'jpg'): shutil.copy(os.path.join(SITE, 'video', k + '.' + e), os.path.join(dist, 'video'))
-    shutil.copy(os.path.join(SITE, 'vendor', 'three.min.js'), dist)
-    shutil.copy(os.path.join(SITE, 'src', 'tex.js'), dist)
     print('ok', len(caps), 'capítulos', len(HEB), 'versículos', len(lex), 'raízes', sum(len(c['dossie']) for c in caps) + len(d0), 'seções de dossiê', os.path.getsize(os.path.join(dist, 'index.html')) // 1024, 'KB')
 
 if __name__ == '__main__': main()

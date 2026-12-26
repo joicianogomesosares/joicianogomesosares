@@ -9,8 +9,9 @@ float gr(vec2 u,float e,vec2 v,float r,float o){u=u*e-v*t;vec2 i=floor(u),f=frac
 float ch(vec2 u,float e,float v,float l){u.x+=u.y*.14;u*=vec2(e,e/l);u.y+=t*v;vec2 i=floor(u),f=fract(u);float n=h1(vec2(i.x,floor(u.y+h1(vec2(i.x,1.))*9.)));float g=fract(u.y+h1(vec2(i.x,1.))*9.);return smoothstep(.07,0.,abs(f.x-.5))*smoothstep(0.,.35,g)*smoothstep(1.,.65,g)*step(.62,n);}\
 float ra(vec2 u,vec2 c,float k,float s){vec2 d=u-c;float a=atan(d.y,d.x);float r=length(d);return (.5+.5*ns(vec2(a*k+t*s,t*.13)))*ns(vec2(a*k*2.3-t*s*.7,3.))*smoothstep(1.3,0.,r);}\
 vec4 cl(vec2 u);void main(){vec2 u=vec2(vu.x*asp,vu.y);vec4 c=cl(u);float l=length((vu-(pt*.5+.5))*vec2(asp,1.));c.rgb+=vec3(1.,.86,.62)*smoothstep(.42,0.,l)*.10*step(-.99,pt.x);gl_FragColor=vec4(c.rgb,clamp(max(c.a,max(c.r,max(c.g,c.b))),0.,1.));}';
-/* cada clima devolve cor somada (rgb) e, se preciso, véu (a) */
+/* cada clima devolve cor somada (rgb) e, se preciso, véu (a). O 0 serve ao capítulo que ainda não tem o seu; "clima: 12" no cabeçalho empresta o de outro. */
 var CL = {
+0: 'vec4 cl(vec2 u){vec3 c=vec3(1.,.88,.66)*ra(u,vec2(.4*asp,1.05),3.,.06)*.36;c+=vec3(1.,.92,.72)*(gr(u,9.,vec2(.05,.16),.05,2.)+gr(u,15.,vec2(-.06,.24),.055,6.)*.6)*.7;return vec4(c,0.);}',
 1: 'vec4 cl(vec2 u){vec2 s=vec2(.46*asp,.66);float r=ra(u,s,3.2,.16);vec3 c=vec3(1.,.62,.2)*r*.42*(.8+.2*sin(t*1.3));c+=vec3(1.,.55,.18)*(gr(u,7.,vec2(.05,.5),.07,1.)+gr(u,13.,vec2(-.1,.9),.09,5.)*.8);return vec4(c,0.);}',
 2: 'vec4 cl(vec2 u){float r=ra(u,vec2(.55*asp,.78),2.6,.06);vec3 c=vec3(1.,.86,.72)*r*.26;c+=vec3(1.,.93,.6)*(gr(u,6.,vec2(.12,.08),.06,2.)+gr(u,11.,vec2(-.14,.12),.07,8.)*.7)*smoothstep(1.,.2,vu.y);float m=fb(vec2(u.x*1.4-t*.05,vu.y*5.))*smoothstep(.5,.18,vu.y)*smoothstep(0.,.14,vu.y);c+=vec3(.95,.86,.95)*m*.16;return vec4(c,0.);}',
 3: 'vec4 cl(vec2 u){vec2 s=vec2(.495*asp,.45);float r=ra(u,s,4.,.3);vec3 c=vec3(1.,.72,.36)*r*(.5+.22*ns(vec2(t*3.,1.)))*smoothstep(.95,.0,length(u-s));c+=vec3(1.,.45,.16)*gr(u,9.,vec2(-.35,.35),.07,3.)*smoothstep(.62,.1,vu.x);float m=fb(vec2(u.x*1.7+t*.07,vu.y*3.-t*.03));c+=vec3(.5,.42,.42)*smoothstep(.42,.9,m)*smoothstep(.75,.1,vu.x)*.35;return vec4(c,0.);}',
@@ -34,7 +35,7 @@ var CL = {
 };
 return function (host, n) {
   return CENA.vista(host, { plano: true, gira: false, dpr: .7, qps: 30, fundo: true, monta: function (A) {
-    var T = A.T, m = new T.ShaderMaterial({ uniforms: { t: { value: 0 }, asp: { value: 1 }, pt: { value: new T.Vector2(-2, -2) } }, vertexShader: 'varying vec2 vu;void main(){vu=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: COMUM + CL[n], transparent: true, depthTest: false, depthWrite: false, premultipliedAlpha: true, blending: T.NoBlending });
+    var T = A.T, m = new T.ShaderMaterial({ uniforms: { t: { value: 0 }, asp: { value: 1 }, pt: { value: new T.Vector2(-2, -2) } }, vertexShader: 'varying vec2 vu;void main(){vu=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: COMUM + (CL[n] || CL[0]), transparent: true, depthTest: false, depthWrite: false, premultipliedAlpha: true, blending: T.NoBlending });
     var q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; A.c.add(q); A.redim(function (w, h) { m.uniforms.asp.value = w / Math.max(1, h); });
     A.fr.push(function (dt, t) { m.uniforms.t.value = A.calmo ? 4 : t % 1000; if (A.pt.on && matchMedia('(hover:hover)').matches) m.uniforms.pt.value.set(A.pt.sx, A.pt.sy); });
   } });

@@ -1,8 +1,15 @@
-"""Prepara as obras de arte (domínio público) para o site. Uso: python3 site/tools/imagens.py <pasta com originais>"""
-import sys, os
+"""Prepara as obras de arte (domínio público ou CC0) para o site.
+Uso:
+  imagens.py obra.jpg c21_main                         pintura de abertura: gera site/img/c21_main.jpg, _p.jpg (lista) e _m.webp (celular)
+  imagens.py obra.jpg c21_hagar 1100                   imagem do meio do texto, com 1100 px de largura: gera só site/img/c21_hagar.jpg
+  imagens.py obra.jpg c21_main 1920 .02,.01,.98,.99    com recorte: esquerda, alto, direita, baixo, em partes de 1
+  imagens.py <pasta com os originais>                  refaz todas as da tabela M, dos capítulos 1 a 20
+Nome que termina em _main, ou que já é a "art:" de um capítulo, é pintura de abertura."""
+import glob, os, re, sys
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
-SRC, OUT = sys.argv[1], os.path.join(os.path.dirname(__file__), '..', 'img')
+if len(sys.argv) < 2: sys.exit(__doc__)
+SRC, OUT = sys.argv[1], os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'img')
 # nome final: (origem, recorte relativo [x0,y0,x1,y1] ou None, largura máxima)
 M = {
  'c1_bosch': ('c1_bosch', (.10, .10, .92, .93), 1200), 'c2_cole': ('c2_cole', None, 1920), 'c3_cole': ('c3_cole', None, 1920), 'c4_main': ('c4_main', None, 1920),
@@ -14,22 +21,24 @@ M = {
  'c16_main': ('r16', (.005, .005, .995, .99), 1920), 'c17_main': ('c18_guardi', (.01, .01, .99, .99), 1920), 'c18_main': ('c18_guardi2', (.01, .01, .99, .99), 1920), 'c19_main': ('r19', (.151, .183, .833, .75), 1920), 'c20_main': ('r20', (.005, .005, .995, .995), 1920),
  'x_gilg': ('x_gilg', None, 1000), 'x_leningrad': ('x_leningrad', None, 900),
 }
-CAPA = ('c1_blake', 'c2_cole', 'c3_cole', 'c4_main', 'c5_enoch', 'c6_main', 'c7_dore', 'c8_aiva') + tuple('c%d_main' % n for n in range(9, 21))
-for k, (s, crop, w) in M.items():
-    p = os.path.join(SRC, s + '.jpg')
-    if not os.path.exists(p):
-        print('falta', k); continue
-    try:
-        im = Image.open(p).convert('RGB')
-    except Exception:
-        print('ilegível', k); continue
-    if crop:
-        W, H = im.size
-        im = im.crop((int(crop[0]*W), int(crop[1]*H), int(crop[2]*W), int(crop[3]*H)))
-    if im.width > w:
-        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+CAPA = {re.search(r'^art: (\S+)', open(p, encoding='utf-8').read(), re.M).group(1) for p in glob.glob(os.path.join(OUT, '..', '..', 'genesis', 'estudo', '[0-9][0-9].md'))}
+
+
+def faz(k, p, crop, w):
+    try: im = Image.open(p).convert('RGB')
+    except Exception: print('ilegível', k); return
+    if crop: W, H = im.size; im = im.crop((int(crop[0] * W), int(crop[1] * H), int(crop[2] * W), int(crop[3] * H)))
+    if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     im.save(os.path.join(OUT, k + '.jpg'), quality=78, optimize=True, progressive=True)
-    t = im.copy(); t.thumbnail((900, 900)); t.save(os.path.join(OUT, k + '_p.jpg'), quality=74, optimize=True, progressive=True) if k in CAPA else None
-    if k in CAPA:
+    if k in CAPA or k.endswith('_main'):
+        t = im.copy(); t.thumbnail((900, 900)); t.save(os.path.join(OUT, k + '_p.jpg'), quality=74, optimize=True, progressive=True)
         m = im.copy(); m.thumbnail((1080, 1500)); m.save(os.path.join(OUT, k + '_m.webp'), quality=76, method=6)
     print(k, im.size)
+
+
+if os.path.isdir(SRC):
+    for k, (s, crop, w) in M.items():
+        p = os.path.join(SRC, s + '.jpg')
+        if os.path.exists(p): faz(k, p, crop, w)
+        else: print('falta', k)
+else: faz(sys.argv[2], SRC, [float(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 else None, int(sys.argv[3]) if len(sys.argv) > 3 else 1920)

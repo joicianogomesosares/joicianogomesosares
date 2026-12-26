@@ -1,0 +1,74 @@
+"""O que as ferramentas têm em comum: pastas, nomes dos livros, numeração dos versículos e leitura dos arquivos do estudo."""
+import glob, json, os, re
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+SITE, EST = os.path.join(ROOT, 'site'), os.path.join(ROOT, 'genesis', 'estudo')
+TRAB = os.environ.get('TRABALHO') or os.path.join(ROOT, 'trabalho')   # pasta de trabalho: fica fora do git, e prepara.py a refaz do zero
+BIB, FONTES, RASC, FOTOS = (os.path.join(TRAB, x) for x in ('biblia', 'fontes', 'rascunho', 'fotos'))
+
+OSIS = 'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal'.split()
+AT = 'Gn Êx Lv Nm Dt Js Jz Rt 1Sm 2Sm 1Rs 2Rs 1Cr 2Cr Ed Ne Et Jó Sl Pv Ec Ct Is Jr Lm Ez Dn Os Jl Am Ob Jn Mq Na Hc Sf Ag Zc Ml'.split()
+NT = dict(zip('Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev'.split(),
+              'Mt Mc Lc Jo At Rm 1Co 2Co Gl Ef Fp Cl 1Ts 2Ts 1Tm 2Tm Tt Fm Hb Tg 1Pe 2Pe 1Jo 2Jo 3Jo Jd Ap'.split()))
+
+rd = lambda p: open(p, encoding='utf-8').read()
+
+
+def grava(p, t):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f: f.write(t)
+
+
+# ------------------------------------------------------------- numeração: a das Bíblias brasileiras e a do hebraico
+_num = os.path.join(SITE, 'dados', 'numeracao.json')
+NUM = json.loads(rd(_num)) if os.path.exists(_num) else {}   # 'Sl 8:5' (brasileira) -> 'Sl 8:6' (hebraica); só os versículos em que diferem
+_vol = {v: k for k, v in NUM.items()}
+
+
+def hebr(r):
+    """referência das nossas Bíblias -> a do texto hebraico"""
+    return NUM.get(r, r)
+
+
+def bras(r):
+    """referência do texto hebraico -> a das nossas Bíblias. O título de um salmo é o versículo 1 do hebraico e não tem número nas nossas."""
+    return _vol.get(r) or (r.split(':')[0] + ' (título)' if r in NUM else r)
+
+
+# ------------------------------------------------------------- os arquivos do estudo
+def capitulos():
+    """números dos capítulos que já existem"""
+    return sorted(int(os.path.basename(p)[:2]) for p in glob.glob(os.path.join(EST, '[0-9][0-9].md')) if not p.endswith('00.md'))
+
+
+TRILHA = re.compile(r'^=(>|lista|risca|meio|novo) .*$', re.M)
+
+
+def capitulo(n):
+    """genesis/estudo/NN.md aberto em peças: cabeçalho, abertura, passos (com os versículos de cada um) e fecho"""
+    t = rd(os.path.join(EST, '%02d.md' % int(n))); head, body = t.split('\n\n', 1)
+    meta = dict(l.split(': ', 1) for l in head.split('\n') if ': ' in l); parts = re.split(r'^# ', body, flags=re.M); passos = []; fecho = ''
+    for p in parts[1:]:
+        tl, rest = p.split('\n', 1); nome, faixa, q = ([x.strip() for x in tl.split('|')] + [''])[:3]; vs, com = rest.split('~~~', 1)
+        if p is parts[-1] and '\n## ' in com: com, f = com.split('\n## ', 1); fecho = '## ' + f
+        trad = re.findall(r'^(\d+:\d+) (.*)$', vs, re.M); trilha = [m.group(0) for m in TRILHA.finditer(com)]; prosa = TRILHA.sub('', com)
+        # do rótulo [c:v] até o rótulo seguinte
+        cv = {}; k = None
+        for par in re.split(r'\n\s*\n', prosa.strip()):
+            m = re.match(r'^\[(\d+:\d+)\]\s*', par)
+            if m: k = m.group(1); par = par[m.end():]
+            if par.strip(): cv.setdefault(k, []).append(par.strip())
+        passos.append({'nome': nome, 'faixa': faixa, 'q': q, 'trad': trad, 'com': com.strip(), 'trilha': trilha, 'v': cv})
+    return {'n': int(n), 'meta': meta, 'intro': parts[0].strip(), 'passos': passos, 'fecho': fecho.strip(), 'tudo': t}
+
+
+def limpo(t):
+    """o texto como o leitor o lê: sem as marcas de cor, de chave, de figura e de negrito"""
+    t = re.sub(r'\[\[lado:(.*?)\]\]', lambda m: m.group(1).replace('|', ' ').replace(' / ', ' '), t, flags=re.S); t = re.sub(r'\[\[img:[^|\]]*\|(.*?)\]\]', r'\1', t, flags=re.S); t = re.sub(r'\[\[.*?\]\]', '', t, flags=re.S)
+    t = re.sub(r'\{#[^|{}]+\|([^{}]+)\}', r'\1', t); t = re.sub(r'\{([^|{}]+)\|[^{}]*\}', r'\1', t)
+    return re.sub(r'\*+|^#+ |^→ |^> ', '', t, flags=re.M)
+
+
+def achados():
+    """versículos de genesis/estudo/achados.txt, na ordem do arquivo"""
+    return re.findall(r'^@(\d+:\d+) ~', rd(os.path.join(EST, 'achados.txt')), re.M)
