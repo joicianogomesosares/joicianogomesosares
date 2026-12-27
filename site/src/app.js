@@ -25,7 +25,7 @@ function usaLivro(b) {
   GEN = D.lv.nome + ' 1' + (D.caps.length > 1 ? ' a ' + D.caps[D.caps.length - 1].n : '');
   if (b === 'gn') E = S; else { S.l = S.l || {}; E = S.l[b] = S.l[b] || {}; } /* onde o leitor parou em cada livro */
   html.setAttribute('data-livro', b); html.setAttribute('data-lg', LG); var m = $('.marca'); m.href = casa(b); m.innerHTML = D.lv.nome + '<span lang="' + LG + '">' + D.lv.letras + '</span>';
-  $$('#nav a').forEach(function (a) { a.setAttribute('href', '#' + PX + a.dataset.k); }); $('#aHeb legend').textContent = LI.N; $('#pal').setAttribute('aria-label', LI.da); window.FIG.PX = PX;
+  $$('#nav a').forEach(function (a) { a.setAttribute('href', '#' + PX + a.dataset.k); }); $('#aHeb legend').textContent = LI.N; $('#pal').setAttribute('aria-label', LI.da); window.FIG.PX = PX; window.FIG.vl = vl;
   $('#lvs').innerHTML = Object.keys(TUDO).filter(function (x) { return x !== b; }).map(function (x) { return '<a href="' + casa(x) + '">' + TUDO[x].lv.nome + '</a>'; }).join('');
 }
 function pr(r) { return '#' + PX + 'g' + verso[r].n + '-' + r.replace(':', '-'); } /* endereço do versículo no estudo */
@@ -83,7 +83,7 @@ function mostraPainel(h, de, cl) {
   if (de && de.isConnected && innerWidth <= 720) { var lim = innerHeight - P.offsetHeight - 24, y = de.getBoundingClientRect().bottom; if (y > lim) scrollBy({ top: y - lim, behavior: 'smooth' }); }
 }
 /* a trilha: o que se aprende num passo abre os seguintes */
-function vl(r) { return '<a class="r" href="' + pr(r) + '">' + r + '</a>'; }
+function vl(r) { return verso[r] ? '<a class="r" href="' + pr(r) + '">' + r + '</a>' : D.pav[D.lv.sigla + ' ' + r] ? '<button type="button" class="rx" data-p="' + D.lv.sigla + ' ' + r + '">' + r + '</button>' : r; }
 function vls(a) { return a.map(vl).join(', ').replace(/, ([^,]*)$/, ' e $1'); }
 function falta(c, i) { /* a lista do que falta, como estava no fim do passo i */
   var e = c.cenas[i] && c.cenas[i].es; if (!e || !e.length) return ''; var tx = ['ainda falta', 'pela metade', 'resolvido', 'novo'];
@@ -111,7 +111,7 @@ function chaveiro(c) {
 }
 /* em que livros dos 66 a palavra aparece */
 var NOMES = 'Gênesis,Êxodo,Levítico,Números,Deuteronômio,Josué,Juízes,Rute,1 Samuel,2 Samuel,1 Reis,2 Reis,1 Crônicas,2 Crônicas,Esdras,Neemias,Ester,Jó,Salmos,Provérbios,Eclesiastes,Cântico dos Cânticos,Isaías,Jeremias,Lamentações,Ezequiel,Daniel,Oseias,Joel,Amós,Obadias,Jonas,Miqueias,Naum,Habacuque,Sofonias,Ageu,Zacarias,Malaquias,Mateus,Marcos,Lucas,João,Atos,Romanos,1 Coríntios,2 Coríntios,Gálatas,Efésios,Filipenses,Colossenses,1 Tessalonicenses,2 Tessalonicenses,1 Timóteo,2 Timóteo,Tito,Filemom,Hebreus,Tiago,1 Pedro,2 Pedro,1 João,2 João,3 João,Judas,Apocalipse'.split(',');
-function livro(r) { var p = chave(r).split(' '), i = D.liv.indexOf(p[0]); return (NOMES[i] || { Sb: 'Sabedoria', Br: 'Baruc', Eclo: 'Eclesiástico', '2Mac': '2 Macabeus' }[p[0]] || p[0]) + ' ' + (p[0] === 'Jd' ? p[1].replace('1:', '') : p[1]); }
+function livro(r) { var p = chave(r).split(' '), i = D.liv.indexOf(p[0]); return (NOMES[i] || { Sb: 'Sabedoria', Br: 'Baruc', Eclo: 'Eclesiástico', Tb: 'Tobias', '2Mac': '2 Macabeus' }[p[0]] || p[0]) + ' ' + (p[0] === 'Jd' ? p[1].replace('1:', '') : p[1]); }
 function mil(n) { return String(n).replace(/(\d)(?=(\d{3})+$)/g, '$1.'); }
 function grafico(L) { /* L[7]: a palavra, na língua do livro; L[6]: as que lhe correspondem na outra língua da Bíblia */
   var gre = LG === 'el', c = [], th = 0, tg = 0, nh = L[7].length, gs = L[6].filter(function (g) { return D.gr[g]; }); for (var i = 0; i < 66; i++) c[i] = 0;

@@ -37,7 +37,7 @@ for (const f of fs.readdirSync(path.join(DIST, 'video')).sort()) {
   const b = fs.readFileSync(path.join(DIST, 'video', f)); if (f.endsWith('.jpg')) { const x = limpa(b); junta('video/' + f, x, ...medida(x)); continue; }
   const v = fatia(b), z = espremido(Buffer.concat([v.ini, ...v.seg.map(s => s[0])])); junta('video/' + f, Buffer.concat([pacote({ m: v.mime, d: v.dur, i: v.ini.length, s: v.seg.map(s => [s[0].length, s[1], s[2]]), z: z.length, t: v.ini.length + v.seg.reduce((a, s) => a + s[0].length, 0), n: b.length }, [z]), b]));
 }
-for (const f of ['three.min.js', 'tex.js']) { const b = fs.readFileSync(path.join(DIST, f)); junta(f, espremido(b), b.length); }
+for (const f of ['three.min.js', ...fs.readdirSync(DIST).filter(f => /^tex\w*\.js$/.test(f)).sort()]) { const b = fs.readFileSync(path.join(DIST, f)); junta(f, espremido(b), b.length); }
 
 /* ---------- textos: a letra trocada em tudo o que se lê ---------- */
 const imagens = s => s.replace(/<img\b[^>]*>/g, m => m.replace(/ src="(img\/[^"]+)"/, (_, p) => ' src="' + marca(p) + '"').replace(/ alt="([^"]*)"/, (_, a) => ' alt="' + H(a) + '"'));

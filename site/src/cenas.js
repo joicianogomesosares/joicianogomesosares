@@ -45,7 +45,7 @@ function vista(host, o) {
       clica: function (m, f, nome) { alvos.push([m, f]); }, redim: function (f) { (v.redins = v.redins || []).push(f); } };
     v.passo = function (dt, t) {
       var k = calmo ? 1 : Math.min(1, dt * 5.5); for (var i in a) a[i] += (alvo[i] - a[i]) * k; pt.sx += (pt.x - pt.sx) * Math.min(1, dt * 4); pt.sy += (pt.y - pt.sy) * Math.min(1, dt * 4);
-      if (!o.plano) { var est = Math.max(1, (o.asp || 1.15) / v.cam.aspect) * a.d; v.cam.position.set(a.x + est * Math.sin(a.f) * Math.sin(a.t), a.y + est * Math.cos(a.f), est * Math.sin(a.f) * Math.cos(a.t)); v.cam.lookAt(a.x, a.y, 0); }
+      if (!o.plano) { var est = Math.max(1, (o.asp || 1.15) / v.cam.aspect) * a.d; v.cam.position.set(a.x + est * Math.sin(a.f) * Math.sin(a.t), a.y + est * Math.cos(a.f), est * Math.sin(a.f) * Math.cos(a.t)); v.cam.lookAt(a.x, a.y, 0); v.cam.updateMatrixWorld(); }
       for (i = 0; i < fr.length; i++) fr[i](calmo ? 0 : dt, calmo ? 2 : t);
       for (i = 0; i < labs.length; i++) { var l = labs[i]; p3.copy(l.p).project(v.cam); var x = (p3.x + 1) / 2 * v.W, y = (1 - p3.y) / 2 * v.H, m = l.e.offsetWidth / 2 + 6; l.e.style.visibility = l.on && p3.z < 1 ? 'visible' : 'hidden'; x = Math.max(m, Math.min(v.W - m, x)); l.e.style.transform = 'translate(' + (x - m + 6).toFixed(1) + 'px,' + (y - 9).toFixed(1) + 'px)'; } };
     v.pega = function (e) { var r = host.getBoundingClientRect(); nd.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(nd, v.cam); for (var i = 0, b = null, bd = 1e9; i < alvos.length; i++) { var h = ray.intersectObject(alvos[i][0], true); if (h.length && h[0].distance < bd) { bd = h[0].distance; b = alvos[i]; } } return b; };

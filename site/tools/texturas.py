@@ -10,5 +10,5 @@ m = Image.new('L', g.size, 0); ImageDraw.Draw(m).polygon(P, fill=255); m = m.fil
 c = g.copy(); c.putalpha(m); c = c.resize((640, round(640 * g.height / g.width)), Image.LANCZOS)
 t = Image.open(S + '/img/x_gilg.jpg').convert('RGB'); G = g.copy(); G.thumbnail((900, 1600)); t.thumbnail((900, 1100))
 o = {'nimrud': uri(c, 'WEBP', quality=78), 'guardiao': uri(G, 'WEBP', quality=80), 'gilg': uri(t, 'WEBP', quality=84)}
-open(S + '/src/tex.js', 'w').write('window.TEX={' + ','.join("%s:'%s'" % x for x in o.items()) + '};')
+open(S + '/src/tex.js', 'w').write('window.TEX=Object.assign(window.TEX||{},{' + ','.join("%s:'%s'" % x for x in o.items()) + '});')
 print({k: len(v) // 1024 for k, v in o.items()})

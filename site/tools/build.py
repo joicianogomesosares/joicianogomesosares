@@ -535,6 +535,9 @@ def monta(b):
     for k in sorted(USADAS):
         if k.split(':')[0] not in PASC: errors.append('capítulo citado sem estudo: ' + k)
         elif ':' in k and k not in PASV: errors.append('versículo citado sem estudo: ' + k)
+    for k, x in CHAVES.items():
+        for r in x['m']:
+            if r not in HEB and '%s %s' % (LV['sigla'], r) not in PASV: errors.append('chave %s: %s não está no site nem tem nota' % (k, r))
     for k, v in bib.items():
         for c in v[1]:
             if not c[3] and nref(c[0]).split(':')[0] not in PASC: errors.append('comparação do léxico sem o capítulo: ' + c[0])
@@ -572,7 +575,7 @@ def main():
     for d in ('img', 'fonts'): vai.update({'%s/%s' % (d, f): os.path.join(SITE, d, f) for f in os.listdir(os.path.join(SITE, d))})
     for D in T.values():
         for k, f in D['film'].items(): k = f.get('a', k); vai.update({'video/%s.%s' % (k, e): os.path.join(SITE, 'video', k + '.' + e) for e in ('mp4', 'jpg')})
-    vai['three.min.js'] = os.path.join(SITE, 'vendor', 'three.min.js'); vai['tex.js'] = os.path.join(SITE, 'src', 'tex.js'); espelha(vai, dist)
+    vai['three.min.js'] = os.path.join(SITE, 'vendor', 'three.min.js'); vai.update({os.path.basename(f): f for f in glob.glob(os.path.join(SITE, 'src', 'tex*.js'))}); espelha(vai, dist)
     open(os.path.join(dist, 'index.html'), 'w', encoding='utf-8').write(tpl)
     for b, D in T.items(): print('ok', LIVROS[b]['nome'] + ':', len(D['caps']), 'capítulo' + 's' * (len(D['caps']) > 1) + ',', len(D['heb']), 'versículos,', len(D['lex']), 'raízes,', sum(len(c['dossie']) for c in D['caps']) + len(D['origem']['s']), 'seções de dossiê')
     print('página:', os.path.getsize(os.path.join(dist, 'index.html')) // 1024, 'KB')

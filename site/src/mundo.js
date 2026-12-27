@@ -39,8 +39,9 @@ function chama(A, o) {
 }
 /* ponto de luz macio */
 function brilho(T, cor, tam, op) { var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.42)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); var s = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), color: cor, transparent: true, opacity: op == null ? 1 : op, blending: T.AdditiveBlending, depthWrite: false })); s.scale.set(tam, tam, 1); return s; }
-var tp = null;
-/* texturas embutidas (tex.js): imagem local em data:, para o WebGL aceitar em qualquer hospedagem */
-function tex(k) { tp = tp || new Promise(function (ok, no) { if (window.TRAZ) return TRAZ('tex.js').then(ok, function () { tp = null; no(); }); var e = document.createElement('script'); e.src = ARQ('tex.js'); e.onload = ok; e.onerror = function () { tp = null; no(); }; document.head.appendChild(e); }); return tp.then(function () { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = window.TEX[k]; }); }); }
-return { tex: tex, agua: agua, po: po, amostra: amostra, fonte: fonte, chama: chama, brilho: brilho, RU: RU };
+/* texturas embutidas (tex.js, do Gênesis; tex_ap.js, do Apocalipse): imagem local em data:, para o WebGL aceitar em qualquer hospedagem */
+var tp = {};
+function traz(f) { return tp[f] || (tp[f] = new Promise(function (ok, no) { var falha = function () { delete tp[f]; no(); }; if (window.TRAZ) return TRAZ(f).then(ok, falha); var e = document.createElement('script'); e.src = ARQ(f); e.onload = ok; e.onerror = falha; document.head.appendChild(e); })); }
+function tex(k, f) { return traz(f || 'tex.js').then(function () { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = window.TEX[k]; }); }); }
+return { tex: tex, traz: traz, agua: agua, po: po, amostra: amostra, fonte: fonte, chama: chama, brilho: brilho, RU: RU };
 })();

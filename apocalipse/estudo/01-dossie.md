@@ -81,6 +81,10 @@ O sete aparece à vista de todos neste capítulo: igrejas, espíritos, candelabr
 
 **"Profecia"**, sete vezes. **"Ouça o que o Espírito diz"**, uma em cada carta, sete. E o **Cordeiro**, quando é Jesus, vinte e oito: quatro vezes sete, o mundo inteiro vezes a conta cheia.
 
+**"Perseverança"**, a palavra com que João se apresenta em 1:9, sete vezes. **"Cristo"**, sete. E o nome **Jesus**, catorze.
+
+[[fig:setes]]
+
 Pode ser que um ou outro seja coincidência. Todos juntos, é difícil. O livro que parece descrever a desordem foi montado com o cuidado de um relojoeiro.
 
 **E o "não tenha medo", são mesmo 365?** Corre por aí que a frase aparece 365 vezes na Bíblia, uma para cada dia do ano. A conta não fecha. No hebraico, a expressão está em 78 versículos. No Novo Testamento, "não temas" e "não temam" somam 23. São cerca de cem ao todo. Em nenhum desses lugares a frase é um calendário. Cada uma foi dita a alguém, numa hora ruim, como em 1:17.

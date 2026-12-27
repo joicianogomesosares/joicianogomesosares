@@ -1,4 +1,4 @@
-/* Atmosfera das pinturas de abertura: um shader leve por cima da imagem. Um clima por capítulo. */
+/* Atmosfera das pinturas de abertura: um shader leve por cima da imagem. Um clima por capítulo: os do Gênesis pelo número, os dos outros livros com a sigla antes (ap1). */
 window.ATMOS = (function () {
 'use strict';
 var COMUM = 'precision highp float;varying vec2 vu;uniform float t,asp;uniform vec2 pt;\
@@ -31,7 +31,9 @@ var CL = {
 17: 'vec4 cl(vec2 u){float r=ra(u,vec2(.34*asp,.9),3.4,.1);vec3 c=vec3(1.,.86,.58)*r*.5;float m=fb(vec2(u.x*1.5+t*.05,vu.y*2.6-t*.03));c+=vec3(.95,.84,.72)*smoothstep(.45,.9,m)*smoothstep(.1,.5,vu.y)*smoothstep(.9,.5,vu.y)*.3;c+=vec3(1.,.92,.7)*gr(u,9.,vec2(.03,.24),.055,4.)*.8;return vec4(c,0.);}',
 18: 'vec4 cl(vec2 u){float h=smoothstep(.7,.1,vu.y);float w=ns(vec2(u.x*7.+sin(vu.y*24.-t*2.)*.35,vu.y*11.-t*1.2));vec3 c=vec3(1.,.86,.6)*smoothstep(.6,1.,w)*h*.2;c+=vec3(1.,.86,.58)*ra(u,vec2(.16*asp,1.05),4.5,.08)*.42;c+=vec3(1.,.93,.74)*gr(u,12.,vec2(.1,.08),.05,2.)*.7;return vec4(c,0.);}',
 19: 'vec4 cl(vec2 u){float k=floor(t*.16),q=fract(t*.16)*3.;float f=.4*step(.35,h1(vec2(k,3.)))*(exp(-q*11.)+.6*exp(-pow((q-.14)*30.,2.)));float m=fb(vec2(u.x*1.6+t*.12,vu.y*2.4-t*.22));vec3 c=vec3(1.,.32,.08)*smoothstep(.42,.9,m)*(.42+.12*sin(t*1.7))*smoothstep(.05,.5,vu.y);c+=vec3(1.,.55,.18)*(gr(u,9.,vec2(.5,-1.5),.07,1.)+gr(u,15.,vec2(.8,-2.3),.075,4.)+gr(u,24.,vec2(1.1,-3.),.08,8.)*.7);c+=vec3(1.,.72,.5)*f*fb(u*2.4)*smoothstep(.3,1.,vu.y);return vec4(c,0.);}',
-20: 'vec4 cl(vec2 u){float m=fb(vec2(u.x*1.-t*.04,vu.y*2.4));vec3 c=vec3(1.,.88,.66)*smoothstep(.45,.9,m)*smoothstep(.4,.9,vu.y)*.32;c+=vec3(1.,.86,.6)*ra(u,vec2(.2*asp,1.),2.8,.06)*.34;c+=vec3(1.,.92,.7)*gr(u,11.,vec2(.07,.1),.05,2.)*.6;return vec4(c,0.);}'
+20: 'vec4 cl(vec2 u){float m=fb(vec2(u.x*1.-t*.04,vu.y*2.4));vec3 c=vec3(1.,.88,.66)*smoothstep(.45,.9,m)*smoothstep(.4,.9,vu.y)*.32;c+=vec3(1.,.86,.6)*ra(u,vec2(.2*asp,1.),2.8,.06)*.34;c+=vec3(1.,.92,.7)*gr(u,11.,vec2(.07,.1),.05,2.)*.6;return vec4(c,0.);}',
+/* Apocalipse 1: sol entre nuvens. A sombra de uma nuvem passa devagar pelas ruínas, e o pó brilha no raio de luz. */
+ap1: 'vec4 cl(vec2 u){float n=fb(vec2(u.x*.8-t*.035,vu.y*2.2));vec3 c=vec3(1.,.97,.9)*smoothstep(.5,.92,n)*smoothstep(.5,.95,vu.y)*.24;c+=vec3(1.,.9,.68)*ra(u,vec2(.42*asp,1.12),3.2,.05)*.42;c+=vec3(1.,.92,.72)*(gr(u,9.,vec2(.05,.07),.05,2.)+gr(u,16.,vec2(-.06,.1),.055,6.)*.7)*smoothstep(.85,.15,vu.y)*.8;float s=fb(vec2(u.x*.8-t*.05,vu.y*1.3+2.));return vec4(c,smoothstep(.5,.8,s)*smoothstep(.66,.25,vu.y)*.30);}'
 };
 return function (host, n) {
   return CENA.vista(host, { plano: true, gira: false, dpr: .7, qps: 30, fundo: true, monta: function (A) {
