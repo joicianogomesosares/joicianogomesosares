@@ -110,8 +110,8 @@ function monta(b, s) {
 }
 /* em Ajustes: de quem é o convite, e a saída */
 function conta(s) {
-  var a = $('ajustes'), f = document.createElement('fieldset'), l = document.createElement('legend'); f.id = 'aConta'; l.textContent = s.a ? 'Administração' : 'Convite de ' + s.n; f.appendChild(l);
-  if (s.a) { var g = document.createElement('a'); g.href = '/convites'; g.textContent = 'Convites'; g.className = 'aba'; f.appendChild(g); } var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Sair'; b.addEventListener('click', function () { pede('/sair', {}).then(function () { sai('Você saiu deste aparelho. Para voltar, toque no link que você recebeu.'); }, function () { sai(); }); }); f.appendChild(b); a.appendChild(f);
+  var a = $('ajustes'), f = document.createElement('fieldset'), l = document.createElement('legend'); f.id = 'aConta'; l.textContent = s.a ? 'Acesso' : 'Convite'; f.appendChild(l);
+  var g = document.createElement(s.a ? 'a' : 'span'); if (s.a) { g.href = '/convites'; g.textContent = 'Convites'; } else g.textContent = s.n; f.appendChild(g); var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Sair'; b.addEventListener('click', function () { pede('/sair', {}).then(function () { sai('Você saiu deste aparelho. Para voltar, toque no link que você recebeu.'); }, function () { sai(); }); }); f.appendChild(b); a.appendChild(f);
 }
 addEventListener('keyup', function (e) { if (e.key === 'PrintScreen' && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(AVISO)['catch'](nada); });
 addEventListener('hashchange', function () { if (/^#convite=/.test(location.hash)) convite().then(function (r) { if (r && r.ok) location.reload(); }); }); /* outro convite aberto na mesma aba */
