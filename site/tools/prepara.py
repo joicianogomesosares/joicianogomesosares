@@ -1,4 +1,4 @@
-"""Monta a bancada de pesquisa em trabalho/biblia/: o Antigo Testamento em hebraico, o Novo em grego, o dicionário de Strong e a concordância.
+"""Monta a bancada de pesquisa em trabalho/biblia/: o Antigo Testamento em hebraico e na tradução grega antiga (a Septuaginta), o Novo em grego, o dicionário de Strong e a concordância.
 Uso: python3 site/tools/prepara.py      (na primeira vez baixa tudo, uns 20 segundos; depois só confere o que já existe)
 
 Nada disto vai para o git, porque se refaz do zero com este comando. Precisa de internet (raw.githubusercontent.com) e do programa curl."""
@@ -13,6 +13,8 @@ ARQ = {'wlc/%s.xml' % b: GH + 'openscriptures/morphhb/master/wlc/%s.xml' % b for
 ARQ['VerseMap.xml'] = GH + 'openscriptures/morphhb/master/wlc/VerseMap.xml'                      # onde a numeração hebraica difere da nossa
 ARQ['HebrewStrong.xml'] = GH + 'openscriptures/HebrewLexicon/master/HebrewStrong.xml'            # dicionário das raízes
 ARQ['nt.csv'] = GH + 'biblicalhumanities/Nestle1904/master/morph/Nestle1904.csv'                 # Novo Testamento grego, Nestle 1904
+ARQ['swete/palavras.csv'] = GH + 'eliranwong/LXX-Swete-1930/master/01-Swete_word_with_punctuations.csv'   # Septuaginta, texto de Swete (1909-1930), em domínio público
+ARQ['swete/versos.csv'] = GH + 'eliranwong/LXX-Swete-1930/master/00-Swete_versification.csv'
 MARCA = '12549fed9a21'   # impressão digital do texto que usamos até aqui: se mudar, a fonte publicou outra edição
 N = '{http://www.bibletechnologies.net/2003/OSIS/namespace}'
 
@@ -24,6 +26,31 @@ def baixa(kv):
     r = subprocess.run(['curl', '-fsSL', '--retry', '3', '-m', '60', '-o', p + '.tmp', u], capture_output=True, text=True)
     if r.returncode: return '%s: %s' % (kv[0], r.stderr.strip()[:120])
     os.replace(p + '.tmp', p)
+
+
+# os livros da edição de Swete, com as nossas siglas; Dn é a tradução grega mais antiga de Daniel, e DnT, a de Teodocião
+SWETE = dict(zip('Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch 1Es Ezr Neh Psa Pro Ecc Sol Job Wis Sir Est Jdt Tob Tbs Hos Amo Mic Joe Oba Jon Nah Hab Zep Hag Zec Mal Isa Jer Bar Lam Epj Eze Dan Dat Sus Sut Bel Bet 1Ma 2Ma 3Ma 4Ma Pss 1En Ode'.split(),
+                 'Gn Êx Lv Nm Dt Js Jz Rt 1Sm 2Sm 1Rs 2Rs 1Cr 2Cr 1Esd Ed Ne Sl Pv Ec Ct Jó Sb Eclo Et Jt Tb TbS Os Am Mq Jl Ob Jn Na Hc Sf Ag Zc Ml Is Jr Br Lm CJr Ez Dn DnT Su SuT Bel BelT 1Mac 2Mac 3Mac 4Mac SlSal 1En Odes'.split()))
+
+
+def salmo(c, v):
+    """número do salmo na Septuaginta -> o nosso (o versículo fica como na Septuaginta)"""
+    c, v = int(c), int(re.match(r'\d+', v).group())
+    if c == 9: return 9 if v < 22 else 10
+    if 10 <= c <= 112 or 116 <= c <= 145: return c + 1
+    return {113: 114 if v < 9 else 115, 114: 116, 115: 116, 146: 147}.get(c, c)
+
+
+def setenta():
+    """setenta.json: 'Êx 19:6' -> o versículo em grego. A numeração é a da Septuaginta; só o número do salmo é o nosso"""
+    ls = lambda f: [l.rstrip('\n').split('\t') for l in open(os.path.join(BIB, 'swete', f), encoding='utf-8-sig')]
+    W = {int(a): b for a, b in ls('palavras.csv')}; V = [(int(a), b) for a, b in ls('versos.csv')]; T = {}
+    for (a, r), (z, _) in zip(V, V[1:] + [(max(W) + 1, '')]):
+        b, cv = r.split('.', 1); c, _, v = cv.partition(':'); b = SWETE.get(b, b)
+        if b == 'Sl' and v: k = 'Sl %d:%s' % (salmo(c, v), v); k = k if k not in T else 'Sl %d:%s (salmo %s)' % (salmo(c, v), v, c)
+        else: k = b + ' ' + cv
+        T[k] = (T.get(k, '') + ' ' + ' '.join(W.get(i, '') for i in range(a, z))).strip()
+    grava(os.path.join(BIB, 'setenta.json'), json.dumps(T, ensure_ascii=False)); return len(T)
 
 
 def main():
@@ -49,10 +76,10 @@ def main():
         for v in E.parse(os.path.join(BIB, 'wlc', b + '.xml')).iter(N + 'verse'):
             if v.get('osisID'): T[v.get('osisID')] = [(w.get('lemma') or '', w.get('morph') or '', ''.join(w.itertext()).replace('/', '')) for w in v.iter(N + 'w') if w.get('type') != 'x-ketiv']
     pickle.dump(T, open(os.path.join(BIB, 't.pkl'), 'wb'))
-    marca = hashlib.sha256('\n'.join(k + ' ' + ' '.join(w[2] for w in v) for k, v in T.items()).encode()).hexdigest()[:12]
+    ns = setenta(); marca = hashlib.sha256('\n'.join(k + ' ' + ' '.join(w[2] for w in v) for k, v in T.items()).encode()).hexdigest()[:12]
     r = subprocess.run([sys.executable, os.path.join(SITE, 'tools', 'concordancia.py'), BIB])
     if r.returncode: sys.exit(r.returncode)
-    print('bancada pronta em', BIB, '|', len(T), 'versículos do Antigo Testamento |', len(st), 'raízes no dicionário |', len(num), 'versículos com numeração diferente da nossa')
+    print('bancada pronta em', BIB, '|', len(T), 'versículos do Antigo Testamento |', len(st), 'raízes no dicionário |', len(num), 'versículos com numeração diferente da nossa |', ns, 'versículos da Septuaginta')
     if marca != MARCA: print('AVISO: o texto hebraico baixado (%s) não é o mesmo de antes (%s). Rode confere.py e o build antes de confiar nas contagens.' % (marca, MARCA))
 
 

@@ -11,7 +11,7 @@ Regra: só entra no estudo o que foi lido aqui, na fonte. O que não abriu não 
 import glob, html, json, os, re, subprocess, sys, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comum import FONTES, capitulo, capitulos, hebr, limpo
+from comum import FONTES, LIVRO, capitulo, capitulos, hebr, limpo
 
 CMT = {'Rashi_on_Genesis': 'Rashi', 'Rashbam_on_Genesis': 'Rashbam', 'Ibn_Ezra_on_Genesis': 'Ibn Ezra', 'Ramban_on_Genesis': 'Nahmânides', 'Radak_on_Genesis': 'Radak', 'Sforno_on_Genesis': 'Sforno',
        'Onkelos_Genesis': 'Targum de Onkelos', 'Targum_Jonathan_on_Genesis': 'Targum chamado de Jônatas'}
@@ -84,6 +84,7 @@ def mostra(p, rx='', n=600):
 
 
 def liga(r):
+    if LIVRO != 'gn': sys.exit('O Sefaria só liga textos judaicos ao Gênesis. Para o Apocalipse, procure o versículo do Antigo Testamento a que ele responde: fonte.py sefaria Zechariah.4 …')
     p = pega('https://www.sefaria.org/api/links/Genesis.%s?with_text=0' % hebr('Gn ' + r)[3:].replace(':', '.'), 'liga_%s.json' % r.replace(':', '_')); G = {}
     if not p: return {}
     for x in json.load(open(p, encoding='utf-8')):
@@ -93,7 +94,7 @@ def liga(r):
     return G
 
 
-AUTORES = r"Rashi|Rashbam|Ibn Ezra|Nahmânides|Radak|Sforno|Maimônides|Heschel|Cassuto|Buber|Sarna|Levinas|Fílon|Josefo|Basílio|Agostinho|Orígenes|Jerônimo|Crisóstomo|Ambrósio|Efrém|Gregório de Nissa|Tomás de Aquino|Lutero|Calvino|Kierkegaard|Bonhoeffer|Westermann|[Rr]abi [A-Z]\w+|Resh Laqish|Ben (?:Zoma|Azzai|Sira)|Rav [A-Z]\w+|Hillel|Shammai|Enuma Elish|Gilgamesh|Atrahasis|Hamurábi|Enoque etíope|Jubileus"
+AUTORES = r"Rashi|Rashbam|Ibn Ezra|Nahmânides|Radak|Sforno|Maimônides|Heschel|Cassuto|Buber|Sarna|Levinas|Fílon|Josefo|Basílio|Agostinho|Orígenes|Jerônimo|Crisóstomo|Ambrósio|Efrém|Gregório de Nissa|Tomás de Aquino|Lutero|Calvino|Kierkegaard|Bonhoeffer|Westermann|[Rr]abi [A-Z]\w+|Resh Laqish|Ben (?:Zoma|Azzai|Sira)|Rav [A-Z]\w+|Hillel|Shammai|Enuma Elish|Gilgamesh|Atrahasis|Hamurábi|Enoque etíope|Jubileus|Vitorino|Ireneu|Tertuliano|Eusébio|André de Cesareia|Ecumênio|Ticônio|Primásio|Beda|Justino|Papias|Joaquim de Fiore|Plínio|Tácito|Suetônio|Pausânias|Dião Cássio|Heródoto|Virgílio"
 def usadas(rx=''):
     """título ou autor -> [(capítulo, versículo, a frase em volta)]"""
     U = {}

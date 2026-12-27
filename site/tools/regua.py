@@ -1,5 +1,5 @@
-"""A régua: mede um capítulo contra o capítulo 1, que é o modelo, e diz o que falta, versículo por versículo.
-Uso: python3 site/tools/regua.py 2      o capítulo 2, item por item
+"""A régua: mede um capítulo contra o capítulo 1 do Gênesis, que é o modelo, e diz o que falta, versículo por versículo.
+Uso: python3 site/tools/regua.py 2      o capítulo 2, item por item (ap1: o capítulo 1 do Apocalipse)
      python3 site/tools/regua.py        todos os capítulos, numa tabela
      python3 site/tools/regua.py 2 antes [commit]   o que o capítulo tinha na versão guardada no git e não tem mais: passagens, palavras, fontes, nomes, ideias
 
@@ -9,16 +9,16 @@ se um versículo repete uma fórmula (as listas do capítulo 5, por exemplo), ju
   blocos: 5:9-11; 5:12-14 | a mesma fórmula, com outro nome"""
 import collections, json, os, re, statistics, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comum import EST, ROOT, SITE, achados, capitulo, capitulos, limpo, rd
+from comum import LIVRO as BK, LIVROS, LV, PRE, ROOT, SITE, achados, capitulo, capitulos, limpo, pasta, rd
 
 FOLGA = .8   # quanto do capítulo 1 já basta, nas médias
-LIVRO = r'(?:Êx|Lv|Nm|Dt|Js|Jz|Rt|[12] ?Sm|[12] ?Rs|[12] ?Cr|Ed|Ne|Et|Jó|Sl|Pv|Ec|Ct|Is|Jr|Lm|Ez|Dn|Os|Jl|Am|Ob|Jn|Mq|Na|Hc|Sf|Ag|Zc|Ml|Mt|Mc|Lc|Jo|At|Rm|[12] ?Co|Gl|Ef|Fp|Cl|[12] ?Ts|[12] ?Tm|Tt|Fm|Hb|Tg|[12] ?Pe|[123] ?Jo|Jd|Ap|Sb|Br|Eclo|2 ?Mac)'
-PASSA = re.compile(r'(?<!\w)(%s) (\d+)(?::(\d+))?((?:, \d+:\d+| e \d+:\d+|; \d+:\d+)*)' % LIVRO)
+OUTROS = r'(?:%sÊx|Lv|Nm|Dt|Js|Jz|Rt|[12] ?Sm|[12] ?Rs|[12] ?Cr|Ed|Ne|Et|Jó|Sl|Pv|Ec|Ct|Is|Jr|Lm|Ez|Dn|Os|Jl|Am|Ob|Jn|Mq|Na|Hc|Sf|Ag|Zc|Ml|Mt|Mc|Lc|Jo|At|Rm|[12] ?Co|Gl|Ef|Fp|Cl|[12] ?Ts|[12] ?Tm|Tt|Fm|Hb|Tg|[12] ?Pe|[123] ?Jo|Jd|%sSb|Br|Eclo|2 ?Mac)' % (('', 'Ap|') if BK == 'gn' else ('Gn|', ''))   # os livros que não são o do capítulo
+PASSA = re.compile(r'(?<!\w)(%s) (\d+)(?::(\d+))?((?:, \d+:\d+| e \d+:\d+|; \d+:\d+)*)' % OUTROS)
 NOSSA = re.compile(r'(?<![\w:.,]) ?\(?(?<!\d)(\d{1,2}):(\d{1,2})(?!\d)')
-LENTES = [('vizinhos', 'os povos vizinhos', r'[Bb]abil[ôo]ni|Egito|egípci|Enuma|Marduque|Marduk|Ugarit|[Aa]cádi|[Ss]umér|Mesopotâmia|[Cc]anane|[Aa]ssíri|hitit|Gilgamesh|Atrahasis|Hamurabi|Nuzi|faraó|fenício|persa'),
-          ('achado', 'arqueologia e objetos da época', r'arque[óo]log|escava|desenterr|museu|tabuinha|inscriç|estela|túmulo|ruína|óstraco|carimbo|achad'),
-          ('judaica', 'a leitura judaica', r'Rashi|Rashbam|Ibn Ezra|Nahmânides|Radak|Sforno|[Mm]idrash|Bereshit Rabbah|Talmud|\brabi|rabin|sábios|sinagoga|jud(?:eu|ia|aic)|Targum|Mishná|\*(?:Sanhedrin|Berakhot|Pirkei|Shabbat|Hagigah|Hullin|Yevamot|Eruvin|Sotah)'),
-          ('crista', 'a leitura cristã', r'Agostinho|Jerônimo|Crisóstomo|Basílio|Orígenes|Ambrósio|Lutero|Calvino|[Ii]greja|crist(?:ã|ão|ãos)|Paulo|evangel|Jesus'),
+LENTES = [('vizinhos', 'os povos vizinhos', r'[Bb]abil[ôo]ni|Egito|egípci|Enuma|Marduque|Marduk|Ugarit|[Aa]cádi|[Ss]umér|Mesopotâmia|[Cc]anane|[Aa]ssíri|hitit|Gilgamesh|Atrahasis|Hamurabi|Nuzi|faraó|fenício|persa' if BK == 'gn' else r'Roma\b|romano|romana|C[ée]sar|imperador|império|Nero|Domiciano|Augusto|Vespasiano|\bTito\b|Trajano|Plínio|Tácito|Suetônio|grego d|gregos|Grécia|Éfeso|efési|Ártemis|Zeus|Apolo|Hécate|Pausânias|Heródoto|[Bb]abil[ôo]ni|Egito|egípci|persa'),
+          ('achado', 'arqueologia e objetos da época', r'arque[óo]log|escava|desenterr|museu|tabuinha|inscriç|estela|túmulo|ruína|óstraco|carimbo|achad' + ('' if BK == 'gn' else r'|moeda|papiro|relevo|estátua|fragmento|manuscrito|mosaico')),
+          ('judaica', 'a leitura judaica', r'Rashi|Rashbam|Ibn Ezra|Nahmânides|Radak|Sforno|[Mm]idrash|Bereshit Rabbah|Talmud|\brabi|rabin|sábios|sinagoga|jud(?:eu|ia|aic)|Targum|Mishná|\*(?:Sanhedrin|Berakhot|Pirkei|Shabbat|Hagigah|Hullin|Yevamot|Eruvin|Sotah)' + ('' if BK == 'gn' else r'|Josefo|Fílon|Qumran|mar Morto|Enoque|Esdras|menorá|Menorá|Israel')),
+          ('crista', 'a leitura cristã', r'Agostinho|Jerônimo|Crisóstomo|Basílio|Orígenes|Ambrósio|Lutero|Calvino|[Ii]greja|crist(?:ã|ão|ãos)|Paulo|evangel|Jesus' if BK == 'gn' else r'Agostinho|Jerônimo|Crisóstomo|Basílio|Orígenes|Ambrósio|Lutero|Calvino|Vitorino|Ireneu|Tertuliano|Eusébio|André de Cesareia|Papias|Policarpo|Justino|Beda|Ticônio|Primásio|Ecumênio|Joaquim de Fiore|liturgia|missa|círio|hino'),
           ('costume', 'costume vivo ou da época', r'costume|até hoje|na mesa|casamento|festa|oração|reza|rito'),
           ('hoje', 'a vida de hoje, o Brasil', r'Brasil|brasileir|[Hh]oje|São Paulo|[Nn]ordest|sertão'),
           ('limites', 'o que não se sabe, dito com honestidade', r'não se sabe|não sabemos|ninguém sabe|discut|hipótese|provavelmente|talvez|não há como|não prova|não dá para|incert|dúvida|é possível')]
@@ -36,8 +36,8 @@ GRAFIA = {r'\*Shabat\*': '*Shabbat* (o tratado)', r'\*Avot\*': '*Pirkei Avot*', 
 def frases(t): return [x for y in t.split('\n\n') for x in re.split(r'(?<=[.!?])["”)]*\s+(?=["“(]*[A-ZÀ-Ú0-9])', y) if x.strip()]
 
 
-def mede(n):
-    C = capitulo(n); m = {'n': n, 'C': C, 'v': collections.OrderedDict()}; ordem = [v for p in C['passos'] for v, _ in p['trad']]
+def mede(n, b=BK):
+    C = capitulo(n, None, b); m = {'n': n, 'C': C, 'v': collections.OrderedDict()}; ordem = [v for p in C['passos'] for v, _ in p['trad']]
     bl = C['meta'].get('blocos', '').split('|')[0]; bloco = {}
     for a, z in re.findall(r'(\d+:\d+)[-–](\d+:?\d*)', bl):
         z = z if ':' in z else a.split(':')[0] + ':' + z
@@ -52,8 +52,8 @@ def mede(n):
             for nome, _, rx in LENTES: d[nome] += bool(re.search(rx, L))
     tudo = '\n\n'.join('\n\n'.join(sum(p['v'].values(), [])) for p in C['passos']); m['txt'] = limpo(C['intro'] + '\n\n' + tudo + '\n\n' + C['fecho']); m['pal'] = len(m['txt'].split()); m['nv'] = len(m['v'])
     m['chaves'] = [[x.strip() for x in l[3:].split('|')] for p in C['passos'] for l in p['trilha'] if l.startswith('=> ')]; m['lista'] = [l for p in C['passos'] for l in p['trilha'] if not l.startswith('=>')]
-    m['visual'] = len(re.findall(r'\[\[(?:fig|img|lado):', C['tudo'])); m['achados'] = sum(1 for v in achados() if v in ordem); m['ordem'] = ordem
-    ds = rd(os.path.join(EST, '%02d-dossie.md' % n)); m['dos'] = re.findall(r'^# ([a-z]+) \|', ds, re.M); m['dpal'] = len(limpo(ds).split()); return m
+    m['visual'] = len(re.findall(r'\[\[(?:fig|img|lado):', C['tudo'])); m['achados'] = sum(1 for v in achados(b) if v in ordem); m['ordem'] = ordem
+    dp = os.path.join(pasta(b), '%02d-dossie.md' % n); ds = rd(dp) if os.path.exists(dp) else ''; m['b'] = b; m['dos'] = re.findall(r'^# ([a-z]+) \|', ds, re.M); m['dpal'] = len(limpo(ds).split()); return m
 
 
 def media(m, k): return sum(d[k] for d in m['v'].values()) / m['nv']
@@ -82,7 +82,7 @@ def confere(m, M):
     # ---- profundidade
     ao_menos(F, 'palavras por versículo, em média', media(M, 'pal'), media(m, 'pal'), lambda x: '%d' % x); md = lambda q: statistics.median(d['pal'] for d in q['v'].values()); ao_menos(F, 'palavras por versículo, na metade do caminho (mediana)', md(M), md(m), lambda x: '%d' % x)
     piso = min(d['pal'] for d in M['v'].values()); cur = [k for k, d in m['v'].items() if d['pal'] < piso * .95]; item(F, 'nenhum versículo com menos de %d palavras' % piso, 'sim', 'sim' if not cur else '%d: %s' % (len(cur), ', '.join(cur)), int(not cur))
-    ao_menos(F, 'ideias separadas (###) por versículo', media(M, 'ideias'), media(m, 'ideias')); ao_menos(F, 'palavras hebraicas explicadas em cor, por versículo', media(M, 'cores'), media(m, 'cores'))
+    ao_menos(F, 'ideias separadas (###) por versículo', media(M, 'ideias'), media(m, 'ideias')); ao_menos(F, 'palavras do original explicadas em cor, por versículo', media(M, 'cores'), media(m, 'cores'))
     ao_menos(F, 'passagens de outros livros, por versículo', media(M, 'passagens'), media(m, 'passagens')); ao_menos(F, 'versículos comparados com duas passagens ou mais', parte(M, lambda d: d['passagens'] > 1), parte(m, lambda d: d['passagens'] > 1), pct)
     lv = lambda q: len(set().union(*(d['livros'] or set() for d in q['v'].values()))); ao_menos(F, 'livros da Bíblia citados', lv(M), lv(m), lambda x: '%d' % x, .7)
     for k, nome, _ in LENTES: ao_menos(F, 'versículos com ' + nome, parte(M, lambda d: d[k]), parte(m, lambda d: d[k]), pct, .7)
@@ -92,24 +92,24 @@ def confere(m, M):
     wf = [len(limpo(x).split()) for x in (M['C']['fecho'], C['fecho'])]; ao_menos(S, 'palavras do fecho', wf[0], wf[1], lambda x: '%d' % x, .7); rf = [len({y for y in ('%s:%s' % z for z in NOSSA.findall(PASSA.sub(' ', q['C']['fecho']))) if y in q['ordem']}) for q in (M, m)]; item(S, 'o fecho volta aos versículos do capítulo', rf[0], rf[1], int(rf[1] >= 3))
     ao_menos(S, 'figuras, imagens e tabelas de comparação', M['visual'], m['visual'], lambda x: '%d' % x, .5); ao_menos(S, 'achados arqueológicos ligados ao capítulo', M['achados'], m['achados'], lambda x: '%d' % x, .5)
     ao_menos(S, 'seções do dossiê', len(M['dos']), len(m['dos']), lambda x: '%d' % x, .7); ao_menos(S, 'palavras do dossiê', M['dpal'], m['dpal'], lambda x: '%d' % x, .7)
-    fj = os.path.join(SITE, 'video', 'filmes.json'); tem = os.path.exists(fj) and 'c%d' % n in json.loads(rd(fj)); item(S, 'vídeo do capítulo', 'sim', 'sim' if tem else 'não', 1 if tem else None)
-    cl = re.search(r'^%d: ' % n, rd(os.path.join(SITE, 'src', 'atmos.js')), re.M) or C['meta'].get('clima'); item(S, 'movimento próprio na pintura de abertura', 'sim', 'sim' if cl else 'usa o geral', 1 if cl else None)
+    fj = os.path.join(SITE, 'video', 'filmes.json'); tem = os.path.exists(fj) and PRE + 'c%d' % n in json.loads(rd(fj)); item(S, 'vídeo do capítulo', 'sim', 'sim' if tem else 'não', 1 if tem else None)
+    cl = re.search(r'^%s%d: ' % (PRE, n), rd(os.path.join(SITE, 'src', 'atmos.js')), re.M) or C['meta'].get('clima'); item(S, 'movimento próprio na pintura de abertura', 'sim', 'sim' if cl else 'usa o geral', 1 if cl else None)
     # ---- escrita: aqui o capítulo 1 é o teto
     for nome, rx, teto in VICIOS:
         a, b = (re.findall(rx, q['txt']) for q in (M, m)); lim = teto if teto is not None else max(1, round(len(a) * m['pal'] / M['pal'] * 1.25)); item(E, nome, len(a), '%d%s' % (len(b), '' if len(b) <= lim else ' (até %d): %s' % (lim, '; '.join(dict.fromkeys(str(x)[:60].replace('\n', ' ') for x in b)))), int(len(b) <= lim))
-    fs = ''.join(rd(p) for p in (os.path.join(EST, '%02d%s.md' % (n, x)) for x in ('', '-dossie')) if os.path.exists(p)); g = sorted({'%s → %s' % (x, b) for a, b in GRAFIA.items() for x in re.findall(a, fs)}); item(E, 'nomes com a grafia de sempre', 'sim', 'sim' if not g else 'troque ' + '; '.join(g), int(not g))
+    fs = ''.join(rd(p) for p in (os.path.join(pasta(), '%02d%s.md' % (n, x)) for x in ('', '-dossie')) if os.path.exists(p)); g = sorted({'%s → %s' % (x, b) for a, b in GRAFIA.items() for x in re.findall(a, fs)}); item(E, 'nomes com a grafia de sempre', 'sim', 'sim' if not g else 'troque ' + '; '.join(g), int(not g))
     ff = [frases(q['txt']) for q in (M, m)]; mf = [sum(len(x.split()) for x in f) / len(f) for f in ff]; item(E, 'palavras por frase, em média', '%.1f' % mf[0], '%.1f' % mf[1], int(mf[1] <= mf[0] * 1.15))
     lg = [[x for x in f if len(x.split()) > 40] for f in ff]; lim = max(1, round(len(lg[0]) * m['pal'] / M['pal'] * 1.25)); item(E, 'frases com mais de 40 palavras', len(lg[0]), '%d%s' % (len(lg[1]), '' if len(lg[1]) <= lim else ' (até %d): %s' % (lim, ' / '.join(x[:70] + '…' for x in lg[1][:5]))), int(len(lg[1]) <= lim))
     pp = [[x for x in q['txt'].split('\n\n') if len(x.split()) > 110] for q in (M, m)]; lim = max(1, round(len(pp[0]) * m['pal'] / M['pal'] * 1.25)); item(E, 'parágrafos com mais de 110 palavras', len(pp[0]), '%d%s' % (len(pp[1]), '' if len(pp[1]) <= lim else ' (até %d): %s' % (lim, ' / '.join(x[:60] + '…' for x in pp[1][:6]))), int(len(pp[1]) <= lim))
     # trecho repetido de outro capítulo: doze palavras seguidas iguais
     W = lambda t: re.findall(r'\w+', re.sub(r'["“‘][^"”’\n]*["”’]', ' ', t).lower()); meu = W(m['txt']); outros = {}
-    for o in capitulos():
-        if o != n:
-            C2 = capitulo(o); w = W(limpo(C2['intro'] + '\n' + '\n'.join('\n'.join(sum(p['v'].values(), [])) for p in C2['passos']) + '\n' + C2['fecho'])); outros.update({tuple(w[i:i + 12]): o for i in range(len(w) - 11)})
+    for b, o in [(b, o) for b in LIVROS for o in capitulos(b)]:
+        if (b, o) != (BK, n):
+            C2 = capitulo(o, None, b); w = W(limpo(C2['intro'] + '\n' + '\n'.join('\n'.join(sum(p['v'].values(), [])) for p in C2['passos']) + '\n' + C2['fecho'])); outros.update({tuple(w[i:i + 12]): '%s %d' % (LIVROS[b]['nome'], o) for i in range(len(w) - 11)})
     rep = []; i = 0
     while i < len(meu) - 11:
         o = outros.get(tuple(meu[i:i + 12]))
-        if o: rep.append('"%s…" (capítulo %d)' % (' '.join(meu[i:i + 12]), o)); i += 12
+        if o: rep.append('"%s…" (%s)' % (' '.join(meu[i:i + 12]), o)); i += 12
         i += 1
     item(E, 'trechos iguais aos de outro capítulo', 0, len(rep) if not rep else '%d: %s' % (len(rep), '; '.join(rep[:4])), None if rep else 1); return out
 
@@ -123,7 +123,7 @@ def falta(m, M):
         if not d['ponte']: f.append('sem ponte →')
         if not d['chaves'] and not d['volta']: f.append('não lembra nada já aprendido')
         if not d['passagens']: f.append('sem passagem de outro livro')
-        if not d['cores']: f.append('sem palavra hebraica em cor')
+        if not d['cores']: f.append('sem palavra do original em cor')
         if not any(d[x] for x in ('vizinhos', 'achado', 'judaica', 'crista', 'costume', 'hoje')): f.append('sem história, tradição nem vida de hoje')
         if len(f) > 1 or f and f[0].startswith('só'): out.append((d['passo'], k + ('' if d['fim'] == k else '–' + d['fim']), f))
     return out
@@ -131,7 +131,7 @@ def falta(m, M):
 
 def antes(n, c='HEAD'):
     """atualizar não é encolher: compara com a versão guardada e mostra, versículo por versículo, o que saiu do texto"""
-    r = subprocess.run(['git', 'show', '%s:genesis/estudo/%02d.md' % (c, n)], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(['git', 'show', '%s:%s/estudo/%02d.md' % (c, LV['pasta'], n)], cwd=ROOT, capture_output=True, text=True)
     if r.returncode: sys.exit('Não achei o capítulo %d em %s.' % (n, c))
     A, B = capitulo(n, r.stdout), capitulo(n); saiu = 0
     def pecas(C):
@@ -141,7 +141,7 @@ def antes(n, c='HEAD'):
                 'fonte': dict.fromkeys(' '.join(x) for x in re.findall(r'\*([^*\n]{3,40})\* (\d+[ab]?(?::\d+)?)', t)), 'nome': dict.fromkeys(re.findall(r'(?<=[a-zà-ú,;] )[A-ZÀ-Ú][a-zà-ú]{3,}', L)), 'figura': dict.fromkeys(re.findall(r'\[\[(?:fig|img):([^\]|]+)', t))})
         return out
     a, b = pecas(A), pecas(B); tudo = {k: dict.fromkeys(x for _, d in b.values() for x in d[k]) for k in ('passagem', 'palavra', 'fonte', 'nome', 'figura')}; pa, pb = (sum(w for w, _ in x.values()) for x in (a, b))
-    print('CAPÍTULO %d, de %s para agora: %d -> %d palavras%s' % (n, c, pa, pb, '   ATENÇÃO: encolheu' if pb < pa else ''))
+    print('%s %d, de %s para agora: %d -> %d palavras%s' % (LV['nome'].upper(), n, c, pa, pb, '   ATENÇÃO: encolheu' if pb < pa else ''))
     for onde, (w, d) in a.items():
         w2 = b[onde][0] if onde in b else 0; f = ['%s: %s' % (k, ', '.join(x for x in d[k] if x not in tudo[k])) for k in d if any(x not in tudo[k] for x in d[k])]
         if w2 < w * .9: f.append('de %d para %d palavras' % (w, w2))
@@ -151,7 +151,7 @@ def antes(n, c='HEAD'):
 
 def main():
     if len(sys.argv) > 2 and sys.argv[2] == 'antes': return antes(int(sys.argv[1]), *sys.argv[3:4])
-    M = mede(1)
+    M = mede(1, 'gn')
     if len(sys.argv) < 2:
         print('cap  versículos  passos  com pergunta  palavras/vers.  passagens/vers.  livros  chaves  usos/vers.  pontes  achados  FALTA')
         for n in capitulos():
@@ -160,19 +160,19 @@ def main():
             print('%-4d %-11d %-7d %-13d %-15d %-16.1f %-7d %-7d %-11.1f %-7s %-8d %d' % (n, m['nv'], len(m['C']['passos']), sum(p['q'].endswith('?') for p in m['C']['passos']), media(m, 'pal'), media(m, 'passagens'), len(set().union(*(d['livros'] or set() for d in m['v'].values()))), len(m['chaves']), media(m, 'chaves'), '%d%%' % (100 * parte(m, lambda d: d['ponte'])), m['achados'], sum(x[4] == 0 for x in confere(m, M))))
         return
     n = int(sys.argv[1]); m = mede(n)
-    if not m['nv']: sys.exit('O capítulo %d ainda não tem comentário para medir. O próximo passo está em: python3 site/tools/roteiro.py %d' % (n, n))
+    if not m['nv']: sys.exit('O capítulo %d ainda não tem comentário para medir. O próximo passo está em: python3 site/tools/roteiro.py %s%d' % (n, PRE, n))
     R = confere(m, M); g = None
-    print('RÉGUA DO CAPÍTULO %d: %s   (%d versículos, %d passos, %d palavras; o capítulo 1 tem %d, %d e %d)' % (n, m['C']['meta']['title'], m['nv'], len(m['C']['passos']), m['pal'], M['nv'], len(M['C']['passos']), M['pal']))
+    print('RÉGUA DE %s %d: %s   (%d versículos, %d passos, %d palavras; Gênesis 1, o modelo, tem %d, %d e %d)' % (LV['nome'].upper(), n, m['C']['meta']['title'], m['nv'], len(m['C']['passos']), m['pal'], M['nv'], len(M['C']['passos']), M['pal']))
     for a, i, x, y, ok in R:
-        if a != g: g = a; print('\n%s%s' % (g, '  (aqui o capítulo 1 é o máximo)' if g == 'O JEITO DE ESCREVER' else ''))
-        print('  %s %-62s cap. 1: %-8s aqui: %s' % ({1: 'ok   ', 0: 'FALTA', None: 'olhe '}[ok], i, x, y))
+        if a != g: g = a; print('\n%s%s' % (g, '  (aqui o modelo é o máximo)' if g == 'O JEITO DE ESCREVER' else ''))
+        print('  %s %-62s modelo: %-8s aqui: %s' % ({1: 'ok   ', 0: 'FALTA', None: 'olhe '}[ok], i, x, y))
     L = falta(m, M); p0 = 0
     if L:
-        print('\nVERSÍCULO POR VERSÍCULO, O QUE FALTA  (o capítulo 1 tem %d assim: exceção pode, regra não)' % len(falta(M, M)))
+        print('\nVERSÍCULO POR VERSÍCULO, O QUE FALTA  (o modelo tem %d assim: exceção pode, regra não)' % len(falta(M, M)))
         for p, k, f in L:
             if p != p0: p0 = p; print('  passo %d: %s' % (p, m['C']['passos'][p - 1]['nome']))
             print('    %-10s %s' % (k, '; '.join(f)))
-    k = sum(x[4] == 0 for x in R); print('\n%s' % ('Nada falta pela régua. Agora leia em voz alta e olhe as fotos: node site/tools/olha.js capitulo %d' % n if not k else 'FALTAM %d itens.' % k)); sys.exit(1 if k else 0)
+    k = sum(x[4] == 0 for x in R); print('\n%s' % ('Nada falta pela régua. Agora leia em voz alta e olhe as fotos: node site/tools/olha.js capitulo %s%d' % (PRE, n) if not k else 'FALTAM %d itens.' % k)); sys.exit(1 if k else 0)
 
 
 if __name__ == '__main__': main()

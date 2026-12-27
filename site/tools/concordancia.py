@@ -1,9 +1,9 @@
-"""Concordância de cada raiz do Gênesis já estudado na Bíblia inteira. Quem a chama é prepara.py; rode de novo depois de acrescentar um capítulo.
-Uso: python3 site/tools/concordancia.py  ->  trabalho/biblia/conc.json (raízes, versículos e texto dos 66 livros) e site/dados/biblia.json (contagem por livro)"""
-import sys, os, re, json, collections, csv
+"""Concordância de cada raiz dos capítulos já estudados na Bíblia inteira. Quem a chama é prepara.py; rode de novo depois de acrescentar um capítulo ou de mudar biblia/*.txt.
+Uso: python3 site/tools/concordancia.py  ->  trabalho/biblia/conc.json (raízes, versículos e texto dos 66 livros) e, de cada livro do site, a contagem por livro da Bíblia (site/dados/biblia.json, apocalipse_biblia.json)"""
+import sys, os, re, json, collections, csv, glob
 import xml.etree.ElementTree as E
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comum import BIB
+from comum import BIB, LIVROS, dado, pasta
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = sys.argv[1] if len(sys.argv) > 1 else BIB; N = '{http://www.bibletechnologies.net/2003/OSIS/namespace}'
 AT = 'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal'.split()
 PT = 'Gn Êx Lv Nm Dt Js Jz Rt 1Sm 2Sm 1Rs 2Rs 1Cr 2Cr Ed Ne Et Jó Sl Pv Ec Ct Is Jr Lm Ez Dn Os Jl Am Ob Jn Mq Na Hc Sf Ag Zc Ml'.split()
@@ -27,14 +27,16 @@ for r in csv.reader(open(os.path.join(P, 'nt.csv'), encoding='utf-8-sig'), delim
     for k in re.findall(r'\d+', r[4]): gr[k][NT[b]].append(cv); gl[k] = re.sub(r' *\([IV]+\)', '', r[5])
 json.dump({'heb': {k: dict(v) for k, v in heb.items()}, 'gr': {k: dict(v) for k, v in gr.items()}, 'gl': gl, 'txt': txt}, open(os.path.join(P, 'conc.json'), 'w'), ensure_ascii=False)
 print(len(heb), 'raízes hebraicas/aramaicas;', len(gr), 'gregas;', len(txt), 'versículos')
-# resumo para o site: quantas vezes cada raiz dos capítulos prontos aparece em cada um dos 66 livros
-W = json.load(open(os.path.join(S, 'dados', 'genesis_wlc.json'))); G = list(NT.values())
-ks = {re.sub(r'[^0-9]', '', p) for v in W.values() for w in v for p in w[1].split('/')} - {''}
-import glob
-usa = {}
-for f in glob.glob(os.path.join(S, '..', 'genesis', 'estudo', 'biblia', '*.txt')):
-    for l in open(f, encoding='utf-8'):
-        if l[0] == '@': k, _, g = l[1:].partition('|'); usa[k.strip()] = re.findall(r'\d+', g)
-out = {'livros': PT + G, 'h': {k: [[i, len(heb[k][b])] for i, b in enumerate(PT) if heb[k].get(b)] for k in sorted(ks, key=int)},
-       'g': {g: [gl[g], [[39 + i, len(gr[g][b])] for i, b in enumerate(G) if gr[g].get(b)]] for g in sorted({x for v in usa.values() for x in v}, key=int)}}
-json.dump(out, open(os.path.join(S, 'dados', 'biblia.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+# resumo para o site: quantas vezes cada raiz dos capítulos prontos aparece em cada um dos 66 livros. "h" é a língua do livro (hebraico no Gênesis, grego no Apocalipse);
+# "g", as raízes da outra língua que biblia/*.txt indica como correspondentes ("@7225 | 746")
+G = list(NT.values()); st = json.load(open(os.path.join(P, 'strong.json'), encoding='utf-8'))
+hh = lambda k: [[i, len(heb[k][b])] for i, b in enumerate(PT) if heb[k].get(b)]; gg = lambda k: [[39 + i, len(gr[k][b])] for i, b in enumerate(G) if gr[k].get(b)]
+for b, L in LIVROS.items():
+    if not os.path.exists(dado('texto', b)): continue
+    W = json.load(open(dado('texto', b), encoding='utf-8')); ks = {m.group() for v in W.values() for w in v for p in w[1].split('/') for m in [re.match(r'\d+', p.strip())] if m}; usa = {}
+    for f in glob.glob(os.path.join(pasta(b), 'biblia', '*.txt')):
+        for l in open(f, encoding='utf-8'):
+            if l[0] == '@': k, _, g = l[1:].partition('|'); usa[k.strip()] = re.findall(r'\d+', g)
+    ou = sorted({x for v in usa.values() for x in v}, key=int); he = L['lingua'] == 'he'
+    out = {'livros': PT + G, 'h': {k: (hh if he else gg)(k) for k in sorted(ks, key=int)}, 'g': {g: [gl[g], gg(g)] if he else [re.sub('[\u0591-\u05af]', '', st[g][0]), hh(g)] for g in ou}}
+    json.dump(out, open(dado('biblia', b), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

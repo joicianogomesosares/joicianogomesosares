@@ -18,6 +18,7 @@ exports.serveRede = async (porta = 0, segredo) => {
       r.writeHead(res.status, Object.fromEntries(res.headers)); if (q.method === 'HEAD' || !res.body) return r.end(); r.end(Buffer.from(await res.arrayBuffer()));
     } catch (e) { console.error(q.method, q.url, e); r.writeHead(500); r.end(); }
   });
+  s.keepAliveTimeout = 120000;   // com o computador ocupado, a pausa entre dois pedidos passa dos 5 segundos do padrão, e o teste cairia por nada
   await new Promise(ok => s.listen(porta, '127.0.0.1', ok)); const url = 'http://localhost:' + s.address().port + '/';
   const { fazConvite, ADM } = await import(path.join(RAIZ, 'site/porta/sessao.mjs')), adm = segredo === '' ? '' : url + '#convite=' + await fazConvite(env.SEGREDO_CONVITES, ADM);
   return { url, adm, env, fecha: async () => { s.close(); await bs.stop().catch(() => {}); fs.rmSync(dir, { recursive: true, force: true }); } };

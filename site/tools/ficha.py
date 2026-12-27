@@ -1,11 +1,14 @@
 """Ficha de pesquisa de um capítulo: o ponto de partida antes de escrever. Serve para capítulo pronto (atualização) e para capítulo que ainda não existe.
-Uso: python3 site/tools/ficha.py 2      ->  trabalho/fichas/02.txt      (precisa da bancada: python3 site/tools/prepara.py)
+Uso: python3 site/tools/ficha.py 2      ->  trabalho/fichas/02.txt      (precisa da bancada: python3 site/tools/prepara.py; o Apocalipse, ap1, é com ficha_grega.py)
 
 Traz: as chaves que o leitor já aprendeu antes; as palavras que voltam dentro do capítulo (é delas que nasce a trilha); e, versículo por versículo,
 o hebraico, a leitura, cada palavra com todos os lugares da Bíblia em que aparece, e os versículos da Bíblia que mais se parecem com ele."""
 import collections, glob, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comum import BIB, EST, TRAB, achados, capitulo, capitulos, grava, rd
+from comum import BIB, EST, LV, TRAB, achados, capitulo, capitulos, grava, rd
+if LV['lingua'] == 'el' and len(sys.argv) > 1:
+    from ficha_grega import ficha
+    ficha(int(sys.argv[1])); sys.exit(0)
 from busca import T, conta, limpa, pt
 from hebraico import translit
 

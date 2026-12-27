@@ -14,7 +14,7 @@ function agua(A, o) {
 }
 /* pontos de uma palavra, em unidades de altura ~1, centrados */
 function amostra(txt, n, fonte) {
-  var c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), H = 220; c.height = H; x.font = (fonte || '700') + ' 170px Ruhl, "Times New Roman", serif'; var w = Math.ceil(x.measureText(txt).width) + 30; c.width = w; x = c.getContext('2d', { willReadFrequently: true }); x.font = (fonte || '700') + ' 170px Ruhl, "Times New Roman", serif'; x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillText(txt, w / 2, 165);
+  var gr = /[\u0370-\u03ff\u1f00-\u1fff]/.test(txt), ft = (fonte || '700') + (gr ? ' 150px LitG, "Times New Roman", serif' : ' 170px Ruhl, "Times New Roman", serif'), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), H = 220; c.height = H; x.font = ft; var w = Math.ceil(x.measureText(txt).width) + 30; c.width = w; x = c.getContext('2d', { willReadFrequently: true }); x.font = ft; x.direction = gr ? 'ltr' : 'rtl'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillText(txt, w / 2, 165);
   var d = x.getImageData(0, 0, w, H).data, ok = []; for (var i = 0; i < w * H; i++) if (d[i * 4 + 3] > 120) ok.push(i); var o = new Float32Array(n * 2); if (!ok.length) return { p: o, w: 1 };
   for (i = 0; i < n; i++) { var q = ok[Math.random() * ok.length | 0]; o[i * 2] = ((q % w) + Math.random() - w / 2) / 125; o[i * 2 + 1] = (165 - ((q / w) | 0) + Math.random()) / 125; } return { p: o, w: w / 125 };
 }
@@ -30,7 +30,7 @@ function po(A, n, o) {
   A.fr.push(function (dt, t) { U.t.value = t; });
   return { g: gr, u: U, n: n, vai: function (fn) { var q; for (var i = 0; i < n; i++) { a[i * 3] = b[i * 3]; a[i * 3 + 1] = b[i * 3 + 1]; a[i * 3 + 2] = b[i * 3 + 2]; q = fn(i); b[i * 3] = q[0]; b[i * 3 + 1] = q[1]; b[i * 3 + 2] = q[2]; } g.attributes.position.needsUpdate = g.attributes.pa.needsUpdate = true; U.k.value = 0; A.acorda(); }, a: a, b: b, geo: g };
 }
-function fonte() { return document.fonts && document.fonts.load ? Promise.race([document.fonts.load('700 170px Ruhl', 'אבגםה'), new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve(); }
+function fonte() { return document.fonts && document.fonts.load ? Promise.race([document.documentElement.getAttribute('data-lg') === 'el' ? document.fonts.load('700 150px LitG', 'αβγΑ\u1f00') : document.fonts.load('700 170px Ruhl', 'אבגםה'), new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve(); }
 /* chama: plano sempre virado para a câmera */
 function chama(A, o) {
   var T = A.T, U = { t: { value: 0 }, v: { value: 1 }, s: { value: Math.random() * 90 }, c1: { value: new T.Color(o.c1 || '#fff0c4').convertLinearToSRGB() }, c2: { value: new T.Color(o.c2 || '#ff7a1e').convertLinearToSRGB() } };

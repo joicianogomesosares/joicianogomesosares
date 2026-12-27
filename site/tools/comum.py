@@ -1,8 +1,28 @@
 """O que as ferramentas têm em comum: pastas, nomes dos livros, numeração dos versículos e leitura dos arquivos do estudo."""
-import glob, json, os, re
+import glob, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-SITE, EST = os.path.join(ROOT, 'site'), os.path.join(ROOT, 'genesis', 'estudo')
+SITE = os.path.join(ROOT, 'site')
+
+# ------------------------------------------------------------- os livros do site, cada um na sua pasta, com o seu texto e a sua língua
+LIVROS = {'gn': {'sigla': 'Gn', 'nome': 'Gênesis', 'pasta': 'genesis', 'lingua': 'he', 'osis': 'Gen', 'dados': {'texto': 'genesis_wlc.json', 'raizes': 'raizes.json', 'biblia': 'biblia.json', 'passagens': 'passagens.json'}},
+          'ap': {'sigla': 'Ap', 'nome': 'Apocalipse', 'pasta': 'apocalipse', 'lingua': 'el', 'osis': 'Rev', 'dados': {'texto': 'apocalipse_n1904.json', 'raizes': 'apocalipse_raizes.json', 'biblia': 'apocalipse_biblia.json', 'passagens': 'apocalipse_passagens.json'}}}
+
+
+def _qual():
+    """o livro em que se trabalha. "ap1" na linha de comando é o capítulo 1 do Apocalipse; "1", ou "gn1", é o do Gênesis. LIVRO=ap no ambiente faz o mesmo."""
+    b = os.environ.get('LIVRO') or 'gn'
+    for i, a in enumerate(sys.argv[1:], 1):
+        m = re.fullmatch('(%s)(\\d{1,2}(?:-\\d{1,2})?)?' % '|'.join(LIVROS), a)
+        if m: b = m.group(1); sys.argv[i:i + 1] = [m.group(2)] if m.group(2) else []; break
+    if b not in LIVROS: raise SystemExit('Livro desconhecido: %s (há %s)' % (b, ', '.join(LIVROS)))
+    os.environ['LIVRO'] = b; return b
+
+
+LIVRO = _qual(); LV = LIVROS[LIVRO]; PRE = '' if LIVRO == 'gn' else LIVRO   # PRE: "ap" antes do número, nos comandos, nas fotos e nos filmes
+pasta = lambda b=LIVRO: os.path.join(ROOT, LIVROS[b]['pasta'], 'estudo')
+dado = lambda n, b=LIVRO: os.path.join(SITE, 'dados', LIVROS[b]['dados'][n])
+EST = pasta()
 TRAB = os.environ.get('TRABALHO') or os.path.join(ROOT, 'trabalho')   # pasta de trabalho: fica fora do git, e prepara.py a refaz do zero
 BIB, FONTES, RASC, FOTOS = (os.path.join(TRAB, x) for x in ('biblia', 'fontes', 'rascunho', 'fotos'))
 
@@ -41,17 +61,17 @@ def bras(r):
 
 
 # ------------------------------------------------------------- os arquivos do estudo
-def capitulos():
+def capitulos(b=LIVRO):
     """números dos capítulos que já existem"""
-    return sorted(int(os.path.basename(p)[:2]) for p in glob.glob(os.path.join(EST, '[0-9][0-9].md')) if not p.endswith('00.md'))
+    return sorted(int(os.path.basename(p)[:2]) for p in glob.glob(os.path.join(pasta(b), '[0-9][0-9].md')) if not p.endswith('00.md'))
 
 
 TRILHA = re.compile(r'^=(>|lista|risca|meio|novo) .*$', re.M)
 
 
-def capitulo(n, t=None):
-    """genesis/estudo/NN.md (ou o texto t) aberto em peças: cabeçalho, abertura, passos (com os versículos de cada um) e fecho"""
-    t = t or rd(os.path.join(EST, '%02d.md' % int(n))); head, body = t.split('\n\n', 1)
+def capitulo(n, t=None, b=LIVRO):
+    """NN.md (ou o texto t) aberto em peças: cabeçalho, abertura, passos (com os versículos de cada um) e fecho"""
+    t = t or rd(os.path.join(pasta(b), '%02d.md' % int(n))); head, body = t.split('\n\n', 1)
     meta = dict(l.split(': ', 1) for l in head.split('\n') if ': ' in l); parts = re.split(r'^# ', body, flags=re.M); passos = []; fecho = ''
     for p in parts[1:]:
         tl, rest = p.split('\n', 1); nome, faixa, q = ([x.strip() for x in tl.split('|')] + [''])[:3]; vs, com = rest.split('~~~', 1)
@@ -74,6 +94,6 @@ def limpo(t):
     return re.sub(r'\*+|^#+ |^→ |^> ', '', t, flags=re.M)
 
 
-def achados():
-    """versículos de genesis/estudo/achados.txt, na ordem do arquivo"""
-    return re.findall(r'^@(\d+:\d+) ~', rd(os.path.join(EST, 'achados.txt')), re.M)
+def achados(b=LIVRO):
+    """versículos de achados.txt, na ordem do arquivo"""
+    p = os.path.join(pasta(b), 'achados.txt'); return re.findall(r'^@(\d+:\d+) ~', rd(p), re.M) if os.path.exists(p) else []

@@ -10,6 +10,11 @@ SHVA, HOLAM, DAG = '\u05B0', '\u05B9', '\u05BC'
 LONG = '\u05B4\u05B5\u05B8\u05B9'
 
 
+def nua(w):
+    """só as letras, sem vogais, sinais e pontuação: para comparar e procurar"""
+    return re.sub('[^א-ת]', '', w)
+
+
 def limpa(w):
     return unicodedata.normalize('NFC', TEAMIM.sub('', w.replace('/', ''))) if False else TEAMIM.sub('', w.replace('/', ''))
 

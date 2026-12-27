@@ -1,20 +1,21 @@
-"""Leva os rascunhos para genesis/estudo/NN.md. Guarda cabeçalho e tradução; troca a abertura e os passos que estiverem nos rascunhos.
-Uso: python3 site/tools/monta_estudo.py 2      lê trabalho/rascunho/02a.txt, 02b.txt…
+"""Leva os rascunhos para NN.md, na pasta do livro. Guarda cabeçalho e tradução; troca a abertura e os passos que estiverem nos rascunhos.
+Uso: python3 site/tools/monta_estudo.py 2      lê trabalho/rascunho/02a.txt, 02b.txt…   (Apocalipse 1: monta_estudo.py ap1 lê ap01a.txt, ap01b.txt…)
 
 Formato do rascunho:
   @abertura                               (opcional) o texto que vem depois substitui a abertura do capítulo
   @ Título do passo | 2:4-7 | Pergunta?   abre um passo; o texto vem em seguida, com [2:4] no começo do comentário de cada versículo
-Em {palavra|raiz|n|tradução}, a raiz pode vir em hebraico, na forma de dicionário ou como está no versículo: {solo|אדמה|2|solo}.
+Em {palavra|raiz|n|tradução}, a raiz pode vir na língua do livro, na forma de dicionário ou como está no versículo: {solo|אדמה|2|solo}, {testemunha|μάρτυς|3|testemunha}.
 O programa acha o número dela no versículo, e avisa se houver dúvida.
 Podem vir só alguns passos: os outros ficam como estão. Mas um passo novo não pode cortar um passo antigo pelo meio."""
 import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comum import EST, RASC, SITE, grava, rd
+from comum import EST, LV, PRE, RASC, dado, grava, rd
+from grego import nua
 
 if len(sys.argv) != 2: sys.exit(__doc__)
-n = '%02d' % int(sys.argv[1]); p = os.path.join(EST, n + '.md'); t = rd(p); fs = sorted(glob.glob(os.path.join(RASC, n + '[a-z].txt')))
-if not fs: sys.exit('Nenhum rascunho em %s/%s*.txt' % (RASC, n))
-W, RZ = (json.loads(rd(os.path.join(SITE, 'dados', x + '.json'))) for x in ('genesis_wlc', 'raizes')); fin = str.maketrans('ךםןףץ', 'כמנפצ'); con = lambda s: re.sub('[^א-ת]', '', s).translate(fin)
+n = '%02d' % int(sys.argv[1]); p = os.path.join(EST, n + '.md'); t = rd(p); fs = sorted(glob.glob(os.path.join(RASC, PRE + n + '[a-z].txt')))
+if not fs: sys.exit('Nenhum rascunho em %s/%s*.txt' % (RASC, PRE + n))
+W, RZ = (json.loads(rd(dado(x))) for x in ('texto', 'raizes')); fin = str.maketrans('ךםןףץ', 'כמנפצ'); con = (lambda s: re.sub('[^א-ת]', '', s).translate(fin)) if LV['lingua'] == 'he' else nua
 V = re.findall(r'^(\d+:\d+) (.*)$', t, re.M); trad = dict(V); ordem = [v for v, _ in V]; erros = []
 cab, corpo = t.split('\n\n', 1); abre, *velhos = re.split(r'^# ', corpo, flags=re.M)
 nov = '\n'.join(rd(f) for f in fs); m = re.search(r'^@abertura\n(.*?)(?=^@ |\Z)', nov, re.M | re.S)

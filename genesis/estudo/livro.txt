@@ -1,0 +1,14 @@
+# O livro na biblioteca: o nome e os dizeres da entrada, da leitura e do léxico. Uma linha para cada um. Quem lê é site/tools/build.py.
+# @N é o número de palavras do original; @GEN, o que já está pronto ("Gênesis 1 a 20").
+marca: Gênesis | בראשית
+aba: Gênesis lido a partir do hebraico
+h1: Gênesis, lido a partir do hebraico
+sub: Leia entendendo: o texto já diz, em português de hoje, o que a frase queria dizer no seu tempo. E, quando quiser ir mais fundo, há o estudo de cada versículo, com o hebraico, a história e a arqueologia.
+filme: Veja o livro inteiro em pouco mais de um minuto. Depois, comece a ler. Cada capítulo também abre com o seu resumo.
+amostra: 1:1 | no princípio / criou / Deus / (objeto) / os céus / e (objeto) / a terra
+toque: Esta é a primeira frase da Bíblia, da direita para a esquerda. As @N palavras hebraicas de @GEN respondem assim: leitura, sentido na Bíblia inteira, comparações em outros livros e gramática.
+origem: Autoria e data, os rolos do mar Morto, as cidades desenterradas, os modos judaico, cristão, islâmico e crítico de ler.
+foto: x_leningrad | Detalhe do Códice de Leningrado, do ano 1008
+ler: Para abrir e ler, como qualquer Bíblia, só que já entendendo. É o sentido do hebraico dito em português de hoje. A divisão segue o original, porque os capítulos das nossas Bíblias às vezes cortam uma história no meio.
+lexico: Filtrar: sopro, pó, aliança
+loja: Edição de estudo bilíngue de Gênesis 1 a @N, em português, com o texto hebraico ao lado e um vídeo curto em 3D que resume cada capítulo. Cada palavra hebraica abre leitura, sentido, gramática e todas as ocorrências. Há comentário versículo por versículo, dossiês de arqueologia, história, filosofia, judaísmo, cristianismo e islã, pinturas clássicas em tela cheia, mapas e modelos 3D.

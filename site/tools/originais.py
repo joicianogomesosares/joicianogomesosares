@@ -1,10 +1,10 @@
 """Escreve site/dados/passagens.json: o texto original, em hebraico ou grego, de cada versículo explicado em genesis/estudo/passagens/.
-Uso: python3 site/tools/originais.py      (precisa da bancada: python3 site/tools/prepara.py)
+Uso: python3 site/tools/originais.py      (do Apocalipse: originais.py ap; precisa da bancada: python3 site/tools/prepara.py)
 
-A numeração é a das nossas Bíblias. Os livros que só existem em grego, ou fora da Bíblia hebraica, vêm de genesis/estudo/originais.txt."""
+A numeração é a das nossas Bíblias. Os livros que só existem em grego, ou fora da Bíblia hebraica, vêm de originais.txt, na pasta do livro."""
 import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comum import BIB, EST, NT, SITE, bancada, hebr, rd
+from comum import BIB, EST, LV, NT, bancada, dado, hebr, rd
 bancada()
 
 at = json.loads(rd(os.path.join(BIB, 'conc.json')))['txt']; gr = {}
@@ -19,6 +19,6 @@ for k in usadas:
     elif hebr(k) in at: O[k] = re.sub('[/\u0591-\u05af\u05bd]', '', at[hebr(k)])
     elif k in fora: O[k] = fora[k]
     elif ':' in k: sem.append(k)
-json.dump(O, open(os.path.join(SITE, 'dados', 'passagens.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+json.dump(O, open(dado('passagens'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print(len(O), 'passagens com o texto original')
-if sem: sys.exit('SEM ORIGINAL (referência errada, ou falta a linha em genesis/estudo/originais.txt): ' + ', '.join(sem))
+if sem: sys.exit('SEM ORIGINAL (referência errada, ou falta a linha em ' + LV['pasta'] + '/estudo/originais.txt): ' + ', '.join(sem))

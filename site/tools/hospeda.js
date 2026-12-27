@@ -13,7 +13,7 @@ const M = sorteia(), T = s => troca(s, M), H = s => s.split(/(\[\[[a-z]+\]\])/).
 /* ---------- o site pronto: página, estilo, programas e dados ---------- */
 const pag = le(DIST, 'index.html'), prog = [...pag.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1].replace(/<\\\/script/g, '</script'));
 const [, , BASEMAP, LETRAS, CENAS, MUNDO, ATMOS, INICIO, FIG, DADOS, APP] = prog; if (prog.length !== 11 || !/__P=/.test(DADOS)) throw Error('site/dist/index.html mudou de feitio: rode python3 site/tools/build.py');
-const css = /<style>([\s\S]*?)<\/style>/.exec(pag)[1], dm = /window\.__P="([^"]+)";window\.__K="([^"]+)"/.exec(DADOS), kk = Buffer.from(dm[2]), D = JSON.parse(Buffer.from(dm[1], 'base64').map((b, i) => b ^ kk[i % kk.length] ^ ((i * 31) & 255)).toString());
+const css = /<style>([\s\S]*?)<\/style>/.exec(pag)[1], dm = /window\.__P="([^"]+)";window\.__K="([^"]+)"/.exec(DADOS), kk = Buffer.from(dm[2]), TUDO = JSON.parse(Buffer.from(dm[1], 'base64').map((b, i) => b ^ kk[i % kk.length] ^ ((i * 31) & 255)).toString());
 
 /* ---------- imagens: tamanho, para a página não pular enquanto elas chegam ---------- */
 function medida(b) {
@@ -44,17 +44,20 @@ const imagens = s => s.replace(/<img\b[^>]*>/g, m => m.replace(/ src="(img\/[^"]
 const marca = p => { const [w, h] = MAN[p].slice(3); return 'data:image/svg+xml;base64,' + b64(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"/>')) + '#' + p; };
 const X = s => imagens(H(s)), mapa = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]));
 const dossie = d => ({ ...d, lente: X(d.lente), t: X(d.t), h: X(d.h) });
-const E = {
+const semMarca = s => s.split(/(@GEN|@N)/).map((x, i) => i % 2 ? x : X(x)).join('');
+const livro = (D, b) => ({
+  lv: { ...D.lv, loja: '', h1: X(D.lv.h1), sub: X(D.lv.sub), filme: X(D.lv.filme), toque: semMarca(D.lv.toque), origem: X(D.lv.origem), ler: X(D.lv.ler), am: [D.lv.am[0], D.lv.am[1].map(X)], foto: [D.lv.foto[0], H(D.lv.foto[1])], pal: D.lv.pal.map(w => [w[0], X(w[1]), X(w[2]), w[3], w[4]]) },
   caps: D.caps.map(c => ({ ...c, tp: legivel(c.title), title: X(c.title), thesis: X(c.thesis), intro: X(c.intro), fecho: X(c.fecho), art: [c.art[0], c.art[1], c.art[2], X(c.art[3])], abre: [c.abre[0], X(c.abre[1]), X(c.abre[2]), c.abre[3], c.abre[4]], dossie: c.dossie.map(dossie), li: c.li.t ? { ...c.li, t: X(c.li.t) } : c.li,
-    cenas: c.cenas.map(s => ({ ...s, nome: X(s.nome), h: X(s.h), ...(s.q ? { q: X(s.q) } : {}), ...(s.es ? { es: s.es.map(e => [X(e[0]), e[1]]) } : {}), v: s.v.map(v => [v[0], v[1].map(l => X(c.n === 5 ? l.replace(/E morreu\./, '<b class="sino">E morreu.</b>') : l))]) })) })),
+    cenas: c.cenas.map(s => ({ ...s, nome: X(s.nome), h: X(s.h), ...(s.q ? { q: X(s.q) } : {}), ...(s.es ? { es: s.es.map(e => [X(e[0]), e[1]]) } : {}), v: s.v.map(v => [v[0], v[1].map(l => X(b === 'gn' && c.n === 5 ? l.replace(/E morreu\./, '<b class="sino">E morreu.</b>') : l))]) })) })),
   origem: { ...D.origem, tp: legivel(D.origem.title), title: X(D.origem.title), thesis: X(D.origem.thesis), s: D.origem.s.map(dossie) },
   heb: mapa(D.heb, v => v.map(w => [w[0], X(w[1]), w[2], X(w[3])])), lex: mapa(D.lex, l => [X(l[0]), X(l[1]), l[2], l[3], X(l[4]), l[5].map(c => [c[0], X(c[1]), X(c[2]), c[3]]), l[6], l[7]]),
   pre: mapa(D.pre, X), liv: D.liv, gr: D.gr, pas: mapa(D.pas, X), pav: mapa(D.pav, v => [X(v[0]), X(v[1]), ...v.slice(2)]), ch: mapa(D.ch, c => ({ ...c, n: X(c.n), t: X(c.t) })), film: mapa(D.film || {}, f => ({ ...f, tp: f.t, t: X(f.t), f: f.f.map(X) })),
-  tex: D.tex.map(u => ({ ...u, tp: legivel(u.t), t: X(u.t), nota: X(u.nota), p: u.p.map(p => p.map(v => [v[0], v[1].map(X)])), d: u.d.map(d => [d[0], X(d[1]), X(d[2])]), ...(u.q ? { q: mapa(u.q, X) } : {}), ...(u.x ? { x: { a: X(u.x.a), f: X(u.x.f), e: u.x.e.map(e => ({ ...e, t: e.t.map(X), de: X(e.de), por: X(e.por), nao: X(e.nao), quer: X(e.quer) })) } } : {}) })) };
+  tex: D.tex.map(u => ({ ...u, tp: legivel(u.t), t: X(u.t), nota: X(u.nota), p: u.p.map(p => p.map(v => [v[0], v[1].map(X)])), d: u.d.map(d => [d[0], X(d[1]), X(d[2])]), ...(u.q ? { q: mapa(u.q, X) } : {}), ...(u.x ? { x: { a: X(u.x.a), f: X(u.x.f), e: u.x.e.map(e => ({ ...e, t: e.t.map(X), de: X(e.de), por: X(e.por), nao: X(e.nao), quer: X(e.quer) })) } } : {}) })) });
+const E = Object.fromEntries(Object.entries(TUDO).map(([b, D]) => [b, livro(D, b)]));
 /* nos dados, cada sinal ocupa um byte só (de 128 a 255); o resto que não é ASCII vai por extenso (\u05d0) */
 const letraUnica = j => Buffer.from(j.replace(/[^\x00-\x7f\ue000-\ue07f]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')).replace(/[\ue000-\ue07f]/g, c => String.fromCharCode(128 + (c.charCodeAt(0) & 127))), 'latin1');
 /* nenhum texto novo passa sem ser notado: se sobrar uma frase legível nos dados, a montagem para aqui */
-(function vigia(o, c) { if (typeof o === 'string') { if (!/\.(tp|liv|k|id)\b/.test(c) && /[A-Za-zÀ-ÿ]{3,}[ ,]+[A-Za-zÀ-ÿ]{2,}/.test(legivel(o)) && !/[\u0370-\u03ff]/.test(o)) throw Error('texto sem proteção em ' + c + ': ' + o.slice(0, 90)); } else if (o && typeof o === 'object') for (const k in o) vigia(o[k], c + '.' + (Array.isArray(o) ? '' : k)); })(E, 'D');
+(function vigia(o, c) { if (typeof o === 'string') { if (!/\.(tp|liv|k|id|lv\.(aba|lexico))\b/.test(c) && /[A-Za-zÀ-ÿ]{3,}[ ,]+[A-Za-zÀ-ÿ]{2,}/.test(legivel(o).replace(/[\u0370-\u03ff\u1f00-\u1fff\u0300-\u036f]+/g, ' '))) throw Error('texto sem proteção em ' + c + ': ' + o.slice(0, 90)); } else if (o && typeof o === 'object') for (const k in o) vigia(o[k], c + '.' + (Array.isArray(o) ? '' : k)); })(E, 'D');
 
 const fora = new Set([...nomes(BASEMAP), ...nomes(LETRAS), 'O conteúdo deste estudo é protegido.']), cod = [BASEMAP, LETRAS, CENAS, MUNDO, ATMOS, INICIO].map(s => embaralha(s, M, { longa: true, fora })).concat(embaralha(FIG, M, { fora }), embaralha(APP, M, { longa: true, fora }));
 
@@ -80,8 +83,8 @@ const veste = (t, r) => Object.entries(r).reduce((t, [a, b]) => { if (!t.include
 const comumPag = { '/*@FONTE*/': veste(src('paginas.css').trim(), { '@LATINA': porta('porta-latina'), '@HEBRAICA': porta('porta-hebraica') }) };
 const CASCA = veste(src('casca.html'), { ...comumPag, '<!--@CORPO-->': corpo.trim(), '@BASE': base, '@TAM': String(z.length), '/*@INF*/': semNota(le(SITE, 'src', 'inf.js')), '/*@REDE*/': semNota(src('rede.js')), '/*@TEMA*/': prog[0] }), PORTA = veste(src('porta.html'), { ...comumPag, '/*@PORTA*/': semNota(src('porta.js')) }), GERIR = veste(src('convites.html'), { ...comumPag, '/*@CONVITES*/': semNota(src('convites.js')) });
 const grava = (f, t) => fs.writeFileSync(path.join(GER, f), t), mod = o => '// gerado por site/tools/hospeda.js\n' + Object.entries(o).map(([k, v]) => 'export const ' + k + ' = ' + JSON.stringify(v) + ';').join('\n') + '\n';
-grava('paginas.mjs', mod({ CASCA, PORTA, GERIR })); grava('chave.mjs', mod({ CHAVE: b64(K) })); grava('indice.mjs', mod({ LETRAS: Object.fromEntries(M), IX: indice(D), LEX: Object.entries(D.lex).filter(([, l]) => l[2]).map(([k, l]) => [k, l[0] + l[2]]) }));
+grava('paginas.mjs', mod({ CASCA, PORTA, GERIR })); grava('chave.mjs', mod({ CHAVE: b64(K) })); grava('indice.mjs', mod({ LETRAS: Object.fromEntries(M), IX: indice(TUDO), LEX: Object.fromEntries(Object.entries(TUDO).map(([b, D]) => [b, Object.entries(D.lex).filter(([, l]) => l[2]).map(([k, l]) => [k, l[0] + l[2]])])) }));
 grava('mapa.json', JSON.stringify([...M]));
 fs.writeFileSync(path.join(REDE, 'index.html'), '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Fechado</title><p>Este site só abre com convite.</p></html>\n');
 fs.writeFileSync(path.join(REDE, '_headers'), "/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  X-Content-Type-Options: nosniff\n  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'\n  Referrer-Policy: no-referrer\n");
-const tot = [...usados].reduce((s, f) => s + fs.statSync(path.join(REDE, 'b', f)).size, 0); console.log('ok', usados.size, 'arquivos cifrados,', (tot / 1e6).toFixed(1), 'MB; base', (z.length / 1e6).toFixed(2), 'MB;', D.caps.length, 'capítulos,', Object.keys(D.heb).length, 'versículos');
+const tot = [...usados].reduce((s, f) => s + fs.statSync(path.join(REDE, 'b', f)).size, 0); console.log('ok', usados.size, 'arquivos cifrados,', (tot / 1e6).toFixed(1), 'MB; base', (z.length / 1e6).toFixed(2), 'MB;', Object.values(TUDO).map(D => D.lv.nome + ': ' + D.caps.length + ' capítulo' + (D.caps.length > 1 ? 's' : '') + ', ' + Object.keys(D.heb).length + ' versículos').join('; '));

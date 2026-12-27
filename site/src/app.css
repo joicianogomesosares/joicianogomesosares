@@ -4,6 +4,8 @@
 @font-face{font-family:Lit;src:url(fonts/literata-latin-opsz-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Lit;src:url(fonts/literata-latin-opsz-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
 @font-face{font-family:LitX;src:url(fonts/literata-latin-ext-opsz-normal.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:LitG;src:url(fonts/literata-greek-opsz-normal.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0374-0375,U+037A,U+037E,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03CE,U+03D7-03E1}
+@font-face{font-family:LitG;src:url(fonts/literata-greek-ext-opsz-normal.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+1F00-1F15,U+1F18-1F1D,U+1F20-1F45,U+1F48-1F4D,U+1F50-1F57,U+1F59,U+1F5B,U+1F5D,U+1F5F-1F7D,U+1F80-1FB4,U+1FB6-1FC4,U+1FC6-1FD3,U+1FD6-1FDB,U+1FDD-1FEF,U+1FF2-1FF4,U+1FF6-1FFE}
 @font-face{font-family:Fig;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
 
 :root{--bg:#fff;--ink:#14161a;--soft:#5b616b;--line:#dfe2e6;--tint:#f3f4f6;--a:#a3231b;--c:#160d0b;--on:#fff;--fs:18px;
@@ -20,10 +22,13 @@ main{outline:0}button{font:inherit;color:inherit;background:none;border:0;paddin
 a{color:inherit}img{display:block;max-width:100%;-webkit-user-drag:none}
 :focus-visible{outline:2px solid var(--a);outline-offset:3px}
 [lang=he]{font-family:var(--d);direction:rtl;unicode-bidi:isolate}
+/* grego: outra letra, da esquerda para a direita */
+[lang=el]{font-family:LitG,var(--t);font-style:normal;letter-spacing:0}
 
 #top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:32px;height:60px;padding:0 28px;background:var(--bg);font:500 15px var(--u);border-bottom:1px solid var(--line)}
 .marca{font:700 23px/1 var(--d);text-decoration:none;display:flex;gap:10px;align-items:baseline}.marca span{font-weight:400;color:var(--soft);font-size:20px}
 #nav{display:flex;gap:24px}#nav a{text-decoration:none;color:var(--soft);white-space:nowrap}#nav a:hover,#nav a.on{color:var(--ink)}#nav a.on{box-shadow:0 21px 0 -19px var(--a)}
+#lvs{display:flex;gap:18px;margin-left:-8px;padding-left:24px;border-left:1px solid var(--line)}#lvs:empty{display:none}#lvs a{text-decoration:none;color:var(--soft);white-space:nowrap}#lvs a:hover{color:var(--ink)}
 .acoes{margin-left:auto;display:flex;gap:20px}.acoes button{min-height:44px;color:var(--soft)}.acoes button:hover{color:var(--ink)}
 
 /* início */
@@ -215,7 +220,7 @@ nobr{white-space:nowrap}nobr button{white-space:normal}.kp{display:inline;min-he
 
 /* passagens de outros livros */
 .rx{position:relative;font:inherit;color:inherit;padding:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--borda);cursor:pointer}.rx:hover{color:var(--a);text-decoration-color:currentColor}
-#palc.pas .pas{font:800 clamp(28px,3vw,36px)/1.05 var(--d);margin:0 0 14px}#palc .ori{font:500 24px/1.7 var(--d);direction:rtl;margin:0 0 6px}#palc .ori.ogr{direction:ltr;font:400 19px/1.6 "Gentium Plus","Palatino Linotype",Palatino,Georgia,serif}
+#palc.pas .pas{font:800 clamp(28px,3vw,36px)/1.05 var(--d);margin:0 0 14px}#palc .ori{font:500 24px/1.7 var(--d);direction:rtl;margin:0 0 6px}#palc .ori.ogr{direction:ltr;font:400 20px/1.6 LitG,var(--t)}
 .ctx{margin:8px 0 0;font:400 15px/1.55 var(--u);color:var(--soft)}.ctx summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--ink)}.ctx p{margin:0 0 6px}
 /* só o texto */
 .modo{display:inline-flex;border:1px solid var(--borda);border-radius:4px;overflow:hidden}.modo a{font:600 15px var(--u);color:var(--ink);text-decoration:none;padding:12px 18px;min-height:44px;display:flex;align-items:center}.modo a+a{border-left:1px solid var(--borda)}.modo a.on{background:var(--ink);color:var(--bg)}
@@ -286,3 +291,14 @@ nobr{white-space:nowrap}nobr button{white-space:normal}.kp{display:inline;min-he
 #palc .cho{font:500 15px var(--u);color:var(--soft);margin:4px 0 8px}#palc.cha .pas{margin-bottom:10px}#palc.cha>p{font-size:17px}#palc .lf{margin:20px 0 4px}
 .mol{display:grid;grid-template-columns:minmax(96px,max-content) repeat(7,minmax(0,1fr));gap:4px;align-items:center}.mol>b{font:700 15px var(--u);text-align:center;color:var(--soft)}.mol>span{font:600 15px/1.25 var(--u);padding-right:8px}.mol button{min-height:46px;text-align:center;border-radius:4px;font:700 16px/1 var(--u);background:color-mix(in srgb,var(--a) 26%,var(--bg));color:var(--ink);padding:0}.mol .m0{background:transparent;border:1.5px dashed var(--borda)}.mol .m2{box-shadow:inset 0 0 0 2.5px var(--a)}.mol button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:720px){.mol{gap:3px;grid-template-columns:80px repeat(7,minmax(0,1fr))}.mol>span{font-size:14px;padding-right:4px}.mol button{font-size:14px;min-height:44px}}
+
+/* ---------- livro em grego: as palavras correm da esquerda para a direita ---------- */
+[data-lg=el] .vgr,[data-lg=el] .il,[data-lg=el] .sg{flex-direction:row}[data-lg=el] .vgr span{font-size:clamp(34px,4.6vw,62px);font-weight:500}
+[data-lg=el] .corr .hc{direction:ltr;font:400 1.12em/1.75 LitG,var(--t)}[data-lg=el] .sg .h,[data-lg=el] .nms .h{direction:ltr;font-family:LitG,var(--t)}
+[data-lg=el] .il span{font-size:1.28em}
+/* os livros que já estão prontos, logo abaixo da abertura */
+.lvp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.lvp a{display:flex;align-items:center;gap:18px;min-height:92px;padding:14px 28px;background:var(--bg);color:var(--ink);text-decoration:none}.lvp a:hover{background:var(--tint)}.lvp i{flex:none;width:64px;height:64px;border-radius:6px;background-size:cover;background-position:center}
+.lvp b{display:block;font:700 23px/1.15 var(--d)}.lvp small{display:block;font:400 15px/1.4 var(--u);color:var(--soft);margin-top:4px}.lvp .on{box-shadow:inset 0 -3px var(--a)}
+@media(max-width:1000px){#lvs{display:none}}
+@media(max-width:720px){.lvp a{padding:12px 20px;min-height:84px}}
