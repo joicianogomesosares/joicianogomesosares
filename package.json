@@ -1,0 +1,7 @@
+{
+  "name": "genesis-lido-a-partir-do-hebraico",
+  "private": true,
+  "description": "Estudo de Gênesis e o site em que ele é lido",
+  "engines": { "node": ">=22" },
+  "dependencies": { "@netlify/blobs": "^10.0.0" }
+}

@@ -2,3 +2,7 @@
 /site/video/leve/
 /trabalho/
 __pycache__/
+/node_modules/
+.netlify/
+/site/rede/
+/site/porta/gerado/

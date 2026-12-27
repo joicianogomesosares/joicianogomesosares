@@ -1,9 +1,10 @@
 (function () {
 'use strict';
-/* No site com assinatura, defina window.LEITOR_LICENCA = 'Nome · e-mail' para a marca-d'água identificar o assinante. */
+/* Na internet, quem carrega este programa é site/src/rede/rede.js: ele entrega os dados em __D, com as letras trocadas, e dá as funções ARQ, TRAZ, FILME e BUSCA.
+   window.LEITOR_LICENCA é o nome que a marca-d'água mostra. */
 var AVISO = 'O conteúdo deste estudo é protegido.';
 function dec(b, k) { var s = atob(b), n = s.length, o = new Uint8Array(n), q = new TextEncoder().encode(k); for (var i = 0; i < n; i++) o[i] = s.charCodeAt(i) ^ q[i % q.length] ^ ((i * 31) & 255); return JSON.parse(new TextDecoder().decode(o)); }
-var D = dec(window.__P, window.__K); window.__P = window.__K = null;
+var D = window.__D || dec(window.__P, window.__K); window.__D = window.__P = window.__K = null;
 var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 var html = document.documentElement, V = $('#v'), KEY = 'genesis-estudo:v3', S = {};
@@ -120,11 +121,12 @@ function fechaFio() { if (!fio) return; fio.b.forEach(function (x) { x.classList
 function suave() { return CENA.calmo ? 'instant' : 'smooth'; }
 
 /* ---------- páginas ---------- */
+function cenaDe(r) { var c = cap[verso[r].n].cenas.filter(function (s) { return s.v.some(function (v) { return v[0] === r; }); })[0]; return c ? ', ' + c.nome : ''; }
 function inicio() {
   html.removeAttribute('data-cap'); document.title = 'Gênesis lido a partir do hebraico';
   var at = S.ult && cap[S.ult] ? S.ult : 1, c0 = S.pos && verso[S.pos.r] && cap[S.pos.n], h = '';
   h += '<section class="abert"><div class="d3 mar" aria-hidden="true"></div><div class="at"><h1>Gênesis, lido a partir do hebraico</h1><p>Leia entendendo: o texto já diz, em português de hoje, o que a frase queria dizer no seu tempo. E, quando quiser ir mais fundo, há o estudo de cada versículo, com o hebraico, a história e a arqueologia.</p>' +
-    (S.lei && verso[S.lei] ? '<a class="ir" href="#t' + uni(S.lei).n + '-' + S.lei.replace(':', '-') + '">Continuar a ler em ' + S.lei + '</a> <a class="ir vaz" href="#' + (c0 ? 'g' + S.pos.n + '-' + S.pos.r.replace(':', '-') + '">Continuar o estudo em ' + S.pos.r : 'capitulos">Estudar a fundo') + '</a>' : c0 ? '<a class="ir" href="#g' + S.pos.n + '-' + S.pos.r.replace(':', '-') + '">Continuar em ' + S.pos.r + (S.pos.c ? ', ' + S.pos.c : '') + '</a>' : '<a class="ir" href="#t1">Começar a ler</a> <a class="ir vaz" href="#capitulos">Estudar a fundo</a>') + ((D.film || {}).livro ? ' <a class="ir vaz" href="#video">Ver o resumo em vídeo</a>' : '') + '</div><p class="pala" aria-live="polite"></p></section>';
+    (S.lei && verso[S.lei] ? '<a class="ir" href="#t' + uni(S.lei).n + '-' + S.lei.replace(':', '-') + '">Continuar a ler em ' + S.lei + '</a> <a class="ir vaz" href="#' + (c0 ? 'g' + S.pos.n + '-' + S.pos.r.replace(':', '-') + '">Continuar o estudo em ' + S.pos.r : 'capitulos">Estudar a fundo') + '</a>' : c0 ? '<a class="ir" href="#g' + S.pos.n + '-' + S.pos.r.replace(':', '-') + '">Continuar em ' + S.pos.r + cenaDe(S.pos.r) + '</a>' : '<a class="ir" href="#t1">Começar a ler</a> <a class="ir vaz" href="#capitulos">Estudar a fundo</a>') + ((D.film || {}).livro ? ' <a class="ir vaz" href="#video">Ver o resumo em vídeo</a>' : '') + '</div><p class="pala" aria-live="polite"></p></section>';
   h += filme('livro', '<p>Veja o livro inteiro em pouco mais de um minuto. Depois, comece a ler. Cada capítulo também abre com o seu resumo.</p>');
   h += '<nav id="capitulos" class="frisos' + (D.caps.length > 10 ? ' mais' : '') + '" aria-label="Capítulos"><div class="friso">' + D.caps.map(function (c) { var a = c.art, li = c.cenas.filter(function (x, i) { return (S.lidas || {})[c.n + '.' + i]; }).length; return '<a href="#g' + c.n + '" data-n="' + c.n + '"' + (c.n === at ? ' class="on"' : '') + '><i style="background-image:url(' + ARQ('img/' + a[0] + '_p.jpg') + ');background-position:' + a[2] + '"></i><b>' + c.n + '</b><div><strong>' + c.title + '</strong><span>' + c.thesis + '</span>' + (li ? '<span class="li">' + (li === c.cenas.length ? 'Lido' : li + ' de ' + c.cenas.length + ' cenas lidas') + '</span>' : '') + '</div></a>' + (c.n % 10 === 0 && c.n < D.caps.length ? '</div><div class="friso">' : ''); }).join('') + '</div></nav>';
   h += '<section class="faixa amostra"><div class="in"><h2>Toque numa palavra</h2><p class="sub">Esta é a primeira frase da Bíblia, da direita para a esquerda. As ' + mil(Object.keys(D.heb).reduce(function (s, r) { return s + D.heb[r].length; }, 0)) + ' palavras hebraicas de ' + GEN + ' respondem assim: leitura, sentido na Bíblia inteira, comparações em outros livros e gramática.</p><div class="vgr">' +
@@ -146,19 +148,21 @@ function pe() { return '<footer class="pe"><p>Texto hebraico: Westminster Lening
 function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
 function filme(k, dep) {
   var f = (D.film || {})[k]; if (!f) return '';
-  return '<section class="filme" id="video" aria-label="Resumo em vídeo"><div class="tela"><video preload="none" playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture poster="' + ARQ('video/' + k + '.jpg') + '" data-v="video/' + k + '.mp4" aria-label="' + esc(f.t) + '"></video><button type="button" class="play" data-play><i aria-hidden="true"></i><span><b>' + esc(f.t) + '</b><small>Vídeo de ' + mmss(f.d) + ', com narração e legendas</small></span></button></div><div class="fbx"><details><summary>Ler a narração</summary><p>' + f.f.map(esc).join('</p><p>') + '</p></details>' + (dep || '') + '</div></section>';
+  return '<section class="filme" id="video" aria-label="Resumo em vídeo"><div class="tela"><video preload="none" playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture poster="' + ARQ('video/' + k + '.jpg') + '" data-v="video/' + k + '.mp4" aria-label="' + esc(f.tp || f.t) + '"></video><button type="button" class="play" data-play><i aria-hidden="true"></i><span><b>' + esc(f.t) + '</b><small>Vídeo de ' + mmss(f.d) + ', com narração e legendas</small></span></button></div><div class="fbx"><details><summary>Ler a narração</summary><p>' + f.f.map(esc).join('</p><p>') + '</p></details>' + (dep || '') + '</div></section>';
 }
 function ligaFilme() {
-  var v = $('.filme video'); if (!v) return; var b = $('.filme .play'), blob = 0;
-  function toca() { b.hidden = true; v.controls = true; if (!v.src) v.src = ARQ(v.dataset.v); var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+  var v = $('.filme video'); if (!v) return; var b = $('.filme .play'), blob = 0, para = null;
+  function falhou() { v.controls = false; b.hidden = false; $('small', b).textContent = 'O vídeo não abriu. Toque para tentar de novo.'; blob = 0; para = null; v.removeAttribute('src'); }
+  function toca() { b.hidden = true; v.controls = true; if (window.FILME) para = para || FILME(v, v.dataset.v, falhou); else if (!v.src) v.src = ARQ(v.dataset.v); var q = v.play(); if (q && q.catch) q.catch(function () {}); }
   b.addEventListener('click', function () { toca(); v.focus(); });
-  v.addEventListener('error', function () { if (blob || !v.src) return; blob = 1; fetch(ARQ(v.dataset.v)).then(function (x) { if (!x.ok) throw 0; return x.blob(); }).then(function (x) { v.src = URL.createObjectURL(new Blob([x], { type: 'video/mp4' })); v.play().catch(function () {}); }).catch(function () { v.controls = false; b.hidden = false; $('small', b).textContent = 'O vídeo não abriu. Toque para tentar de novo.'; blob = 0; v.removeAttribute('src'); }); });
-  v.addEventListener('ended', function () { v.controls = false; b.hidden = false; v.removeAttribute('src'); v.load(); });
-  limpa.push(function () { v.pause(); v.removeAttribute('src'); v.load(); });
+  v.addEventListener('error', function () { if (window.FILME || blob || !v.src) return; blob = 1; fetch(ARQ(v.dataset.v)).then(function (x) { if (!x.ok) throw 0; return x.blob(); }).then(function (x) { v.src = URL.createObjectURL(new Blob([x], { type: 'video/mp4' })); v.play().catch(function () {}); }).catch(falhou); });
+  function solta() { if (para) para(); para = null; v.removeAttribute('src'); v.load(); }
+  v.addEventListener('ended', function () { v.controls = false; b.hidden = false; solta(); });
+  limpa.push(function () { v.pause(); solta(); });
 }
 
 function capitulo(n, alvo) {
-  var c = cap[n], a = c.art; html.setAttribute('data-cap', n); document.title = 'Gênesis ' + n + ': ' + c.title;
+  var c = cap[n], a = c.art; html.setAttribute('data-cap', n); document.title = 'Gênesis ' + n + ': ' + (c.tp || c.title);
   var img = '<img class="arte" srcset="' + ARQ('img/' + a[0] + '_m.webp') + ' 1080w, ' + ARQ('img/' + a[0] + '.jpg') + ' 1920w" sizes="' + (a[1] === 'retrato' && innerWidth > 720 ? '48vw' : '100vw') + '" src="' + ARQ('img/' + a[0] + '.jpg') + '" alt="' + a[3] + '" style="object-position:' + a[2] + '">';
   var h = '<section class="capa ' + a[1] + '">' + (a[1] === 'retrato' ? '<div class="mo">' + img + '</div>' : img) + '<div class="tx"><p class="num">Gênesis ' + c.range + '</p><h1>' + c.title + '</h1><p class="te">' + c.thesis + '</p></div><div class="cr">' + a[3] + ' <button type="button" data-obra="' + a[0] + '">Ver a obra inteira</button></div></section>';
   var r0 = c.cenas[0].v[0][0]; h += '<div class="col mod">' + modo(false, n, r0) + '</div>';
@@ -184,7 +188,7 @@ function capitulo(n, alvo) {
 function uni(r) { return D.tex.filter(function (u) { return u.p.some(function (p) { return p.some(function (v) { return v[0] === r; }); }); })[0]; }
 function modo(txt, n, r) { var u = uni(r), v = r.replace(':', '-'), on = ' class="on" aria-current="page"'; return '<nav class="modo" aria-label="Ler ou estudar"><a href="#t' + u.n + '-' + v + '"' + (txt ? on : '') + '>Ler</a><a href="#g' + n + (txt ? '-' + v : '') + '"' + (txt ? '' : on) + '>Estudar</a></nav>'; }
 function textoCorrido(n) {
-  var u = D.tex[n - 1], r0 = u.p[0][0][0], c0 = '', a = D.tex[n - 2], b = D.tex[n]; html.setAttribute('data-cap', verso[r0].n); document.title = u.t + ' (Gênesis ' + u.r + ')';
+  var u = D.tex[n - 1], r0 = u.p[0][0][0], c0 = '', a = D.tex[n - 2], b = D.tex[n]; html.setAttribute('data-cap', verso[r0].n); document.title = (u.tp || u.t) + ' (Gênesis ' + u.r + ')';
   var h = '<article class="corr' + (S.nv === 'nao' ? ' semn' : '') + (S.ho === 'sim' ? ' comh' : '') + (S.se === 'nao' ? ' sems' : '') + '">' + modo(true, verso[r0].n, r0) + '<header><p class="num">Gênesis ' + u.r + '</p><h1>' + u.t + '</h1></header>' + 
     (u.q ? '<p class="leg"><span class="ls">O que está <i class="glo">nesta cor</i> não foi escrito no hebraico. É o sentido que ajuda a entender a frase. ' + (u.x ? '<button type="button" class="lk" data-pq="">Por que escolhi estas palavras, e não outras</button>. ' : '') + '</span>Toque num versículo para saber o que ele quer dizer.</p>' : '') + '<div class="opc">' + (u.q ? '<button type="button" data-op="se" aria-pressed="' + (S.se !== 'nao') + '">Sentido no texto</button>' : '') + '<button type="button" data-op="nv" aria-pressed="' + (S.nv !== 'nao') + '">Números</button><button type="button" data-op="ho" aria-pressed="' + (S.ho === 'sim') + '">Hebraico</button></div>';
   u.p.forEach(function (p) {
@@ -236,12 +240,14 @@ function mostraLente(id, rola) {
   if (rola) { var y = $('.dgr').getBoundingClientRect().top + scrollY - 130; if (scrollY > y) scrollTo(0, y); }
 }
 function endereco(h) { try { history.replaceState(history.state, '', '#' + h); } catch (e) {} }
-function origem() { html.removeAttribute('data-cap'); document.title = D.origem.title; V.innerHTML = '<style>.dos{min-height:100vh}</style>' + dossieHtml(D.origem.s, D.origem.title, D.origem.thesis) + '<nav class="pg">' + '<a class="cp1" href="#"><span><small>Voltar</small><b>Início</b></span></a>' + link(cap[1], 'Começar a leitura') + '</nav>' + pe(); ligaDossie(D.origem.s); }
+function origem() { html.removeAttribute('data-cap'); document.title = D.origem.tp || D.origem.title; V.innerHTML = '<style>.dos{min-height:100vh}</style>' + dossieHtml(D.origem.s, D.origem.title, D.origem.thesis) + '<nav class="pg">' + '<a class="cp1" href="#"><span><small>Voltar</small><b>Início</b></span></a>' + link(cap[1], 'Começar a leitura') + '</nav>' + pe(); ligaDossie(D.origem.s); }
 function lexico() {
   html.removeAttribute('data-cap'); document.title = 'Léxico hebraico';
   var ks = Object.keys(D.lex).filter(function (k) { return D.lex[k][2]; }).sort(function (a, b) { return D.lex[a][2].replace(/[\u0591-\u05C7]/g, '') < D.lex[b][2].replace(/[\u0591-\u05C7]/g, '') ? -1 : 1; });
   V.innerHTML = '<section class="faixa"><div class="in"><h2>Léxico</h2><p class="sub">As ' + ks.length + ' palavras de ' + GEN + ', na ordem do alfabeto hebraico. Toque numa delas para ver o que significa ao longo dos 66 livros da Bíblia, com comparações de outros textos.</p><input class="cx" id="lq" type="search" placeholder="Filtrar: sopro, pó, aliança" aria-label="Filtrar o léxico"><p class="vaz" hidden>Nenhuma palavra com esse sentido em ' + GEN + '.</p><div class="lx">' + ks.map(function (k) { return '<button type="button" class="k' + corDe(k) + '" data-l="' + k + '"><span>' + esc(D.lex[k][0]) + '</span><b lang="he">' + D.lex[k][2] + '</b></button>'; }).join('') + '</div></div></section>' + pe();
-  $('#lq').addEventListener('input', function () { var q = nz(this.value); $$('.lx button').forEach(function (b) { b.hidden = q && nz(b.textContent).indexOf(q) < 0; }); $('.vaz').hidden = $$('.lx button:not([hidden])').length > 0; });
+  var tl, ul = 0; function filtra(f) { $$('.lx button').forEach(function (b) { b.hidden = !f(b); }); $('.vaz').hidden = $$('.lx button:not([hidden])').length > 0; }
+  $('#lq').addEventListener('input', function () { var q = nz(this.value), n = ++ul; clearTimeout(tl); if (!q || !window.BUSCA) return filtra(function (b) { return !q || nz(b.textContent).indexOf(q) >= 0; });
+    tl = setTimeout(function () { BUSCA({ l: q }).then(function (r) { if (n !== ul || atual !== 'lexico') return; var s = {}; r.k.forEach(function (k) { s[k] = 1; }); filtra(function (b) { return s[b.dataset.l]; }); }, function () {}); }, 180); });
 }
 function figuras() { $$('.fig').forEach(function (el) { var f = window.FIG[el.dataset.fig]; if (!f) return; try { var g = f(el); if (typeof g === 'function') limpa.push(g); } catch (e) { console.error(e); el.remove(); } }); }
 var limpa = [], obs = null;
@@ -257,7 +263,7 @@ function espia(c) {
     var fg = g && $$('.fig,.obra', g).some(function (e) { var q = e.getBoundingClientRect(); return q.top < 190 && q.bottom > 130; }); if (r !== ref) { ref = r; if (r) { mao.innerHTML = '<button type="button" class="mv" aria-expanded="false" data-mao="' + r + '"><b>' + r + '</b><span>' + verso[r].t + '</span></button><p class="he" lang="he">' + botoes(r) + '</p><a class="r" href="#g' + c.n + '-' + r.replace(':', '-') + '">Ver na página</a>'; mao.classList.remove('ab'); } } mao.hidden = !r || !!fio; mao.classList.toggle('some', !!fg);
     /* cenas lidas e ponto de retomada */
     grs.forEach(function (e, i) { var id = c.n + '.' + i; if (e.getBoundingClientRect().bottom < innerHeight * .8 && e.offsetHeight && !(S.lidas || {})[id] && visto[i]) { (S.lidas = S.lidas || {})[id] = 1; ls[i].classList.add('lida'); var cm = $$('.cam a')[i]; if (cm) cm.classList.add('lida'); salva(); } if (g === e) visto[i] = 1; });
-    clearTimeout(sv); sv = setTimeout(function () { var p = r; if (!p) $$('.vs').some(function (e) { var q = e.getBoundingClientRect(); if (q.top > 90 && q.top < innerHeight * .7) { p = e.id.slice(1).replace('-', ':'); return true; } }); if (p && (!dos || dos.getBoundingClientRect().top > 200)) { var ce = c.cenas.filter(function (s) { return s.v.some(function (v) { return v[0] === p; }); })[0]; S.pos = { n: c.n, r: p, c: ce ? ce.nome : '' }; salva(); } guarda(); }, 350);
+    clearTimeout(sv); sv = setTimeout(function () { var p = r; if (!p) $$('.vs').some(function (e) { var q = e.getBoundingClientRect(); if (q.top > 90 && q.top < innerHeight * .7) { p = e.id.slice(1).replace('-', ':'); return true; } }); if (p && (!dos || dos.getBoundingClientRect().top > 200)) { S.pos = { n: c.n, r: p }; salva(); } guarda(); }, 350);
   }
   var visto = {}, f = function () { if (!raf) raf = requestAnimationFrame(marca); }; obs = { disconnect: function () { removeEventListener('scroll', f); clearTimeout(sv); cancelAnimationFrame(raf); mao.hidden = true; html.classList.remove('desce'); $('#prog').style.transform = 'scaleX(0)'; } }; addEventListener('scroll', f, { passive: true }); marca();
 }
@@ -284,11 +290,12 @@ function rota(ev) {
 }
 function retoma(st) { scrollTo(0, st.y); requestAnimationFrame(function () { scrollTo(0, st.y); }); setTimeout(function () { if (Math.abs(scrollY - st.y) < 400) scrollTo(0, st.y); }, 160); }
 /* resultado da busca: vai ao parágrafo exato e marca o trecho */
-function achaTrecho() { var b = buscaAlvo; buscaAlvo = null; if (b.d) mostraLente(b.d); setTimeout(function () { var k = b.t.slice(0, 70), e = $$('.gr p,.gr h3,.gr blockquote,.intro p,.fecho p,.fecho h3,#dp p,#dp h3,#dp figcaption').filter(function (p) { var c = p.cloneNode(true), v = $('.vm', c); if (v) v.remove(); return c.textContent.slice(0, 70) === k; })[0]; if (!e) return; if (e.closest('details')) e.closest('details').open = true; e.scrollIntoView({ block: 'center' }); e.classList.remove('lz'); void e.offsetWidth; e.classList.add('lz'); setTimeout(function () { e.classList.remove('lz'); }, 3200); }, 60); }
+function sinais(t) { return window.BUSCA ? t.slice(0, 70).replace(/[\ue000-\ue3ff]/g, function (c) { return String.fromCharCode(0xe000 + (c.charCodeAt(0) & 127)); }) : t.slice(0, 70); } /* oito sinais desenham a mesma letra: aqui contam como um só */
+function achaTrecho() { var b = buscaAlvo; buscaAlvo = null; if (b.d) mostraLente(b.d); setTimeout(function () { var k = sinais(b.t), e = $$('.gr p,.gr h3,.gr blockquote,.intro p,.fecho p,.fecho h3,#dp p,#dp h3,#dp figcaption').filter(function (p) { var c = p.cloneNode(true), v = $('.vm', c); if (v) v.remove(); return sinais(c.textContent) === k; })[0]; if (!e) return; if (e.closest('details')) e.closest('details').open = true; e.scrollIntoView({ block: 'center' }); e.classList.remove('lz'); void e.offsetWidth; e.classList.add('lz'); setTimeout(function () { e.classList.remove('lz'); }, 3200); }, 60); }
 function troca(x) { atual = x; fechaPalavra(); limpa.splice(0).forEach(function (f) { try { f(); } catch (e) {} }); if (obs) { obs.disconnect(); obs = null; } V.classList.remove('entra'); void V.offsetWidth; V.classList.add('entra'); }
 
 /* ---------- busca ---------- */
-var IX = null;
+var IX = null, RS = [], nb = 0;
 function nz(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05C7]/g, '').replace(/[’‘']/g, ''); }
 function tx(h) { var d = document.createElement('div'); d.innerHTML = h.replace(/<\/(p|h\d|blockquote|figcaption)>/g, ' '); return d.textContent; }
 function indice() {
@@ -305,6 +312,7 @@ function indice() {
 }
 function busca(q) {
   var o = $('#qr'), k = nz(q.trim()); if (k.length < 3) { o.innerHTML = '<p>Escreva ao menos três letras.</p>'; return; }
+  if (window.BUSCA) { var n = ++nb; BUSCA({ q: q }).then(function (r) { if (n !== nb) return; RS = r.r.map(function (x) { return x[5]; }); o.innerHTML = r.n ? '<p>' + r.n + (r.n > 1 ? ' trechos' : ' trecho') + '</p>' + r.r.map(function (x, i) { return '<a href="' + x[1] + '" data-ix="' + i + '"><b>' + x[0] + '</b>' + esc(x[2]) + '<mark>' + esc(x[3]) + '</mark>' + esc(x[4]) + '</a>'; }).join('') : '<p>Nada encontrado para “' + esc(q) + '”.</p>'; }, function () { if (n === nb) o.innerHTML = '<p>A busca não respondeu. Tente de novo.</p>'; }); return; }
   if (!IX) indice();
   var re = IX.filter(function (x) { return x[3].indexOf(k) >= 0; });
   o.innerHTML = re.length ? '<p>' + re.length + (re.length > 1 ? ' trechos' : ' trecho') + '</p>' + re.slice(0, 80).map(function (x) { var i = x[3].indexOf(k), a = Math.max(0, i - 70), t = x[2].slice(a, i + 150); var j = nz(t).indexOf(k); return '<a href="' + x[1] + '" data-ix="' + IX.indexOf(x) + '"><b>' + x[0] + '</b>' + (a ? '…' : '') + esc(t.slice(0, j)) + '<mark>' + esc(t.slice(j, j + k.length)) + '</mark>' + esc(t.slice(j + k.length)) + '…</a>'; }).join('') : '<p>Nada encontrado para “' + esc(q) + '”.</p>';
@@ -327,8 +335,8 @@ setInterval(function () { if (S.tema === 'auto') prefs(); }, 60000);
 $('#bAjustes').addEventListener('click', function () { var a = $('#ajustes'); a.hidden = !a.hidden; this.setAttribute('aria-expanded', !a.hidden); });
 $('#bBusca').addEventListener('click', function () { $('#busca').hidden = false; V.inert = $('#top').inert = true; $('#q').focus(); });
 $('#qx').addEventListener('click', function () { fechaBusca(); });
-var tq; $('#q').addEventListener('input', function () { var v = this.value; clearTimeout(tq); tq = setTimeout(function () { busca(v); }, 140); });
-$('#qr').addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; fechaBusca(); buscaAlvo = IX[+a.dataset.ix][4] || null; });
+var tq; $('#q').addEventListener('input', function () { var v = this.value; clearTimeout(tq); tq = setTimeout(function () { busca(v); }, window.BUSCA ? 260 : 140); });
+$('#qr').addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; fechaBusca(); buscaAlvo = (window.BUSCA ? RS[+a.dataset.ix] : IX[+a.dataset.ix][4]) || null; });
 $('.fx').addEventListener('click', fechaPalavra);
 
 document.addEventListener('click', function (e) {
@@ -341,7 +349,7 @@ document.addEventListener('click', function (e) {
   if ((b = e.target.closest('.vq')) && !e.target.closest('.qd')) { abreSentido(b); return; }
   if ((b = e.target.closest('[data-fio]'))) { abreFio(b.dataset.fio); return; }
   if ((b = e.target.closest('[data-mao]'))) { var ab = $('#mao').classList.toggle('ab'); b.setAttribute('aria-expanded', ab); return; }
-  if ((b = e.target.closest('[data-obra]')) || (b = e.target.closest('.obra img'))) { abreObra(b.dataset.obra ? ARQ('img/' + b.dataset.obra + '.jpg') : b.getAttribute('src'), b.alt || ($('.capa .arte') || {}).alt); return; }
+  if ((b = e.target.closest('[data-obra]')) || (b = e.target.closest('.obra img'))) { abreObra(b.dataset.obra ? ARQ('img/' + b.dataset.obra + '.jpg') : b.dataset.arq ? ARQ(b.dataset.arq) : b.getAttribute('src'), b.alt || ($('.capa .arte') || {}).alt); return; }
   if ((b = e.target.closest('a[href^="#"]')) && !b.dataset.s && !b.dataset.c) { if (b.dataset.lem) lemaAlvo = b.dataset.lem; if (b.dataset.ach) achAlvo = b.dataset.ach; if (!b.closest('#pal') || innerWidth < 1200) fechaPalavra(); guarda(); if (b.getAttribute('href') === (location.hash || '#')) { e.preventDefault(); rota(); } return; }
   if ((b = e.target.closest('.gx i'))) { mostraLivro(b); return; }
   if ((b = e.target.closest('[data-p]'))) { if (!b.closest('#pal')) fechaPalavra(); abrePassagem(b.dataset.p, b); return; }

@@ -35,7 +35,7 @@ F.molde = function (el) {
   dias.forEach(function (d) { H('b', { h: d }, g); });
   var n = nota(b, 'Olhe a última coluna de cima a baixo. Do molde não sobrou quase nada, e é desse dia que se diz: “terminou Deus a sua obra” (' + R('2:2') + ').');
   T.forEach(function (l) { H('span', { h: l[0] }, g); for (var d = 1; d < 8; d++) (function (x, d) { var bt = H('button', { type: 'button', 'class': 'm' + x[1], 'aria-label': l[0] + ', ' + dias[d] + ' dia: ' + (x[0] || 'falta'), h: x[0] === 'sim' ? '•' : String(x[0]) }, g);
-    bt.addEventListener('click', function () { [].forEach.call(g.querySelectorAll('.on'), function (y) { y.classList.remove('on'); }); bt.classList.add('on'); n('<b>' + dias[d] + ' dia, ' + l[0].charAt(0).toLowerCase() + l[0].slice(1) + '.</b> ' + it(x[2])); }); })(l[d], d); });
+    bt.addEventListener('click', function () { [].forEach.call(g.querySelectorAll('.on'), function (y) { y.classList.remove('on'); }); bt.classList.add('on'); n('<b>' + dias[d] + ' dia. ' + l[0] + '.</b> ' + it(x[2])); }); })(l[d], d); });
 };
 
 /* ---- 4: a vingança e o perdão ---- */

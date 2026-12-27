@@ -1,0 +1,13 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# O site da internet é montado a partir de site/dist, o site pronto. Ver genesis/ROTEIRO.md, parte 11, e site/README.md.
+[build]
+  command = "node site/tools/hospeda.js"
+  publish = "site/rede"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
