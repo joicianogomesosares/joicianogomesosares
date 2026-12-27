@@ -88,6 +88,7 @@ A ordem importa: cada camada nasceu de uma falta que alguém sentiu ao ler. Um c
 | 14. A página | Visual fraco; letras juntas no celular | Tema claro e escuro, pintura com movimento, palavra de abertura, cenas em 3D, vídeos, mapa do caminho, cartão "O que você leva daqui", pontuação que não cai sozinha na linha de baixo, proteção contra cópia | `site/src/` |
 | 15. O arquivo único | Não dava para compartilhar | O site inteiro em um HTML, e uma versão com menos de 10 MB para o WhatsApp | `site/tools/arquivo.py` |
 | 16. As ferramentas | O método vivia na memória de quem fez | Bancada, ficha, fontes, régua, condutor, fotos e testes dentro do projeto | `site/tools/` |
+| 17. O site na internet | Não dava para abrir o estudo a outras pessoas sem que ele pudesse ser copiado | Endereço no Netlify que só abre com convite. Os textos saem com as letras trocadas, as imagens e os vídeos saem cifrados, e a busca é feita no servidor | `netlify/`, `site/porta/`, `site/src/rede/`, `site/tools/hospeda.js` |
 
 ---
 
@@ -426,7 +427,7 @@ O que a peça mostra.
 
 **11.1 A régua.** `python3 site/tools/regua.py 2`. Leia o que falta, versículo por versículo. Resolva com conteúdo, e não com palavras. `regua.py 2 antes` mostra o que saiu do texto: para cada linha, pergunte se foi trocado por coisa melhor. Se não, devolva.
 
-**11.2 A conferência completa.** `python3 site/tools/confere_tudo.py 2`. Menos de um minuto: originais, citações, régua, montagem, os dois testes do site e as fotos. Tudo tem de dar certo.
+**11.2 A conferência completa.** `python3 site/tools/confere_tudo.py 2`. Cerca de um minuto: originais, citações, régua, montagem, os testes das duas versões do site (a comum e a da internet) e as fotos. Tudo tem de dar certo.
 
 **11.3 A leitura.** Abra todas as folhas de fotos do capítulo, na ordem, e leia do começo ao fim como quem nunca ouviu falar do assunto. Pergunte a cada versículo:
 
@@ -444,9 +445,17 @@ Corrija e refaça a conferência. Depois, `node site/tools/olha.js notas 2 "Êx 
 
 **11.6 A página.** Se quem pediu acompanha o estudo por uma página do Claude, atualize-a: ache-a na lista de artefatos, confirme que ninguém mexeu nela, envie `site/dist/index.html` e os arquivos novos de imagem ou vídeo, se houver. A página é privada e continua privada.
 
-**11.7 O arquivo para compartilhar.** Quando pedirem, ou ao fechar um bloco de capítulos: `python3 site/tools/arquivo.py` e `python3 site/tools/arquivo.py --leve` (menos de 10 MB, para o WhatsApp). Num computador novo o primeiro leva uns dois minutos e meio, porque refaz os vídeos menores. O pequeno já está perto do limite, e o texto vai crescer: se ele recusar, diminua as imagens dentro do `arquivo.py`, e não o texto. Abra os dois com `node site/tools/olha.js arquivo …` antes de mandar.
+**11.7 O site na internet.** Fica em `https://genesis-do-hebraico.netlify.app` e só abre com convite. É o mesmo site, montado a partir de `site/dist/` por `node site/tools/hospeda.js`, que troca as letras dos textos e cifra os arquivos.
 
-**11.8 O aviso.** Curto e em português simples: o que mudou para quem lê, o que ficou em dúvida e o que vem a seguir. Sem nomes de ferramentas.
+- **Nunca envie `site/dist/` para um endereço público.** Essa pasta não tem proteção: só a versão feita pelo `hospeda.js` pode ir para a internet.
+- **Como atualizar.** Com o repositório ligado ao projeto do Netlify, o push no ramo principal atualiza o site sozinho. Sem essa ligação, `bash site/tools/envio.sh PASTA` separa o que é preciso, e a pasta vai pela ferramenta de envio do Netlify. Cada atualização gasta crédito do plano: junte as mudanças e envie uma vez.
+- **Depois, confira no endereço de verdade,** com o convite de quem administra: `SITE_URL=… CONVITE=… LEVE=1 node site/tools/teste.js` e `SITE_URL=… CONVITE=… node site/tools/teste_porta.js`. No fim, libere os aparelhos do teste na página dos convites.
+- **O segredo dos convites** (`SEGREDO_CONVITES`) mora só nas variáveis do projeto no Netlify. Não entra no repositório, nem em mensagem de commit. Se for trocado, todos os convites deixam de valer.
+- **Texto novo que o programa não reconheça** faz a montagem parar e dizer onde está. É de propósito: nada sai legível por descuido.
+
+**11.8 O arquivo para compartilhar.** Quando pedirem, ou ao fechar um bloco de capítulos: `python3 site/tools/arquivo.py` e `python3 site/tools/arquivo.py --leve` (menos de 10 MB, para o WhatsApp). Num computador novo o primeiro leva uns dois minutos e meio, porque refaz os vídeos menores. O pequeno já está perto do limite, e o texto vai crescer: se ele recusar, diminua as imagens dentro do `arquivo.py`, e não o texto. Abra os dois com `node site/tools/olha.js arquivo …` antes de mandar.
+
+**11.9 O aviso.** Curto e em português simples: o que mudou para quem lê, o que ficou em dúvida e o que vem a seguir. Sem nomes de ferramentas.
 
 ---
 
@@ -526,6 +535,8 @@ Guarde no projeto ao fim de cada etapa. Um capítulo em preparo não atrapalha o
 | Falar de versão anterior dentro do texto | O leitor só conhece o texto final |
 | Dizer "publiquei" de uma página que é privada | Diga "atualizei" |
 | Mandar para o WhatsApp um arquivo grande demais | `arquivo.py --leve` |
+| Um recado do programa no meio do texto (`[[leva]]`) teve as letras trocadas na versão da internet, e o quadro sumiu | Recado novo vai entre `[[ ]]`, só com letras minúsculas; o teste com `REDE=1` mostra se algo sumiu |
+| Deixar os textos num repositório aberto, onde qualquer pessoa copia | O repositório do estudo é privado |
 
 ---
 
@@ -593,7 +604,11 @@ Tudo roda na raiz do projeto. Num computador novo, comece por `python3 site/tool
 | `regua.py`, `N`, `N antes` | A medida contra o capítulo 1; o que saiu do texto |
 | `build.py`, `--confere`, `--confere 21` | Monta o site em `site/dist/`; ou só diz o que falta; ou diz o que falta contando também um capítulo em preparo |
 | `confere_tudo.py N` | Todas as conferências, de uma vez |
-| `node site/tools/teste.js` | O site inteiro, como o leitor usa |
+| `node site/tools/teste.js` | O site inteiro, como o leitor usa. Com `REDE=1`, a versão da internet |
+| `node site/tools/hospeda.js` | Monta a versão protegida, a única que vai para a internet, em `site/rede/` |
+| `node site/tools/serve_rede.js` | Abre a versão da internet neste computador, com a entrada por convite |
+| `node site/tools/teste_porta.js` | Tenta entrar sem convite e tenta copiar: tudo tem de falhar |
+| `envio.sh PASTA` · `letras_rede.py` | A pasta enxuta para o Netlify; as letras da versão da internet, se as de `site/fonts/` mudarem |
 | `node site/tools/olha.js …` | Fotos do capítulo, da trilha, das notas e da entrada |
 | `imagens.py`, `arquivo.py` | Pinturas; o site em um arquivo só |
 

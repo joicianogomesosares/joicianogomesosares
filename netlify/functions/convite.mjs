@@ -31,6 +31,7 @@ async function gerir(req, seg, l, c) {
   else if (c.a !== 'lista') {
     const f = id && (await l.get(ficha(id), { type: 'json' })); if (!f) return json({ erro: 'Este convite não existe mais.' }, 404);
     if (c.a === 'zera') for (const k of await aparelhos(l, id)) { if (k !== vaga(ADM, s.ap)) await l.delete(k); }
+    else if (c.a === 'apaga' && f.x) { for (const k of await aparelhos(l, id)) await l.delete(k); await l.delete(ficha(id)); } // só depois de cortado
     else if ((c.a === 'corta' || c.a === 'volta') && id !== ADM) await l.setJSON(ficha(id), { ...f, x: c.a === 'corta' ? Date.now() : 0 }); else return json({ erro: 'Pedido desconhecido.' }, 400);
   }
   const { blobs } = await l.list(), ks = blobs.map(b => b.key), fs = ks.filter(k => k.startsWith('convite/')), as = ks.filter(k => k.startsWith('aparelho/')), dados = new Map(await Promise.all([...fs, ...as].map(async k => [k, await l.get(k, { type: 'json' })])));
@@ -47,4 +48,4 @@ export default async (req, context) => {
   catch (e) { console.error(p, e); return json({ erro: 'O site está com uma dificuldade passageira. Tente de novo daqui a pouco.' }, 503); }
   return json({ erro: '' }, 404);
 };
-export const config = { path: ['/entrar', '/chave', '/sair', '/gerir'], method: 'POST', rateLimit: { action: 'rate_limit', aggregateBy: ['ip', 'domain'], windowSize: 60, windowLimit: 60 } };
+export const config = { path: ['/entrar', '/chave', '/sair', '/gerir'], method: 'POST', rateLimit: { action: 'rate_limit', aggregateBy: ['ip', 'domain'], windowSize: 60, windowLimit: 120 } };

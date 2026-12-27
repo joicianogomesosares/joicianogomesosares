@@ -1,6 +1,6 @@
 # Site: Gênesis lido a partir do hebraico
 
-`dist/` é o site pronto (gerado). Abra `dist/index.html` no navegador; funciona sem internet. Para hospedar, envie a pasta `dist/` inteira.
+`dist/` é o site pronto (gerado). Abra `dist/index.html` no navegador; funciona sem internet. **Não envie essa pasta para a internet:** ela não tem proteção. Para isso existe a versão protegida, explicada em “Na internet”.
 
 **Para escrever ou atualizar um capítulo, siga `genesis/ROTEIRO.md`.** Este arquivo explica só o site.
 
@@ -32,6 +32,8 @@
 | Mapas, 3D e diagramas | `site/src/figuras.js` |
 | Movimento sobre a pintura de abertura | `site/src/atmos.js` |
 | Pinturas | `python3 site/tools/imagens.py obra.jpg c21_main` |
+| Tela de entrada, página dos convites e carregamento na internet | `site/src/rede/` |
+| Regras de quem entra | `site/porta/sessao.mjs`, `netlify/edge-functions/porteiro.js`, `netlify/functions/convite.mjs` |
 
 **Capítulo em preparo.** Com a linha `preparo: sim` no cabeçalho, o capítulo fica guardado no projeto e fora do site, sem atrapalhar os outros. Tirando a linha, ele entra.
 
@@ -43,18 +45,43 @@ python3 site/tools/prepara.py          uma vez, num computador novo: os textos o
 python3 site/tools/build.py            monta o site; recusa versículo faltando, passagem sem explicação, imagem ausente…
 python3 site/tools/build.py --confere  só diz o que falta (com --confere 21, conta também o capítulo 21, se estiver em preparo)
 node site/tools/teste.js               abre o site e usa como um leitor usaria
-python3 site/tools/confere_tudo.py 1   tudo isso e mais as fotos do capítulo, em menos de um minuto
+node site/tools/hospeda.js             monta a versão protegida, que vai para a internet
+REDE=1 node site/tools/teste.js        usa essa versão como um leitor usaria
+node site/tools/teste_porta.js         tenta entrar sem convite e tenta copiar
+node site/tools/serve_rede.js          abre essa versão neste computador e mostra um convite para entrar
+python3 site/tools/confere_tudo.py 1   tudo isso e mais as fotos do capítulo, em cerca de um minuto
 python3 site/tools/arquivo.py          o site inteiro em um HTML só, para compartilhar
 python3 site/tools/arquivo.py --leve   a versão com menos de 10 MB, que abre no WhatsApp
 ```
 A lista completa das ferramentas está no fim de `genesis/ROTEIRO.md`.
 
+## Na internet
+O site fica no Netlify, em `https://genesis-do-hebraico.netlify.app`, e só abre com convite. O arquivo `netlify.toml` diz como ele é montado: `node site/tools/hospeda.js` lê `site/dist/` e gera duas pastas, que não vão para o git.
+
+| Pasta | O que tem | Quem alcança |
+|---|---|---|
+| `site/rede/` | Arquivos cifrados, com nomes sem sentido | Quem tem convite, e mesmo assim só cifrados |
+| `site/porta/gerado/` | A chave dos arquivos, a tabela das letras, a busca e as páginas | Só o servidor |
+
+**Como entra quem lê.** Cada pessoa recebe um link só seu. O link leva uma assinatura que só o servidor sabe fazer, com o segredo guardado na variável `SEGREDO_CONVITES`. Cada convite abre em até 5 aparelhos. O nome de quem recebeu aparece bem de leve sobre as páginas.
+
+**Como administrar.** Quem abre o link de administração vê, em Ajustes, o botão “Convites”. Ali cria convites, manda pelo WhatsApp, corta e devolve o acesso.
+
+**Se o segredo sumir,** o site se fecha. **Se for trocado,** todos os convites deixam de valer, inclusive o de administração.
+
 ## Proteção
-Bloqueia seleção, cópia, impressão e menu de contexto, e o texto não aparece legível no código. Nada disso impede uma foto da tela. Na versão por assinatura, a proteção real é login no servidor, entrega de um capítulo por vez e marca-d'água com o nome do assinante: defina `window.LEITOR_LICENCA = 'Nome · e-mail'` antes do app.
+Na versão da internet:
+- sem convite, nenhum endereço entrega texto, imagem, vídeo ou busca;
+- os textos da página usam sinais no lugar das letras, sorteados de novo a cada montagem, e só a letra do próprio site sabe desenhá-los: copiar, salvar a página ou ler o código leva só os sinais;
+- imagens e vídeos chegam cifrados, abrem só na memória e não têm endereço para baixar;
+- seleção, cópia, impressão, arraste e menu de contexto estão bloqueados;
+- o navegador recebe ordem de não rodar nenhum programa que não seja o do site, e de não aceitar o site dentro de outra página.
+
+O que nenhuma proteção impede: foto ou gravação da tela, e uma pessoa especialista, com convite e tempo, refazendo o caminho que o próprio navegador faz. Por isso o nome aparece sobre as páginas, e o acesso pode ser cortado. Há também um custo: os leitores de tela usados por pessoas cegas não conseguem ler as letras trocadas.
 
 ## Licenças
 - Texto hebraico: Westminster Leningrad Codex; morfologia da Open Scriptures Hebrew Bible, **CC BY 4.0** (exige manter o crédito que está no rodapé).
 - Novo Testamento grego (contagem de palavras): Nestle 1904, texto preparado por Diego Renato dos Santos; morfologia de Ulrik Sandborg-Petersen (CC0). O crédito está no rodapé.
-- Mapas: Natural Earth (domínio público). three.js: MIT. Fontes Frank Ruhl Libre, Literata e Figtree: SIL OFL.
+- Mapas: Natural Earth (domínio público). three.js e acorn: MIT. Fontes Frank Ruhl Libre, Literata e Figtree: SIL OFL; as de `site/letras/` são versões modificadas delas, com outro nome, como a licença pede.
 - Filmes: céus, terrenos, árvores e pedras de Poly Haven (CC0); corpo humano de base do MakeHuman (CC0); voz sintética Kokoro (Apache 2.0).
 - Obras de arte: domínio público ou CC0 (Met, Rijksmuseum, Cleveland Museum of Art, Art Institute of Chicago, Project Gutenberg, Wikimedia Commons).

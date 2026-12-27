@@ -1,10 +1,10 @@
 // Teste de quem tenta entrar sem convite e de quem tenta copiar. Uso: node site/tools/teste_porta.js   (antes: node site/tools/hospeda.js)
 // Com SITE_URL e CONVITE (o de quem administra), testa o endereço de verdade; ali ele cria um convite de teste e o corta no fim.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), A = require('assert'), crypto = require('crypto');
-const SITE = path.resolve(__dirname, '..'), { serve, DIST } = require('./serve'), { entra } = require('./rede/entra'), GER = path.join(SITE, 'porta/gerado'), REDE = path.join(SITE, 'rede');
-const mapa = new Map(JSON.parse(fs.readFileSync(path.join(GER, 'mapa.json'), 'utf8')).map(([l, n]) => [n, l])), le = s => s.replace(/[\ue000-\ue3ff]/g, c => mapa.get(c.charCodeAt(0) & 127) || c), ok = m => console.log('ok', m);
+const SITE = path.resolve(__dirname, '..'), { serve, DIST } = require('./serve'), { entra, mapaDe, dados } = require('./rede/entra'), GER = path.join(SITE, 'porta/gerado'), REDE = path.join(SITE, 'rede');
+let mapa = new Map(JSON.parse(fs.readFileSync(path.join(GER, 'mapa.json'), 'utf8')).map(([l, n]) => [n, l])); const le = s => s.replace(/[\ue000-\ue3ff]/g, c => mapa.get(c.charCodeAt(0) & 127) || c), ok = m => console.log('ok', m);
 // os textos do estudo, para procurar por eles onde não podem estar
-const pag = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8'), dm = /window\.__P="([^"]+)";window\.__K="([^"]+)"/.exec(pag), kk = Buffer.from(dm[2]), D = JSON.parse(Buffer.from(dm[1], 'base64').map((x, i) => x ^ kk[i % kk.length] ^ ((i * 31) & 255)).toString());
+const D = dados(DIST);
 const limpo = h => h.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#?\w+;/g, ' '), FRASES = [];
 D.caps.forEach(c => c.cenas.forEach(s => { FRASES.push(...limpo(s.h).split(/[.!?“”:;]\s/), ...s.v.map(v => limpo(v[1].join(' ')))); })); D.tex.forEach(u => u.p.forEach(p => p.forEach(v => FRASES.push(limpo(v[1].join(' '))))));
 const PROCURA = [...new Set(FRASES.map(f => f.replace(/\s+/g, ' ').trim()).filter(f => f.length > 30 && !/[^\x20-\u017f]/.test(f)).map(f => f.slice(0, 31)))], CONJ = new Set(PROCURA), INI = new Set(PROCURA.map(f => f.slice(0, 4)));
@@ -12,7 +12,8 @@ const vaza = (t, onde) => { const u = t.replace(/&nbsp;|\u00a0/g, ' ').replace(/
 (async () => {
   const porta = process.env.SITE_URL ? null : await require('./serve_rede').serveRede(), url = porta ? porta.url : process.env.SITE_URL, adm = process.env.CONVITE || porta.adm, no = p => new URL(p, url).href;
   const post = (p, o, h) => fetch(no(p), { method: 'POST', headers: { 'x-leitura': '1', 'content-type': 'application/json', ...h }, body: typeof o === 'string' ? o : JSON.stringify(o), redirect: 'manual' }), cod = l => /#convite=(.+)$/.exec(l)[1];
-  const ck = await entra(url, adm), CK = { cookie: ck.name + '=' + ck.value }, bin = fs.readdirSync(path.join(REDE, 'b'))[0];
+  const ck = await entra(url, adm), CK = { cookie: ck.name + '=' + ck.value }, vivo = porta ? null : await mapaDe(url, ck, D); if (vivo) mapa = new Map(vivo.mapa.map(([l, n]) => [n, l]));
+  const bin = vivo ? vivo.man['img/c1_blake.jpg'][0] : fs.readdirSync(path.join(REDE, 'b'))[0]; // um arquivo que existe
 
   await Promise.all([
     (async () => { // sem convite
@@ -28,7 +29,7 @@ const vaza = (t, onde) => { const u = t.replace(/&nbsp;|\u00a0/g, ' ').replace(/
     (async () => { // convites: criar, limitar, cortar, devolver
       const g = async (o, h = CK) => { const r = await post('/gerir', o, h); return [r.status, await r.json()]; }, nome = 'Teste ' + Date.now().toString(36); let [st, j] = await g({ a: 'novo', n: nome + '\u202e' }); A.strictEqual(st, 200); const id = j.id, x = j.l.find(l => l.id === id); A.strictEqual(x.n, nome); A.strictEqual(x.m, 5); const l = url + '#convite=' + x.k, ks = []; for (let i = 0; i < 5; i++) ks.push(await entra(url, l)); await A.rejects(entra(url, l), /limite/); ok('convite novo abre em 5 aparelhos e recusa o sexto');
       const c1 = { cookie: ks[0].name + '=' + ks[0].value }; A.strictEqual((await post('/entrar', { c: x.k }, c1)).status, 200); let k = await (await post('/chave', {}, c1)).json(); A.strictEqual(k.n, nome); A.strictEqual(k.a, 0); A.strictEqual((await fetch(no('/convites'), { headers: c1 })).status, 404); A.strictEqual((await g({ a: 'lista' }, c1))[0], 401); A.strictEqual((await g({ a: 'novo', n: 'x' }, c1))[0], 401); ok('quem lê não chega à página dos convites');
-      await g({ a: 'corta', id }); A.strictEqual((await post('/chave', {}, c1)).status, 403); await A.rejects(entra(url, l), /encerrado/); await g({ a: 'volta', id }); A.strictEqual((await post('/chave', {}, c1)).status, 200); await g({ a: 'zera', id }); A.strictEqual((await post('/chave', {}, c1)).status, 403); await entra(url, l); await g({ a: 'corta', id }); A.strictEqual((await g({ a: 'corta', id: 'adm' }))[0], 400); A.strictEqual((await g({ a: 'novo', n: '  ' }))[0], 400); ok('cortar tira o acesso, devolver devolve, e liberar aparelhos pede o link de novo');
+      await g({ a: 'corta', id }); A.strictEqual((await post('/chave', {}, c1)).status, 403); await A.rejects(entra(url, l), /encerrado/); await g({ a: 'volta', id }); A.strictEqual((await post('/chave', {}, c1)).status, 200); await g({ a: 'zera', id }); A.strictEqual((await post('/chave', {}, c1)).status, 403); await entra(url, l); A.strictEqual((await g({ a: 'apaga', id }))[0], 400); await g({ a: 'corta', id }); A.strictEqual((await g({ a: 'corta', id: 'adm' }))[0], 400); A.strictEqual((await g({ a: 'novo', n: '  ' }))[0], 400); [st, j] = await g({ a: 'apaga', id }); A(st === 200 && !j.l.some(l => l.id === id)); await A.rejects(entra(url, l), /encerrado/); A.strictEqual((await g({ a: 'volta', id }))[0], 404); ok('cortar tira o acesso, devolver devolve, liberar aparelhos pede o link de novo, e o que foi apagado não volta');
     })(),
     (async () => { // com convite: o que sai pela rede
       const r = await fetch(url, { headers: CK }), t = await r.text(); A(/\/b\/|data-b="/.test(t)); vaza(t, 'o código da página'); A(!fs.readdirSync(REDE).some(f => !['b', 'index.html', '_headers'].includes(f)));
