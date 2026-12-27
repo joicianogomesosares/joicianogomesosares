@@ -3,7 +3,7 @@ Uso:
   imagens.py obra.jpg c21_main                         pintura de abertura: gera site/img/c21_main.jpg, _p.jpg (lista) e _m.webp (celular)
   imagens.py obra.jpg c21_hagar 1100                   imagem do meio do texto, com 1100 px de largura: gera só site/img/c21_hagar.jpg
   imagens.py obra.jpg c21_main 1920 .02,.01,.98,.99    com recorte: esquerda, alto, direita, baixo, em partes de 1
-  imagens.py <pasta com os originais>                  refaz todas as da tabela M, dos capítulos 1 a 20
+  imagens.py <pasta com os originais>                  refaz todas as da tabela M, dos dois livros
 Nome que termina em _main, ou que já é a "art:" de um capítulo, é pintura de abertura."""
 import glob, os, re, sys
 from PIL import Image
@@ -20,8 +20,10 @@ M = {
  'c11_main': ('x_babel', None, 1920), 'c12_main': ('c12_main', None, 1920), 'c13_main': ('c17_rob', (.02, .02, .985, .975), 1920), 'c14_main': ('r14', (.01, .01, .99, .99), 1300), 'c15_main': ('r12', None, 1600),
  'c16_main': ('r16', (.005, .005, .995, .99), 1920), 'c17_main': ('c18_guardi', (.01, .01, .99, .99), 1920), 'c18_main': ('c18_guardi2', (.01, .01, .99, .99), 1920), 'c19_main': ('r19', (.151, .183, .833, .75), 1920), 'c20_main': ('r20', (.005, .005, .995, .995), 1920),
  'x_gilg': ('x_gilg', None, 1000), 'x_leningrad': ('x_leningrad', None, 900),
+ # Apocalipse: a1_poussin é a obra 5848 do Art Institute of Chicago; a1_durer é a 1922.94.3 do Cleveland Museum of Art (as duas CC0)
+ 'a1_poussin': ('a1_poussin', None, 1920), 'a1_durer': ('a1_durer', (.012, .006, .985, .99), 1100),
 }
-CAPA = {re.search(r'^art: (\S+)', open(p, encoding='utf-8').read(), re.M).group(1) for p in glob.glob(os.path.join(OUT, '..', '..', 'genesis', 'estudo', '[0-9][0-9].md'))}
+CAPA = {re.search(r'^art: (\S+)', open(p, encoding='utf-8').read(), re.M).group(1) for p in glob.glob(os.path.join(OUT, '..', '..', '*', 'estudo', '[0-9][0-9].md'))}
 
 
 def faz(k, p, crop, w):
