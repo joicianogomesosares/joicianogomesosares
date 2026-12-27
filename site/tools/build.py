@@ -56,7 +56,7 @@ def abre(b):
     NOMES = {k: v for k, v in POREXTENSO.items() if b != 'gn' or k not in SOFORA}
     EXTENSO = re.compile(r'\b([1-3] )?(%s) (\d{1,3}:\d+)' % '|'.join(NOMES))
 
-BOOKS = set('Gn Êx Lv Nm Dt Js Jz Rt Sm Rs Cr Ed Ne Et Jó Sl Pv Ec Ct Is Jr Lm Ez Dn Os Jl Am Ob Jn Mq Na Hc Sf Ag Zc Ml Mt Mc Lc Jo At Rm Co Gl Ef Fp Cl Ts Tm Tt Fm Hb Tg Pe Jd Ap Sb Br Eclo'.split())
+BOOKS = set('Gn Êx Lv Nm Dt Js Jz Rt Sm Rs Cr Ed Ne Et Jó Sl Pv Ec Ct Is Jr Lm Ez Dn Os Jl Am Ob Jn Mq Na Hc Sf Ag Zc Ml Mt Mc Lc Jo At Rm Co Gl Ef Fp Cl Ts Tm Tt Fm Hb Tg Pe Jd Ap Sb Br Eclo Tb'.split())
 REF = re.compile(r'(?P<b>(?:[1-3] ?)?[A-ZÊ][a-zóêãíx]{1,3} )?(?<!\d)(?P<c>\d{1,3}):(?P<v>\d{1,3})')
 
 # ------------------------------------------------------------- o cabeçalho de cada capítulo
@@ -92,6 +92,8 @@ def nref(r):
     r = re.sub(r'^([1-3]) ', r'\1', r.strip()); m = re.match(r'^(Jd|Ob|Fm|2Jo|3Jo) (\d+)$', r)
     return m.group(1) + ' 1:' + m.group(2) if m and int(m.group(2)) > 1 else r
 def passagens():
+    # primeiro os nomes, para uma nota poder levar a outra que vem depois dela
+    for p in glob.glob(os.path.join(EST, 'passagens', '*.txt')): PASV.update({nref(a): None for a in re.findall(r'^> ([^|]+?) \| ', rd(p), re.M)})
     for p in sorted(glob.glob(os.path.join(EST, 'passagens', '*.txt'))):
         for l in rd(p).split('\n'):
             if l.startswith('> '):
@@ -104,7 +106,7 @@ def passa(book, core, key, keep):
     return keep('<button type="button" class="rx" data-p="%s">%s</button>' % (k, core.replace(' ', '&nbsp;')))
 
 # títulos cujo capítulo:versículo não é da Bíblia de 66 livros: ficam sem link
-OBRAS = re.compile(r'((?:\*(?:Bereshit Rabbah|Vayikra Rabbah|Pirkei Avot|Avot|Sanhedrin|Makkot|Sotah|Yoma|Shabat|Nedarim|Bava Qamma|Jubileus|Enoque)\*|Alcorão|Jubileus|Enoque|[1-4] Esdras|[134] Macabeus|Baruc) )(\d+:\d+(?:[-–]\d+)?(?:(?:, | e )\d+:\d+(?:[-–]\d+)?)*)')
+OBRAS = re.compile(r'((?:\*(?:Bereshit Rabbah|Shemot Rabbah|Vayikra Rabbah|Shir HaShirim Rabbah|Pirkei Avot|Avot|Sanhedrin|Makkot|Sotah|Yoma|Shabat|Nedarim|Bava Qamma|Jubileus|Enoque)\*|Alcorão|Jubileus|Enoque|[1-4] Esdras|[134] Macabeus|Baruc) )(\d+:\d+(?:[-–]\d+)?(?:(?:, | e )\d+:\d+(?:[-–]\d+)?)*)')
 # livros escritos por extenso
 POREXTENSO = {'Gênesis': 'Gn', 'Apocalipse': 'Ap', 'Daniel': 'Dn', 'Zacarias': 'Zc', 'Êxodo': 'Êx', 'Levítico': 'Lv', 'Números': 'Nm', 'Deuteronômio': 'Dt', 'Josué': 'Js', 'Juízes': 'Jz', 'Rute': 'Rt', 'Samuel': 'Sm', 'Reis': 'Rs', 'Crônicas': 'Cr', 'Salmo': 'Sl', 'Isaías': 'Is', 'Jeremias': 'Jr', 'Ezequiel': 'Ez', 'Mateus': 'Mt', 'Marcos': 'Mc', 'Lucas': 'Lc', 'João': 'Jo',
          'Atos': 'At', 'Romanos': 'Rm', 'Coríntios': 'Co', 'Gálatas': 'Gl', 'Hebreus': 'Hb', 'Pedro': 'Pe', 'Judas': 'Jd', 'Macabeus': 'Mac'}
@@ -129,6 +131,10 @@ def inline(t, refs=True):
     hold = []
     def keep(h):
         hold.append(h); return '\x00%d\x00' % (len(hold) - 1)
+    def liga(core, key): return keep('<a class="r" data-v="%s" href="#%sg%d-%s">%s</a>' % (key, PX, page_of(key), key.replace(':', '-'), core.replace(' ', '&nbsp;')))
+    def nome(m):   # livro escrito por extenso
+        b = ((m.group(1) or '') + NOMES[m.group(2)]).replace(' ', '')
+        return liga(m.group(0), m.group(3)) if b == LV['sigla'] and m.group(3) in HEB else passa(b, m.group(0), m.group(3), keep)
     def term(m):
         w, n = m.group(1), m.group(2)
         if n not in occ: errors.append('raiz que não aparece nos capítulos prontos: {%s|%s}' % (w, n)); return '*%s*' % w
@@ -150,12 +156,13 @@ def inline(t, refs=True):
             core = m.group(0)[len(pre):]
             key = '%d:%d' % (c, v)
             if book == LV['sigla'] and key in HEB:
-                return pre + keep('<a class="r" data-v="%s" href="#%sg%d-%s">%s</a>' % (key, PX, page_of(key), key.replace(':', '-'), core.replace(' ', '&nbsp;')))
-            if not cur[0]: return m.group(0)
+                return pre + liga(core, key)
+            # capítulo do próprio livro que ainda não está no site: abre a nota, se houver uma (no Gênesis um número solto assim pode ser do Alcorão)
+            if not cur[0] and (BK == 'gn' or '%s %s' % (book, key) not in PASV): return m.group(0)
             return pre + passa(book, core, key, keep)
         last = [0]
         t = OBRAS.sub(lambda m: m.group(1) + keep(m.group(2)), t)
-        t = EXTENSO.sub(lambda m: passa(((m.group(1) or '') + NOMES[m.group(2)]).replace(' ', ''), m.group(0), m.group(3), keep), t)
+        t = EXTENSO.sub(nome, t)
         t = REF.sub(ref, t)
         t = SOCAP.sub(lambda m: passa(m.group(1).replace(' ', ''), m.group(0), m.group(2), keep), t)
     t = html.escape(t, quote=False)
@@ -291,7 +298,7 @@ def blocks(txt, reg=None):
 
 LENTES = {'fontes': 'Leituras', 'vizinhos': 'Povos vizinhos', 'arqueologia': 'Arqueologia', 'manuscritos': 'Manuscritos', 'judaismo': 'Judaísmo', 'cristianismo': 'Cristianismo', 'isla': 'Islã',
           'filosofia': 'Filosofia', 'ciencia': 'Ciência', 'recepcao': 'Arte e recepção', 'mulher': 'A mulher', 'relatos': 'Os dois relatos', 'gnosticos': 'Gnosticismo', 'direito': 'Direito', 'numeros': 'Os números',
-          'segundotemplo': 'Livro de Enoque', 'composicao': 'Composição', 'canaa': 'Escravidão e Brasil', 'racismo': 'Racismo', 'autoria': 'Autoria e data', 'mundo': 'História', 'modos': 'Modos de ler', 'sozinhos': 'Gênero', 'brasil': 'No Brasil', 'perguntas': 'Para refletir'}
+          'segundotemplo': 'Livro de Enoque', 'composicao': 'Composição', 'canaa': 'Escravidão e Brasil', 'racismo': 'Racismo', 'autoria': 'Autoria e data', 'canone': 'Na lista da Bíblia', 'mundo': 'História', 'modos': 'Modos de ler', 'sozinhos': 'Gênero', 'brasil': 'No Brasil', 'perguntas': 'Para refletir'}
 
 def dossie(path):
     t = rd(path)

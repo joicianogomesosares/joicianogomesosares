@@ -22,6 +22,8 @@ M = {
  'x_gilg': ('x_gilg', None, 1000), 'x_leningrad': ('x_leningrad', None, 900),
  # Apocalipse: a1_poussin é a obra 5848 do Art Institute of Chicago; a1_durer é a 1922.94.3 do Cleveland Museum of Art (as duas CC0)
  'a1_poussin': ('a1_poussin', None, 1920), 'a1_durer': ('a1_durer', (.012, .006, .985, .99), 1100),
+ # x_p98 é o Papiro 98, do Instituto Francês do Cairo, com Ap 1:13 a 2:1 (Wikimedia Commons, domínio público; foto do CSNTM)
+ 'x_p98': ('p98', (.10, .235, .94, .62), 900),
 }
 CAPA = {re.search(r'^art: (\S+)', open(p, encoding='utf-8').read(), re.M).group(1) for p in glob.glob(os.path.join(OUT, '..', '..', '*', 'estudo', '[0-9][0-9].md'))}
 
