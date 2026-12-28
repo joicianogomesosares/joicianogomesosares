@@ -507,7 +507,7 @@ F.irmas = function (el) {
 
 /* ================= Apocalipse ================= */
 /* referência do próprio livro: leva ao versículo, se ele já está no site, ou abre a nota dele; e passagem de outro livro, que abre a nota */
-var RA = function (r) { return F.vl ? F.vl(r) : r; }, RP = function (r) { return '<button type="button" class="rx" data-p="' + r + '">' + r.replace(' ', '&nbsp;') + '</button>'; };
+var RA = function (r) { return F.vl ? F.vl(r) : r; }, RP = function (r, t) { return '<button type="button" class="rx" data-p="' + r + '">' + (t || r).replace(' ', '&nbsp;') + '</button>'; }; /* na internet, hospeda.js põe em t o nome com as letras trocadas: r é a chave da nota e fica como está */
 
 /* ---- 1:11: a província da Ásia em relevo (tex_ap.js) ---- */
 function asia(A, pronto) {

@@ -2,7 +2,7 @@
 const acorn = require('../../vendor/acorn.js'), { trocaHtml, legivel } = require('./letras');
 const PROGRAMA = /gl_|void main|varying |precision |uniform |\bvec[234]\b|float [a-z]|^use strict$|url\(|center\/contain|https?:|no-repeat|^\s*[a-z-]+:[^ ]|px [A-Z][a-z]+$|^rgba?\(|^\.[a-z0-9]+$/;
 const CHAVES = new Set(['class', 'type', 'id', 'style', 'role', 'lang', 'd', 'vertexShader', 'fragmentShader', 'aria-label', 'aria-live', 'viewBox', 'href', 'fill', 'stroke', 'data-r', 'img', 'tex']);
-const CHAMADAS = new Set(['querySelector', 'querySelectorAll', 'closest', 'matches', 'getElementById', 'addEventListener', 'removeEventListener', 'createElement', 'setAttribute', 'getAttribute', 'getContext', 'split', 'join', 'indexOf', 'matchMedia', 'load', 'fetch', 'aviso', 'setProperty']);
+const CHAMADAS = new Set(['RP', 'querySelector', 'querySelectorAll', 'closest', 'matches', 'getElementById', 'addEventListener', 'removeEventListener', 'createElement', 'setAttribute', 'getAttribute', 'getContext', 'split', 'join', 'indexOf', 'matchMedia', 'load', 'fetch', 'aviso', 'setProperty']);
 /* o pedaço de texto é frase para ler? `longa`: só as de quatro palavras ou mais */
 function frase(v, e, longa) {
   if (PROGRAMA.test(v)) return false; let t = v; if (e.et) { const i = t.indexOf('>'); if (i < 0) return false; t = t.slice(i + 1); } t = legivel(t).replace(/<[^>]*$/, ' ');

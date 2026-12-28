@@ -47,7 +47,7 @@ const dossie = d => ({ ...d, lente: X(d.lente), t: X(d.t), h: X(d.h) });
 const semMarca = s => s.split(/(@GEN|@N)/).map((x, i) => i % 2 ? x : X(x)).join('');
 const livro = (D, b) => ({
   lv: { ...D.lv, loja: '', h1: X(D.lv.h1), sub: X(D.lv.sub), filme: X(D.lv.filme), toque: semMarca(D.lv.toque), origem: X(D.lv.origem), ler: X(D.lv.ler), am: [D.lv.am[0], D.lv.am[1].map(X)], foto: [D.lv.foto[0], H(D.lv.foto[1])], pal: D.lv.pal.map(w => [w[0], X(w[1]), X(w[2]), w[3], w[4]]) },
-  caps: D.caps.map(c => ({ ...c, tp: legivel(c.title), title: X(c.title), thesis: X(c.thesis), intro: X(c.intro), fecho: X(c.fecho), art: [c.art[0], c.art[1], c.art[2], X(c.art[3])], abre: [c.abre[0], X(c.abre[1]), X(c.abre[2]), c.abre[3], c.abre[4]], dossie: c.dossie.map(dossie), li: c.li.t ? { ...c.li, t: X(c.li.t) } : c.li,
+  caps: D.caps.map(c => ({ ...c, tp: legivel(c.title), title: X(c.title), thesis: X(c.thesis), intro: X(c.intro), fecho: X(c.fecho), art: [c.art[0], c.art[1], c.art[2], X(c.art[3]), ...c.art.slice(4)], abre: [c.abre[0], X(c.abre[1]), X(c.abre[2]), c.abre[3], c.abre[4]], dossie: c.dossie.map(dossie), li: c.li.t ? { ...c.li, t: X(c.li.t) } : c.li,
     cenas: c.cenas.map(s => ({ ...s, nome: X(s.nome), h: X(s.h), ...(s.q ? { q: X(s.q) } : {}), ...(s.es ? { es: s.es.map(e => [X(e[0]), e[1]]) } : {}), v: s.v.map(v => [v[0], v[1].map(l => X(b === 'gn' && c.n === 5 ? l.replace(/E morreu\./, '<b class="sino">E morreu.</b>') : l))]) })) })),
   origem: { ...D.origem, tp: legivel(D.origem.title), title: X(D.origem.title), thesis: X(D.origem.thesis), s: D.origem.s.map(dossie) },
   heb: mapa(D.heb, v => v.map(w => [w[0], X(w[1]), w[2], X(w[3])])), lex: mapa(D.lex, l => [X(l[0]), X(l[1]), l[2], l[3], X(l[4]), l[5].map(c => [c[0], X(c[1]), X(c[2]), c[3]]), l[6], l[7]]),
@@ -59,7 +59,7 @@ const letraUnica = j => Buffer.from(j.replace(/[^\x00-\x7f\ue000-\ue07f]/g, c =>
 /* nenhum texto novo passa sem ser notado: se sobrar uma frase legível nos dados, a montagem para aqui */
 (function vigia(o, c) { if (typeof o === 'string') { if (!/\.(tp|liv|k|id|lv\.(aba|lexico))\b/.test(c) && /[A-Za-zÀ-ÿ]{3,}[ ,]+[A-Za-zÀ-ÿ]{2,}/.test(legivel(o).replace(/[\u0370-\u03ff\u1f00-\u1fff\u0300-\u036f]+/g, ' '))) throw Error('texto sem proteção em ' + c + ': ' + o.slice(0, 90)); } else if (o && typeof o === 'object') for (const k in o) vigia(o[k], c + '.' + (Array.isArray(o) ? '' : k)); })(E, 'D');
 
-const fora = new Set([...nomes(BASEMAP), ...nomes(LETRAS), 'O conteúdo deste estudo é protegido.']), cod = [BASEMAP, LETRAS, CENAS, MUNDO, ATMOS, INICIO].map(s => embaralha(s, M, { longa: true, fora })).concat(embaralha(FIG, M, { fora }), embaralha(APP, M, { longa: true, fora }));
+const fora = new Set([...nomes(BASEMAP), ...nomes(LETRAS), 'O conteúdo deste estudo é protegido.']), cod = [BASEMAP, LETRAS, CENAS, MUNDO, ATMOS, INICIO].map(s => embaralha(s, M, { longa: true, fora })).concat(embaralha(FIG.replace(/\bRP\('([^']+)'\)/g, (_, r) => "RP('" + r + "','" + T(r) + "')"), M, { fora }), embaralha(APP, M, { longa: true, fora }));
 
 /* ---------- letras: as do texto, com os sinais; e as comuns, só para os botões e o hebraico ---------- */
 const SINAIS = 'U+20-40,U+5B-60,U+7B-A9,U+AB-B4,U+B6-B9,U+BB-BF,U+D7,U+F7,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212,U+E000-E3FF', COMUNS = 'U+41-5A,U+61-7A,U+AA,U+B5,U+BA,U+C0-D6,U+D8-F6,U+F8-FF';

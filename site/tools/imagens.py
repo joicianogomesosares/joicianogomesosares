@@ -3,6 +3,7 @@ Uso:
   imagens.py obra.jpg c21_main                         pintura de abertura: gera site/img/c21_main.jpg, _p.jpg (lista) e _m.webp (celular)
   imagens.py obra.jpg c21_hagar 1100                   imagem do meio do texto, com 1100 px de largura: gera só site/img/c21_hagar.jpg
   imagens.py obra.jpg c21_main 1920 .02,.01,.98,.99    com recorte: esquerda, alto, direita, baixo, em partes de 1
+  imagens.py --celular a1_poussin .36,.236,.78,1       enquadramento só para o celular, com o assunto acima do título: gera _c.webp
   imagens.py <pasta com os originais>                  refaz todas as da tabela M, dos dois livros
 Nome que termina em _main, ou que já é a "art:" de um capítulo, é pintura de abertura."""
 import glob, os, re, sys
@@ -25,7 +26,20 @@ M = {
  # x_p98 é o Papiro 98, do Instituto Francês do Cairo, com Ap 1:13 a 2:1 (Wikimedia Commons, domínio público; foto do CSNTM)
  'x_p98': ('p98', (.10, .235, .94, .62), 900),
 }
+# enquadramento próprio do celular: o pedaço da pintura que fica acima do título. Só para a obra em que o assunto está embaixo e sumiria atrás dele
+CEL = {'a1_poussin': (.36, .236, .78, 1)}
 CAPA = {re.search(r'^art: (\S+)', open(p, encoding='utf-8').read(), re.M).group(1) for p in glob.glob(os.path.join(OUT, '..', '..', '*', 'estudo', '[0-9][0-9].md'))}
+
+
+
+FOTO = {re.search(r'^foto: (\S+)', open(p, encoding='utf-8').read(), re.M).group(1) for p in glob.glob(os.path.join(OUT, '..', '..', '*', 'estudo', 'livro.txt'))}   # a foto da origem do livro também aparece pequena
+
+
+def celular(k, r):
+    """1080 por 2400: a pintura em cima e, embaixo dela, onde entra o título, o escuro em que ela se apaga"""
+    im = Image.open(os.path.join(OUT, k + '.jpg')).convert('RGB'); W, H = im.size; im = im.crop((int(r[0] * W), int(r[1] * H), int(r[2] * W), int(r[3] * H))); im = im.resize((1080, round(im.height * 1080 / im.width)), Image.LANCZOS)
+    fundo = Image.new('RGB', (1080, 2400), (9, 6, 5)); h = im.height; f = Image.new('L', (1, h)); f.putdata([255 if y < h * .80 else round(255 * (1 - (y - h * .80) / (h * .20)) ** 1.4) for y in range(h)]); fundo.paste(im, (0, 0), f.resize((1080, h)))
+    fundo.save(os.path.join(OUT, k + '_c.webp'), quality=78, method=6); print(k + '_c.webp', im.size)
 
 
 def faz(k, p, crop, w):
@@ -34,13 +48,16 @@ def faz(k, p, crop, w):
     if crop: W, H = im.size; im = im.crop((int(crop[0] * W), int(crop[1] * H), int(crop[2] * W), int(crop[3] * H)))
     if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     im.save(os.path.join(OUT, k + '.jpg'), quality=78, optimize=True, progressive=True)
+    if k in FOTO: t = im.copy(); t.thumbnail((900, 900)); t.save(os.path.join(OUT, k + '_p.jpg'), quality=66, optimize=True, progressive=True)
     if k in CAPA or k.endswith('_main'):
         t = im.copy(); t.thumbnail((900, 900)); t.save(os.path.join(OUT, k + '_p.jpg'), quality=74, optimize=True, progressive=True)
         m = im.copy(); m.thumbnail((1080, 1500)); m.save(os.path.join(OUT, k + '_m.webp'), quality=76, method=6)
+        if k in CEL: celular(k, CEL[k])
     print(k, im.size)
 
 
-if os.path.isdir(SRC):
+if SRC == '--celular': celular(sys.argv[2], [float(x) for x in sys.argv[3].split(',')])
+elif os.path.isdir(SRC):
     for k, (s, crop, w) in M.items():
         p = os.path.join(SRC, s + '.jpg')
         if os.path.exists(p): faz(k, p, crop, w)

@@ -1,6 +1,8 @@
 // Fotos para ler o site como o leitor lê, e contas de tela. As fotos saem em trabalho/fotos/, juntas em folhas.
 //   node site/tools/olha.js capitulo 2 [passo]            o capítulo inteiro (ou só um passo) no celular: leia todas as folhas, do começo ao fim
 //   node site/tools/olha.js trilha 2                      a trilha: mapa, passo, chave aberta, lista e "O que você leva daqui", no celular, no computador e no tema claro
+//   node site/tools/olha.js dossie 2                      todas as seções do dossiê do capítulo, no celular; "dossie origem" ou "dossie origem ap", a origem do livro
+//   node site/tools/olha.js porques 5 | porques ap1       o texto 5 da leitura (ou o 1 do Apocalipse) com todos os porquês abertos, no celular
 //   node site/tools/olha.js notas 2 "Êx 1:14|Is 64:8"      abre cada passagem citada, como o leitor abriria
 //   node site/tools/olha.js trecho 2 "texto|outro" [claro]   computador, no ponto em que o texto aparece
 //   node site/tools/olha.js soltas 1-10 [390]             pontuação que caiu sozinha na linha de baixo, em cada capítulo
@@ -23,6 +25,14 @@ const folha = (pre, fs_, col, larg) => { const s = []; for (let i = 0; i < fs_.l
     const ps = await Promise.all([0, 1, 2].map(prep)), [y0, y1] = ps[0][1], q = Math.ceil((y1 - y0) / T), fs_ = [];
     await Promise.all(ps.map(async ([p], z) => { for (let i = z; i < q; i += 3) { await p.evaluate(y => scrollTo(0, y), y0 + i * T); await p.waitForTimeout(220); fs_[i] = await foto(p, 'cap' + n + (a[1] ? 'p' + a[1] : '') + '_' + pad(i)); } }));
     const sobra = await ps[0][0].evaluate(() => document.documentElement.scrollWidth - innerWidth); console.log('altura', Math.round(y1 - y0), 'px,', q, 'fotos', sobra > 0 ? '| ERRO: passa ' + sobra + ' px da largura' : ''); if (sobra > 0) er.push('largura'); folha('cap' + n + (a[1] ? 'p' + a[1] : ''), fs_, 5, 400);
+  } else if (modo === 'dossie') { // todas as seções do dossiê (ou da origem do livro, com "origem ap"), uma depois da outra
+    const org = n === 'origem', p = await nova(400, 1900, org ? (a[1] ? a[1] + '/origem' : 'origem') : g), q = await p.evaluate(() => { document.querySelectorAll('header,#prog,.cbar,#mao').forEach(e => { e.style.display = 'none'; }); return document.querySelectorAll('.dm button').length; }), fs_ = [];
+    for (let i = 0; i < q; i++) { const h = await p.evaluate(i => { document.querySelectorAll('.dm button')[i].click(); const e = document.querySelector('#dp'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 14); return e.getBoundingClientRect().height; }, i); await p.waitForTimeout(450);
+      const y0 = await p.evaluate(() => scrollY); for (let k = 0; k * 1850 < h; k++) { await p.evaluate(y => scrollTo(0, y), y0 + k * 1850); await p.waitForTimeout(k ? 180 : 60); fs_.push(await foto(p, 'dos' + (org ? 'o' + (a[1] || '') : n) + '_' + pad(i) + '_' + k)); } }
+    console.log(q + ' seções, ' + fs_.length + ' fotos'); folha('dos' + (org ? 'o' + (a[1] || '') : n), fs_, 5, 400);
+  } else if (modo === 'porques') {
+    const p = await nova(400, 1900, String(n).replace(/^([a-z]{2}(?=\d))?/, (m, l) => l ? l + '/t' : 't')), fs_ = [], H = await p.evaluate(() => { document.querySelectorAll('header,#prog,.cbar,#mao').forEach(e => { e.style.display = 'none'; }); document.querySelectorAll('main details').forEach(e => { e.open = true; }); return document.documentElement.scrollHeight; });
+    for (let i = 0; i * 1850 < H; i++) { await p.evaluate(y => scrollTo(0, y), i * 1850); await p.waitForTimeout(200); fs_.push(await foto(p, 'pq' + n + '_' + pad(i))); } folha('porques' + n, fs_, 5, 400); console.log(await p.evaluate(() => document.querySelectorAll('main details[open]').length), 'explicações abertas');
   } else if (modo === 'notas') {
     const R = a[1].split('|'), fs_ = []; for (let i = 0; i < R.length; i += 5) await Promise.all(R.slice(i, i + 5).map(async (k, j) => { const p = await nova(400, 900, g), ok = await p.evaluate(k => { const e = [...document.querySelectorAll('[data-p]')].find(x => x.dataset.p === k); if (!e) return 0; e.scrollIntoView({ block: 'center' }); e.click(); return 1; }, k); if (!ok) { er.push('não achei ' + k); return; } await p.waitForTimeout(600); fs_[i + j] = await foto(p, 'nota' + n + '_' + pad(i + j)); await p.context().close(); })); folha('nota' + n, fs_.filter(Boolean), 5, 400);
   } else if (modo === 'trilha') {

@@ -28,7 +28,7 @@ def abre(b):
     for l in rd(os.path.join(EST, 'lexico.txt')).split('\n'):
         if '|' in l and not l.startswith('#'):
             f = l.split('|')
-            LEX[f[0]] = (f[1], f[2] if len(f) > 2 else '')
+            LEX[f[0]] = (aspas(f[1]), aspas(f[2]) if len(f) > 2 else '')
     WLC = json.loads(rd(dado('texto', b)))
     # capítulos em preparo: ficam fora do site, com os seus versículos, até a linha "preparo" sair do cabeçalho
     PREP, FORA = set(), set()
@@ -77,6 +77,7 @@ def cabecas():
             if len(m[k]) != q or not all(m[k]): e('"%s" precisa de %d partes separadas por |' % (k, q)); m[k] = (m[k] + [''] * q)[:q]
         for s in ('.jpg', '_p.jpg', '_m.webp'):
             if not os.path.exists(os.path.join(SITE, 'img', m['art'][0] + s)): e('falta a imagem site/img/%s%s (python3 site/tools/imagens.py)' % (m['art'][0], s))
+        if os.path.exists(os.path.join(SITE, 'img', m['art'][0] + '_c.webp')): m['art'].append('c')   # tem enquadramento só do celular
         if m['art'][1] not in ('larga', 'retrato'): e('a pintura é "larga" ou "retrato", e veio "%s"' % m['art'][1])
         if not any(so(m['abre'][0]) and so(m['abre'][0]) in so(w[0]) for w in HEB.get(m['abre'][3], [])): e('a palavra de abertura %s não está em %s' % (m['abre'][0], m['abre'][3]))
         if not all(re.match(r'#[0-9a-f]{6}$', x) for x in m['cor']): e('cor fora do formato #a3231b')
@@ -165,6 +166,7 @@ def inline(t, refs=True):
         t = EXTENSO.sub(nome, t)
         t = REF.sub(ref, t)
         t = SOCAP.sub(lambda m: passa(m.group(1).replace(' ', ''), m.group(0), m.group(2), keep), t)
+    t = re.sub(r'\b([1-4]) (?=(?:Enoque|Esdras|Macabeus|Clemente|Baruc)\b)', '\\1\xa0', t)   # o número não se separa do nome do livro
     t = html.escape(t, quote=False)
     # apóstrofos de transliteração (dentro de itálico) não são aspas
     t = re.sub(r'(?<!\*)\*(?!\*)([^*]+)\*(?!\*)', lambda m: '*' + m.group(1).replace("'", '’') + '*', t)
@@ -437,7 +439,7 @@ def escolhas(u, cru):
             if frase and frase not in cru.get(r, ''): errors.append('escolha %s: frase não está no versículo: %s' % (r, frase))
             if not frase and len(fila.get(r, [])) < k: errors.append('escolha sem acréscimo: ' + r); continue
             t = [frase] if frase else [fila[r].pop(0) for _ in range(k)]
-            e = {'r': r, 'g': 0 if frase else 1, 't': [aspas(x.strip(' ,')) for x in t]}; itens.append(e)
+            e = {'r': r, 'g': 0 if frase else 1, 't': [aspas(x.strip(' ,:;')) for x in t]}; itens.append(e)
         elif c and e is not None and not fim: e[c.group(1)] = inline(c.group(2))
         elif l.startswith('## '): fim.append('<h3>%s</h3>' % inline(l[3:], False))
         elif fim: fim.append('<p>%s</p>' % inline(l))
@@ -506,6 +508,8 @@ def vestibulo():
     ref, glo = [x.strip() for x in q['amostra'].split('|')]; ref, _, fim = ref.partition(' até '); glo = [x.strip() for x in glo.split(' / ')]
     if len(glo) != (int(fim) if fim else len(HEB.get(ref, []))): errors.append('livro.txt: a amostra precisa de uma tradução para cada palavra de ' + ref)
     nome, letras = [x.strip() for x in q['marca'].split('|')]; img, alt = [x.strip() for x in q['foto'].split('|')]
+    for s in ('.jpg', '_p.jpg'):
+        if not os.path.exists(os.path.join(SITE, 'img', img + s)): errors.append('livro.txt: falta a imagem site/img/%s%s (python3 site/tools/imagens.py)' % (img, s))
     # as palavras da abertura: as dos capítulos, ou as que livro.txt escolhe enquanto há poucos capítulos
     pal = [[x.strip() for x in w.split('|')] for w in q['abre'].split(' ; ')] if q.get('abre') else []
     for w in pal:

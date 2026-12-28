@@ -43,7 +43,10 @@ function acende(l) { $$('.liga').forEach(function (e) { e.classList.remove('liga
 
 /* ---------- palavras ---------- */
 function glosa(w) { return w[2].map(function (i) { return D.lex[i] ? D.lex[i][0].split(/[,;(|]/)[0].trim() || 'objeto' : (D.pre[i] || '').split(',')[0]; }).filter(Boolean).join(' + '); }
-function botoes(ref) { return D.heb[ref].map(function (w, i) { var k = w[2].filter(function (x) { return vk[ref].indexOf(x) >= 0; })[0]; return '<button data-w="' + ref + '/' + i + '"' + (k ? ' class="kh k' + cap[verso[ref].n].cor[k] + '" data-k="' + k + '"' : '') + '>' + w[0] + '</button>' + (/־$/.test(w[0]) ? '' : ' '); }).join(''); }
+/* em grego, o acento da maiúscula (Ὃ, Ἔ) fica à esquerda da letra e invade o espaço da palavra de antes: ela ganha um respiro */
+function respiro(w) { return /^[\u1f1a-\u1f1d\u1f2a-\u1f2f\u1f3a-\u1f3f\u1f4a-\u1f4d\u1f5b\u1f5d\u1f5f\u1f6a-\u1f6f]/.test(w) ? 'g2' : /^[\u1f0a-\u1f0f\u1f18\u1f19\u1f28\u1f29\u1f38\u1f39\u1f48\u1f49\u1f59\u1f68\u1f69\u1fec]/.test(w) ? 'g1' : ''; }
+function folga(t) { return t.split(' ').map(function (w) { var g = respiro(w); return g ? '<span class="' + g + '">' + w + '</span>' : w; }).join(' '); }
+function botoes(ref) { return D.heb[ref].map(function (w, i) { var k = w[2].filter(function (x) { return vk[ref].indexOf(x) >= 0; })[0], g = respiro(w[0]), cl = (k ? 'kh k' + cap[verso[ref].n].cor[k] : '') + (g ? (k ? ' ' : '') + g : ''); return '<button data-w="' + ref + '/' + i + '"' + (cl ? ' class="' + cl + '"' : '') + (k ? ' data-k="' + k + '"' : '') + '>' + w[0] + '</button>' + (/־$/.test(w[0]) ? '' : ' '); }).join(''); }
 function abrePalavra(lema, ref, i, de) {
   var L = D.lex[lema]; if (!L) return;
   var w = ref ? D.heb[ref][i] : null, h = '';
@@ -71,7 +74,7 @@ function capDe(r) { return chave(r).split(':')[0]; }
 function contexto(r) { var c = D.pas[capDe(r)]; return c ? '<details class="ctx"><summary>O que diz ' + livro(capDe(r)) + ' inteiro</summary><p>' + c + '</p></details>' : ''; }
 function abrePassagem(k, de) {
   var c = D.pas[capDe(k)], v = D.pav[k], gr = v && /[\u0370-\u03ff\u1f00-\u1fff]/.test(v[2]), h = '<p class="pas">' + livro(k) + '</p>'; if (!c && !v) return;
-  if (v) h += (v[2] ? '<p class="ori' + (gr ? ' ogr' : '') + '" lang="' + (gr ? 'el' : 'he') + '">' + v[2] + '</p>' : '') + '<h4>A ideia no texto original</h4><p>' + v[0] + '</p><h4>Por que aparece aqui, e até onde vai</h4><p>' + v[1] + '</p>';
+  if (v) h += (v[2] ? '<p class="ori' + (gr ? ' ogr' : '') + '" lang="' + (gr ? 'el' : 'he') + '">' + (gr ? folga(v[2]) : v[2]) + '</p>' : '') + '<h4>A ideia no texto original</h4><p>' + v[0] + '</p><h4>Por que aparece aqui, e até onde vai</h4><p>' + v[1] + '</p>';
   h += '<h4>O texto inteiro: ' + livro(capDe(k)) + '</h4><p>' + c + '</p>';
   if (!v) { var ou = Object.keys(D.pav).filter(function (x) { return capDe(x) === capDe(k); }); if (ou.length) h += '<p class="ous">Neste capítulo, também estudados: ' + ou.map(function (x) { return '<button type="button" class="rx" data-p="' + x + '">' + (x.split(':')[1] ? 'versículo ' + x.split(':')[1] : 'o conjunto') + '</button>'; }).join(', ') + '</p>'; }
   var q = chave(k).split(' '), o = ONDE[q[0]], n = o && o.v[q[1]]; if (n) h += '<p><a class="ir" href="#' + px(o.b) + 'g' + n + '-' + q[1].replace(':', '-') + '">Estudar ' + livro(k) + ' a fundo</a></p>';
@@ -187,7 +190,7 @@ function ligaFilme() {
 
 function capitulo(n, alvo) {
   var c = cap[n], a = c.art; html.setAttribute('data-cap', CP + n); document.title = D.lv.nome + ' ' + n + ': ' + (c.tp || c.title);
-  var img = '<img class="arte" srcset="' + ARQ('img/' + a[0] + '_m.webp') + ' 1080w, ' + ARQ('img/' + a[0] + '.jpg') + ' 1920w" sizes="' + (a[1] === 'retrato' && innerWidth > 720 ? '48vw' : '100vw') + '" src="' + ARQ('img/' + a[0] + '.jpg') + '" alt="' + a[3] + '" style="object-position:' + a[2] + '">';
+  var img = a[4] && innerWidth <= 720 ? '<img class="arte" src="' + ARQ('img/' + a[0] + '_c.webp') + '" alt="' + a[3] + '" style="object-position:50% 0">' : '<img class="arte" srcset="' + ARQ('img/' + a[0] + '_m.webp') + ' 1080w, ' + ARQ('img/' + a[0] + '.jpg') + ' 1920w" sizes="' + (a[1] === 'retrato' && innerWidth > 720 ? '48vw' : '100vw') + '" src="' + ARQ('img/' + a[0] + '.jpg') + '" alt="' + a[3] + '" style="object-position:' + a[2] + '">'; /* a[4]: a obra tem enquadramento só do celular */
   var h = '<section class="capa ' + a[1] + '">' + (a[1] === 'retrato' ? '<div class="mo">' + img + '</div>' : img) + '<div class="tx"><p class="num">' + D.lv.nome + ' ' + c.range + '</p><h1>' + c.title + '</h1><p class="te">' + c.thesis + '</p></div><div class="cr">' + a[3] + ' <button type="button" data-obra="' + a[0] + '">Ver a obra inteira</button></div></section>';
   var r0 = c.cenas[0].v[0][0]; h += '<div class="col mod">' + modo(false, n, r0) + '</div>';
   h += filme('c' + n);
@@ -205,8 +208,8 @@ function capitulo(n, alvo) {
   h += dossieHtml(c.dossie, 'Dossiê', 'O mesmo texto visto por quem escava, por quem pensa e por quem reza. Escolha por onde entrar.');
   var ant = cap[n - 1], pro = cap[n + 1];
   h += '<div class="fimt"><p>Terminou o estudo? Agora leia o texto inteiro, de uma vez.</p>' + modo(false, n, r0) + (uni(r0).x ? '<p><button type="button" class="lk" data-pq="u' + uni(r0).n + '">Por que a leitura usa estas palavras, e não outras</button></p>' : '') + '</div>';
-  h += '<nav class="pg">' + (ant ? link(ant, 'Capítulo anterior') : '<a class="cp1" href="#' + PX + 'origem"><span><small>Antes de tudo</small><b>Origem do livro</b></span></a>') + (pro ? link(pro, 'Próximo capítulo') : '<a class="cp1" href="#' + PX + 'capitulos"><span><small>Fim do que está pronto</small><b>Voltar aos capítulos</b></span></a>') + '</nav>';
-  V.innerHTML = h + pe(); ligaFilme(); colore(V); figuras(); ligaDossie(c.dossie); espia(c); vida(n); E.ult = n; salva();
+  h += '<nav class="pg">' + (ant ? link(ant, 'Capítulo anterior') : '<a class="cp1" href="#' + PX + 'origem" style="background-image:url(' + ARQ('img/' + D.lv.foto[0] + '_p.jpg') + ')"><span><small>Antes de tudo</small><b>Origem do livro</b></span></a>') + (pro ? link(pro, 'Próximo capítulo') : fimPronto()) + '</nav>';
+  V.innerHTML = h + pe(); ligaFilme(); colore(V); figuras(V).forEach(function (f) { limpa.push(f); }); ligaDossie(c.dossie); espia(c); vida(n); E.ult = n; salva();
 }
 /* ---------- só o texto: leitura corrida pelas unidades do original ---------- */
 function uni(r) { return D.tex.filter(function (u) { return u.p.some(function (p) { return p.some(function (v) { return v[0] === r; }); }); })[0]; }
@@ -221,7 +224,7 @@ function textoCorrido(n) {
   h += '</article>' + porque(u);
   if (u.nota) h += '<section class="decs"><h2>Por que o texto começa e termina aqui</h2><p class="nt">' + u.nota + '</p></section>';
   if (u.d.length) h += '<section class="decs"><h2>Onde a tradução de costume engana</h2><p>O texto acima não é tradução literal. Ele diz, em português de hoje, o que a frase queria dizer no seu tempo. Estes são os pontos em que a palavra costumeira engana.</p><dl>' + u.d.map(function (d) { return '<div><dt><a class="r" href="#' + PX + 't' + n + '-' + d[0].replace(':', '-') + '">' + d[0] + '</a> ' + d[1] + '</dt><dd>' + d[2] + '</dd></div>'; }).join('') + '</dl></section>';
-  h += '<div class="fimt">' + modo(true, verso[r0].n, r0) + '</div><nav class="pg">' + (a ? lt(a, 'Texto anterior') : '<a class="cp1" href="#' + PX + 'texto"><span><small>Voltar</small><b>Todos os textos</b></span></a>') + (b ? lt(b, 'Próximo texto') : '<a class="cp1" href="#' + PX + 'texto"><span><small>Fim do que está pronto</small><b>Todos os textos</b></span></a>') + '</nav>';
+  h += '<div class="fimt">' + modo(true, verso[r0].n, r0) + '</div><nav class="pg">' + (a ? lt(a, 'Texto anterior') : '<a class="cp1" href="#' + PX + 'texto"><span><small>Voltar</small><b>Todos os textos</b></span></a>') + (b ? lt(b, 'Próximo texto') : fimPronto()) + '</nav>';
   V.innerHTML = h + pe();
   var sv, f = function () { clearTimeout(sv); sv = setTimeout(function () { var e = $$('.vt').filter(function (x) { return x.getBoundingClientRect().bottom > 90; })[0]; if (e && scrollY > 200) { E.lei = e.id.slice(1).replace('-', ':'); salva(); } guarda(); }, 350); };
   addEventListener('scroll', f, { passive: true }); limpa.push(function () { removeEventListener('scroll', f); clearTimeout(sv); });
@@ -251,20 +254,23 @@ function vida(n) {
   var si = B === 'gn' && n === 5 ? new IntersectionObserver(function (e) { e.forEach(function (z) { if (z.isIntersecting) { z.target.classList.add('bate'); si.unobserve(z.target); } }); }, { rootMargin: '-35% 0px -40%' }) : null; if (si) $$('.sino').forEach(function (z) { si.observe(z); });
   limpa.push(function () { v.fim(); removeEventListener('pointermove', m); removeEventListener('scroll', s); cancelAnimationFrame(raf); if (si) si.disconnect(); });
 }
-function link(c, t) { return '<a href="#' + PX + 'g' + c.n + '" style="background-image:url(' + ARQ('img/' + c.art[0] + '_p.jpg') + ')"><span><small>' + t + '</small><b>' + c.n + '. ' + c.title + '</b></span></a>'; }
+/* depois do último capítulo pronto: o outro livro da biblioteca ou, se só há um, a lista dos capítulos */
+function fimPronto() { var o = Object.keys(TUDO).filter(function (b) { return b !== B; })[0]; return o ? '<a href="' + casa(o) + '" style="background-image:url(' + ARQ('img/' + TUDO[o].caps[0].art[0] + '_p.jpg') + ');background-position:' + TUDO[o].caps[0].art[2] + '"><span><small>Fim do que está pronto. Outro livro para ler:</small><b>' + faixaDe(o) + '</b></span></a>' : '<a class="cp1" href="#' + PX + 'capitulos"><span><small>Fim do que está pronto</small><b>Voltar aos capítulos</b></span></a>'; }
+function link(c, t) { return '<a href="#' + PX + 'g' + c.n + '" style="background-image:url(' + ARQ('img/' + c.art[0] + '_p.jpg') + ');background-position:' + c.art[2] + '"><span><small>' + t + '</small><b>' + c.n + '. ' + c.title + '</b></span></a>'; }
 function dossieHtml(ds, t, sub) {
   return '<section class="dos" id="dossie"><div class="in"><h2>' + t + '</h2><p class="sub">' + sub + '</p><div class="dgr"><div class="dm" role="tablist">' + ds.map(function (d, i) { return '<button type="button" role="tab" data-d="' + d.id + '" aria-selected="false">' + d.lente + '</button>'; }).join('') + '</div><article class="col dp" id="dp"></article></div></div></section>';
 }
-function ligaDossie(ds) { V._ds = ds; mostraLente(ds[0].id); }
+function ligaDossie(ds) { V._ds = ds; V._ff = []; limpa.push(function () { V._ff.forEach(function (f) { f(); }); V._ff = []; }); mostraLente(ds[0].id); }
 function mostraLente(id, rola) {
   var d = (V._ds || []).filter(function (x) { return x.id === id; })[0]; if (!d) return;
   $$('.dm button').forEach(function (b) { var on = b.dataset.d === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on && rola && b.scrollIntoView && innerWidth < 1000) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
   var px = V._ds[(V._ds.indexOf(d) + 1) % V._ds.length]; $('#dp').innerHTML = '<h3>' + d.t + '</h3>' + d.h + '<button type="button" class="prox" data-d="' + px.id + '"><small>Próxima</small>' + px.lente + '</button>'; $('#dp').classList.remove('entra'); void $('#dp').offsetWidth; $('#dp').classList.add('entra');
+  V._ff.forEach(function (f) { f(); }); V._ff = figuras($('#dp')); /* a figura da seção anterior desliga antes de a nova ligar */
   if (rola) endereco((atual === 'origem' ? 'origem-' : atual + '-d-') + id);
   if (rola) { var y = $('.dgr').getBoundingClientRect().top + scrollY - 130; if (scrollY > y) scrollTo(0, y); }
 }
 function endereco(h) { try { history.replaceState(history.state, '', '#' + PX + h); } catch (e) {} }
-function origem() { html.removeAttribute('data-cap'); document.title = D.origem.tp || D.origem.title; V.innerHTML = '<style>.dos{min-height:100vh}</style>' + dossieHtml(D.origem.s, D.origem.title, D.origem.thesis) + '<nav class="pg">' + '<a class="cp1" href="#"><span><small>Voltar</small><b>Início</b></span></a>' + link(cap[1], 'Começar a leitura') + '</nav>' + pe(); ligaDossie(D.origem.s); }
+function origem() { html.removeAttribute('data-cap'); document.title = D.origem.tp || D.origem.title; V.innerHTML = '<style>.dos{min-height:100vh}</style>' + dossieHtml(D.origem.s, D.origem.title, D.origem.thesis) + '<nav class="pg">' + '<a class="cp1" href="' + casa(B) + '"><span><small>Voltar</small><b>Início</b></span></a>' + link(cap[1], 'Começar a leitura') + '</nav>' + pe(); ligaDossie(D.origem.s); }
 function alfa(s) { return s.normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05C7]/g, '').toLowerCase().replace(/ς/g, 'σ'); } /* as letras sem os sinais, para a ordem do alfabeto */
 function lexico() {
   html.removeAttribute('data-cap'); document.title = 'Léxico ' + LI.n;
@@ -274,7 +280,8 @@ function lexico() {
   $('#lq').addEventListener('input', function () { var q = nz(this.value), n = ++ul; clearTimeout(tl); if (!q || !window.BUSCA) return filtra(function (b) { return !q || nz(b.textContent).indexOf(q) >= 0; });
     tl = setTimeout(function () { BUSCA({ l: q, b: B }).then(function (r) { if (n !== ul || atual !== 'lexico') return; var s = {}; r.k.forEach(function (k) { s[k] = 1; }); filtra(function (b) { return s[b.dataset.l]; }); }, function () {}); }, 180); });
 }
-function figuras() { $$('.fig').forEach(function (el) { var f = window.FIG[el.dataset.fig]; if (!f) return; try { var g = f(el); if (typeof g === 'function') limpa.push(g); } catch (e) { console.error(e); el.remove(); } }); }
+/* monta as figuras que estão dentro de "raiz" e devolve o que as desliga */
+function figuras(raiz) { var o = []; $$('.fig', raiz).forEach(function (el) { var f = window.FIG[el.dataset.fig]; if (!f) return; try { var g = f(el); if (typeof g === 'function') o.push(g); } catch (e) { console.error(e); el.remove(); } }); return o; }
 var limpa = [], obs = null;
 function espia(c) {
   if (obs) obs.disconnect(); var ls = $$('.cbar a'); if (!ls.length) return;
