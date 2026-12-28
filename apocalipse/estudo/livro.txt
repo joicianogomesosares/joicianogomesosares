@@ -11,4 +11,6 @@ origem: Quem escreveu e quando, os papiros mais antigos, a ilha, as sete cidades
 foto: x_p98 | Detalhe do Papiro 98, com um pedaço deste capítulo, copiado há uns mil e oitocentos anos
 ler: Para abrir e ler, como qualquer Bíblia, só que já entendendo. É o sentido do grego dito em português de hoje, com o que os primeiros ouvintes já sabiam posto dentro da frase.
 lexico: Filtrar: trono, chave, testemunha
+abre: ἀποκάλυψις | apokálypsis | tirar a coberta | 1:1 | #7f9fe0 ; εἰρήνη | eiréne | paz | 1:4 | #8fb2e6 ; ἔρχεται | érkhetai | ele vem | 1:7 | #b3a4ea ; ὑπομονή | hypomoné | aguentar firme | 1:9 | #dd9cb4 ; λυχνία | lykhnía | o suporte da luz | 1:12 | #ff9d4a ; ζῶν | zôn | vivo | 1:18 | #ffb45e ; μυστήριον | mystérion | o segredo que se conta | 1:20 | #ffd79a
+cena: chamas
 loja: Edição de estudo bilíngue de Apocalipse 1, em português, com o texto grego ao lado e um vídeo curto em 3D que resume o capítulo. Cada palavra grega abre leitura, sentido, gramática e comparações na Bíblia inteira. Há comentário versículo por versículo, arqueologia, história, filosofia, judaísmo, cristianismo e islã, pintura clássica em tela cheia, mapa e modelos 3D.

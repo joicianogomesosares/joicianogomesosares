@@ -31,10 +31,12 @@ function po(A, n, o) {
   return { g: gr, u: U, n: n, vai: function (fn) { var q; for (var i = 0; i < n; i++) { a[i * 3] = b[i * 3]; a[i * 3 + 1] = b[i * 3 + 1]; a[i * 3 + 2] = b[i * 3 + 2]; q = fn(i); b[i * 3] = q[0]; b[i * 3 + 1] = q[1]; b[i * 3 + 2] = q[2]; } g.attributes.position.needsUpdate = g.attributes.pa.needsUpdate = true; U.k.value = 0; A.acorda(); }, a: a, b: b, geo: g };
 }
 function fonte() { return document.fonts && document.fonts.load ? Promise.race([document.documentElement.getAttribute('data-lg') === 'el' ? document.fonts.load('700 150px LitG', 'αβγΑ\u1f00') : document.fonts.load('700 170px Ruhl', 'אבגםה'), new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve(); }
+/* soma só a cor e não mexe na transparência: sobre um fundo que não é preto, a luz não leva um quadrado escuro junto */
+function soma(T) { return { transparent: true, depthWrite: false, blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor }; }
 /* chama: plano sempre virado para a câmera */
 function chama(A, o) {
   var T = A.T, U = { t: { value: 0 }, v: { value: 1 }, s: { value: Math.random() * 90 }, c1: { value: new T.Color(o.c1 || '#fff0c4').convertLinearToSRGB() }, c2: { value: new T.Color(o.c2 || '#ff7a1e').convertLinearToSRGB() } };
-  var m = new T.Mesh(new T.PlaneGeometry(o.w || .5, o.h || 1), new T.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'varying vec2 u;void main(){u=uv;vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.);vec2 s=vec2(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz));gl_Position=projectionMatrix*(c+vec4(position.xy*s,0.,0.));}', fragmentShader: 'precision highp float;varying vec2 u;uniform float t,v,s;uniform vec3 c1,c2;' + RU + 'void main(){vec2 p=u;float y=p.y;p.x+=(ns(vec2(y*3.-t*2.1+s,t*.7+s))-.5)*.42*y;float w=.23*pow(max(1.-y,0.),.62)*smoothstep(0.,.14,y+.03);float d=abs(p.x-.5)/max(w,.001);float a=smoothstep(1.,.15,d)*smoothstep(1.,.72,y);vec3 c=mix(c2,c1,smoothstep(.95,.1,d)*smoothstep(1.,.2,y));float g=exp(-pow(length((u-vec2(.5,.32))*vec2(2.2,2.1)),2.)*4.)*.32;gl_FragColor=vec4((c*a+c2*g)*v,1.);}' }));
+  var m = new T.Mesh(new T.PlaneGeometry(o.w || .5, o.h || 1), new T.ShaderMaterial(Object.assign(soma(T), { uniforms: U, vertexShader: 'varying vec2 u;void main(){u=uv;vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.);vec2 s=vec2(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz));gl_Position=projectionMatrix*(c+vec4(position.xy*s,0.,0.));}', fragmentShader: 'precision highp float;varying vec2 u;uniform float t,v,s;uniform vec3 c1,c2;' + RU + 'void main(){vec2 p=u;float y=p.y;p.x+=(ns(vec2(y*3.-t*2.1+s,t*.7+s))-.5)*.42*y;float w=.23*pow(max(1.-y,0.),.62)*smoothstep(0.,.14,y+.03);float d=abs(p.x-.5)/max(w,.001);float a=smoothstep(1.,.15,d)*smoothstep(1.,.72,y);vec3 c=mix(c2,c1,smoothstep(.95,.1,d)*smoothstep(1.,.2,y));float g=exp(-pow(length((u-vec2(.5,.32))*vec2(2.2,2.1)),2.)*4.)*.32;gl_FragColor=vec4((c*a+c2*g)*v,1.);}' })));
   m.renderOrder = 6; A.fr.push(function (dt, t) { U.t.value = t; }); return { m: m, u: U };
 }
 /* ponto de luz macio */
@@ -43,5 +45,5 @@ function brilho(T, cor, tam, op) { var c = document.createElement('canvas'); c.w
 var tp = {};
 function traz(f) { return tp[f] || (tp[f] = new Promise(function (ok, no) { var falha = function () { delete tp[f]; no(); }; if (window.TRAZ) return TRAZ(f).then(ok, falha); var e = document.createElement('script'); e.src = ARQ(f); e.onload = ok; e.onerror = falha; document.head.appendChild(e); })); }
 function tex(k, f) { return traz(f || 'tex.js').then(function () { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = window.TEX[k]; }); }); }
-return { tex: tex, traz: traz, agua: agua, po: po, amostra: amostra, fonte: fonte, chama: chama, brilho: brilho, RU: RU };
+return { tex: tex, traz: traz, agua: agua, po: po, amostra: amostra, fonte: fonte, chama: chama, soma: soma, brilho: brilho, RU: RU };
 })();

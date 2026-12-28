@@ -157,7 +157,7 @@ function inicio() {
   var mar = $('.mar'), ab = window.ABERTURA(mar, D.lv.pal.length ? D.lv.pal : D.caps.map(function (c) { return c.abre; }), D.lv.cena), pt = 0; limpa.push(function () { clearInterval(pt); ab.fim(); });
   mar.addEventListener('palavra', function (e) { var w = e.detail; $('.pala').innerHTML = '<b>' + w[1] + '</b> ' + w[2] + ' <a class="r" href="' + pr(w[3]) + '">' + w[3] + '</a>'; });
   ab.vai(0); var livre = true; pt = setInterval(function () { if (livre && !document.hidden && !CENA.calmo && scrollY < innerHeight * .8) { pal = (pal + 1) % ab.PAL.length; ab.vai(pal); } }, 8500); var pal = 0;
-  $$('.friso a').forEach(function (a) { var f = function () { livre = false; pal = a.dataset.n - 1; ab.vai(pal); }; a.addEventListener('mouseenter', f); a.addEventListener('focus', f); a.addEventListener('mouseleave', function () { livre = true; }); });
+  $$('.friso a').forEach(function (a) { var f = function () { livre = false; pal = D.lv.pal.length ? Math.max(0, ab.PAL.map(function (w) { return verso[w[3]].n; }).indexOf(+a.dataset.n)) : a.dataset.n - 1; ab.vai(pal); }; a.addEventListener('mouseenter', f); a.addEventListener('focus', f); a.addEventListener('mouseleave', function () { livre = true; }); });
 }
 /* os livros que já estão na biblioteca, logo abaixo da abertura: é por aqui que se troca de livro */
 function faixaDe(b) { var c = TUDO[b].caps; return TUDO[b].lv.nome + ' 1' + (c.length > 1 ? ' a ' + c[c.length - 1].n : ''); }
