@@ -570,7 +570,9 @@ def main():
     key = 'bereshit-%d' % sum(len(d['heb']) for d in T.values())
     tpl = rd(os.path.join(SITE, 'src', 'app.html'))
     js = lambda p: rd(p).replace('</script', '<\\/script')
-    rep = {'@LOJA': ' '.join(d['lv']['loja'].replace('@N', str(d['caps'][-1]['n'])) for d in T.values()), '/*@CSS*/': rd(os.path.join(SITE, 'src', 'app.css')).replace('/*@CORES*/', '\n'.join(cor)), '/*@BASEMAP*/': js(os.path.join(SITE, 'src', 'basemap.js')),
+    loja = ' '.join(d['lv']['loja'].replace('@N', str(d['caps'][-1]['n'])) for d in T.values())
+    if len(loja) > 600: sys.exit('a descrição da página (as linhas loja: dos livro.txt, juntas) tem %d letras, e o limite é 600' % len(loja))
+    rep = {'@LOJA': loja, '/*@CSS*/': rd(os.path.join(SITE, 'src', 'app.css')).replace('/*@CORES*/', '\n'.join(cor)), '/*@BASEMAP*/': js(os.path.join(SITE, 'src', 'basemap.js')),
            '/*@LETRAS*/': js(os.path.join(SITE, 'src', 'letras.js')), '/*@CENAS*/': js(os.path.join(SITE, 'src', 'cenas.js')), '/*@MUNDO*/': js(os.path.join(SITE, 'src', 'mundo.js')), '/*@ATMOS*/': js(os.path.join(SITE, 'src', 'atmos.js')), '/*@INICIO*/': js(os.path.join(SITE, 'src', 'inicio3d.js')), '/*@FIG*/': js(os.path.join(SITE, 'src', 'figuras.js')), '/*@APP*/': js(os.path.join(SITE, 'src', 'app.js')), '@PAYLOAD': scramble(T, key), '@KEY': key}
     for a, b in rep.items():
         assert a in tpl, a
