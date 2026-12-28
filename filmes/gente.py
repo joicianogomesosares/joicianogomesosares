@@ -37,10 +37,15 @@ def pose(p):
         i = B[b]; h, t = J[i['head']], J[i['tail']]; pa = i['parent']
         Rp = R[pa] if pa else rot([1, 0, 0], np.radians(p.get('deita', 0))); P[b] = P[pa] + Rp @ (h - J[B[pa]['head']]) if pa else h.copy()
         r = Rp
-        if b in aim: r = alinha(Rp @ (t - h), aim[b]) @ Rp
+        if b in aim:
+            r = alinha(Rp @ (t - h), aim[b]) @ Rp
+            if b[:-2] in ('lowerarm02', 'wrist') and b[-1] in p.get('rola', {}): r = rot(r @ (t - h), np.radians(p['rola'][b[-1]] / 2)) @ r
         elif b.startswith('spine'): r = rot([1, 0, 0], np.radians(p.get('curva', 0) / 5)) @ Rp
-        elif b.startswith('neck') or b == 'head': r = rot([0, 1, 0], np.radians(p.get('vira', 0) / 4)) @ rot([1, 0, 0], np.radians(p.get('cabeca', 0) / 4)) @ Rp
-        elif 'finger' in b and p.get('fecha'): r = rot(Rp @ np.array([0, 0, 1.]) if False else [1, 0, 0], 0) @ Rp
+        elif b.startswith('neck') or b == 'head': r = rot(Rp @ [0, 1, 0] if p.get('chao') else [0, 1, 0], np.radians(p.get('vira', 0) / 4)) @ rot([1, 0, 0], np.radians(p.get('cabeca', 0) / 4)) @ Rp
+        elif 'finger' in b and p.get('dedos') and b[-1] in p['dedos']:
+            l = b[-1]; bs = lambda k: J[B['finger%d-1.%s' % (k, l)]['head']]; eixo = N(bs(5) - bs(2)) * (1 if l == 'L' else -1); k, s = int(b[6]), int(b[8]); g = p['dedos'][l]; a = g[k - 1]; a = a[s - 1] if np.ndim(a) else a
+            if k == 1: eixo = N(np.cross(N(J[B['finger3-1.' + l]['head']] - J[B['wrist.' + l]['head']]), eixo))
+            r = Rp @ rot(eixo, np.radians(a))
         R[b] = r
     o = np.zeros_like(V); s = np.zeros(len(V))
     for b, vs in W.items():
@@ -73,14 +78,17 @@ def grava(nome, partes):
         np.array([len(v), len(f)], '<u4').tofile(o); v.tofile(o); f.tofile(o); c.tofile(o)
     return nome, len(f)
 
-def vestido(nome, p, cor=(.62, .52, .40), manto=None, pele=(.55, .38, .27), veu=None, barba=0, barra=.10, sem=0, cabelo=(.05, .04, .035), barriga=0):
+def vestido(nome, p, cor=(.62, .52, .40), manto=None, pele=(.55, .38, .27), veu=None, barba=0, barra=.10, sem=0, cabelo=(.05, .04, .035), barriga=0, faixa=None, longo=None, cheia=0, fina=0):
     """figura vestida: túnica com pregas, manto sobre um ombro, véu ou cabelo e barba"""
-    o, q = pose(p); mp = 2.4 if nome.startswith('multi') else 1; passo = .0115 * mp
+    o, q = pose(p); mp = 2.4 if nome.startswith('multi') else 1; passo = fina or .0115 * mp
+    if p.get('chao'): s = p['chao'] - o[usa][:, 1].min(); o = o + [0, s, 0]; q = {k: v if k in ('frente', 'Rc') else v + [0, s, 0] for k, v in q.items()}
     pts = np.array([q[k] for k in q if k[-1] in 'ED' or k in ('topo', 'cab', 'bacia', 'pesc')]); lo, hi = pts.min(0) - .34, pts.max(0) + .34; lo[1] = min(lo[1], -.02) if 'deita' not in p else lo[1]; X = grade(lo, hi, passo)
     pes, bac, pei, cin = q['pesc'], q['bacia'], q['peito'], q['cint']; om = (q['ombroE'] + q['ombroD']) / 2
     tE, tD = q['tornE'], q['tornD']; pe = (tE + tD) / 2; ho = pe.copy(); ho[1] = max(pe[1] + barra - .07, .02)
-    S = np.array([1, 1, 1.22]); E = lambda a, b, r1, r2: cone(X * S, a * S, b * S, r1, r2)
+    ch = bool(p.get('chao')); ei = 2 if ch else 1; S = np.array([1, 1.30, 1]) if ch else np.array([1, 1, 1.22]); E = lambda a, b, r1, r2: cone(X * S, a * S, b * S, r1, r2)
     d = cone(X, q['ombroE'] + [0, -.015, 0], q['ombroD'] + [0, -.015, 0], .066, .066); d = su(d, E(om + [0, -.03, 0], cin, .165, .155), .06); d = su(d, E(cin, bac, .155, .185), .07); d = su(d, cone(X, pes + [0, -.02, 0], pes + [0, .035, 0], .085, .062), .05)
+    if faixa is not None: d = su(d, E(om + [0, -.20, -.012], ho * [1, 0, 1] + [0, .05, -.01], .162, .262), .10)
+    if ch: d = su(d, E(bac, (tE + tD) / 2 + (bac - (tE + tD) / 2) * .22, .150, .115), .10)
     jm = (q['joeE'] + q['joeD']) / 2
     for a, b in ((q['joeE'], tE), (q['joeD'], tD)):
         qd = q['quadE'] if a is q['joeE'] else q['quadD']; ba = b.copy(); ba[1] = max(b[1] + barra - .05, .03) if abs(b[1] - a[1]) > .15 else b[1] + .02
@@ -89,7 +97,9 @@ def vestido(nome, p, cor=(.62, .52, .40), manto=None, pele=(.55, .38, .27), veu=
     if barriga: d = su(d, elip(X, cin * .45 + bac * .55 + [0, .02, .115], np.array([.13, .15, .125]) * barriga), .07)
     ang = np.arctan2(X[..., 0] - bac[0], X[..., 2] - bac[2]); ab = np.clip((cin[1] - X[..., 1]) / .8, 0, 1); ac = np.clip((X[..., 1] - cin[1]) / .3, 0, 1)
     d += ab**.7 * .017 * (np.sin(ang * 13 + 2.2 * np.sin(X[..., 1] * 5 + sem)) * .6 + np.sin(ang * 23 + 3 * np.sin(X[..., 1] * 3.1 + 1.7 * sem)) * .4) + ac * .006 * np.sin(X[..., 0] * 46 + X[..., 1] * 30 + 3 * np.sin(X[..., 1] * 9 + sem))
-    d += .02 * np.exp(-((X[..., 1] - cin[1] - .015) / .02)**2) * (np.abs(X[..., 0] - cin[0]) < .3)
+    yc = cin[ei] + .015 + (.10 if bac[1] - jm[1] < .25 and not ch else 0)
+    if faixa is None: d += .02 * np.exp(-((X[..., ei] - yc) / .02)**2) * (np.abs(X[..., 0] - cin[0]) < .3) * (np.abs(X[..., 2] - cin[2]) < (.20 if not ch else 9))
+    else: yf = om[1] - .235; d += .010 * np.exp(-((X[..., 1] - yf) / .055)**6) * (np.abs(X[..., 0] - om[0]) < .21) * np.sin(X[..., 1] * 260 + 4 * np.sin(X[..., 0] * 9)) * .35 - .012 * np.exp(-((X[..., 1] - yf) / .052)**8) * (np.abs(X[..., 0] - om[0]) < .21)
     for l in 'ED':
         a, b, c = q['ombro' + l], q['cot' + l], q['punho' + l]; c2 = b + (c - b) * .86; cai = np.array([0, -.045, 0])
         m = su(cone(X, a, b, .072, .082), cone(X, b + cai * .3, c2 + cai, .082, .098), .05); m = np.maximum(m, -cone(X, c2 + cai * .9, c2 + (c2 - b) * .6 + cai, .078, .10)); m += .003 * np.sin((X @ N(c - b)) * 34 + X[..., 0] * 40 + X[..., 1] * 22 + sem); d = su(d, m, .045)
@@ -99,22 +109,58 @@ def vestido(nome, p, cor=(.62, .52, .40), manto=None, pele=(.55, .38, .27), veu=
     v, f = malha(X, d, passo); c = np.tile(np.asarray(cor, float), (len(v), 1))
     if manto is not None:
         pl = (v - (q['ombroE'] + [0, .02, 0])) @ N([1.0, .55, -.1]); r = (np.clip(pl / .05 + 4.0, 0, 1) * np.clip((v[:, 1] - ho[1] - .29) / .02, 0, 1))[:, None]; c = c * (1 - r) + np.asarray(manto) * r
-    lin = np.exp(-((v[:, 1] - cin[1] - .015) / .018)**2)[:, None] * (np.abs(v[:, :1] - cin[0]) < .28); c = c * (1 - .55 * lin); partes = [(v, f, c)]
+    if faixa is None: lin = np.exp(-((v[:, ei] - yc) / .018)**2)[:, None] * (np.abs(v[:, :1] - cin[0]) < .28) * (np.abs(v[:, 2:] - cin[2]) < (.19 if not ch else 9)); c = c * (1 - .55 * lin)
+    else: lin = np.exp(-((v[:, 1] - yf) / .052)**8)[:, None] * (np.abs(v[:, :1] - om[0]) < .20); c = c * (1 - lin) + np.asarray(faixa) * lin
+    partes = [(v, f, c)]
     # cabeça
     R, cb = q['Rc'], q['cab'] + q['Rc'] @ np.array([0, .085, .012]); lo, hi = cb - [.3, .52, .3], cb + [.3, .26, .3]; X = grade(lo, hi, .0085 * mp)
     if veu is not None:
         d = elip(X, cb + R @ np.array([0, .022, -.018]), (.098, .128, .122), R); d = su(d, cone(X, cb + R @ np.array([0, .0, -.05]), om + [0, .0, -.075], .095, .16), .06); d = su(d, cone(X, q['ombroE'] * .6 + om * .4 + [0, .015, 0], q['ombroD'] * .6 + om * .4 + [0, .015, 0], .085, .085), .07)
         d += .006 * np.sin(np.arctan2(X[..., 0] - cb[0], -(X[..., 2] - cb[2])) * 13 + X[..., 1] * 5); d = np.maximum(d, -elip(X, cb + R @ np.array([0, -.012, .105]), (.072, .118, .085), R)); d = np.maximum(d, om[1] - .16 - X[..., 1] - .10 * np.abs(X[..., 0] - om[0])); v, f = malha(X, d, .0085 * mp); partes.append((v, f, veu))
+    elif longo is not None:
+        lo_ = lambda *v: q['cab'] + R @ np.array(v); X = grade(lo, hi, .0068); d = elip(X, lo_(0, .062, .034), (.099, .110, .108), R); d = su(d, cone(X, lo_(0, .02, -.022), lo_(0, -.075 - longo, -.040 - longo * .25), .078, .056), .05)
+        for s in (1, -1): d = su(d, cone(X, lo_(.074 * s, .04, .012), lo_(.072 * s, -.05 - longo, -.006), .030, .024), .035)
+        yx = (X - lo_(0, .05, .034)) @ R; fio = np.arctan2(yx[..., 0], -yx[..., 2]); d += .0030 * np.sin(fio * 31 + yx[..., 1] * 16) + .0022 * np.sin(fio * 17 - yx[..., 1] * 34 + 1.3)
+        d = np.maximum(d, -elip(X, lo_(0, .004, .152), (.080, .104, .098), R) + .006 * np.sin(yx[..., 0] * 40 + 1)); v, f = malha(X, d, .0068); partes.append((v, f, cabelo))
     else:
-        d = elip(X, cb + R @ np.array([0, .03, -.02]), (.088, .112, .108), R); d = su(d, cone(X, cb + R @ np.array([0, -.01, -.055]), pes + [0, .02, -.055], .07, .05), .05); d += .004 * np.sin(X[..., 0] * 120 + X[..., 1] * 60); d = np.maximum(d, -elip(X, cb + R @ np.array([0, -.03, .10]), (.078, .10, .085), R)); v, f = malha(X, d, .0085 * mp); partes.append((v, f, cabelo))
-    if barba:
+        d = elip(X, cb + R @ np.array([0, .03, -.02]), (.088, .112, .108), R); d = su(d, cone(X, cb + R @ np.array([0, -.01, -.055]), pes + [0, .02, -.055], .07, .05), .05); 
+        d += .004 * np.sin(X[..., 0] * 120 + X[..., 1] * 60)
+        d = np.maximum(d, -elip(X, cb + R @ np.array([0, -.03, .10]), (.078, .10, .085), R)); v, f = malha(X, d, .0085 * mp); partes.append((v, f, cabelo))
+    if cheia:
+        lo_ = lambda *v: q['cab'] + R @ np.array(v); X = grade(lo_(0, -.09, .08) - .2, lo_(0, -.09, .08) + .2, .0060); d = elip(X, lo_(0, -.060, .082), (.069, .049, .070), R); d = su(d, cone(X, lo_(0, -.090, .112), lo_(0, -.098 - .080 * cheia, .108 - .01 * cheia), .040, .013), .035)
+        for s in (1, -1): d = su(d, cone(X, lo_(.076 * s, .028, .046), lo_(.062 * s, -.05, .072), .013, .018), .02); d = su(d, cone(X, lo_(0, -.027, .149), lo_(.032 * s, -.040, .138), .0095, .008), .012)
+        yx = (X - lo_(0, -.03, .06)) @ R; d = np.maximum(d, -elip(X, lo_(0, -.0465, .158), (.023, .0058, .024), R)); d += .0024 * np.sin(yx[..., 0] * 210 + 2.2 * np.sin(yx[..., 1] * 45) + yx[..., 2] * 60) + .0016 * np.sin(yx[..., 0] * 90 - yx[..., 1] * 50); v, f = malha(X, d, .0060); partes.append((v, f, np.asarray(cabelo) * .92))
+    elif barba:
         d = cone(X, cb + R @ np.array([0, -.075, .06]), cb + R @ np.array([0, -.075 - .10 * barba, .068 - .01 * barba]), .055, .022); d += .004 * np.sin(X[..., 0] * 150 + X[..., 1] * 40); v, f = malha(X, d, .0085 * mp); partes.append((v, f, (.32, .30, .28) if barba > 1 else cabelo))
     # pele: cabeça, mãos e pés
     ok = np.zeros(len(V), bool)
     for b, vs in W.items():
         if b in B and (b in ('head', 'neck03', 'neck02') or any(s in b for s in ('wrist', 'finger', 'metacarp', 'foot', 'toe', 'eye', 'orb', 'lev', 'oculi', 'oris', 'risor', 'tongue', 'jaw', 'temporal', 'special', 'lowerarm02'))): ok[[int(x[0]) for x in vs if x[1] > .3]] = 1
-    ff = F[ok[F].all(1)]; u, inv = np.unique(ff, return_inverse=True); partes.append((o[u], inv.reshape(-1, 3), pele)); return grava(nome, partes)
+    cl = (o - q['cab']) @ R; ok |= (np.linalg.norm(cl - [0, .035, .045], axis=1) < .165) & (cl[:, 1] > -.11)  # a cabeça inteira, sem furos
+    ff = F[ok[F].all(1)]; u, inv = np.unique(ff, return_inverse=True); vp, fp = o[u], inv.reshape(-1, 3)
+    if fina: vp, fp = lisa(vp, fp)
+    partes.append((vp, fp, pele)); return grava(nome, partes)
 
+def mao(nome, p, pele=(.60, .43, .32), manga=(.90, .88, .82), sub=2, larga=.092, rola=0, vai=0):
+    """uma mão de perto: a malha do corpo, dos dedos ao meio do antebraço, alisada, e uma manga solta. Tudo em volta do punho direito, que fica na origem"""
+    o, q = pose(p); L = 'R'; ok = np.zeros(len(V), bool)
+    for b, vs in W.items():
+        if b.endswith('.' + L) and any(s in b for s in ('wrist', 'finger', 'metacarp', 'lowerarm')): ok[[int(x[0]) for x in vs if x[1] > .25]] = 1
+    ff = F[ok[F].all(1)]; u, inv = np.unique(ff, return_inverse=True); v, f = o[u] - q['punhoD'], inv.reshape(-1, 3)
+    for _ in range(sub): v, f = lisa(v, f)
+    if rola: ex = N(-(q['cotD'] - q['punhoD'])); t = np.clip(1 + (v @ ex) / np.linalg.norm(q['cotD'] - q['punhoD']), 0, 1); an = np.radians(rola) * t * t * (3 - 2 * t); c_, s_ = np.cos(an)[:, None], np.sin(an)[:, None]; v = v * c_ + np.cross(ex, v) * s_ + ex * (v @ ex)[:, None] * (1 - c_)
+    c = np.tile(np.asarray(pele, float), (len(v), 1)); partes = [(v, f, c)]
+    a, b = np.zeros(3), q['cotD'] - q['punhoD']; e = N(b); b = b + e * vai; lo, hi = np.minimum(e * .05, b) - .24, np.maximum(e * .05, b) + .24; X = grade(lo, hi, .0036); cai = np.array([0, -1., 0])
+    t = np.clip(((X - a) @ e) / np.linalg.norm(b), 0, 1); d = cone(X, e * .10 + cai * .030, b + cai * .010, larga, larga * .86); d = su(d, cone(X, e * .12 + cai * .085, b + cai * .03, larga * .62, larga * .5), .06)
+    an = np.arctan2((X @ N(np.cross(e, cai))), -(X @ cai)); d += .0050 * np.sin(an * 9 + (X @ e) * 26 + 2.5 * np.sin((X @ e) * 11)) + .0022 * np.sin(an * 21 - (X @ e) * 40)
+    d = np.maximum(d, -(X @ e) + .105 + .012 * np.sin(an * 3 + 1)); oco = cone(X, e * .02 + cai * .030, e * .30 + cai * .02, larga * .86, larga * .46); oco = su(oco, cone(X, e * .02 + cai * .088, e * .28 + cai * .05, larga * .48, larga * .26), .05); d = np.maximum(d, -oco)
+    vm, fm = malha(X, d, .0036); partes.append((vm, fm, manga)); return grava(nome, partes)
+def lisa(v, f):
+    """uma volta de subdivisão de Loop: cada triângulo vira quatro e a malha se alisa"""
+    e = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1); eu, inv, n = np.unique(e, axis=0, return_inverse=True, return_counts=True); inv = inv.reshape(-1); op = np.concatenate([f[:, 2], f[:, 0], f[:, 1]]); so = np.zeros((len(eu), 3)); np.add.at(so, inv, v[op]); bo = n == 1
+    m = (v[eu[:, 0]] + v[eu[:, 1]]); ne = np.where(bo[:, None], m / 2, m * 3 / 8 + so / 8); viz = np.zeros_like(v); gr = np.zeros(len(v)); np.add.at(viz, eu[:, 0], v[eu[:, 1]]); np.add.at(viz, eu[:, 1], v[eu[:, 0]]); np.add.at(gr, eu.ravel(), 1)
+    be = np.where(gr == 3, 3 / 16, 3 / (8 * np.maximum(gr, 1))); nv = v * (1 - gr * be)[:, None] + viz * be[:, None]; vb = np.zeros_like(v); gb = np.zeros(len(v)); b2 = eu[bo]; np.add.at(vb, b2[:, 0], v[b2[:, 1]]); np.add.at(vb, b2[:, 1], v[b2[:, 0]]); np.add.at(gb, b2.ravel(), 1); w = gb == 2; nv[w] = v[w] * .75 + vb[w] / 8; w = (gb > 0) & ~w; nv[w] = v[w]
+    k, t = len(v), len(f); a, b, c = inv[:t] + k, inv[t:2 * t] + k, inv[2 * t:] + k; return np.concatenate([nv, ne]), np.concatenate([np.stack([f[:, 0], a, c], 1), np.stack([f[:, 1], b, a], 1), np.stack([f[:, 2], c, b], 1), np.stack([a, b, c], 1)])
 def nu(nome, p, cor): o, _ = pose(p); u, inv = np.unique(F, return_inverse=True); return grava(nome, [(o[u], inv.reshape(-1, 3), cor)])
 
 BX = {'bracoE': [.16, -1, .02], 'anteE': [.10, -1, .16], 'maoE': [.05, -1, .15], 'bracoD': [-.16, -1, .02], 'anteD': [-.10, -1, .16], 'maoD': [-.05, -1, .15], 'coxaE': [.06, -1, .0], 'pernaE': [.0, -1, -.02], 'coxaD': [-.06, -1, 0], 'pernaD': [0, -1, -.02]}
@@ -172,6 +218,26 @@ for i in range(16):
     FAZ['correm%02d' % i] = lambda i=i: vestido('correm%02d' % i, corre(i / 16), VINHO, AZUL, veu=AZUL, sem=3, barra=.14)
     FAZ['hagara%02d' % i] = lambda i=i: vestido('hagara%02d' % i, anda(i / 16, anteE=[-.45, -.25, 1], bracoE=[.15, -1, .1], anteD=[.45, -.3, 1], bracoD=[-.15, -1, .1], cabeca=8), OCRE, None, veu=AREIA, barra=.05, sem=11, barriga=1)
     FAZ['visita%02d' % i] = lambda i=i: vestido('visita%02d' % i, anda(i / 16), LINHO, (.70, .62, .50), veu=LINHO, barba=.8, sem=21)
+
+# Apocalipse 1: a casa que ouve, João em Patmos e a figura entre os candelabros
+GRANZA, LIRIO, OLIVA, ANIL, BRANCO, DOURO = (.33, .17, .13), (.52, .44, .27), (.30, .31, .23), (.19, .22, .29), (.93, .92, .88), (.95, .66, .20)
+BANCO = dict(coxaE=[.16, -.04, 1], pernaE=[.03, -1, .10], coxaD=[-.16, -.04, 1], pernaD=[-.03, -1, .10])
+CHAO = dict(coxaE=[.55, .10, 1], pernaE=[-.75, -.45, .25], coxaD=[-.55, .10, 1], pernaD=[.75, -.45, .25])
+FAZ.update({
+ 'leitor': lambda: vestido('leitor', P(bracoE=[.26, -1, .30], anteE=[-.06, .16, 1], maoE=[-.10, .30, 1], bracoD=[-.26, -1, .30], anteD=[.06, .16, 1], maoD=[.10, .30, 1], curva=5, cabeca=26, dedos={'R': [[20, 20, 20]] + [[48, 52, 30]] * 4, 'L': [[20, 20, 20]] + [[48, 52, 30]] * 4}), LINHO, GRANZA, cheia=.55, sem=31, cabelo=(.13, .105, .09), longo=0),
+ 'ouve0': lambda: vestido('ouve0', P(**BANCO, bracoE=[.10, -.80, .75], anteE=[-.45, -.10, 1], bracoD=[-.10, -.80, .75], anteD=[.45, -.10, 1], curva=30, cabeca=-14), LA, OLIVA, cheia=.4, sem=32, longo=0),
+ 'ouve1': lambda: vestido('ouve1', P(**BANCO, bracoE=[.20, -1, .30], anteE=[-.50, -.20, 1], bracoD=[-.20, -1, .30], anteD=[.50, -.25, 1], curva=8, cabeca=-4), GRANZA, ANIL, veu=ANIL, sem=33),
+ 'ouve2': lambda: vestido('ouve2', P(**CHAO, bracoE=[.25, -.85, .55], anteE=[-.40, -.25, 1], bracoD=[-.25, -.85, .55], anteD=[.40, -.25, 1], curva=12, cabeca=-14), LIRIO, None, sem=34, longo=.01),
+ 'ouve3': lambda: vestido('ouve3', P(**CHAO, bracoE=[.20, -.90, .45], anteE=[-.35, -.35, 1], bracoD=[-.20, -.90, .45], anteD=[.35, -.35, 1], curva=16, cabeca=-10, vira=-12), OLIVA, LA, veu=LINHO, sem=35),
+ 'ouve4': lambda: vestido('ouve4', P(anteE=[-.70, .02, .60], bracoE=[.12, -1, .22], anteD=[.70, -.02, .60], bracoD=[-.12, -1, .22], curva=3, cabeca=2, vira=14), CINZA, None, cheia=.15, sem=36, longo=.005),
+ 'ouve5': lambda: vestido('ouve5', P(anteE=[-.45, -.20, 1], anteD=[.45, -.25, 1], curva=3, vira=-14), AZUL, LA, veu=LINHO, barra=.05, sem=37),
+ 'joao': lambda: vestido('joao', P(curva=7, cabeca=-3, bracoD=[-.18, -1, .10], anteD=[-.02, -.80, .50]), CRU, TERRA, cheia=1.25, sem=38, cabelo=(.42, .40, .37), longo=.03),
+ 'joaoora': lambda: vestido('joaoora', P(**JOE, bracoE=[.22, -.85, .35], anteE=[.05, .10, 1], maoE=[.05, .35, 1], bracoD=[-.22, -.85, .35], anteD=[-.05, .10, 1], maoD=[-.05, .35, 1], curva=8, cabeca=16), CRU, TERRA, cheia=1.25, sem=39, cabelo=(.42, .40, .37), longo=.03),
+ 'joaocai': lambda: vestido('joaocai', P(deita=90, chao=.004, coxaE=[.10, -.03, -1], pernaE=[.06, -.02, -1], coxaD=[-.22, -.03, -1], pernaD=[.12, -.02, -1], peE=[.1, -.25, -1], peD=[0, -.25, -1], bracoE=[1, -.12, .45], anteE=[-.10, -.06, 1], maoE=[-.1, -.02, 1], bracoD=[-.95, -.12, -.05], anteD=[.05, -.05, 1], maoD=[.1, -.02, 1], vira=62), CRU, TERRA, cheia=1, sem=40, cabelo=(.42, .40, .37), longo=.03, fina=.0082),
+ 'filho': lambda: vestido('filho', P(bracoD=[-.50, -.42, .62], anteD=[-.42, .48, .95], maoD=[-.30, .12, 1], bracoE=[.24, -1, .12], anteE=[.10, -.75, .65], maoE=[.05, -.70, .7], rola={'R': 128}, dedos={'R': [[4, 8, 6], [14, 16, 10], [18, 20, 12], [22, 24, 14], [26, 26, 16]], 'L': [[10, 12, 8]] + [[24, 28, 18]] * 4}), BRANCO, None, barra=.0, sem=41, cabelo=(.96, .95, .93), pele=(.80, .62, .46), faixa=DOURO, longo=.12, fina=.0072),
+ 'maoabre': lambda: mao('maoabre', P(bracoD=[-.30, -.55, .60], anteD=[-.10, .16, 1], maoD=[-.02, -.02, 1], dedos={'R': [[4, 8, 6], [14, 16, 10], [18, 20, 12], [22, 24, 14], [26, 26, 16]]}), rola=138),
+ 'maopousa': lambda: mao('maopousa', P(bracoD=[-.30, .20, .60], anteD=[-.10, -1.05, 1], maoD=[-.04, -.34, 1], dedos={'R': [[4, 8, 8], [10, 16, 12], [10, 17, 12], [11, 18, 12], [13, 19, 12]]}), vai=.62),
+})
 
 # ------------------------------------------------------------ animais (metros; olham para +z)
 def bicho(nome, s, f):

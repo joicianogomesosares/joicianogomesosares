@@ -11,4 +11,6 @@ Vinte e um filmes curtos (o livro e os capítulos 1 a 20), em 3D, feitos quadro 
 7. `monta.py legendas <trabalho>` e `legendas.mjs <trabalho>` desenham as legendas.
 8. `monta.py filme <trabalho> c1 c1.mp4` junta imagem, voz, som ambiente e legendas; `monta.py dados <trabalho> ../site/video` escreve a lista que o site usa.
 
-`motor.js` tem céu, relevo, mar, chuva, fogo, névoa, figuras e correção de cor. `planos.js` tem os 72 planos do livro e dos capítulos 1 a 10; `planos2.js`, os 62 dos capítulos 11 a 20. Som ambiente e música são sintetizados em `monta.py`.
+`motor.js` tem céu, relevo, mar, chuva, fogo, névoa, figuras e correção de cor. `planos.js` tem os 72 planos do livro e dos capítulos 1 a 10; `planos2.js`, os 62 dos capítulos 11 a 20; `planos3.js`, os 9 de Apocalipse 1. Som ambiente e música são sintetizados em `monta.py`.
+
+**Por gravar: Apocalipse 1 (`apc1`).** Adiado a pedido, em dezembro de 2026. O roteiro, as figuras e os cenários estão prontos; `asia.py` prepara o relevo do último plano. O que falta está em `genesis/ROTEIRO.md`, parte 19.9.

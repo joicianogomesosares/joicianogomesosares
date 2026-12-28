@@ -17,7 +17,7 @@ SAI = ARGS[0] if ARGS else os.path.join(os.path.dirname(SITE), 'genesis-para-wha
 INF = open(os.path.join(SITE, 'src', 'inf.js'), encoding='utf-8').read().strip()
 
 ARQ = r"""window.ARQ=(function(){var c={};function f(p){if(c[p])return c[p];var q=p,e=document.getElementById("arq:"+q);
-if(!e){q=p.replace(/_m\.webp$|_p\.jpg$/,".jpg");if(c[q])return c[q];e=document.getElementById("arq:"+q)}if(!e)return p;
+if(!e){q=p.replace(/_[mc]\.webp$|_p\.jpg$/,".jpg");if(c[q])return c[q];e=document.getElementById("arq:"+q)}if(!e)return p;
 if(e.hasAttribute("data-t")){return c[p]=URL.createObjectURL(new Blob([e.textContent],{type:e.getAttribute("data-m")}))}
 var s=atob(e.textContent),n=s.length,o=new Uint8Array(n);for(var i=0;i<n;i++)o[i]=s.charCodeAt(i);e.textContent="";
 if(e.hasAttribute("data-z"))o=inf(o,+e.getAttribute("data-z"));return c[p]=c[q]=URL.createObjectURL(new Blob([o],{type:e.getAttribute("data-m")}))}return f})();"""
@@ -72,10 +72,11 @@ def cru(nome, dados):
 
 
 def comprime(h, k='livro'):
-    """desembaralha os dados do build, tira os vídeos dos capítulos, comprime e embaralha de novo"""
+    """desembaralha os dados do build (um bloco por livro), tira os vídeos dos capítulos, comprime e embaralha de novo"""
     m = re.search(r'window\.__P="([^"]+)";window\.__K="([^"]+)";', h); ch = m.group(2).encode()
     xor = lambda b: bytes(x ^ ch[i % len(ch)] ^ ((i * 31) & 255) for i, x in enumerate(b))
-    d = json.loads(xor(base64.b64decode(m.group(1)))); d['film'] = {k: d['film'][k]}
+    d = json.loads(xor(base64.b64decode(m.group(1)))); 
+    for b in d.values(): b['film'] = {x: f for x, f in b['film'].items() if x == k}; b['lv']['filme'] = b['lv']['filme'].replace(' Cada capítulo também abre com o seu resumo.', '')
     j = json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode(); z = deflate(j)
     h = h[:m.start(1)] + base64.b64encode(xor(z)).decode() + h[m.end(1):]
     a = 'return JSON.parse(new TextDecoder().decode(o)'; assert h.count(a) == 1
@@ -88,14 +89,13 @@ def troca(t, x, y):
 
 def main():
     h = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read(); ler = lambda *p: open(os.path.join(DIST, *p), 'rb').read()
-    a = tag('three.min.js', 'text/javascript', ler('three.min.js')) + tag('tex.js', 'text/javascript', ler('tex.js'))
-    if WPP: h = troca(h, ' Cada capítulo também abre com o seu resumo.', '')
+    tx = sorted(f for f in os.listdir(DIST) if re.fullmatch(r'tex\w*\.js', f)); a = tag('three.min.js', 'text/javascript', ler('three.min.js')) + ''.join(tag(f, 'text/javascript', ler(f)) for f in tx)
     sinais = set(range(32, 256)) | {ord(x) for x in re.sub(r'__P="[^"]+"', '', h)}
-    if WPP: h, u = comprime(h); sinais |= u; a = espremido('three.min.js', 'text/javascript', ler('three.min.js')) + cru('tex.js', ler('tex.js'))
+    if WPP: h, u = comprime(h); sinais |= u; a = espremido('three.min.js', 'text/javascript', ler('three.min.js')) + ''.join(cru(f, ler(f)) for f in tx)
     h = re.sub(r'url\((fonts/[^)]+)\)', lambda m: 'url(data:font/woff2;base64,%s)' % base64.b64encode(letra(ler(m.group(1)), sinais) if WPP else ler(m.group(1))).decode(), h)
     with ThreadPoolExecutor(4) as ex:
-        im = sorted(f for f in os.listdir(os.path.join(DIST, 'img')) if not f.endswith(('_m.webp', '_p.jpg') if WPP else '_m.webp'))
-        for f, d in zip(im, ex.map(lambda f: imagem(os.path.join(DIST, 'img', f), 700 if f.endswith('_p.jpg') else 1100 if WPP else 1600, 66 if WPP else 76), im)): a += tag('img/' + f, 'image/webp', d)
+        im = sorted(f for f in os.listdir(os.path.join(DIST, 'img')) if not f.endswith(('_m.webp', '_c.webp', '_p.jpg') if WPP else ('_m.webp', '_c.webp')))
+        for f, d in zip(im, ex.map(lambda f: imagem(os.path.join(DIST, 'img', f), 700 if f.endswith("_p.jpg") else 940 if WPP else 1600, 58 if WPP else 76), im)): a += tag('img/' + f, 'image/webp', d)
         vs = sorted(f for f in os.listdir(os.path.join(DIST, 'video')) if not WPP or f.startswith('livro.'))
         for f in vs:
             if f.endswith('.jpg'): a += tag('video/' + f, 'image/webp', imagem(os.path.join(DIST, 'video', f), 1100, 74))

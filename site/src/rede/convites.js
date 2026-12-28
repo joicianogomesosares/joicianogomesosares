@@ -8,7 +8,7 @@ function link(x) { return location.origin + '/#convite=' + x.k; }
 function cartao(x) {
   var o = $('novo'), u = link(x), eu = x.id === 'adm'; o.textContent = ''; o.appendChild(cria('p', eu ? 'Este é o seu link, o de quem administra. Guarde-o bem: ele abre o estudo e esta página em outro aparelho seu. Não mande a ninguém.' : 'Este é o link de ' + x.n + ':')); o.appendChild(cria('code', u));
   var c = cria('button', 'Copiar o link'), w = cria('a', 'Mandar pelo WhatsApp', 'bt'); c.type = 'button'; c.addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { c.textContent = 'Copiado'; }, function () { c.textContent = 'Selecione o link acima e copie'; }); });
-  w.href = 'https://wa.me/?text=' + encodeURIComponent('Um convite para você ler o Gênesis já entendendo, a partir do hebraico. O link é só seu: ' + u); w.target = '_blank'; w.rel = 'noopener noreferrer'; o.appendChild(c); if (!eu) o.appendChild(w); o.hidden = false; o.scrollIntoView({ block: 'nearest' });
+  w.href = 'https://wa.me/?text=' + encodeURIComponent('Um convite para você ler o primeiro e o último livro da Bíblia já entendendo, a partir do hebraico e do grego. O link é só seu: ' + u); w.target = '_blank'; w.rel = 'noopener noreferrer'; o.appendChild(c); if (!eu) o.appendChild(w); o.hidden = false; o.scrollIntoView({ block: 'nearest' });
 }
 function mostra() {
   var ul = $('l'); ul.textContent = ''; $('t').textContent = L.length > 1 ? 'Convites criados' : 'Você ainda não criou nenhum convite';

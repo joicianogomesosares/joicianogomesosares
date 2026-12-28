@@ -12,6 +12,8 @@ python3 site/tools/roteiro.py 2
 
 Ele olha os arquivos, diz em que etapa o capítulo está e qual é o próximo passo, com o comando certo. Rode-o ao começar, ao voltar de uma pausa e sempre que houver dúvida.
 
+O site tem dois livros: o Gênesis e o Apocalipse. O número sozinho é capítulo do Gênesis; com `ap` na frente, do Apocalipse: `python3 site/tools/roteiro.py ap1`. Vale para todas as ferramentas. Antes de trabalhar no Apocalipse, ou de abrir um livro novo, leia também a parte 19.
+
 Cinco regras acima de todas:
 
 1. **O modelo é o capítulo 1.** Na dúvida, abra `genesis/estudo/01.md` e veja como foi resolvido lá. `python3 site/tools/roteiro.py 1 planta` mostra o esqueleto dele.
@@ -40,6 +42,7 @@ Cinco regras acima de todas:
 | 16 | Sementes: por onde a trilha pode começar, do 2 ao 20 |
 | 17 | Situação dos capítulos, cenas e histórias já usadas |
 | 18 | As ferramentas |
+| 19 | Outro livro da Bíblia: o que muda (Apocalipse) |
 
 ---
 
@@ -63,6 +66,7 @@ Cada frase abaixo é um critério. Um capítulo só está pronto quando responde
 | Uma página que pareça livro e aplicativo, agradável, interativa, difícil de copiar, que possa virar assinatura | O site bloqueia seleção, cópia e impressão, e o texto não aparece legível no código da página. Nada do que for acrescentado pode desfazer isso. |
 | "revisetudo que fizer e verifique como quem vai ler" | A última conferência é ler o capítulo inteiro na tela, no tamanho de um celular (parte 11). |
 | "Crie um script contendo tudo que foi feito… para que nada se perca. Mantenha a profundidade e a estrutura" | Este documento, o condutor e a régua. |
+| "Faca todos do mesmo jeito do 1, está excelente. Mas nao agora. Quero que escreva o capítulo 1 de Apocalipse do mesmo jeito, em todos os aspectos" (dezembro de 2026) | O capítulo 1 do Gênesis está aprovado como modelo. Os capítulos 2 a 20 vão ao mesmo nível quando o pedido vier, e não antes. O Apocalipse 1 nasceu completo (parte 19); só o vídeo dele ficou para depois, também a pedido. |
 
 ---
 
@@ -89,6 +93,7 @@ A ordem importa: cada camada nasceu de uma falta que alguém sentiu ao ler. Um c
 | 15. O arquivo único | Não dava para compartilhar | O site inteiro em um HTML, e uma versão com menos de 10 MB para o WhatsApp | `site/tools/arquivo.py` |
 | 16. As ferramentas | O método vivia na memória de quem fez | Bancada, ficha, fontes, régua, condutor, fotos e testes dentro do projeto | `site/tools/` |
 | 17. O site na internet | Não dava para abrir o estudo a outras pessoas sem que ele pudesse ser copiado | Endereço no Netlify que só abre com convite. Os textos saem com as letras trocadas, as imagens e os vídeos saem cifrados, e a busca é feita no servidor | `netlify/`, `site/porta/`, `site/src/rede/`, `site/tools/hospeda.js` |
+| 18. O segundo livro | O site só sabia ler um livro, em hebraico | Biblioteca com mais de um livro, cada um com a sua língua, a sua entrada, o seu léxico e as suas cores. Apocalipse 1 completo, a partir do grego | `apocalipse/`, `site/tools/comum.py` (tabela `LIVROS`), parte 19 |
 
 ---
 
@@ -331,7 +336,7 @@ Convenções:
 
 ## 10. Os formatos dos arquivos
 
-Tudo em `genesis/estudo/`. A montagem recusa o que estiver errado e diz a linha.
+Tudo em `genesis/estudo/` (ou `apocalipse/estudo/`, com os mesmos nomes e formatos). A montagem recusa o que estiver errado e diz a linha.
 
 **`NN.md`, o capítulo**
 
@@ -503,9 +508,9 @@ Guarde no projeto ao fim de cada etapa. Um capítulo em preparo não atrapalha o
 
 ## 14. Fontes
 
-**Abrem bem daqui:** Sefaria (textos e ligações, pela `fonte.py`), Elpenor (Septuaginta em grego), New Advent e CCEL (Pais da Igreja), COJS, Biblical Archaeology Society Library, Jewish Virtual Library, Perseus, Gutenberg, Archive.org, Wikipédia em inglês, Quran.com, e as interfaces de dados do Met, do Art Institute of Chicago e do Cleveland.
+**Abrem bem daqui:** Sefaria (textos e ligações, pela `fonte.py`), Elpenor (Septuaginta em grego), New Advent e CCEL (Pais da Igreja), COJS, Biblical Archaeology Society Library, Jewish Virtual Library, Perseus, Gutenberg, Archive.org, Wikipédia em inglês, Quran.com, e as interfaces de dados do Met, do Art Institute of Chicago e do Cleveland. Para o mundo do Novo Testamento, também abriram: CCEL (inclusive as *Cartas às Sete Igrejas*, de Ramsay), theoi.com (Pausânias e os poetas), faculty.georgetown.edu/jod (Vitorino, os textos sobre Patmos e o Apocalipse), earlychristianwritings.com, classics.mit.edu, thelatinlibrary.com, internationalstandardbible.com, orthochristian.com, holylandphotos.org, bible-researcher.com, catholic-resources.org, wildwinds e coinweek (moedas).
 
-**Costumam recusar:** sacred-texts, Livius, World History Encyclopedia, Museu Britânico, Museu de Israel, Domínio Público, ETCSL, ORACC, Etana, Chabad, Academia. Quando recusarem, use outra fonte. Não insista e não cite de memória.
+**Costumam recusar:** sacred-texts, Livius, World History Encyclopedia, Museu Britânico, Museu de Israel, Domínio Público, ETCSL, ORACC, Etana, Chabad, Academia, penelope.uchicago.edu, numismatics.org, epigraphy.packhum.org, bibliaonline.com.br, wikiwand. Quando recusarem, use outra fonte. Não insista e não cite de memória.
 
 **Como citar.** Autor antigo com obra e número. Autor moderno com nome e livro, no dossiê. Objeto com museu e data. Duas fontes abertas para cada achado. O que veio de conhecimento geral e não foi aberto entra como "conta-se", "muitos estudiosos pensam", ou não entra.
 
@@ -537,6 +542,11 @@ Guarde no projeto ao fim de cada etapa. Um capítulo em preparo não atrapalha o
 | Mandar para o WhatsApp um arquivo grande demais | `arquivo.py --leve` |
 | Um recado do programa no meio do texto (`[[leva]]`) teve as letras trocadas na versão da internet, e o quadro sumiu | Recado novo vai entre `[[ ]]`, só com letras minúsculas; o teste com `REDE=1` mostra se algo sumiu |
 | Deixar os textos num repositório aberto, onde qualquer pessoa copia | O repositório do estudo é privado |
+| "7:13" depois de "Dn 7:9", na mesma frase, virou Daniel sem que se quisesse | O número sozinho herda o livro da referência anterior. `herda.py` lista todos os casos: leia um por um |
+| Uma figura não aparecia dentro do dossiê, e outra ficava ilegível no tema claro | Figura também pode entrar no dossiê; olhe `olha.js dossie ap1` nos dois temas e em 360 px |
+| Um botão de referência dentro de uma figura parou de abrir a nota na versão da internet | Referência em figura se escreve com `RA('Êx 28:4')` ou `RP('Êx 28:4')`, nunca à mão, e se testa com `REDE=1` |
+| A cena da entrada mostrava quadrados escuros em volta das luzes | Luz sobre fundo transparente usa `MUNDO.soma(T)` |
+| A página prometia um vídeo que ainda não existia | O que a `loja:` do `livro.txt` promete tem de estar no site |
 
 ---
 
@@ -578,10 +588,12 @@ São pontos de partida, vistos no hebraico, e não planos prontos. Os números s
 | 2 a 10 | Comentário profundo, sem trilha. Pela régua, faltam sobretudo passos com pergunta, chaves, pontes e memória entre versículos; nos capítulos 5, 7 e 8, também profundidade |
 | 11 a 20 | Comentário curto, sem comparação com a Bíblia inteira. Precisam do estudo completo |
 | 21 a 50 | Por fazer |
+| Apocalipse 1 | Completo, no nível do modelo. Falta só o vídeo, adiado a pedido (parte 19) |
+| Apocalipse 2 a 22 | Por fazer |
 
 `python3 site/tools/regua.py` mostra os números de hoje.
 
-**Cenas de abertura já usadas:** uma família de Judá na Babilônia, no ano-novo (1); um lavrador na beira do campo seco, no fim de setembro (2); uma história contada à noite numa aldeia (3); o ceifeiro que ditou uma queixa num caco de pote (4); a gruta de uma família perto de Jerusalém (5); o aprendiz de escriba que copiava o dilúvio em Sippar (6); as catacumbas de Roma (7); os exilados na "Cidade de Judá" (8); o fim da colheita da uva numa aldeia da serra (9); a fila do óleo no palácio de Nabucodonosor (10). Os capítulos 11 a 20 ainda não têm cena.
+**Cenas de abertura já usadas:** uma família de Judá na Babilônia, no ano-novo (1); um lavrador na beira do campo seco, no fim de setembro (2); uma história contada à noite numa aldeia (3); o ceifeiro que ditou uma queixa num caco de pote (4); a gruta de uma família perto de Jerusalém (5); o aprendiz de escriba que copiava o dilúvio em Sippar (6); as catacumbas de Roma (7); os exilados na "Cidade de Judá" (8); o fim da colheita da uva numa aldeia da serra (9); a fila do óleo no palácio de Nabucodonosor (10). Os capítulos 11 a 20 ainda não têm cena. Apocalipse 1: uma casa em Pérgamo, antes de o sol nascer, com o lugar vazio de Antipas.
 
 **Histórias já contadas.** `python3 site/tools/fonte.py usadas` lista todas as fontes, com o versículo; `fonte.py usadas "palavra"` procura uma história. Se ela já apareceu, volte a ela com uma frase e a referência, e não a conte de novo.
 
@@ -589,18 +601,19 @@ São pontos de partida, vistos no hebraico, e não planos prontos. Os números s
 
 ## 18. As ferramentas
 
-Tudo roda na raiz do projeto. Num computador novo, comece por `python3 site/tools/prepara.py` (baixa os textos originais; menos de meio minuto). O que vai para `trabalho/` não é guardado no git, porque se refaz.
+Tudo roda na raiz do projeto. Onde se lê N, vale o número do Gênesis ou a sigla com o número (`ap1`); as que servem ao livro inteiro levam só a sigla (`originais.py ap`). Num computador novo, comece por `python3 site/tools/prepara.py` (baixa os textos originais; menos de meio minuto). O que vai para `trabalho/` não é guardado no git, porque se refaz.
 
 | Comando | Para quê |
 |---|---|
 | `roteiro.py N` · `N planta` · `N plano` | O condutor; o esqueleto do capítulo; o plano a preencher |
 | `prepara.py` | A bancada: hebraico, grego, dicionário, concordância |
-| `ficha.py N` | A ficha de pesquisa do capítulo |
+| `ficha.py N` · `ficha_grega.py ap1` | A ficha de pesquisa do capítulo, em hebraico ou em grego |
 | `busca.py …` | Todas as ocorrências de uma raiz, pares de palavras, um versículo no original |
 | `fonte.py …` | Comentários judaicos, Midrash, Talmude, Septuaginta, páginas da internet; o que já foi usado |
 | `capitulo_novo.py N` | Abre um capítulo que não existe |
 | `monta_estudo.py N` | Leva os rascunhos para o estudo |
 | `concordancia.py`, `confere.py`, `originais.py` | Palavras na Bíblia inteira; conferência das citações; texto original das passagens |
+| `herda.py` | As referências sem sigla que o site vai ler como sendo de outro livro |
 | `regua.py`, `N`, `N antes` | A medida contra o capítulo 1; o que saiu do texto |
 | `build.py`, `--confere`, `--confere 21` | Monta o site em `site/dist/`; ou só diz o que falta; ou diz o que falta contando também um capítulo em preparo |
 | `confere_tudo.py N` | Todas as conferências, de uma vez |
@@ -609,9 +622,42 @@ Tudo roda na raiz do projeto. Num computador novo, comece por `python3 site/tool
 | `node site/tools/serve_rede.js` | Abre a versão da internet neste computador, com a entrada por convite |
 | `node site/tools/teste_porta.js` | Tenta entrar sem convite e tenta copiar: tudo tem de falhar |
 | `envio.sh PASTA` · `letras_rede.py` | A pasta enxuta para o Netlify; as letras da versão da internet, se as de `site/fonts/` mudarem |
-| `node site/tools/olha.js …` | Fotos do capítulo, da trilha, das notas e da entrada |
-| `imagens.py`, `arquivo.py` | Pinturas; o site em um arquivo só |
+| `node site/tools/olha.js …` | Fotos do capítulo, da trilha, do dossiê, dos porquês, das notas e da entrada |
+| `imagens.py`, `arquivo.py` | Pinturas (com `--celular`, o enquadramento só para o celular); o site em um arquivo só |
+| `make_basemap.py`, `make_relevo.py`, `texturas.py` | Os mapas, o relevo da província da Ásia e as texturas das cenas em 3D |
 
 Todos ficam em `site/tools/`. Quem é programa explica o próprio uso quando roda sem argumento ou no começo do arquivo.
 
 **Quando algo mudar no método,** mude aqui também, no mesmo commit. Um roteiro velho engana mais do que ajuda.
+
+---
+
+## 19. Outro livro da Bíblia: o que muda
+
+O segundo livro é o Apocalipse, escrito em grego. Tudo o que está neste roteiro vale para ele: a trilha, as chaves, a leitura com o sentido dentro do texto, os porquês, as notas, os achados, o dossiê, as conferências. O modelo continua a ser Gênesis 1, e `apocalipse/estudo/01.md` é o exemplo do mesmo método em grego. Muda o que segue.
+
+**19.1 Onde fica.** Textos em `apocalipse/estudo/`, planos em `apocalipse/planos/`, com os mesmos nomes de arquivo do Gênesis. Nos comandos, o capítulo leva a sigla: `ap1`, `ap2`. A tabela `LIVROS`, em `site/tools/comum.py`, diz a pasta, a língua e os arquivos de cada livro. Um livro só entra no site quando tem `lexico.txt`.
+
+**19.2 O cartão do livro, `livro.txt`.** Os dizeres da entrada, da leitura e do léxico, uma linha para cada: `marca`, `aba`, `h1`, `sub`, `filme`, `amostra`, `toque`, `origem`, `foto`, `ler`, `lexico`, `loja`. Todas obrigatórias. Duas opcionais: `abre:`, as palavras que giram na entrada (`letras | leitura | tradução | versículo | cor`, separadas por ` ; `), e `cena:`, a cena em 3D atrás delas. No Apocalipse, `cena: chamas`: cada palavra acende uma luz sobre o mar, até sete. A `foto` precisa ter também a versão `_p.jpg`.
+
+**19.3 O original.** Grego do Novo Testamento: Nestle 1904, em `trabalho/biblia/nt.csv`. A comparação de uma palavra grega passa por três lugares, nesta ordem:
+
+1. o Novo Testamento inteiro: `busca.py g:3087`;
+2. a tradução grega antiga do Antigo, que era a Bíblia de quem ouvia: `busca.py s:λυχνι` e `busca.py "vs:Dn 7:13"` (nos Salmos, o `vs:` usa a numeração do hebraico);
+3. o hebraico por trás dela. Em `biblia/`, `@3087 | 4501 ~ λυχνι` liga a raiz grega, a hebraica e o começo da palavra na tradução antiga. `confere.py ap` verifica as três.
+
+A Septuaginta usada é a de Swete, e fica só na bancada. Das edições com direito autoral não se copia nada.
+
+**19.4 Quem cita sem avisar.** O Apocalipse fala com frases da Bíblia hebraica e quase nunca diz de onde são. Em cada versículo, a primeira pergunta é: isto já foi dito onde? Diga ao leitor o que o primeiro ouvinte reconhecia, e o que mudou na citação. O que muda é onde mora o sentido.
+
+**19.5 Referências.** `1:7` sozinho é do livro que se lê. De outro livro, com sigla: `Dn 7:13`. Na mesma frase, o número sozinho depois de uma sigla herda aquele livro: confira com `herda.py ap`. Versículo do próprio Apocalipse que ainda não está no site (2:13, 21:3) precisa de nota em `passagens/`, como se fosse de outro livro. Referência dentro de figura: `RA(…)` ou `RP(…)`.
+
+**19.6 Onde as leituras se dividem.** O livro é lido de quatro maneiras: já se cumpriu no século I; vem se cumprindo na história; vai se cumprir no fim; fala de todas as épocas. Diga o melhor de cada uma, com quem a defende, e não escolha dentro do versículo. O mesmo vale para quem é o João do livro, a data, o "dia do Senhor" (1:10) e os "anjos" das igrejas (1:20). Ninguém é chamado de Babilônia, de besta ou de culpado: igreja, povo, governo ou religião de hoje não entram nesses papéis. Quando um versículo já foi usado contra alguém (1:7 contra os judeus), conte o fato e mostre o que o texto diz.
+
+**19.7 Lendas que se repetem como fato.** Patmos não era uma ilha deserta: tinha gente, ginásio e templo. As minas de Patmos aparecem pela primeira vez em Vitorino, quase duzentos anos depois, e nas pedras da ilha não há sinal delas. João diz só que esteve lá, e por quê (1:9); que tenha sido desterro por ordem de Roma é o mais provável, e não está escrito. O lugar exato do templo de Augusto em Pérgamo nunca foi achado. Dê cada coisa com a sua idade e a sua fonte.
+
+**19.8 O que o Apocalipse trouxe para o site, e já serve aos outros capítulos.** Figura dentro do dossiê; enquadramento de pintura só para o celular (`imagens.py --celular`); relevo de verdade feito das alturas da NOAA (`make_relevo.py` gera `tex_ap.js`); movimento da pintura com a chave `ap1` em `atmos.js`; fotos do dossiê, dos porquês e da entrada (`olha.js dossie ap1`, `porques ap1`, `inicio ap`).
+
+**19.9 O vídeo de Apocalipse 1, adiado a pedido.** Está pronto e guardado em `filmes/`: o roteiro de nove cenas (`apc1`, em `roteiro.json`), as figuras (em `gente.py`, no bloco "Apocalipse 1"), os cenários (`planos3.js`) e o relevo do último plano (`asia.py`). Falta: ver nas fotos de prova a segunda versão dos cenários; dar a `monta.py` os sons dos nove planos e uma fila só com este filme; gerar a voz de novo (`vozes.py`), gravar, montar e escrever `filmes.json`. Quando ele existir, a página o mostra sozinha, e a frase da `loja:` volta a falar dele. Só retomar quando o pedido vier.
+
+**19.10 Para abrir um terceiro livro.** Uma linha em `LIVROS`; `livro.txt`; o texto original em `site/dados/`; `capitulo_novo.py` com a sigla; a "Origem do livro" (`00-dossie.md`) antes de entrar no site; e os testes, que já leem quantos livros houver.
