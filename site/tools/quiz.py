@@ -41,7 +41,8 @@ def leituras(n):
 arq = lambda k, n: os.path.join(PASTA, '%s-%02d.txt' % (k, n))
 puro = lambda t: limpo(re.sub(r'\{#[^|{}]+\|([^{}]+)\}', r'\1', re.sub(r'\{([^|{}#]+)\|\d+\}', r'\1', t))).replace('_____', '…')
 pal = lambda t: len(puro(t).split())
-cont = lambda t: {w for w in re.findall(r'[a-zà-ú]{5,}', puro(t).lower())} - {'capítulo', 'texto', 'quando', 'porque', 'sobre', 'estudo', 'estas', 'coisas', 'versículo', 'palavra'}
+cont = lambda t: {w for w in re.findall(r'[a-zà-ú]{5,}', puro(t).lower())} - {'capítulo', 'texto', 'quando', 'porque', 'sobre', 'estudo', 'estas', 'coisas', 'versículo', 'palavra', 'frase', 'ponha', 'ordem', 'ligue', 'história'}
+miolo = lambda q: cont(q['q'] + ' ' + ' '.join(a for m, a, _ in q['o'] if m != '-'))   # do que a pergunta trata: ela e o que está certo
 
 
 def confere(k, n, Q, passos=None, irmas=()):
@@ -61,7 +62,7 @@ def confere(k, n, Q, passos=None, irmas=()):
     g('pergunta', [puro(q['q'])[:50] for q in Q if pal(q['q']) > 42], 42); g('resposta', [puro(a)[:50] for q in Q for _, a, _ in q['o'] if pal(a) > (22 if q['tipo'] == 'pares' else 18)], 18); g('cada porquê', [puro(b)[:50] for q in Q for _, _, b in q['o'] if pal(b) > 34], 34); g('explicação', [puro(q['x'])[:50] for q in Q if pal(q['x']) > 80], 80)
     cur = [puro(q['q'])[:50] for q in Q if pal(q['x']) < 12]; ok('explicação que ensina alguma coisa (12 palavras ou mais)', 'sim' if not cur else ' / '.join(cur), not cur)
     if irmas:
-        rep = [puro(q['q'])[:50] for q in Q for z in irmas for a, b in [(cont(q['q'] + ' ' + ' '.join(y for m, y, _ in q['o'] if m == '+')), cont(z['q'] + ' ' + ' '.join(y for m, y, _ in z['o'] if m == '+')))] if a and b and len(a & b) / min(len(a), len(b)) > .6]; ok('o estudo não repete a pergunta da leitura', 'sim' if not rep else ' / '.join(rep), not rep)
+        rep = [puro(q['q'])[:50] for q in Q for z in irmas for a, b in [(miolo(q), miolo(z))] if a and b and len(a & b) / min(len(a), len(b)) > .6]; ok('o estudo não repete a pergunta da leitura', 'sim' if not rep else ' / '.join(rep), not rep)
     t = '\n'.join(' '.join([q['q'], q['cit'], q['x']] + [a + ' ' + b for _, a, b in q['o']]) for q in Q); L = puro(t)
     for nome, rx, teto in VICIOS:
         a = re.findall(rx, L); lim = teto if teto is not None else max(1, len(L.split()) // 400)

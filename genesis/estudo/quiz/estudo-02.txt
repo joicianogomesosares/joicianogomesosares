@@ -1,0 +1,76 @@
+# Quiz do estudo, capítulo 2. O formato está em genesis/ROTEIRO.md, parte 20.
+
+? escolha | 2:5
+No começo do capítulo não há arbusto nem planta do campo, e o texto dá dois motivos. Quais?
++ Faltava chuva e faltava gente
+- Faltava sol e faltava semente | Disso o texto não fala. Ele fala de chuva e de ser humano (2:5).
+- A terra era ruim e estava cansada | É a mesma terra de onde o jardim vai brotar (2:9). Cansados estavam os deuses dos poemas da Babilônia.
+- Os bichos comiam e ninguém cercava | Os bichos ainda não existem nesta história. Chegam em 2:19.
+= O {siah|7880} é o mato do deserto, que nasce sozinho quando chove. Esse esperava por Deus. A planta do campo é o trigo, a cevada, que só dão se alguém plantar. Essa esperava por Deus e por nós. O {'adam|120}, ser humano, entra na história porque a {'adamah|127}, o solo, precisava dele.
+
+? escolha | 2:7, 2:19
+Deus sopra, e o homem se torna uma {nefesh|5315} viva. Muitas Bíblias escreveram aí "alma". O que a palavra quer dizer neste versículo?
++ A pessoa inteira, do corpo ao fôlego
+- Uma peça invisível, guardada no corpo | Essa imagem deve muito a Platão. O texto diz que ele se tornou uma *nefesh*, e não que recebeu uma.
+- Um espírito que só gente tem | A mesma expressão vale para os peixes (1:20) e para os bichos (2:19).
+- Um fantasma que sai na hora da morte | Do que vem depois da morte, este capítulo não fala. Daniel falará, com duas palavras daqui, solo e pó (Dn 12:2).
+= A palavra começa por querer dizer garganta, por onde passam o ar, a água e a comida. Daí vem a vida, e daí a pessoa, com a sua fome e o seu desejo. Então temos alma? Se alma é o que faz de você alguém, que ama, reza e responde a Deus, o versículo vai além de "você tem". Diz que é isso que você é.
+
+? pares | 2:11, 2:13, 2:14
+O rio do Éden se divide em quatro. Ligue cada braço ao que um morador de Jerusalém sabia dele.
+* O Pisom = Que ninguém sabe onde fica | Quanto mais estranho o rio, mais o texto explica. Deste, conta a terra, o ouro e as pedras (2:11, 2:12).
+* O Giom = Que tem o nome da fonte de casa | A cidade bebia de uma fonte chamada Giom. Foi junto dela que Salomão se tornou rei (1Rs 1:33).
+* O Tigre = Que passa pela Assíria, que arrasou o reino do Norte | Ele corre "a leste de Assur" (2:14).
+* O Eufrates = Que é o rio da Babilônia, que queimou Jerusalém | Dele o texto só dá o nome. Todos conheciam (2:14).
+= "Junto aos rios da Babilônia nos sentamos e choramos", lembra um salmo (Sl 137:1). E o capítulo põe na mesma frase a fonte de casa e os rios do inimigo. Toda aquela água saiu do jardim de Deus. Quem estava preso lá, e molhava os pés ali, estava mais perto do Éden do que imaginava.
+
+? escolha | 2:15
+A tarefa do homem tem dois verbos, {'avad|5647}, trabalhar, e {shamar|8104}, guardar. Na Torá, os dois voltam juntos para falar do serviço de quem?
++ Dos levitas, na tenda sagrada
+- Dos escravos, no Egito | Trabalhar é palavra deles também (Êx 1:14). Os dois verbos juntos, não.
+- Dos reis, no palácio | Rei tinha jardim (2Rs 25:4). Quem punha a mão na terra eram os outros.
+- Dos soldados, na muralha | Guardar, eles guardam. O outro verbo é de quem cultiva e de quem serve a Deus.
+= Eles vão "guardar" e "servir" (Nm 3:7). Some a isso o ouro, a pedra de ônix, o rio e os querubins de 3:24. Cada detalhe sozinho não prova nada. Juntos, dão ao jardim um ar de santuário. E o primeiro sacerdote da Bíblia tem terra debaixo das unhas.
+
+? escolha | 2:17
+Salomão pede a Deus um coração que saiba "discernir entre o bem e o mal", e Deus gosta do pedido (1Rs 3:9). Então, o que havia de errado em comer da árvore?
++ Tomar para si o que devia ser pedido
+- Querer ficar mais sábio | Os Provérbios mandam querer. E Salomão ganhou até o que não tinha pedido.
+- Comer uma fruta que fazia mal | A árvore era boa para comer, como todas as outras (3:6).
+- Fazer perguntas sobre a morte | Quem fala da morte primeiro é o próprio Deus, na ordem (2:17).
+= A criança ainda não conhece o bem e o mal (Dt 1:39). O velho Barzilai já não conhece (2Sm 19:35). O rei precisa conhecer. É a capacidade de decidir, de ter a última palavra. Salomão a recebe porque pediu. No jardim, ela foi arrancada do galho.
+
+? vozes | 2:16, 2:19
+Muita gente já leu este capítulo antes de nós. De quem é cada frase?
+texto: Deus levou os bichos ao ser humano, para ver que nome ele daria. | Está em 2:19. Deus fica olhando, curioso, e aceita todos os nomes.
+texto: A árvore da vida estava no jardim e não foi proibida. | Ela aparece em 2:9, e a proibição só fala da outra (2:16, 2:17).
+tradição: Deus misturou justiça e misericórdia, como quem mistura água quente e fria para não quebrar o copo. | É do *Bereshit Rabbah*. Explica por que os dois nomes vêm juntos, "o SENHOR Deus" (2:4).
+tradição: A fruta era um figo. | Os rabinos discutiram: figo, uva ou trigo. Um deles achou melhor não saber, para ninguém sair acusando uma árvore na rua.
+hipótese: Os capítulos 1 e 2 são dois relatos, de épocas diferentes. | Muitos estudiosos pensam assim. A explicação mais antiga é outra: o capítulo 2 volta ao sexto dia para contar os detalhes.
+hipótese: O Pisom é um rio seco que os satélites viram na Arábia. | Pode ser, mas não há como provar. O texto fala de um rio que nasce com os outros três (2:10).
+= Quem separa as vozes lê com mais liberdade. Pode gostar da história dos copos sem achar que ela está na Bíblia. E pode ouvir os estudiosos sem trocar o capítulo pela teoria.
+
+? escolha | 2:18, 2:20
+Deus diz que não é bom o ser humano estar só. E, em vez de fazer logo a mulher, traz os bichos. Por quê?
++ Para o homem descobrir o que lhe faltava
+- Porque a primeira tentativa deu errado | Os bichos foram bem feitos e bem recebidos. Cada um ganhou o seu nome (2:20).
+- Porque o homem tinha pedido um companheiro | Ele não pede nada. Quem percebe a solidão é Deus (2:18).
+- Porque os bichos precisavam de um dono | Dar nome, aqui, é prestar atenção. Agar dará um nome a Deus, e não manda nele (16:13).
+= Deus já sabia. Quem precisava descobrir era o homem, e para isso teve de ver passar o mundo inteiro. Por isso o poema dele começa com alívio: "esta, desta vez!" (2:23). Quem diz "desta vez" já se decepcionou antes.
+
+? pares | 2:18, 2:21, 2:22, 2:23, 2:24
+Cinco expressões contam como nasce o primeiro casal. Ligue cada uma ao que ela dizia em Israel.
+* {'ezer|5828}, "socorro" = A força que chega quando a sua acabou | Das vinte e uma vezes em que aparece, dezesseis falam de Deus ou da ajuda dele (Sl 121:1).
+* {tsela'|6763}, "lado" = A palavra dos lados da arca | Quase sempre ela fala do santuário (Êx 25:12). Costela é um sentido possível, mas menor.
+* "Construiu" = O que se faz com uma casa ou um altar | O homem e os bichos foram moldados. Ela é construída (2:22).
+* "Osso dos meus ossos" = "Você é da minha família" | Labão diz isso ao sobrinho (29:14), e as tribos dizem a Davi (2Sm 5:1).
+* "Deixa pai e mãe" = A lealdade dele muda de lugar | Naquele mundo, quem saía de casa era a noiva. A frase cobra do homem (2:24).
+= Nenhuma dessas palavras põe a mulher atrás dele. E a última é maior do que o casamento. Na Bíblia, quem deixa pai e mãe e se apega a alguém é Rute, com a sogra (Rt 2:11).
+
+? escolha | 2:7, 2:8, 2:15, 2:16, 2:22
+Um corpo, um jardim, uma tarefa, uma liberdade com um limite, e alguém. O que essas cinco coisas têm em comum?
++ Vieram antes de ele merecer qualquer uma
+- Foram todas perdidas no capítulo seguinte | O jardim se perde. O corpo, a tarefa e a companhia seguem com ele (3:23).
+- Foram dadas só a quem era bom | Isaías diz que Deus dá o fôlego ao povo que está sobre a terra (Is 42:5). Todo mundo respira.
+- Foram o pagamento pelo trabalho dele | O trabalho também é presente, e veio depois do jardim (2:8, 2:15).
+= O capítulo troca uma pergunta por outra. Em vez de "o que eu tenho?", ensina a perguntar "o que eu recebi?". O fôlego é emprestado, o chão é parente, e a companhia foi ideia de Deus. Aquele mundo não tinha defeito nenhum, e mesmo assim faltava alguém diante dele.
