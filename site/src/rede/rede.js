@@ -15,6 +15,12 @@ function baixa(n, nota) {
     var l = r.body.getReader(), p = [], t = 0; return (function mais() { return l.read().then(function (x) { if (x.done) return cola(p, t); p.push(x.value); t += x.value.length; nota(t); return mais(); }); })();
   });
 }
+/* a rede caiu ou o servidor tropeçou: tenta de novo daqui a pouco, até três vezes. O que o site recusou (404, 403…) não se repete. abrindo: sem internet, avisa logo */
+function teima(f, abrindo, vez) { return f()['catch'](function (e) {
+  if ((e && e.st && e.st < 500) || (abrindo && navigator.onLine === false) || (vez = (vez || 0) + 1) > 3) throw e;
+  if (abrindo) diz.textContent = 'A internet falhou por um instante. Tentando de novo…';
+  return new Promise(function (k) { setTimeout(k, vez * vez * 1000); }).then(function () { return teima(f, abrindo, vez); });
+}); }
 /* o site foi atualizado enquanto a página estava aberta: abre de novo, uma vez só */
 function renova() { try { var q = +sessionStorage.getItem('renova') || 0; if (Date.now() - q < 60000) return false; sessionStorage.setItem('renova', Date.now()); } catch (e) { return false; } location.reload(); return true; }
 
@@ -24,10 +30,7 @@ function chave(k) { return crypto.subtle.importKey('raw', un64(k), 'AES-GCM', fa
 function quadro(k, b, i) { var iv = new Uint8Array(12); new DataView(iv.buffer).setUint32(8, i); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, k, b).then(function (x) { return new Uint8Array(x); }); }
 function decifra(b, k) { return chave(k).then(function (c) { var p = []; for (var i = 0, o = 0; o < b.length; i++, o += Q + 16) p.push(quadro(c, b.subarray(o, o + Q + 16), i)); return Promise.all(p); }).then(function (q) { return cola(q, q.reduce(function (s, x) { return s + x.length; }, 0)); }); }
 function infla(z, n) { if (window.DecompressionStream) try { var d = new DecompressionStream('deflate-raw'); return new Response(new Blob([z]).stream().pipeThrough(d)).arrayBuffer().then(function (b) { return new Uint8Array(b); }); } catch (e) {} return Promise.resolve(inf(z, n)); }
-function arquivo(p, vez) { var m = MAN[p]; if (!m) return Promise.reject(Error('sem ' + p)); return baixa(m[0]).then(function (b) { return decifra(b, m[1]); }).catch(function (e) {
-  if (e.st === 404) renova(); if (e.st === 401 || e.st === 403) sai(); if ((e.st && e.st < 500) || (vez = (vez || 0) + 1) > 3) throw e;
-  return new Promise(function (k) { setTimeout(k, vez * vez * 1000); }).then(function () { return arquivo(p, vez); }); /* a rede caiu: tenta de novo daqui a pouco */
-}); }
+function arquivo(p) { var m = MAN[p]; if (!m) return Promise.reject(Error('sem ' + p)); return teima(function () { return baixa(m[0]).then(function (b) { return decifra(b, m[1]); }); })['catch'](function (e) { if (e.st === 404) renova(); if (e.st === 401 || e.st === 403) sai(); throw e; }); }
 function cabeca(b) { var n = new DataView(b.buffer, b.byteOffset).getUint32(0, true); return [JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))), 4 + n]; }
 function roda(t) { var s = document.createElement('script'); s.setAttribute('nonce', NO); s.nonce = NO; s.textContent = t; document.head.appendChild(s); s.remove(); }
 function sai(m) { try { if (m) sessionStorage.setItem('saiu', m); } catch (e) {} location.replace('/'); }
@@ -93,7 +96,7 @@ function convite() { var m = /^#convite=([a-z0-9]{2,16}\.[\w-]{20,60})$/.exec(lo
 function abre() {
   bt.hidden = true; diz.textContent = 'Abrindo…'; fio.style.transform = 'scaleX(.04)';
   if (!window.crypto || !crypto.subtle || !window.FontFace) { diz.textContent = 'Este navegador é antigo demais para abrir o estudo. Atualize-o ou use o Chrome, o Safari, o Edge ou o Firefox.'; return; }
-  convite().then(function () { return Promise.all([pede('/chave', {}).then(function (r) { if (r.status === 401 || r.status === 403) return r.json()['catch'](function () { return {}; }).then(function (j) { sai(j.erro); return new Promise(nada); }); if (!r.ok) throw falha(r); return r.json(); }), baixa(BASE, function (t) { fio.style.transform = 'scaleX(' + (.04 + .9 * Math.min(1, t / TAM)) + ')'; })]); })
+  convite().then(function () { return Promise.all([teima(function () { return pede('/chave', {}).then(function (r) { if (r.status === 401 || r.status === 403) return r.json()['catch'](function () { return {}; }).then(function (j) { sai(j.erro); return new Promise(nada); }); if (!r.ok) throw falha(r); return r.json(); }); }, 1), teima(function () { return baixa(BASE, function (t) { fio.style.transform = 'scaleX(' + (.04 + .9 * Math.min(1, t / TAM)) + ')'; }); }, 1)]); })
     .then(function (r) { return decifra(r[1], r[0].k).then(function (b) { return infla(b.subarray(4), new DataView(b.buffer, b.byteOffset).getUint32(0, true)); }).then(function (b) { return monta(b, r[0]); }); })
     ['catch'](function (e) { if (e && e.st === 404 && renova()) return; if (window.console) console.error(e); tela.hidden = false; document.body.classList.add('espera'); diz.textContent = navigator.onLine === false ? 'Sem ligação com a internet.' : 'Não foi possível abrir agora.'; bt.hidden = false; });
 }

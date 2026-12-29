@@ -52,7 +52,7 @@ python3 site/tools/build.py --confere  só diz o que falta (com --confere 21, co
 node site/tools/teste.js               abre o site e usa como um leitor usaria
 node site/tools/hospeda.js             monta a versão protegida, que vai para a internet
 REDE=1 node site/tools/teste.js        usa essa versão como um leitor usaria
-node site/tools/teste_porta.js         tenta entrar sem convite e tenta copiar
+node site/tools/teste_porta.js         tenta entrar sem convite, tenta copiar e faz a internet falhar na abertura
 node site/tools/serve_rede.js          abre essa versão neste computador e mostra um convite para entrar
 python3 site/tools/confere_tudo.py 1   tudo isso e mais as fotos do capítulo, em cerca de um minuto
 python3 site/tools/arquivo.py          o site inteiro em um HTML só, para compartilhar

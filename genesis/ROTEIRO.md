@@ -562,6 +562,7 @@ Guarde no projeto ao fim de cada etapa. Um capítulo em preparo não atrapalha o
 | O sorteio punha a certa quatro vezes seguidas na letra A | A página distribui as letras, e o `teste.js` recusa a mesma letra duas vezes seguidas |
 | Tocava-se num versículo do quiz, e a página parava no meio do caminho: a rolagem suave do navegador desfazia o salto | Na página, rolagem suave só pela função `desliza` |
 | Uma foto saiu com um pedaço em branco, e parecia erro da página | A foto foi tirada durante a rolagem. Nas ferramentas de foto, role de uma vez (`behavior: 'instant'`) e só depois fotografe |
+| No site da internet, um arquivo falhou no caminho e a abertura parou, à espera de um toque em "Tentar de novo" | A página tenta sozinha até três vezes e avisa na tela (`teima`, em `site/src/rede/rede.js`). Se um teste do endereço de verdade parar por demora, veja primeiro quem respondeu com erro: o Netlify ou a saída de rede do computador |
 
 ---
 
