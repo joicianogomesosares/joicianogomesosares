@@ -112,5 +112,5 @@ const RQ = require('./responde'), QZ = Object.fromEntries(Object.entries(require
   const bruto = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8'); A(!bruto.includes('Deus não luta para criar')); ok('texto não aparece no código-fonte');
   await longos;
   { const e = lugar.reduce((s, x) => s + x, 0); A.strictEqual(quizzes, Object.values(QZ).reduce((s, q) => s + Object.keys(q).length, 0)); if (e > 60) A(Math.max(...lugar) < e * .33, 'a resposta certa cai demais no mesmo lugar: ' + lugar); if (quizzes) ok(quizzes + ' quizzes, ' + total + ' perguntas respondidas (certas, quase e erradas), ' + passagens + ' passagens citadas; a resposta certa cai nos lugares A, B, C e D: ' + lugar.join(', ')); }
-  A.deepStrictEqual(er, []); ok('sem erros'); await b.close(); if (porta) await porta.fecha();
-})().catch(e => { console.error('FALHOU', e.message); process.exit(1); });
+  A.deepStrictEqual(er, []); ok('sem erros'); await b.close(); if (porta) await porta.fecha(); else if (REDE) await require('./rede/entra').sai();
+})().catch(async e => { console.error('FALHOU', e.message); if (process.env.SITE_URL) await require('./rede/entra').sai(); process.exit(1); });

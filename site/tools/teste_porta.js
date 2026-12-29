@@ -1,7 +1,7 @@
 // Teste de quem tenta entrar sem convite e de quem tenta copiar. Uso: node site/tools/teste_porta.js   (antes: node site/tools/hospeda.js)
 // Com SITE_URL e CONVITE (o de quem administra), testa o endereço de verdade; ali ele cria um convite de teste e o corta no fim.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), A = require('assert'), crypto = require('crypto');
-const SITE = path.resolve(__dirname, '..'), { serve, DIST } = require('./serve'), { entra, mapaDe, dados } = require('./rede/entra'), GER = path.join(SITE, 'porta/gerado'), REDE = path.join(SITE, 'rede');
+const SITE = path.resolve(__dirname, '..'), { serve, DIST } = require('./serve'), { entra, sai, mapaDe, dados } = require('./rede/entra'), GER = path.join(SITE, 'porta/gerado'), REDE = path.join(SITE, 'rede');
 let mapa = new Map(JSON.parse(fs.readFileSync(path.join(GER, 'mapa.json'), 'utf8')).map(([l, n]) => [n, l])); const le = s => s.replace(/[\ue000-\ue3ff]/g, c => mapa.get(c.charCodeAt(0) & 127) || c), ok = m => console.log('ok', m);
 // os textos do estudo, para procurar por eles onde não podem estar
 const D = dados(DIST);
@@ -66,5 +66,6 @@ const vaza = (t, onde) => { const u = t.replace(/&nbsp;|\u00a0/g, ' ').replace(/
   if (porta) { // sem o segredo o site fica fechado para todos
     await porta.fecha(); const s2 = await require('./serve_rede').serveRede(0, ''); const r = await fetch(s2.url), t = await r.text(), r2 = await fetch(s2.url, { headers: CK }); A(r2.status >= 500 || /abre só com convite/.test(await r2.text())); vaza(t, 'o site sem segredo'); A((await fetch(new URL('/entrar', s2.url), { method: 'POST', headers: { 'x-leitura': '1' }, body: '{"c":"x"}' })).status >= 400); await s2.fecha(); ok('sem o segredo configurado, o site fica fechado');
   }
+  else await sai();
   console.log('ok tudo'); process.exit(0);
-})().catch(e => { console.error('FALHOU', e.message); process.exit(1); });
+})().catch(async e => { console.error('FALHOU', e.message); if (process.env.SITE_URL) await sai(); process.exit(1); });

@@ -1,9 +1,12 @@
 // Usa um convite e devolve o cookie da sessão, no feitio que o Playwright espera. Só para os testes.
+const abertas = [];
 exports.entra = async (url, convite) => {
   const c = /([a-z0-9]{2,16}\.[\w-]{32})\s*$/.exec(convite)[1], r = await fetch(new URL('/entrar', url), { method: 'POST', headers: { 'x-leitura': '1', 'content-type': 'application/json' }, body: JSON.stringify({ c }) });
   if (!r.ok) throw Error('convite recusado: ' + r.status + ' ' + await r.text()); const m = /^([^=]+)=([^;]+)/.exec(r.headers.get('set-cookie'));
-  return { name: m[1], value: m[2], url: new URL('/', url).href.replace(/^http:\/\/localhost:\d+/, 'https://localhost'), httpOnly: true, secure: true, sameSite: 'Lax' };
+  abertas.push([url, m[1] + '=' + m[2]]); return { name: m[1], value: m[2], url: new URL('/', url).href.replace(/^http:\/\/localhost:\d+/, 'https://localhost'), httpOnly: true, secure: true, sameSite: 'Lax' };
 };
+/* devolve as vagas de aparelho que este programa ocupou, e só elas: quem lê não perde a entrada por causa de um teste */
+exports.sai = () => Promise.all(abertas.splice(0).map(([u, cookie]) => fetch(new URL('/sair', u), { method: 'POST', headers: { cookie, 'x-leitura': '1', 'content-type': 'application/json' }, body: '{}' }).catch(() => {})));
 /* O embaralhamento de um site que já está no ar: abre a base com a sessão e compara com o texto comum, letra por letra. Devolve também a lista de arquivos. */
 exports.mapaDe = async (url, cookie, D) => {
   const zlib = require('zlib'), crypto = require('crypto'), h = { cookie: cookie.name + '=' + cookie.value, 'x-leitura': '1' }, Q = 262144 + 16, t = await (await fetch(url, { headers: h })).text(), base = /data-b="([^"]+)"/.exec(t)[1], k = Buffer.from((await (await fetch(new URL('/chave', url), { method: 'POST', headers: h, body: '{}' })).json()).k, 'base64');

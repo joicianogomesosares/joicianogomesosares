@@ -461,7 +461,7 @@ Corrija e refaça a conferência. Depois, `node site/tools/olha.js notas 2 "Êx 
 
 - **Nunca envie `site/dist/` para um endereço público.** Essa pasta não tem proteção: só a versão feita pelo `hospeda.js` pode ir para a internet.
 - **Como atualizar.** Com o repositório ligado ao projeto do Netlify, o push no ramo principal atualiza o site sozinho. Sem essa ligação, `bash site/tools/envio.sh PASTA` separa o que é preciso, e a pasta vai pela ferramenta de envio do Netlify. Cada atualização gasta crédito do plano: junte as mudanças e envie uma vez.
-- **Depois, confira no endereço de verdade,** com o convite de quem administra: `SITE_URL=… CONVITE=… LEVE=1 node site/tools/teste.js` e `SITE_URL=… CONVITE=… node site/tools/teste_porta.js`. No fim, libere os aparelhos do teste na página dos convites.
+- **Depois, confira no endereço de verdade,** com o convite de quem administra: `SITE_URL=… CONVITE=… LEVE=1 node site/tools/teste.js` e `SITE_URL=… CONVITE=… node site/tools/teste_porta.js`. Cada teste devolve sozinho a vaga de aparelho que ocupou. Não libere todos os aparelhos de um convite depois de testar: quem lê com ele teria de abrir o link de novo.
 - **O segredo dos convites** (`SEGREDO_CONVITES`) mora só nas variáveis do projeto no Netlify. Não entra no repositório, nem em mensagem de commit. Se for trocado, todos os convites deixam de valer.
 - **Texto novo que o programa não reconheça** faz a montagem parar e dizer onde está. É de propósito: nada sai legível por descuido.
 
