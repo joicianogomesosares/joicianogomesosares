@@ -1,0 +1,72 @@
+# "Só o texto": leitura corrida do Apocalipse, dividida pelas unidades do original, e não pelos capítulos.
+# @número | de–até | título          linha "? ": por que a unidade começa e termina ali
+# "c:v texto" ; linha em branco = parágrafo novo ; " / " = quebra de verso ; "= c:v | palavra usual | o que o original diz" = decisão de sentido
+# ‹…› = sentido que não está escrito no grego: some quando se lê só a tradução; nunca entra dentro da fala de alguém
+# "~ c:v | …" = o que o versículo quer dizer: abre ao toque na leitura e fecha o versículo no estudo
+
+@1 | 1:1–8 | A carta chega
+? Estes oito versículos são o começo de uma carta: o título, um parabéns para quem lê e para quem ouve, o nome de quem manda, o de quem recebe, um agradecimento e um "amém". No versículo 9 a frase recomeça com "Eu, João", e aí ele passa a contar o que lhe aconteceu.
+
+1:1 Esta é a revelação de Jesus Cristo‹: tira-se a coberta, e aparece o que já estava ali›. Deus a deu a ele, para mostrar aos seus servos o que tem de acontecer em breve. Ele a mandou pelo seu anjo ao seu servo João, e a mostrou por sinais‹, com imagens que apontam para outra coisa›.
+1:2 João contou tudo o que viu‹, como uma testemunha diante do juiz›: a palavra de Deus e o testemunho de Jesus Cristo.
+1:3 Feliz quem lê em voz alta as palavras desta profecia‹, numa sala onde quase ninguém sabe ler›, e felizes os que as ouvem e guardam o que nela está escrito, porque o tempo está perto.
+
+1:4 João, às sete igrejas da província da Ásia‹, e nelas a todas as outras, porque sete é a conta inteira›: graça e paz a vocês, da parte daquele que é, que era e que vem‹, o Deus que falou com Moisés do meio do fogo›, da parte dos sete espíritos que estão diante do seu trono
+1:5 e da parte de Jesus Cristo, a testemunha fiel‹, que disse a verdade até o fim›, o primeiro a nascer dentre os mortos‹, e outros virão depois dele›, e o soberano dos reis da terra‹, até do que mandava em Roma›. / Àquele que nos ama, e que com o seu sangue nos soltou dos nossos pecados‹, como quem desamarra um preso›,
+1:6 e fez de nós um reino, sacerdotes para o seu Deus e Pai‹, todos, também os pobres e os escravos›, a ele a glória e o poder, para todo o sempre. Amém.
+
+1:7 Ele vem com as nuvens‹, como Daniel tinha visto›, e todo olho o verá, até os olhos dos que o traspassaram; / e por causa dele baterão no peito, de luto, todas as famílias da terra‹, as mesmas que Deus prometeu a Abraão que seriam abençoadas›. / Sim, amém.
+1:8 "Eu sou o Alfa e o Ômega", diz o Senhor Deus‹, a primeira letra e a última›, aquele que é, que era e que vem, o Todo-poderoso‹, o que tem tudo na mão›.
+
+= 1:1 | "Apocalipse" | A palavra grega é *apokálypsis*, tirar a coberta. Só passou a lembrar catástrofe e fim do mundo por causa deste livro.
+= 1:1 | "notificou", "deu a conhecer" | O verbo é parente de *sêma*, sinal. Deus mostrou por sinais, e é assim que o livro pede para ser lido.
+= 1:3 | "bem-aventurado" | É a palavra com que se dava parabéns a alguém: "que bom para essa pessoa". Por isso, "feliz".
+= 1:4 | "igrejas" | *Ekklesía* é gente reunida. Nenhuma delas tinha prédio próprio: a reunião era na casa de alguém.
+= 1:5 | "nos lavou" | Os manuscritos mais antigos trazem "nos soltou". Em grego, a diferença é de uma letra.
+= 1:8 | "Todo-poderoso" | *Pantokrátor* junta "tudo" e a força de quem segura. É o que tem tudo na mão.
+
+~ 1:1 | "Apocalipse" quer dizer tirar a coberta. O livro promete mostrar o que já está ali e ninguém vê, mais do que adivinhar o futuro. E avisa como fala: por sinais. Cada imagem aponta para outra coisa.
+~ 1:2 | João não chega como sábio nem como adivinho. Chega como testemunha, alguém que viu e conta. Mais tarde, essa mesma palavra grega vai querer dizer mártir.
+~ 1:3 | O livro foi feito para ser lido em voz alta e guardado por quem ouve. A primeira coisa que ele dá é um parabéns. Ninguém é convidado a fazer contas.
+~ 1:4 | São sete igrejas com endereço, e nelas a igreja inteira. O nome de Deus vem em três tempos, e o presente vem na frente. Onde se esperava "será", está "vem": ele já está a caminho.
+~ 1:5 | Cada título responde a uma dor. Quem sofreu por dizer a verdade tem companhia. Quem perdeu alguém tem um irmão que já saiu da morte. E o amor está no presente: ele nos ama.
+~ 1:6 | O que Deus disse a ex-escravos no Sinai é dito agora a uma sala de gente simples. Sacerdote é quem chega perto de Deus e leva os outros consigo. Ali, todos são.
+~ 1:7 | João junta dois profetas e promete que o que está escondido será visto por todos. O choro é de todas as famílias da terra, e não de um povo só. São as famílias a quem Deus tinha prometido a bênção.
+~ 1:8 | Pela primeira vez, quem fala é Deus. Da primeira letra à última, nada fica fora da mão dele. O amanhã também não.
+
+@2 | 1:9–20 | Quem estava atrás da voz
+? João se apresenta, diz onde estava e conta o que ouviu e viu. A visão, na verdade, não termina no versículo 20. Quem está no meio dos candelabros continua falando, sem tomar fôlego, até o fim do capítulo 3: são sete recados, um para cada igreja. Os números dos capítulos foram postos na Idade Média e cortaram a fala dele no meio. Aqui paramos onde o capítulo 1 para, logo depois de ele explicar os sinais.
+
+1:9 Eu, João, irmão de vocês, com parte no mesmo aperto, no mesmo reino e na mesma perseverança em Jesus, estive na ilha chamada Patmos‹, longe de todos,› por causa da palavra de Deus e do testemunho de Jesus.
+1:10 No dia do Senhor‹, quando as comunidades se reuniam,› o Espírito tomou conta de mim, e ouvi atrás de mim uma voz forte como uma trombeta‹, como a que Israel ouviu no Sinai›,
+1:11 que dizia: "Escreva num rolo o que você vê e mande às sete igrejas: Éfeso, Esmirna, Pérgamo, Tiatira, Sardes, Filadélfia e Laodiceia." ‹Eram as paradas de uma mesma viagem. A carta podia ir aonde ele não podia.›
+
+1:12 Virei-me para ver a voz que falava comigo, e vi sete candelabros de ouro‹, como o que ficava aceso no Templo de Jerusalém›,
+1:13 e, no meio dos candelabros, alguém semelhante a um filho de homem‹, com rosto de gente, e não de fera›. Vestia uma roupa até os pés e tinha uma faixa de ouro em volta do peito‹, como o sacerdote que cuidava das lâmpadas durante a noite›.
+1:14 A cabeça e os cabelos dele eram brancos como a lã, como a neve‹, como os de Deus na visão de Daniel›. Os olhos eram como uma chama de fogo‹, que enxerga no escuro›.
+1:15 Os pés pareciam bronze brilhando dentro de uma fornalha‹, sem o barro em que os impérios se quebram›, e a voz era como o som de muitas águas.
+1:16 Na mão direita ele tinha sete estrelas‹, que muita gente achava que mandavam no destino›. Da boca saía uma espada afiada, de dois gumes‹: a arma dele é a palavra›. E o rosto era como o sol quando brilha com toda a sua força.
+
+1:17 Quando o vi, caí aos pés dele como morto. E ele pôs sobre mim a mão direita‹, a que segurava as estrelas,› e disse: "Não tenha medo. Eu sou o primeiro e o último,
+1:18 e o que vive. Estive morto, e agora estou vivo para todo o sempre, e tenho as chaves da morte e do lugar dos mortos.
+1:19 Por isso, escreva o que você viu, o que é e o que vai acontecer depois disto.
+1:20 Este é o segredo das sete estrelas que você viu na minha mão direita e dos sete candelabros de ouro: as sete estrelas são os anjos das sete igrejas, e os sete candelabros são as sete igrejas." ‹Ele estava no meio dos candelabros. Estava, então, no meio delas.›
+
+= 1:9 | "tribulação" | A palavra é aperto, o de quem está espremido no meio de uma multidão.
+= 1:12 | "castiçais" | *Lykhnía* é um suporte alto para lamparinas de azeite. É a palavra da Bíblia grega para o candelabro do santuário.
+= 1:13 | "o Filho do Homem" | O grego não tem "o" nem maiúscula. É "semelhante a um filho de homem", alguém com aparência de gente, como em Daniel 7.
+= 1:18 | "inferno" | *Hades* é o lugar dos mortos, de todos eles. Não se fala aqui de castigo.
+= 1:20 | "mistério" | É um segredo que agora se conta. Não quer dizer coisa que ninguém pode entender.
+
+~ 1:9 | João não fala de cima. É irmão, e está no mesmo aperto. Sofrer e fazer parte do reino acontecem às mesmas pessoas, no mesmo dia.
+~ 1:10 | Quem o mandou para a ilha mudou o endereço dele, e só. No dia em que as comunidades se juntam, ele está com elas. A voz vem de trás, de onde ele não esperava.
+~ 1:11 | Podem afastar quem fala. O que ele escreve vai de cidade em cidade. Cada igreja ouviria o recado de todas, e quem lê hoje também ouve.
+~ 1:12 | João procura uma boca e vê lâmpadas. A luz do santuário, que parecia perdida, está de pé, e são sete. O que elas querem dizer só se conta no fim.
+~ 1:13 | Antes de dizer como ele é, o texto diz onde ele está: no meio. Está vestido como quem trabalha de noite para que a luz não se apague.
+~ 1:14 | João não faz discurso. Põe no rosto dele os cabelos que Daniel tinha visto em Deus. E os olhos de fogo enxergam quem vive escondido.
+~ 1:15 | Os impérios tinham pés de barro. Ele tem pés que passaram pelo fogo. A voz é a do mar que cercava João, e é com ele que ela fala.
+~ 1:16 | O que os poderosos diziam ser deles está em outra mão. A espada, não: ela sai da boca, porque a força dele é a da palavra. Quem usa este versículo para matar leu o contrário do que está escrito.
+~ 1:17 | A mão que segura as estrelas desce até um homem no chão. "Não tenha medo" é dito a quem tem motivo para ter, e em seguida vêm os motivos para não ter.
+~ 1:18 | Quem fala conhece a morte por dentro, porque esteve lá. Saiu, e ficou com as chaves. Quem mata empurra alguém por uma porta que não é sua.
+~ 1:19 | O consolo vem com uma tarefa. Porque a morte tem quem mande nela, João pode se levantar e escrever. E antes do que vai acontecer vem o que é.
+~ 1:20 | O livro explica os próprios sinais. Os candelabros são as igrejas. Então, quem estava no meio dos candelabros está no meio delas, agora, e não só no fim.

@@ -1,0 +1,6 @@
+// Fotos de prova. Uso: node foto.mjs <pasta> <largura> <plano[@t,t...]> ...
+import { createRequire } from 'module'; import fs from 'fs'; const { chromium } = createRequire(import.meta.url)('playwright');
+const [out, w, ...ps] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true }); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: +w, height: Math.round(w * 9 / 16) } });
+p.on('pageerror', e => console.log('ERRO', e.message)); p.on('console', m => { if (m.type() === 'error' || /THREE/.test(m.text())) console.log(m.text().slice(0, 1500)); });
+await p.goto('http://127.0.0.1:8123/filme.html?w=' + w); await p.waitForFunction('window.pronto', null, { timeout: 60000 });
+for (const x of ps) { const [n, ts = '4'] = x.split('@'); let t0 = Date.now(); try { await p.evaluate(n => prepara(n), n); const m = Date.now() - t0; for (const t of ts.split(',')) { t0 = Date.now(); const d = await p.evaluate(t => { quadro(t, { dur: 8 }); return M.R.domElement.toDataURL('image/jpeg', .92); }, +t); fs.writeFileSync(`${out}/${n}_${t}.jpg`, Buffer.from(d.split(',')[1], 'base64')); console.log(n, t, 'monta', m, 'quadro', Date.now() - t0); } } catch (e) { console.log('FALHA', n, e.message.slice(0, 400)); } } await b.close();

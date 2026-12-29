@@ -1,0 +1,122 @@
+# Por que cada acréscimo da leitura (‹…› em texto.txt) usa estas palavras e não outras.
+# "+ c:v" = próximo acréscimo do versículo, na ordem ; "+ c:v *2" = os dois próximos juntos ; "+ c:v | frase" = frase que é tradução, mas não literal
+# de: o que está escrito e de onde veio o sentido ; por: por que estas palavras ; nao: que outras foram pensadas ; quer: o que a escolha quer dizer
+Quem ouviu esta carta pela primeira vez sabia pedaços de Daniel de cor, conhecia a voz de quem lia e já tinha visto o rosto do imperador nas moedas. João não explica nada disso. Não precisava.
+
+Nós precisamos. Por isso pus na leitura algumas palavras que **não estão no grego**. Elas aparecem em outra cor, para você nunca confundir o que a Bíblia diz com o que eu acrescentei.
+
+Neste livro o cuidado tem de ser dobrado. Nenhum outro foi tão usado para assustar, para marcar datas e para dizer quem é a besta da vez, quase sempre pondo na boca de João o que ele não falou. Então segui quatro regras:
+
+**1. Só entra o que o próprio texto sustenta.** O sentido tem que vir da palavra grega, do resto do capítulo ou de outro lugar da Bíblia que use a mesma palavra.
+
+**2. Só entra o que o primeiro ouvinte já entendia.** Nada de notícia de jornal, nem de doutrina que surgiu séculos depois.
+
+**3. Onde a fé de uns e de outros se divide, não escolho dentro do versículo.** Digo isso na explicação, com o nome de cada lado.
+
+**4. Nunca ponho palavras na boca de Deus, nem de quem João ouviu falar.** Dentro das falas não há nenhum acréscimo. A carta é a voz de João, e ali entro com cuidado, sempre depois do que ele diz.
+
+Abaixo está cada um deles. Toque na frase para ver de onde ela veio, por que usei essas palavras e que outras deixei de lado.
+
++ 1:1
+de: A palavra é *apokálypsis*: *apó*, que afasta, e *kalýpto*, cobrir. Na Bíblia em grego, é o verbo de Deus abrindo os olhos de Balaão, que passa a ver o anjo que já estava parado na estrada (Nm 22:31).
+por: Em português, "apocalipse" virou nome de catástrofe, e "revelação" soa como novidade religiosa. "Tira-se a coberta" é o gesto que está dentro da palavra. "O que já estava ali" é o que a história de Balaão mostra.
+nao: Não escrevi "o fim do mundo", que é o que a palavra passou a lembrar por causa deste livro. Também não escrevi "o futuro". A frase fala do que vai acontecer, mas o capítulo inteiro mostra primeiro o presente.
+quer: Que o livro começa prometendo clareza. Quem o tem por fechado está pensando no contrário do nome dele.
+
++ 1:1
+de: O verbo é *semáino*, parente de *sêma*, sinal. O evangelho de João usa o mesmo quando Jesus fala em ser "levantado da terra" e está falando da cruz (Jo 12:33).
+por: Muitas Bíblias dizem "notificou" ou "deu a conhecer", e o aviso se perde. Quem lê precisa saber, desde a primeira frase, que as lâmpadas, as estrelas e a espada estão no lugar de outras coisas.
+nao: Não escrevi "símbolos", que parece matéria de escola, nem "códigos", que parece jogo de adivinhar. O livro explica alguns dos seus sinais ele mesmo, e começa a fazer isso já em 1:20.
+quer: Que, aqui, ler tudo ao pé da letra é não ouvir o que o texto pediu.
+
++ 1:2
+de: *Martyréo* é verbo de tribunal, e *martyría* é o depoimento. Na lei de Moisés, a questão se decide "pela boca de duas testemunhas, ou de três" (Dt 19:15).
+por: "Testemunho", hoje, é palavra de igreja: a pessoa vai à frente e conta o que Deus fez por ela. O ouvinte antigo pensava primeiro num juiz. O acréscimo devolve esse peso.
+nao: Não escrevi "mártir", embora em grego seja a mesma palavra, porque naqueles anos ela ainda estava mudando de sentido. E não escrevi "diante do governador", porque o versículo não conta nenhum processo.
+quer: Que João não se apresenta como quem sabe mais. Apresenta-se como quem viu.
+
++ 1:3
+de: *Anaginósko* é ler em voz alta. A frase tem um leitor, no singular, e muitos ouvintes, no plural.
+por: Hoje, ler é uma coisa que se faz sozinho e calado. Sem saber como era, não se entende por que quem lê e quem ouve recebem o mesmo parabéns: um empresta a voz, os outros, o ouvido.
+nao: Não escrevi "na missa" nem "no culto", que são palavras de depois. E não disse quantos eram, porque ninguém sabe.
+quer: Que este livro foi feito para uma sala. Vale a pena ouvi-lo junto com outras pessoas.
+
++ 1:4
+de: No Apocalipse o número sete vem cinquenta e cinco vezes. É a conta que se fecha, como a semana (Gn 2:2). E havia outras igrejas na mesma província, como a de Colossos (Cl 1:2), que João deixa de fora da lista.
+por: Quem lê hoje pensa numa carta para sete lugares, que chegou até nós por acaso. O ouvinte antigo escutava, dentro do número, a igreja inteira.
+nao: Não escrevi "sete épocas da história da igreja", como ensinam alguns. A ideia é de muitos séculos depois, e nada neste versículo a pede. Também não escrevi "número perfeito", frase feita que não explica nada.
+quer: Que a carta tem endereço e, mesmo assim, é para você.
+
++ 1:4
+de: "Aquele que é" são as palavras exatas da Bíblia grega em Êx 3:14, quando Deus diz a Moisés, do meio do arbusto em chamas, como se chama.
+por: "Que é, que era e que vem" pode soar como frase de filósofo. Para quem ouvia, era um nome, e um nome com história: a do Deus que viu os escravos no Egito e desceu para soltá-los (Êx 3:7–8).
+nao: Não escrevi "o Eterno", que diz menos do que os três tempos. E não pus as quatro letras do nome de Deus, que João, escrevendo em grego, também não põe.
+quer: Que a paz desta carta vem de alguém que já soltou escravos uma vez.
+
++ 1:5
+de: O grego diz "a testemunha, a fiel". Fiel é quem não volta atrás. A primeira carta a Timóteo lembra que Jesus "deu testemunho diante de Pôncio Pilatos" (1Tm 6:13).
+por: Para aquela sala, "testemunha" lembrava gente interrogada. "Até o fim" diz, sem descrever a cena, que a fidelidade dele passou pela morte.
+nao: Não escrevi "o mártir", pela razão que dei em 1:2. E não contei o processo de Jesus, que a carta supõe conhecido.
+quer: Que ele passou primeiro por aquilo que eles têm medo de passar.
+
++ 1:5
+de: *Protótokos* é o primeiro filho a nascer, e "primeiro" só faz sentido quando há outros. Paulo diz isso com todas as letras: "o primogênito entre **muitos irmãos**" (Rm 8:29).
+por: "Primogênito dos mortos" pode parecer só um título bonito. Quem tinha perdido alguém escutava a conta que vem dentro dele.
+nao: Não escrevi "ressuscitado", para não apagar a imagem do parto, que é a do grego. Nem disse quem são os outros, porque o versículo não diz.
+quer: Que a morte, nesta frase, é um lugar de onde se sai.
+
++ 1:5
+de: *Árkhon* é quem está à frente, e "reis da terra" vem do Salmo 89:27. No mundo daquela gente, quem estava à frente dos reis era o imperador.
+por: Hoje a frase passa como louvor. Dita em voz alta numa cidade que tinha templo para o imperador, era perigosa. O acréscimo diz por quê.
+nao: Não escrevi o nome de Domiciano, porque a data do livro é discutida. E não escrevi "contra Roma", porque a frase não xinga ninguém: diz quem está acima.
+quer: Que a fé daquelas pessoas tinha consequência do lado de fora da casa.
+
++ 1:5
+de: O verbo é *lýo*, desfazer um nó. É o dos discípulos que desamarram o jumentinho (Mc 11:4) e o de Jesus diante de Lázaro ainda enfaixado: "**soltem**-no" (Jo 11:44).
+por: "Soltou dos pecados" pode soar como ideia solta no ar. Com o preso, a gente enxerga a corda.
+nao: Não escrevi "lavou", que está em muitas Bíblias e vem de manuscritos mais novos, com uma letra a mais. Nem "perdoou", que é verdade em muitos outros lugares, mas aqui é outra palavra.
+quer: Que o pecado, nesta frase, é uma coisa que prende. E que ela já foi desfeita.
+
++ 1:6
+de: "Fez de **nós** um reino, sacerdotes." O "nós" põe todos dentro. A frase vem do Sinai, dita a uma multidão que tinha acabado de sair da escravidão (Êx 19:6).
+por: Sacerdote, para nós, é uma profissão. Para eles era um cargo de poucos, e o mais vistoso da província, o do culto ao imperador, custava uma fortuna. Sem dizer "também os pobres e os escravos", a surpresa se perderia.
+nao: Não escrevi "ninguém mais precisa de padre". Católicos, ortodoxos e protestantes entendem isso de modos diferentes, e a carta não trata do assunto. Também não escrevi "no lugar de Israel", porque o texto não tira nada de ninguém.
+quer: Que a função mais alta foi dada a quem nunca seria escolhido para ela.
+
++ 1:7
+de: "Com as nuvens" vem de Dn 7:13, a visão em que alguém com aparência de homem recebe um reino que não acaba.
+por: Sem Daniel, a frase parece falar do tempo. Quem conhecia a passagem lembrava que, depois de quatro feras, chegava enfim alguém com rosto de gente.
+nao: Não escrevi "no último dia". A maior parte dos cristãos entende assim, e alguns pensam num acerto de contas que já veio. O versículo diz "vem", e deixei "vem".
+quer: Que João continua uma história antiga. Não está inventando uma nova.
+
++ 1:7
+de: "Todas as famílias da terra" são as palavras gregas da promessa a Abraão: "em ti serão abençoadas todas as famílias da terra" (Gn 12:3). Em Zacarias, de onde vem o choro, as famílias são só as do país (Zc 12:12–14).
+por: João mexeu na frase de Zacarias, e a mudança é o que ela tem de mais bonito. Quem sabia de cor as histórias de Abraão notava na hora. Nós passamos por cima.
+nao: Não escrevi "os judeus", como se leu por muitos séculos, com sangue no fim. O versículo diz "todas as famílias". Também não escrevi "para serem salvas" nem "para serem condenadas", porque João não explica.
+quer: Que debaixo do choro há uma promessa.
+
++ 1:8
+de: Alfa é a primeira letra do alfabeto grego, e ômega, a última. Isaías já tinha dito a mesma coisa sem letras: "eu sou o primeiro, e eu sou o último" (Is 44:6).
+por: Quem falava grego sabia sem pensar. Para nós, "alfa e ômega" são duas palavras bonitas, vistas em vela de Páscoa e em fachada de igreja.
+nao: Não escrevi "de A a Z", que seria brincalhão demais no meio desta frase. E pus a explicação depois da fala, e não dentro dela, porque quem fala é Deus.
+quer: Que nada veio antes dele, e nada fica para depois dele.
+
++ 1:8
+de: *Pantokrátor* junta "tudo" e a raiz de *krátos*, a força de quem segura, que está em "o poder", no versículo 6.
+por: "Todo-poderoso" faz pensar em alguém que pode qualquer coisa. O grego faz pensar em alguém que não deixa cair. E uma mão vai aparecer no versículo 16.
+nao: Não tirei "Todo-poderoso", porque é assim que quase todas as Bíblias e o Credo dizem. E não citei aqui o título do imperador, *autokrátor*, que está no estudo.
+quer: Que o poder de Deus, neste livro, tem a forma de uma mão.
+
+## Onde não acrescentei nada
+
+Duas frases deste trecho pedem explicação mais do que todas as outras: "em breve", no versículo 1, e "o tempo está perto", no 3. Não pus nada nelas.
+
+Há quem pense que tudo já se cumpriu, quem veja a história inteira ali, quem espere quase tudo para o fim, e quem ouça um aviso que serve a qualquer época. São pessoas sérias, lendo a mesma linha. Se eu escolhesse uma delas dentro do versículo, você leria a minha opinião pensando que era a de João. As quatro estão no estudo, com o melhor de cada uma.
+
+## O que essas escolhas dizem, juntas
+
+**Quase todas devolvem uma página da Bíblia.** João escreve com frases de Moisés, de Isaías, de Daniel, de Zacarias e dos Salmos, e nunca avisa. Para quem ouvia, cada uma chegava com a sua história inteira atrás.
+
+**Algumas devolvem Roma.** O juiz, o imperador, o cargo caro de sacerdote. A carta não discute com eles. Só diz, com muita calma, quem está acima.
+
+**E todas são minhas, não da Bíblia.** Escolhi destacar o nó desfeito, os pobres na sala, a bênção de Abraão, porque é isso que encontro no texto. Outro leitor sério poderia destacar o juízo ou a vitória, que também estão no livro. Por isso o botão "Sentido no texto" existe: com um toque os acréscimos somem, e você fica só com a tradução.

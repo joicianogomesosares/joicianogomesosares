@@ -1,0 +1,4 @@
+// Desenha as legendas em PNG transparente. Uso: node legendas.mjs <trabalho>
+import { createRequire } from 'module'; import fs from 'fs'; const { chromium } = createRequire(import.meta.url)('playwright');
+const W = process.argv[2], L = JSON.parse(fs.readFileSync(W + '/legendas.json')); fs.mkdirSync(W + '/leg', { recursive: true }); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); await p.goto('http://127.0.0.1:8123/filme.html?w=1280'); await p.waitForFunction('window.pronto');
+for (const f in L) for (let i = 0; i < L[f].length; i++) fs.writeFileSync(`${W}/leg/${f}_${i}.png`, Buffer.from((await p.evaluate(l => M.legendaPNG(l), L[f][i])).split(',')[1], 'base64')); await b.close();

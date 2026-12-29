@@ -1,0 +1,22 @@
+@font-face{font-family:Porta;src:url(data:font/woff2;base64,@LATINA) format("woff2")}
+@font-face{font-family:Porta;src:url(data:font/woff2;base64,@HEBRAICA) format("woff2");unicode-range:U+0590-05FF}
+:root{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#000;color:#d6d1c7;font:18px/1.55 Porta,Georgia,serif;-webkit-text-size-adjust:100%}
+.porta{min-height:100vh;min-height:100dvh;display:grid;align-content:center;justify-items:center;padding:40px 24px;text-align:center;background:radial-gradient(60% 42% at 50% 46%,#1d1307 0,#000 100%)}
+.porta .he{font-size:clamp(64px,17vw,150px);line-height:1.1;margin:0 0 18px;color:#efe2c8;direction:rtl;text-shadow:0 0 60px rgba(255,180,94,.55)}
+.porta h1{font-weight:400;font-size:clamp(24px,5vw,34px);line-height:1.2;margin:0 0 10px;color:#fff;text-wrap:balance}
+.porta p{margin:0 auto 8px;max-width:34em;color:#b9b2a5;text-wrap:balance}
+.porta form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px auto 6px;width:min(100%,460px)}
+input{flex:1 1 220px;min-width:0;font:inherit;color:#fff;background:#0d0d0f;border:1px solid #6b6862;border-radius:4px;padding:11px 14px}
+button,.bt{font:inherit;cursor:pointer;color:#14110c;background:#ece6da;border:0;border-radius:4px;padding:11px 20px;text-decoration:none;display:inline-block}
+button:hover,.bt:hover{background:#fff}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid #ffb45e;outline-offset:3px}
+.erro{min-height:1.6em;color:#f0a08f!important}
+#abre .fio{display:block;width:min(60vw,240px);height:2px;background:#2a2826;margin:14px auto 22px;overflow:hidden}#abre .fio b{display:block;height:100%;width:100%;background:#ffb45e;transform:scaleX(0);transform-origin:0 0;transition:transform .25s}
+body.espera{overflow:hidden}body.espera>*:not(#abre){display:none!important}
+.gerir{max-width:860px;margin:0 auto;padding:34px 22px 80px}.gerir h1{font-weight:400;font-size:32px;margin:0 0 6px;color:#fff}.gerir h2{font-weight:400;font-size:23px;margin:36px 0 10px;color:#fff}.gerir>p{margin:0 0 12px;color:#b9b2a5}.gerir a:not(.bt){color:#ffca86}
+.gerir form{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.gerir ul{list-style:none;margin:0;padding:0}.gerir li{border-top:1px solid #2a2826;padding:16px 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.gerir li>div{flex:1 1 260px}.gerir li strong{font-weight:400;font-size:21px;color:#fff;overflow-wrap:anywhere}.gerir li small{display:block;color:#a19c93;font-size:16px}.gerir li.cortado strong{text-decoration:line-through;color:#a19c93}
+.gerir li button{background:#1b1a19;color:#ece6da;padding:8px 14px;font-size:16px}.gerir li button:hover{background:#2a2826}
+.novo{border:1px solid #6b4a22;background:#120c05;border-radius:6px;padding:16px 18px;margin:16px 0}.novo p{margin:0 0 10px}.novo code{display:block;font:15px/1.5 ui-monospace,monospace;color:#ffca86;overflow-wrap:anywhere;user-select:all;margin:0 0 14px}.novo .bt,.novo button{margin:0 10px 8px 0}

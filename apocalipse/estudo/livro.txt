@@ -1,0 +1,16 @@
+# O livro na biblioteca: o nome e os dizeres da entrada, da leitura e do léxico. Uma linha para cada um. Quem lê é site/tools/build.py.
+# @N é o número de palavras do original; @GEN, o que já está pronto ("Apocalipse 1").
+marca: Apocalipse | ἀποκάλυψις
+aba: Apocalipse lido a partir do grego
+h1: Apocalipse, lido a partir do grego
+sub: Leia entendendo: o texto já diz, em português de hoje, o que a frase queria dizer para quem a ouviu primeiro. E, quando quiser ir mais fundo, há o estudo de cada versículo, com o grego, a história e a arqueologia.
+filme: Veja o capítulo em pouco mais de um minuto. Depois, comece a ler.
+amostra: 1:1 até 8 | tirada da coberta / de Jesus / Cristo / a qual / deu / a ele / o / Deus
+toque: Esta é a primeira frase do livro. Apocalipse, em grego, é tirar a coberta. As @N palavras gregas de @GEN respondem assim: leitura, sentido na Bíblia inteira, comparações em outros livros e gramática.
+origem: Quem escreveu e quando, os papiros mais antigos, a ilha, as sete cidades, o caminho até entrar na Bíblia e os modos de ler.
+foto: x_p98 | Detalhe do Papiro 98, com um pedaço deste capítulo, copiado há uns mil e oitocentos anos
+ler: Para abrir e ler, como qualquer Bíblia, só que já entendendo. É o sentido do grego dito em português de hoje, com o que os primeiros ouvintes já sabiam posto dentro da frase.
+lexico: Filtrar: trono, chave, testemunha
+abre: ἀποκάλυψις | apokálypsis | tirar a coberta | 1:1 | #7f9fe0 ; εἰρήνη | eiréne | paz | 1:4 | #8fb2e6 ; ἔρχεται | érkhetai | ele vem | 1:7 | #b3a4ea ; ὑπομονή | hypomoné | aguentar firme | 1:9 | #dd9cb4 ; λυχνία | lykhnía | o suporte da luz | 1:12 | #ff9d4a ; ζῶν | zôn | vivo | 1:18 | #ffb45e ; μυστήριον | mystérion | o segredo que se conta | 1:20 | #ffd79a
+cena: chamas
+loja: Traz também Apocalipse 1, com o texto grego ao lado e o mesmo cuidado: cada palavra grega abre o seu sentido, com comentário, arqueologia, história, mapa e modelos 3D.
