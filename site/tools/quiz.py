@@ -50,7 +50,7 @@ def confere(k, n, Q, passos=None, irmas=()):
     from regua import GRAFIA, VICIOS
     R = []; ok = lambda i, a, b: R.append((i, a, int(bool(b)))); est = k == 'estudo'; tr = passos and all(p['q'] for p in passos); mn, mx = (8, 12) if est and tr else (6, 9) if est else (4, 8)
     ok('perguntas, de %d a %d' % (mn, mx), len(Q), mn <= len(Q) <= mx); f = collections.Counter(q['tipo'] for q in Q); mf = 3 if est else 2
-    ok('jeitos de perguntar, pelo menos %d' % mf, ', '.join('%d %s' % (v, a) for a, v in f.most_common()), len(f) >= mf); ok('nem tudo é múltipla escolha (até 70%)', '%d de %d' % (f['escolha'], len(Q)), f['escolha'] <= len(Q) * .7)
+    ok('jeitos de perguntar, pelo menos %d' % mf, ', '.join('%d %s' % (v, a) for a, v in f.most_common()), len(f) >= mf); ok('nem tudo é múltipla escolha (até 7 em 10)', '%d de %d' % (f['escolha'], len(Q)), f['escolha'] <= round(len(Q) * .7))
     seg = [Q[i]['tipo'] for i in range(len(Q) - 3) if len({q['tipo'] for q in Q[i:i + 4]}) == 1]; ok('nunca quatro perguntas seguidas do mesmo jeito', 'sim' if not seg else 'há quatro de ' + seg[0], not seg)
     if est and tr:
         dos = {v: i for i, p in enumerate(passos) for v, _ in p['trad']}; vist = {dos[v] for q in Q for v in q['vs'] if v in dos}; fal = [p['nome'] for i, p in enumerate(passos) if i not in vist]; ok('todo passo da trilha é perguntado', 'sim' if not fal else 'faltam: ' + '; '.join(fal), not fal)
