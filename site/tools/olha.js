@@ -3,6 +3,7 @@
 //   node site/tools/olha.js trilha 2                      a trilha: mapa, passo, chave aberta, lista e "O que você leva daqui", no celular, no computador e no tema claro
 //   node site/tools/olha.js dossie 2                      todas as seções do dossiê do capítulo, no celular; "dossie origem" ou "dossie origem ap", a origem do livro
 //   node site/tools/olha.js porques 5 | porques ap1       o texto 5 da leitura (ou o 1 do Apocalipse) com todos os porquês abertos, no celular
+//   node site/tools/olha.js quiz 1 [390] [claro]        as perguntas do quiz do estudo, respondidas errado: é quando aparecem os porquês. Também: quiz ap1, quiz t1 (leitura), quiz ap/t2
 //   node site/tools/olha.js notas 2 "Êx 1:14|Is 64:8"      abre cada passagem citada, como o leitor abriria
 //   node site/tools/olha.js trecho 2 "texto|outro" [claro]   computador, no ponto em que o texto aparece
 //   node site/tools/olha.js soltas 1-10 [390]             pontuação que caiu sozinha na linha de baixo, em cada capítulo
@@ -33,6 +34,11 @@ const folha = (pre, fs_, col, larg) => { const s = []; for (let i = 0; i < fs_.l
   } else if (modo === 'porques') {
     const p = await nova(400, 1900, String(n).replace(/^([a-z]{2}(?=\d))?/, (m, l) => l ? l + '/t' : 't')), fs_ = [], H = await p.evaluate(() => { document.querySelectorAll('header,#prog,.cbar,#mao').forEach(e => { e.style.display = 'none'; }); document.querySelectorAll('main details').forEach(e => { e.open = true; }); return document.documentElement.scrollHeight; });
     for (let i = 0; i * 1850 < H; i++) { await p.evaluate(y => scrollTo(0, y), i * 1850); await p.waitForTimeout(200); fs_.push(await foto(p, 'pq' + n + '_' + pad(i))); } folha('porques' + n, fs_, 5, 400); console.log(await p.evaluate(() => document.querySelectorAll('main details[open]').length), 'explicações abertas');
+  } else if (modo === 'quiz') { // cada pergunta antes e depois de responder errado; no fim, o resultado
+    const R = require('./responde'), [, sg, k] = /^(?:([a-z]{2})\/?)?([tg]?\d+)$/.exec(n), ch = /^\d/.test(k) ? 'g' + k : k, ps = require('./rede/entra').dados(DIST)[sg || 'gn'].qz[ch], w = +(a.find(x => /^\d{3,4}$/.test(x)) || 390), p = await nova(w, 1000, (sg ? sg + '/' : '') + ch + '-quiz', a.includes('claro') ? 'claro' : 'escuro'), fs_ = [], pre = 'quiz' + (sg || '') + ch + (w === 390 ? '' : '_' + w);
+    await p.evaluate(() => { document.querySelectorAll('#top,#nav,#prog,.cbar,#mao').forEach(e => { e.style.display = 'none'; }); }); const tira = async i => { const f = path.join(FOTOS, pre + '_' + pad(i) + '.png'); await (await p.$('.qzc')).screenshot({ path: f }); fs_.push(f); }, toca = s => p.evaluate(s => { const b = document.querySelector(s); if (b) b.click(); }, s);
+    for (let i = 0; i < ps.length; i++) { if (ps[i].f !== 'e' || !i) { await R.responde(p, ps[i], 0, true); await p.waitForTimeout(120); await tira(i * 2); await toca('[data-qz=i' + i + ']'); } await R.responde(p, ps[i], 0); await p.waitForTimeout(380); await tira(i * 2 + 1); await toca('[data-qz=n]'); }
+    await p.waitForTimeout(300); await tira(99); const s = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (s > 0) er.push('passa ' + s + ' px da largura'); console.log(ps.length + ' perguntas'); folha(pre, fs_, w > 700 ? 2 : 4, w > 700 ? 760 : w);
   } else if (modo === 'notas') {
     const R = a[1].split('|'), fs_ = []; for (let i = 0; i < R.length; i += 5) await Promise.all(R.slice(i, i + 5).map(async (k, j) => { const p = await nova(400, 900, g), ok = await p.evaluate(k => { const e = [...document.querySelectorAll('[data-p]')].find(x => x.dataset.p === k); if (!e) return 0; e.scrollIntoView({ block: 'center' }); e.click(); return 1; }, k); if (!ok) { er.push('não achei ' + k); return; } await p.waitForTimeout(600); fs_[i + j] = await foto(p, 'nota' + n + '_' + pad(i + j)); await p.context().close(); })); folha('nota' + n, fs_.filter(Boolean), 5, 400);
   } else if (modo === 'trilha') {

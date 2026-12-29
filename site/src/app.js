@@ -81,7 +81,7 @@ function abrePassagem(k, de) {
   mostraPainel(h, de, 'pas');
 }
 function mostraPainel(h, de, cl) {
-  $('#palc').className = cl; var P = $('#pal'), novo = P.hidden; if (novo && de) ancora(function () { P.hidden = false; html.classList.add('compal'); }); $('#palc').innerHTML = h; P.hidden = false; P.scrollTop = 0;
+  $('#palc').className = cl; var P = $('#pal'), novo = P.hidden; if (de && !de.closest('#pal')) P.dataset.q = de.closest('#quiz') ? 1 : ''; if (novo && de) ancora(function () { P.hidden = false; html.classList.add('compal'); }); $('#palc').innerHTML = h; P.hidden = false; P.scrollTop = 0;
   if (novo) { P.classList.remove('vem'); void P.offsetWidth; P.classList.add('vem'); $('.fx').focus({ preventScroll: true }); }
   if (de && de.isConnected && innerWidth <= 720) { var lim = innerHeight - P.offsetHeight - 24, y = de.getBoundingClientRect().bottom; if (y > lim) scrollBy({ top: y - lim, behavior: 'smooth' }); }
 }
@@ -95,7 +95,7 @@ function falta(c, i) { /* a lista do que falta, como estava no fim do passo i */
 function abreChave(k, de) {
   var x = D.ch[k], n = +k.split('.')[0], c = cap[n], g = de.closest('.gr'), r = '';
   if (c.li && c.li.k === k) { /* quantos passos já foram vencidos: no último versículo do passo a lista já aparece riscada; antes dele, como o passo anterior a deixou */
-    var cv = g ? $$('.cv', g) : [], u = cv[cv.length - 1], q = atual !== 'g' + n ? c.cenas.length : g ? $$('.gr').indexOf(g) + (u === de.closest('.cv') || u.compareDocumentPosition(de) & 4 ? 1 : 0) : +de.closest('.jt').dataset.i;
+    var cv = g ? $$('.cv', g) : [], u = cv[cv.length - 1], q = atual !== 'g' + n ? c.cenas.length : g ? $$('.gr').indexOf(g) + (u === de.closest('.cv') || u.compareDocumentPosition(de) & 4 ? 1 : 0) : de.closest('.jt') ? +de.closest('.jt').dataset.i : c.cenas.length;
     r = falta(c, Math.max(0, q - 1)); }
   mostraPainel('<p class="cho">Chave aprendida em ' + vl(x.v) + '</p><p class="pas">' + x.n + '</p><p>' + x.t + '</p>' + r + (x.u.length ? '<h4>Onde ela serve</h4><p>' + vls(x.u) + '.' + (x.m.length ? ' E, mais adiante no livro, em ' + vls(x.m) + '.' : '') + '</p>' : ''), de, 'pas cha');
 }
@@ -148,7 +148,7 @@ function inicio() {
   h += '<section class="abert"><div class="d3 mar" aria-hidden="true"></div><div class="at"><h1>' + D.lv.h1 + '</h1><p>' + D.lv.sub + '</p>' +
     (E.lei && verso[E.lei] ? '<a class="ir" href="#' + PX + 't' + uni(E.lei).n + '-' + E.lei.replace(':', '-') + '">Continuar a ler em ' + E.lei + '</a> <a class="ir vaz" href="#' + PX + (c0 ? 'g' + E.pos.n + '-' + E.pos.r.replace(':', '-') + '">Continuar o estudo em ' + E.pos.r : 'capitulos">Estudar a fundo') + '</a>' : c0 ? '<a class="ir" href="#' + PX + 'g' + E.pos.n + '-' + E.pos.r.replace(':', '-') + '">Continuar em ' + E.pos.r + cenaDe(E.pos.r) + '</a>' : '<a class="ir" href="#' + PX + 't1">Começar a ler</a> <a class="ir vaz" href="#' + PX + 'capitulos">Estudar a fundo</a>') + ((D.film || {})[fk] ? ' <a class="ir vaz" href="#' + PX + 'video">Ver o resumo em vídeo</a>' : '') + '</div><p class="pala" aria-live="polite"></p></section>';
   h += prontos() + filme(fk, '<p>' + D.lv.filme + '</p>');
-  h += '<nav id="capitulos" class="frisos' + (D.caps.length > 10 ? ' mais' : '') + '" aria-label="Capítulos"><div class="friso">' + D.caps.map(function (c) { var a = c.art, li = c.cenas.filter(function (x, i) { return (E.lidas || {})[c.n + '.' + i]; }).length; return '<a href="#' + PX + 'g' + c.n + '" data-n="' + c.n + '"' + (c.n === at ? ' class="on"' : '') + '><i style="background-image:url(' + ARQ('img/' + a[0] + '_p.jpg') + ');background-position:' + a[2] + '"></i><b>' + c.n + '</b><div><strong>' + c.title + '</strong><span>' + c.thesis + '</span>' + (li ? '<span class="li">' + (li === c.cenas.length ? 'Lido' : li + ' de ' + c.cenas.length + ' cenas lidas') + '</span>' : '') + '</div></a>' + (c.n % 10 === 0 && c.n < D.caps.length ? '</div><div class="friso">' : ''); }).join('') + '</div></nav>';
+  h += '<nav id="capitulos" class="frisos' + (D.caps.length > 10 ? ' mais' : '') + '" aria-label="Capítulos"><div class="friso">' + D.caps.map(function (c) { var a = c.art, li = c.cenas.filter(function (x, i) { return (E.lidas || {})[c.n + '.' + i]; }).length; return '<a href="#' + PX + 'g' + c.n + '" data-n="' + c.n + '"' + (c.n === at ? ' class="on"' : '') + '><i style="background-image:url(' + ARQ('img/' + a[0] + '_p.jpg') + ');background-position:' + a[2] + '"></i><b>' + c.n + '</b><div><strong>' + c.title + '</strong><span>' + c.thesis + '</span>' + (li ? '<span class="li">' + (li === c.cenas.length ? 'Lido' : li + ' de ' + c.cenas.length + ' cenas lidas') + '</span>' : '') + (selo('g' + c.n) ? '<span class="li">' + selo('g' + c.n) + '</span>' : '') + '</div></a>' + (c.n % 10 === 0 && c.n < D.caps.length ? '</div><div class="friso">' : ''); }).join('') + '</div></nav>';
   h += '<section class="faixa amostra"><div class="in"><h2>Toque numa palavra</h2><p class="sub">' + D.lv.toque.replace('@N', mil(Object.keys(D.heb).reduce(function (s, r) { return s + D.heb[r].length; }, 0))).replace('@GEN', GEN) + '</p><div class="vgr">' +
     D.lv.am[1].map(function (g, i) { var w = D.heb[D.lv.am[0]][i]; return '<button data-w="' + D.lv.am[0] + '/' + i + '"><span lang="' + LG + '">' + semPonto(w[0]) + '</span><em>' + esc(w[1]) + '</em><small>' + g + '</small></button>'; }).join('') + '</div></div></section>';
   h += '<section class="faixa"><div class="in duo"><div><h2>' + D.origem.title + '</h2><p class="sub">' + D.origem.thesis + ' ' + D.lv.origem + '</p><a class="ir" href="#' + PX + 'origem">Ler antes de começar</a></div><img loading="lazy" src="' + ARQ('img/' + D.lv.foto[0] + '.jpg') + '" alt="' + D.lv.foto[1] + '"></div></section>';
@@ -194,7 +194,7 @@ function capitulo(n, alvo) {
   var h = '<section class="capa ' + a[1] + '">' + (a[1] === 'retrato' ? '<div class="mo">' + img + '</div>' : img) + '<div class="tx"><p class="num">' + D.lv.nome + ' ' + c.range + '</p><h1>' + c.title + '</h1><p class="te">' + c.thesis + '</p></div><div class="cr">' + a[3] + ' <button type="button" data-obra="' + a[0] + '">Ver a obra inteira</button></div></section>';
   var r0 = c.cenas[0].v[0][0]; h += '<div class="col mod">' + modo(false, n, r0) + '</div>';
   h += filme('c' + n);
-  h += '<nav class="cbar" aria-label="Partes do capítulo">' + c.cenas.map(function (s, i) { return '<a href="#" data-s="cena' + i + '">' + s.nome + '</a>'; }).join('') + '<a class="ds" href="#" data-s="dossie">Dossiê</a></nav>';
+  h += '<nav class="cbar" aria-label="Partes do capítulo">' + c.cenas.map(function (s, i) { return '<a href="#" data-s="cena' + i + '">' + s.nome + '</a>'; }).join('') + ((D.qz || {})['g' + n] ? '<a class="ds" href="#" data-s="quiz">Quiz</a>' : '') + '<a class="ds" href="#" data-s="dossie">Dossiê</a></nav>';
   h += '<div class="col intro">' + c.intro + '</div>' + caminho(c);
   c.cenas.forEach(function (s, i) {
     h += '<section class="cena" id="cena' + i + '"><div class="in">' + (s.q ? '<p class="psn">Passo ' + (i + 1) + ' de ' + c.cenas.length + '</p>' : '') + '<header><h2>' + s.nome + '</h2>' + (s.q ? '<p class="per">' + s.q + '</p>' : '') + '<span class="tp">' + minutos(s.h) + '</span><button type="button" data-il="' + i + '" aria-pressed="false">Mostrar palavra por palavra</button></header>';
@@ -204,12 +204,12 @@ function capitulo(n, alvo) {
     });
     h += '</div></section>' + jaTem(s, i) + '<div class="col gr">' + s.h.replace('[[leva]]', function () { return leva(c, i); }) + '</div>';
   });
-  h += '<div class="col fecho">' + c.fecho + '</div>' + chaveiro(c);
+  h += '<div class="col fecho">' + c.fecho + '</div>' + chaveiro(c) + quizHtml('g' + n);
   h += dossieHtml(c.dossie, 'Dossiê', 'O mesmo texto visto por quem escava, por quem pensa e por quem reza. Escolha por onde entrar.');
   var ant = cap[n - 1], pro = cap[n + 1];
   h += '<div class="fimt"><p>Terminou o estudo? Agora leia o texto inteiro, de uma vez.</p>' + modo(false, n, r0) + (uni(r0).x ? '<p><button type="button" class="lk" data-pq="u' + uni(r0).n + '">Por que a leitura usa estas palavras, e não outras</button></p>' : '') + '</div>';
   h += '<nav class="pg">' + (ant ? link(ant, 'Capítulo anterior') : '<a class="cp1" href="#' + PX + 'origem" style="background-image:url(' + ARQ('img/' + D.lv.foto[0] + '_p.jpg') + ')"><span><small>Antes de tudo</small><b>Origem do livro</b></span></a>') + (pro ? link(pro, 'Próximo capítulo') : fimPronto()) + '</nav>';
-  V.innerHTML = h + pe(); ligaFilme(); colore(V); figuras(V).forEach(function (f) { limpa.push(f); }); ligaDossie(c.dossie); espia(c); vida(n); E.ult = n; salva();
+  V.innerHTML = h + pe(); ligaFilme(); colore(V); figuras(V).forEach(function (f) { limpa.push(f); }); ligaDossie(c.dossie); ligaQuiz('g' + n); espia(c); vida(n); E.ult = n; salva();
 }
 /* ---------- só o texto: leitura corrida pelas unidades do original ---------- */
 function uni(r) { return D.tex.filter(function (u) { return u.p.some(function (p) { return p.some(function (v) { return v[0] === r; }); }); })[0]; }
@@ -221,11 +221,11 @@ function textoCorrido(n) {
   u.p.forEach(function (p) {
     h += '<div class="pr"><p>' + p.map(function (v) { var q = v[0].split(':'), mk = q[0] !== c0 && c0 ? '<i class="corte">Nas Bíblias comuns, aqui começa o capítulo ' + q[0] + '</i>' : ''; c0 = q[0]; if (u.q) return mk + '<span class="vt vq" id="t' + q[0] + '-' + q[1] + '" data-q="' + v[0] + '">' + ('<button type="button" class="vn" aria-expanded="false" aria-label="O que quer dizer ' + v[0] + '">' + (q[1] === '1' ? v[0] : q[1]) + '</button>' + v[1].join('<br>')).replace(/^(<button.*?<\/button>[^\s<]*)/, '<span class="nw">$1</span>') + '</span>'; return mk + '<span class="vt" id="t' + q[0] + '-' + q[1] + '"><a href="' + pr(v[0]) + '" title="Abrir o estudo de ' + v[0] + '">' + (q[1] === '1' ? v[0] : q[1]) + '</a>' + v[1].join('<br>') + '</span>'; }).join(' ') + '</p><p class="hc" lang="' + LG + '">' + p.map(function (v) { return D.heb[v[0]].map(function (w, i) { return '<button type="button" data-w="' + v[0] + '/' + i + '">' + w[0] + '</button>' + (/־$/.test(w[0]) ? '' : ' '); }).join(''); }).join('') + '</p></div>';
   });
-  h += '</article>' + porque(u);
+  h += '</article>' + quizHtml('t' + n) + porque(u);
   if (u.nota) h += '<section class="decs"><h2>Por que o texto começa e termina aqui</h2><p class="nt">' + u.nota + '</p></section>';
   if (u.d.length) h += '<section class="decs"><h2>Onde a tradução de costume engana</h2><p>O texto acima não é tradução literal. Ele diz, em português de hoje, o que a frase queria dizer no seu tempo. Estes são os pontos em que a palavra costumeira engana.</p><dl>' + u.d.map(function (d) { return '<div><dt><a class="r" href="#' + PX + 't' + n + '-' + d[0].replace(':', '-') + '">' + d[0] + '</a> ' + d[1] + '</dt><dd>' + d[2] + '</dd></div>'; }).join('') + '</dl></section>';
   h += '<div class="fimt">' + modo(true, verso[r0].n, r0) + '</div><nav class="pg">' + (a ? lt(a, 'Texto anterior') : '<a class="cp1" href="#' + PX + 'texto"><span><small>Voltar</small><b>Todos os textos</b></span></a>') + (b ? lt(b, 'Próximo texto') : fimPronto()) + '</nav>';
-  V.innerHTML = h + pe();
+  V.innerHTML = h + pe(); ligaQuiz('t' + n);
   var sv, f = function () { clearTimeout(sv); sv = setTimeout(function () { var e = $$('.vt').filter(function (x) { return x.getBoundingClientRect().bottom > 90; })[0]; if (e && scrollY > 200) { E.lei = e.id.slice(1).replace('-', ':'); salva(); } guarda(); }, 350); };
   addEventListener('scroll', f, { passive: true }); limpa.push(function () { removeEventListener('scroll', f); clearTimeout(sv); });
 }
@@ -244,7 +244,7 @@ function abreSentido(e) {
   e.appendChild(s); e.classList.add('ab'); $('.vn', e).setAttribute('aria-expanded', 'true'); var b = s.getBoundingClientRect().bottom - innerHeight + 20; if (b > 0) scrollBy({ top: b, behavior: suave() });
 }
 function lt(u, s) { return '<a href="#' + PX + 't' + u.n + '" style="background-image:url(' + ARQ('img/' + cap[verso[u.p[0][0][0]].n].art[0] + '_p.jpg') + ')"><span><small>' + s + '</small><b>' + u.t + '</b></span></a>'; }
-function listaTextos() { return '<section class="faixa so" id="texto"><div class="in"><h2>Ler</h2><p class="sub">' + D.lv.ler + '</p><ol>' + D.tex.map(function (u) { var q = 0; u.p.forEach(function (p) { q += p.length; }); return '<li><a href="#' + PX + 't' + u.n + '"><b>' + u.t + '</b><span>' + D.lv.nome + ' ' + u.r + ', ' + q + ' versículos</span></a></li>'; }).join('') + '</ol></div></section>'; }
+function listaTextos() { return '<section class="faixa so" id="texto"><div class="in"><h2>Ler</h2><p class="sub">' + D.lv.ler + '</p><ol>' + D.tex.map(function (u) { var q = 0; u.p.forEach(function (p) { q += p.length; }); return '<li><a href="#' + PX + 't' + u.n + '"><b>' + u.t + '</b><span>' + D.lv.nome + ' ' + u.r + ', ' + q + ' versículos' + (selo('t' + u.n) ? '<em>' + selo('t' + u.n) + '</em>' : '') + '</span></a></li>'; }).join('') + '</ol></div></section>'; }
 function minutos(h) { var w = h.replace(/<[^>]+>/g, ' ').split(/\s+/).length; return 'cerca de ' + Math.max(1, Math.round(w / 190)) + ' min'; }
 /* a pintura respira: clima, profundidade e escurecimento ao rolar */
 function vida(n) {
@@ -280,6 +280,106 @@ function lexico() {
   $('#lq').addEventListener('input', function () { var q = nz(this.value), n = ++ul; clearTimeout(tl); if (!q || !window.BUSCA) return filtra(function (b) { return !q || nz(b.textContent).indexOf(q) >= 0; });
     tl = setTimeout(function () { BUSCA({ l: q, b: B }).then(function (r) { if (n !== ul || atual !== 'lexico') return; var s = {}; r.k.forEach(function (k) { s[k] = 1; }); filtra(function (b) { return s[b.dataset.l]; }); }, function () {}); }, 180); });
 }
+/* ---------- os quizzes: um depois da leitura, outro depois do estudo ----------
+   D.qz[k], com k = t1 (texto 1 da leitura) ou g1 (estudo do capítulo 1), é uma lista de {id, f, q pergunta, c citação, v versículos da resposta, o respostas, x explicação}.
+   f: e escolha, t está no texto?, v de quem é a voz, o ordem, p pares. A ordem em que as respostas aparecem é sorteada, e nada na página diz qual é a certa antes de a pessoa responder.
+   Fica guardado no aparelho, em E.qz[k]: r {id: o que respondeu}, n em que rodada está, p quantas acertou na primeira vez. */
+var Q = null, RISCO = ['M4 4l8 8M12 4l-8 8', 'M2.8 9.2c1.7-2.6 3.5-2.6 5.2 0s3.5 2.6 5.2 0', 'M3 8.6l3.3 3.3L13 4.8'], JUIZO = ['errada', 'quase', 'certa'];
+var PEDE = { e: 'Escolha uma resposta', t: 'Está no texto ou não está?', v: 'De quem é a voz?', o: 'Toque na ordem certa', p: 'Ligue os pares' };
+var ROTULO = { t: [[1, 'Está no texto'], [0, 'Não está']], v: [[0, 'Texto'], [1, 'Tradição'], [2, 'Hipótese']] };
+function risco(n) { return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + RISCO[n] + '"/></svg>'; }
+function acertos(p, a) { var q = 0; if (p.f === 'e') return p.o[+a][2]; for (var i = 0; i < a.length; i++) q += +(+a[i] === (p.f === 'o' || p.f === 'p' ? i : p.o[i][2])); return q; }
+function nota(p, a) { var c = acertos(p, a), n = p.f === 'e' ? 1 : p.o.length; return c === n ? 2 : c / n >= .6 ? 1 : 0; }
+function placar(k) { var r = ((E.qz || {})[k] || {}).r || {}, s = { n: 0, f: 0, c: 0, q: 0 }; ((D.qz || {})[k] || []).forEach(function (p) { s.n++; if (r[p.id] == null) return; var x = nota(p, r[p.id]); s.f++; if (x === 2) s.c++; if (x === 1) s.q++; }); return s; }
+function selo(k) { var s = placar(k); return !s.f ? '' : s.f < s.n ? 'Quiz: ' + s.f + ' de ' + s.n + ' respondidas' : 'Quiz: ' + s.c + ' de ' + s.n + ' certas'; }
+/* a ordem sorteada: a mesma para a mesma pergunta e rodada, e nunca já resolvida */
+function sorte(p) { var n = p.o.length, a = [], s = (parseInt(p.id, 16) + (Q.s.n || 0) * 7919) % 2147483647 || 1, i, j, x; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { s = s * 48271 % 2147483647; j = s % (i + 1); x = a[i]; a[i] = a[j]; a[j] = x; } if ((p.f === 'o' || p.f === 'p') && a.every(function (y, z) { return y === z; })) a.push(a.shift()); return a; }
+function quizHtml(k) {
+  var ps = (D.qz || {})[k]; if (!ps) return ''; var le = k[0] === 't', tx = ps.map(function (p) { return p.q + ' ' + p.c + ' ' + p.x + ' ' + p.o.map(function (o) { return o[0] + ' ' + o[1] + ' ' + (p.f === 'p' ? o[2] : ''); }).join(' '); }).join(' ');
+  return '<section class="quiz" id="quiz" aria-labelledby="qzt"><div class="in"><h2 id="qzt">' + (le ? 'Quiz da leitura' : 'Quiz do estudo') + '</h2><p class="sub">' + (le ? 'Para ver o que ficou do texto que você acabou de ler.' : 'Do primeiro ao último passo do capítulo, para ver o que ficou.') + ' São ' + ps.length + ' perguntas, ' + minutos(tx).replace('min', 'minutos').replace('de 1 minutos', 'de 1 minuto') + '. Errar também ensina: cada resposta vem com o porquê.</p><div class="qzc"><ol class="qzm" aria-label="Perguntas"></ol><div class="qzb"></div></div></div></section>';
+}
+function ligaQuiz(k) {
+  Q = null; if (!$('#quiz')) return; var ps = D.qz[k], t = E.qz = E.qz || {}, s = t[k] || { r: {} }, r = {}; ps.forEach(function (p) { if (s.r[p.id] != null) r[p.id] = s.r[p.id]; }); s.r = r; /* pergunta que mudou de texto volta a ficar sem resposta */
+  Q = { k: k, ps: ps, s: s, t: [] }; pintaQuiz(proxima(-1));
+  var o = new IntersectionObserver(function (e) { var a = $('#vqz'); if (e[e.length - 1].isIntersecting) { a.hidden = true; if (a.dataset.f) voltaQuiz(''); } else if (a.dataset.k) { a.dataset.f = 1; a.hidden = false; } }, { rootMargin: '0px 0px -60% 0px' }); o.observe($('#quiz')); limpa.push(function () { o.disconnect(); Q = null; if ($('#vqz').dataset.k) $('#vqz').hidden = false; });
+}
+function guardaQuiz() { E.qz[Q.k] = Q.s; salva(); }
+function proxima(i) { var n = Q.ps.length, j, k; for (k = 1; k <= n; k++) { j = (i + k) % n; if (Q.s.r[Q.ps[j].id] == null) return j; } return n; } /* a próxima sem resposta; se não há, o resultado */
+function doVerso(r) { return '<a class="r" href="' + (Q.k[0] === 't' && verso[r] ? '#' + PX + 't' + uni(r).n + '-' + r.replace(':', '-') : pr(r)) + '">' + r + '</a>'; }
+function lista(a) { return a.join(', ').replace(/, ([^,]*)$/, ' e $1'); }
+function marcasQuiz() {
+  $('.qzm').innerHTML = Q.ps.map(function (p, i) { var a = Q.s.r[p.id], n = a == null ? -1 : nota(p, a); return '<li><button type="button" data-qz="i' + i + '" class="' + (n < 0 ? '' : 'q' + n) + (i === Q.i ? ' on' : '') + '"' + (i === Q.i ? ' aria-current="step"' : '') + ' aria-label="Pergunta ' + (i + 1) + (n < 0 ? '' : ', ' + JUIZO[n]) + '"><i>' + (n < 0 ? i + 1 : risco(n)) + '</i></button></li>'; }).join('');
+}
+/* desenha a pergunta i, respondida ou não; depois da última, o resultado */
+function pintaQuiz(i) {
+  var n = Q.ps.length; Q.i = i; Q.t = []; Q.l = 0; marcasQuiz(); if (i >= n) return resultado(); var p = Q.ps[i], a = Q.s.r[p.id]; Q.o = sorte(p); if (p.f === 'p') Q.t = p.o.map(function () { return -1; }); corpoQuiz(p, a);
+}
+function corpoQuiz(p, a) {
+  var h = '<p class="qzi">Pergunta ' + (Q.i + 1) + ' de ' + Q.ps.length + '<span>' + PEDE[p.f] + '</span></p><h3 class="qzq" tabindex="-1">' + p.q + '</h3>' + (p.c ? '<blockquote class="qza">' + p.c + '</blockquote>' : '') + (p.f === 'v' ? '<p class="qzx">Texto: está escrito no capítulo. Tradição: foi contado ou ensinado depois, por judeus ou cristãos. Hipótese: é proposta de estudiosos, e ainda se discute.</p>' : '');
+  h += { e: telaEscolha, t: telaFrases, v: telaFrases, o: telaOrdem, p: telaPares }[p.f](p, a);
+  if (a != null) { var x = nota(p, a), c = acertos(p, a), j = proxima(Q.i), nl = p.f === 'e' ? ['Não é essa.', '', 'Certo.'] : ['Ainda não: ' + c + ' de ' + p.o.length + '.', 'Quase: ' + c + ' de ' + p.o.length + '.', 'Certo, tudo no lugar.'];
+    h += '<div class="qzr q' + x + '" tabindex="-1"><b class="qzv">' + risco(x) + nl[x] + '</b><p>' + p.x + '</p><p class="qzl">' + (Q.k[0] === 't' ? 'Leia de novo em ' : 'Está em ') + lista(p.v.map(doVerso)) + '.</p></div><p class="qzn"><button type="button" class="ir" data-qz="n">' + (j < Q.ps.length ? 'Próxima pergunta' : 'Ver o resultado') + '</button></p>'; }
+  $('.qzb').innerHTML = h; colore($('.qzb')); if (p.f === 'e' && a != null) $$('.qzb .lac').forEach(function (l) { l.innerHTML = p.o.filter(function (o) { return o[2]; })[0][0]; l.classList.add('ch0'); });
+}
+function telaEscolha(p, a) {
+  if (a == null) return '<ul class="qzo">' + Q.o.map(function (x, j) { return '<li><button type="button" data-qz="e' + j + '"><i>' + 'ABCD'[j] + '</i><span>' + p.o[x][0] + '</span></button></li>'; }).join('') + '</ul>';
+  return '<ul class="qzo">' + Q.o.map(function (x, j) { var o = p.o[x], eu = +a === x; return '<li class="ja' + (o[2] ? ' q2' : eu ? ' q0' : '') + (eu ? ' eu' : '') + '"><i>' + (o[2] ? risco(2) : eu ? risco(0) : 'ABCD'[j]) + '</i><div><span>' + o[0] + '</span>' + (eu || o[2] ? '<small>' + (eu ? o[2] ? 'Você acertou' : 'Sua resposta' : 'A resposta certa') + '</small>' : '') + (o[1] ? '<p>' + o[1] + '</p>' : '') + '</div></li>'; }).join('') + '</ul>';
+}
+/* cada frase é julgada sozinha, e o comentário vem na hora */
+function umaFrase(p, x, v) {
+  var o = p.o[x], feito = v != null, bom = feito && +v === o[2]; return '<li data-x="' + Q.o.indexOf(x) + '"' + (feito ? ' class="' + (bom ? 'q2' : 'q0') + '"' : '') + '><p class="fr">' + o[0] + '</p><div class="qzg" role="group" aria-label="Sua resposta">' + ROTULO[p.f].map(function (l) { var eu = feito && +v === l[0], ce = feito && l[0] === o[2], cl = ce ? 'q2' : eu ? 'q0' : ''; return feito ? '<span class="' + cl + (eu ? ' eu' : '') + '">' + (ce ? risco(2) : eu ? risco(0) : '') + l[1] + '</span>' : '<button type="button" data-qz="f' + Q.o.indexOf(x) + '.' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div>' + (feito ? '<p class="co">' + o[1] + '</p>' : '') + '</li>';
+}
+function telaFrases(p, a) { return '<ul class="qzs">' + Q.o.map(function (x) { return umaFrase(p, x, a == null ? null : a[x]); }).join('') + '</ul>'; }
+function confere(ok) { return '<p class="qzn"><button type="button" class="ir" data-qz="k"' + (ok ? '' : ' disabled') + '>Conferir</button>' + (Q.t.some(function (x) { return x >= 0; }) ? '<button type="button" class="lk" data-qz="d">Limpar</button>' : '') + '</p>'; }
+function telaOrdem(p, a) {
+  if (a == null) return '<ul class="qzo">' + Q.o.map(function (x, j) { var n = Q.t.indexOf(x) + 1; return '<li><button type="button" data-qz="o' + j + '" aria-pressed="' + (n > 0) + '"><i>' + (n || '') + '</i><span>' + p.o[x][0] + '</span></button></li>'; }).join('') + '</ul>' + confere(Q.t.length === p.o.length);
+  return '<ol class="qzo">' + p.o.map(function (o, j) { var n = a.indexOf(j); return '<li class="ja ' + (n === j ? 'q2' : 'q0') + '"><i>' + (j + 1) + '</i><div><span>' + o[0] + '</span>' + (n === j ? '' : '<small>Você pôs em ' + (n + 1) + 'º lugar</small>') + (o[1] ? '<p>' + o[1] + '</p>' : '') + '</div></li>'; }).join('') + '</ol>';
+}
+function telaPares(p, a) {
+  if (a != null) return '<ul class="qzo">' + p.o.map(function (o, j) { var b = +a[j] === j; return '<li class="ja ' + (b ? 'q2' : 'q0') + '"><i>' + risco(b ? 2 : 0) + '</i><div><b>' + o[0] + '</b><span>' + o[1] + '</span>' + (b ? '' : '<small>Você ligou a: ' + p.o[+a[j]][1] + '</small>') + (o[2] ? '<p>' + o[2] + '</p>' : '') + '</div></li>'; }).join('') + '</ul>';
+  return '<div class="qzp"><ul>' + p.o.map(function (o, j) { return '<li><button type="button" data-qz="l' + j + '" class="c' + j + (Q.t[j] >= 0 ? ' tem' : '') + '" aria-pressed="' + (Q.l === j) + '"><i>' + (j + 1) + '</i><span>' + o[0] + '</span></button></li>'; }).join('') + '</ul><ul>' + Q.o.map(function (x, j) { var n = Q.t.indexOf(x); return '<li><button type="button" data-qz="p' + j + '"' + (n >= 0 ? ' class="tem c' + n + '"' : '') + '><i>' + (n >= 0 ? n + 1 : '') + '</i><span>' + p.o[x][1] + '</span></button></li>'; }).join('') + '</ul></div>' + confere(Q.t.every(function (x) { return x >= 0; }));
+}
+function resultado() {
+  var s = Q.s, t = placar(Q.k), n = t.n, le = Q.k[0] === 't', m = +Q.k.slice(1), f = t.c / n, er = Q.ps.filter(function (p) { return nota(p, s.r[p.id]) < 2; }), h = '', r0 = le ? D.tex[m - 1].p[0][0][0] : 0;
+  h += '<div class="qzf"><div class="qzz"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/>' + (t.c ? '<circle cx="60" cy="60" r="52" class="ar" pathLength="100" style="--p:' + (f * 100).toFixed(1) + '"/>' : '') + '</svg><b>' + t.c + '<small>de ' + n + '</small></b></div><div><h3 class="qzq" tabindex="-1">' + (f === 1 ? 'Você acertou todas' : t.c ? 'Você acertou ' + t.c + ' de ' + n : 'Desta vez, nenhuma') + '</h3><p>' + (f === 1 ? (le ? 'Você leu com atenção, e o texto ficou.' : 'Os passos do capítulo ficaram ligados na sua cabeça.') : f >= .7 ? 'Foi muito bem. Falta pouco para fechar.' : f >= .4 ? 'Uma boa parte já ficou. O resto está nos versículos abaixo.' : (le ? 'Este texto pede' : 'Este capítulo pede') + ' mais uma volta, e isso é normal. Comece pelos versículos abaixo.') + (t.q ? ' Em ' + (t.q === 1 ? 'uma pergunta' : t.q + ' perguntas') + ' você chegou perto.' : '') + '</p>' + (s.n && s.p != null && s.p !== t.c ? '<p>Na primeira vez foram ' + s.p + '. Agora, ' + t.c + '.</p>' : '') + '</div></div>';
+  if (er.length) h += '<div class="qze"><h4>Vale reler</h4><ul>' + er.map(function (p) { return '<li><button type="button" class="lk" data-qz="i' + Q.ps.indexOf(p) + '">' + p.q + '</button><small>' + (le ? 'Leia de novo em ' : 'Está em ') + lista(p.v.map(doVerso)) + '</small></li>'; }).join('') + '</ul></div>';
+  h += '<p class="qzn">' + (er.length ? '<button type="button" class="ir" data-qz="r">Refazer ' + (er.length === 1 ? 'a que errei' : 'as ' + er.length + ' que errei') + '</button>' : '') + '<button type="button" class="lk" data-qz="z">Começar de novo</button></p><p class="qzd">' + (le ? 'Agora que o texto está claro, dá para ir mais fundo. <a href="' + (r0.split(':')[1] === '1' ? '#' + PX + 'g' + verso[r0].n : pr(r0)) + '">Estudar esta parte a fundo</a>' : 'Agora é a sua vez de pensar. <a href="#' + PX + 'g' + m + '-d-perguntas">Perguntas para refletir, sozinho ou em grupo</a>') + '</p>';
+  $('.qzb').innerHTML = h;
+}
+/* o que está na tela não pula: a resposta tocada fica onde o dedo está, e a explicação aparece logo abaixo */
+function fechaPergunta(p, a, b) {
+  var y = b.closest('li') && p.f !== 'o' && p.f !== 'p' ? b.closest('li').getBoundingClientRect().top : null, x = b.closest('li') && b.closest('li').dataset.x; Q.s.r[p.id] = a; var t = placar(Q.k); if (t.f === t.n && Q.s.p == null) Q.s.p = t.c; guardaQuiz(); marcasQuiz(); corpoQuiz(p, a);
+  var e = p.f === 'e' ? $('.qzo .eu') : x != null ? $('.qzs [data-x="' + x + '"]') : null, r = $('.qzr'), d; r.focus({ preventScroll: true }); r.classList.add('vem');
+  if (e && y != null) { d = e.getBoundingClientRect().top - y; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: 'instant' }); d = Math.min(r.getBoundingClientRect().bottom - innerHeight + 90, e.getBoundingClientRect().top - 130); if (d > 0) desliza(d); } else topoQuiz();
+}
+function topoQuiz() { var y = $('.qzc').getBoundingClientRect().top - ($('.cbar') ? 122 : 74); if (y < 0 || y > innerHeight * .5) desliza(y); }
+/* desliza a página até a explicação, e para na hora se a pessoa rolar ou tocar num link: o deslizar do navegador não para, e desfazia a ida ao versículo */
+var dzl = 0;
+function desliza(d) {
+  if (suave() !== 'smooth') return scrollBy({ top: d, behavior: 'instant' });
+  var y = scrollY, u = y, t0 = 0, id = ++dzl;
+  requestAnimationFrame(function passo(t) { if (id !== dzl || Math.abs(scrollY - u) > 3) return; t0 = t0 || t; var f = Math.min(1, (t - t0) / 340); scrollTo({ top: y + d * (1 - Math.pow(1 - f, 3)), behavior: 'instant' }); u = scrollY; if (f < 1) requestAnimationFrame(passo); });
+}
+function refoca(b) { var s = b.dataset.qz, n = $('.qzb [data-qz="' + s + '"]') || $('.qzb .ir:not([disabled])'); if (n) n.focus({ preventScroll: true }); }
+function responde(b) {
+  var d = b.dataset.qz, c = d[0], v = d.slice(1), p = Q.ps[Q.i], x, i;
+  if (c === 'i' || c === 'n') { pintaQuiz(c === 'i' ? +v : proxima(Q.i)); topoQuiz(); $('.qzq').focus({ preventScroll: true }); return; }
+  if (c === 'r' || c === 'z') { Q.s.n = (Q.s.n || 0) + 1; Q.ps.forEach(function (q) { if (c === 'z' || nota(q, Q.s.r[q.id]) < 2) delete Q.s.r[q.id]; }); guardaQuiz(); pintaQuiz(proxima(-1)); topoQuiz(); $('.qzq').focus({ preventScroll: true }); return; }
+  if (c === 'e') return fechaPergunta(p, '' + Q.o[+v], b);
+  if (c === 'f') { v = v.split('.'); x = Q.o[+v[0]]; Q.t[x] = +v[1]; for (i = 0; i < p.o.length && Q.t[i] != null; i++); if (i === p.o.length) return fechaPergunta(p, Q.t.join(''), b); var li = b.closest('li'), t = document.createElement('ul'); t.innerHTML = umaFrase(p, x, Q.t[x]); t = t.firstChild; li.replaceWith(t); colore(t); t.classList.add('vem'); var s = $('button', t.nextElementSibling || t.parentNode); if (s) s.focus({ preventScroll: true }); return; }
+  if (c === 'o') { x = Q.o[+v]; i = Q.t.indexOf(x); if (i >= 0) Q.t.splice(i, 1); else Q.t.push(x); }
+  if (c === 'l') { Q.l = +v; Q.t[Q.l] = -1; }
+  if (c === 'p') { x = Q.o[+v]; i = Q.t.indexOf(x); if (i >= 0) { Q.t[i] = -1; Q.l = i; } else { if (Q.l < 0) Q.l = Q.t.indexOf(-1); Q.t[Q.l] = x; i = Q.t.indexOf(-1, Q.l); Q.l = i < 0 ? Q.t.indexOf(-1) : i; } }
+  if (c === 'd') { Q.t = p.f === 'p' ? p.o.map(function () { return -1; }) : []; Q.l = 0; }
+  if (c === 'k') return fechaPergunta(p, Q.t.join(''), b);
+  corpoQuiz(p, null); refoca(b);
+}
+/* quem sai do quiz para reler um versículo tem como voltar */
+/* o caminho de volta: aparece quando o quiz sai da tela por causa de um link dele, e some quando ele volta */
+function noQuiz() { var r = $('#quiz') && $('#quiz').getBoundingClientRect(); return !!r && r.bottom > 0 && r.top < innerHeight * .4; }
+function voltaQuiz(k) { var a = $('#vqz'); a.hidden = !k || noQuiz(); a.dataset.k = k; a.dataset.f = ''; if (!k) return; a.href = '#' + PX + k + '-quiz'; setTimeout(function () { if (a.dataset.k === k && !noQuiz()) { a.dataset.f = 1; a.hidden = false; } }, 320); }
+function vaiQuiz() { var e = $('#quiz'); if (e) e.scrollIntoView(); }
+
 /* monta as figuras que estão dentro de "raiz" e devolve o que as desliga */
 function figuras(raiz) { var o = []; $$('.fig', raiz).forEach(function (el) { var f = window.FIG[el.dataset.fig]; if (!f) return; try { var g = f(el); if (typeof g === 'function') o.push(g); } catch (e) { console.error(e); el.remove(); } }); return o; }
 var limpa = [], obs = null;
@@ -309,13 +409,13 @@ function rota(ev) {
   var h = location.hash.slice(1), m, st = ev && ev.type === 'popstate' ? ev.state : ev === 'inicio' ? history.state : null, volta = st && st.y != null; if (ev && ev.type === 'popstate') { fechaPalavra(); }
   $('#ajustes').hidden = true; fechaBusca(); fechaFio(); fechaObra();
   var lm = /^([a-z]{2})(?:\/(.*))?$/.exec(h), bk = lm && lm[1] !== 'gn' && TUDO.hasOwnProperty(lm[1]) ? lm[1] : 'gn'; if (bk !== 'gn') h = lm[2] || ''; usaLivro(bk);
-  if ((m = /^g(\d+)(?:-(\d+)-(\d+)|-d-([a-z]+))?$/.exec(h)) && cap[+m[1]]) {
+  if ((m = /^g(\d+)(?:-(\d+)-(\d+)|-d-([a-z]+)|-(quiz))?$/.exec(h)) && cap[+m[1]]) {
     var n = +m[1];
     if (atual !== 'g' + n) { troca('g' + n); capitulo(n); if (!m[2] && !m[4]) scrollTo(0, 0); }
-    else if (!m[2] && !m[4] && !volta) scrollTo(0, 0);
+    else if (!m[2] && !m[4] && !m[5] && !volta) scrollTo(0, 0);
     if (m[4]) mostraLente(m[4]);
-    if (volta) retoma(st); else if (buscaAlvo) achaTrecho(); else if (m[2]) setTimeout(function () { vaiVerso(m[2] + ':' + m[3]); }, 40); else if (m[4]) setTimeout(function () { $('#dossie').scrollIntoView(); }, 40);
-  } else if ((m = /^t(\d+)(?:-(\d+)-(\d+))?$/.exec(h)) && D.tex[m[1] - 1]) { if (atual !== 't' + m[1]) { troca('t' + m[1]); textoCorrido(+m[1]); if (!m[2]) scrollTo(0, 0); } if (volta) retoma(st); else { var tv = m[2] && $('#t' + m[2] + '-' + m[3]); if (tv && tv !== $('.vt')) { tv.scrollIntoView({ block: 'center' }); tv.classList.remove('lz'); void tv.offsetWidth; tv.classList.add('lz'); } else scrollTo(0, 0); }
+    if (volta) retoma(st); else if (buscaAlvo) achaTrecho(); else if (m[5]) setTimeout(vaiQuiz, 40); else if (m[2]) setTimeout(function () { vaiVerso(m[2] + ':' + m[3]); }, 40); else if (m[4]) setTimeout(function () { $('#dossie').scrollIntoView(); }, 40);
+  } else if ((m = /^t(\d+)(?:-(\d+)-(\d+)|-(quiz))?$/.exec(h)) && D.tex[m[1] - 1]) { if (atual !== 't' + m[1]) { troca('t' + m[1]); textoCorrido(+m[1]); if (!m[2]) scrollTo(0, 0); } if (volta) retoma(st); else if (m[4]) setTimeout(vaiQuiz, 40); else { var tv = m[2] && $('#t' + m[2] + '-' + m[3]); if (tv && tv !== $('.vt')) { tv.scrollIntoView({ block: 'center' }); tv.classList.remove('lz'); void tv.offsetWidth; tv.classList.add('lz'); } else scrollTo(0, 0); }
   } else if ((m = /^origem(?:-([a-z]+))?$/.exec(h))) { if (atual !== 'origem') { troca('origem'); origem(); } if (m[1]) mostraLente(m[1]); if (volta) retoma(st); else if (buscaAlvo) achaTrecho(); else scrollTo(0, 0); }
   else if (h === 'lexico') { if (atual !== h) { troca(h); lexico(); } if (volta) retoma(st); else scrollTo(0, 0); }
   else { if (atual !== 'inicio') { troca('inicio'); inicio(); } var e = h && document.getElementById(h); if (volta) retoma(st); else if (e) e.scrollIntoView(); else scrollTo(0, 0); }
@@ -377,6 +477,7 @@ $('.fx').addEventListener('click', fechaPalavra);
 
 document.addEventListener('click', function (e) {
   var b;
+  if ((b = e.target.closest('[data-qz]'))) { fechaPalavra(); responde(b); return; }
   if ((b = e.target.closest('[data-w]'))) { var p = b.dataset.w.split('/'), w = D.heb[p[0]][+p[1]], m = w[2].filter(function (i) { return D.lex[i]; }); fechaPalavra(); if (b.closest('.he')) b.classList.add('on'); abrePalavra(m[m.length - 1], p[0], +p[1], b); return; }
   if ((b = e.target.closest('[data-op]'))) { var op = b.dataset.op, li2 = b.getAttribute('aria-pressed') !== 'true'; S[op] = li2 ? 'sim' : 'nao'; salva(); b.setAttribute('aria-pressed', li2); ancora(function () { $('.corr').classList.toggle({ nv: 'semn', ho: 'comh', se: 'sems' }[op], op === 'ho' ? li2 : !li2); }); return; }
   if ((b = e.target.closest('[data-ch]'))) { e.preventDefault(); fechaPalavra(); abreChave(b.dataset.ch, b); return; }
@@ -386,7 +487,7 @@ document.addEventListener('click', function (e) {
   if ((b = e.target.closest('[data-fio]'))) { abreFio(b.dataset.fio); return; }
   if ((b = e.target.closest('[data-mao]'))) { var ab = $('#mao').classList.toggle('ab'); b.setAttribute('aria-expanded', ab); return; }
   if ((b = e.target.closest('[data-obra]')) || (b = e.target.closest('.obra img'))) { abreObra(b.dataset.obra ? ARQ('img/' + b.dataset.obra + '.jpg') : b.dataset.arq ? ARQ(b.dataset.arq) : b.getAttribute('src'), b.alt || ($('.capa .arte') || {}).alt); return; }
-  if ((b = e.target.closest('a[href^="#"]')) && !b.dataset.s && !b.dataset.c) { if (b.dataset.lem) lemaAlvo = b.dataset.lem; if (b.dataset.ach) achAlvo = b.dataset.ach; if (!b.closest('#pal') || innerWidth < 1200) fechaPalavra(); guarda(); if (b.getAttribute('href') === (location.hash || '#')) { e.preventDefault(); rota(); } return; }
+  if ((b = e.target.closest('a[href^="#"]')) && !b.dataset.s && !b.dataset.c) { var dq = Q && (b.closest('#quiz') || b.closest('#pal') && $('#pal').dataset.q); if (dq && b.closest('.qzd')) dq = 0; voltaQuiz(dq ? Q.k : ''); if (b.dataset.lem) lemaAlvo = b.dataset.lem; if (b.dataset.ach) achAlvo = b.dataset.ach; if (!b.closest('#pal') || innerWidth < 1200) fechaPalavra(); guarda(); if (b.getAttribute('href') === (location.hash || '#')) { e.preventDefault(); rota(); } return; }
   if ((b = e.target.closest('.gx i'))) { mostraLivro(b); return; }
   if ((b = e.target.closest('[data-p]'))) { if (!b.closest('#pal')) fechaPalavra(); abrePassagem(b.dataset.p, b); return; }
   if ((b = e.target.closest('[data-l]'))) { abrePalavra(b.dataset.l, null, null, b); return; }

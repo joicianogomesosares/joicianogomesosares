@@ -1,7 +1,7 @@
 """Monta o site em site/dist/ (index.html + img/ + fonts/), com todos os livros da tabela LIVROS de comum.py.
 
-De cada livro lê, na pasta dele (genesis/estudo, apocalipse/estudo), NN.md (texto e comentário), NN-dossie.md (dossiês), lexico.txt e livro.txt
-(os dizeres da entrada), e o texto original em site/dados/. Uso: python3 site/tools/build.py
+De cada livro lê, na pasta dele (genesis/estudo, apocalipse/estudo), NN.md (texto e comentário), NN-dossie.md (dossiês), quiz/ (as perguntas da leitura
+e do estudo), lexico.txt e livro.txt (os dizeres da entrada), e o texto original em site/dados/. Uso: python3 site/tools/build.py
 Com --confere, só diz o que falta e não monta nada (--confere 21 olha também o capítulo 21 do Gênesis, se ele estiver em preparo; --confere ap2, o 2 do Apocalipse).
 
 Tudo o que é de um capítulo só fica no arquivo dele. O cabeçalho de NN.md tem:
@@ -13,7 +13,7 @@ Tudo o que é de um capítulo só fica no arquivo dele. O cabeçalho de NN.md te
   preparo: sim   (só enquanto o capítulo está sendo escrito: ele fica guardado, mas fora do site)
 Se algo faltar ou não bater, o site não é montado, e cada linha ERRO diz o quê e onde.
 """
-import base64, collections, glob, html, json, os, re, shutil, sys
+import base64, collections, glob, hashlib, html, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import grego, hebraico
 from comum import LIVRO, LIVROS, ROOT, SITE, dado, pasta, rd
@@ -485,6 +485,65 @@ def texto():
     if todos != list(HEB): errors.append('texto.txt não tem os mesmos versículos do original, na mesma ordem')
     return out
 
+# ------------------------------------------------------------- os quizzes: um depois de cada texto da leitura, outro depois do estudo de cada capítulo
+PERG = {'escolha': 'e', 'texto': 't', 'vozes': 'v', 'ordem': 'o', 'pares': 'p'}
+QTAS = {'e': (3, 4), 't': (4, 6), 'v': (4, 6), 'o': (4, 6), 'p': (3, 5)}   # quantas respostas, frases, itens ou pares cabem numa pergunta
+VOZ = {'texto': 0, 'tradição': 1, 'hipótese': 2}   # de quem é a voz: está escrito, a tradição conta, os estudiosos propõem
+def solto(t):
+    """texto que se lê antes de responder: sem link nenhum. {bara|1254} vira as letras do original com a leitura ao lado, e _____ vira a lacuna da frase"""
+    def f(m):
+        if m.group(1) not in occ: errors.append('quiz: raiz que não aparece nos capítulos prontos: {%s|%s}' % (m.group(2), m.group(1)))
+        return '<span class="pa" data-k="%s"><b lang="%s">%s</b> <em>%s</em></span>' % (m.group(1), LV['lingua'], STRONG.get(m.group(1), ''), m.group(2).replace("'", '’'))
+    return re.sub('\x11(\\d+)\x12([^\x13]+)\x13', f, inline(re.sub(r'\{([^|{}#]+)\|(\d+)\}', lambda m: '\x11%s\x12%s\x13' % (m.group(2), m.group(1)), t), False)).replace('_____', '<i class="lac"></i>')
+
+def perguntas(arq, meus, uni=None):
+    """quiz/leitura-NN.txt e quiz/estudo-NN.txt -> as perguntas, na ordem do arquivo. meus: os versículos do texto ou do capítulo; uni: versículo -> número do texto, para os links da leitura não saírem dela"""
+    out, vistos = [], set(); nome = os.path.basename(arq)[:-4]
+    leva = (lambda h: re.sub(r'(<a class="r" data-v="(\d+:\d+)" href="#%s)g\d+-' % PX, lambda m: '%st%d-' % (m.group(1), uni[m.group(2)]), h)) if uni else (lambda h: h)
+    for bl in re.split(r'^\? ', '\n'.join(l for l in rd(arq).split('\n') if not l.startswith('#')), flags=re.M)[1:]:
+        ls = [l.strip() for l in bl.split('\n') if l.strip()]; tipo, _, vs = [x.strip() for x in ls[0].partition('|')]; f = PERG.get(tipo); q, cit, x, o = [], [], [], []
+        e = lambda m: errors.append('quiz %s, "%s": %s' % (nome, ' '.join(q)[:60], m))
+        for l in ls[1:]:
+            c, r = l[:2], l[2:].strip(); n = re.match(r'(\d)\. (.+)$', l); z = f == 'v' and re.match('(%s): (.+)$' % '|'.join(VOZ), l)
+            if c == '> ': cit.append(solto(r))
+            elif c == '= ': x.append(leva(inline(r)))
+            elif x: x[-1] += ' ' + leva(inline(l))
+            elif c in ('+ ', '- ') and f in ('e', 't'): a, _, b = r.partition(' | '); o.append([solto(a.strip()), leva(inline(b.strip())), int(c == '+ ')])
+            elif n and f == 'o': a, _, b = n.group(2).partition(' | '); o.append([solto(a.strip()), leva(inline(b.strip()))]); e('itens fora da ordem') if int(n.group(1)) != len(o) else None
+            elif c == '* ' and f == 'p' and ' = ' in r: a, b = r.split(' = ', 1); b, _, d = b.partition(' | '); o.append([solto(a.strip()), solto(b.strip()), leva(inline(d.strip()))])
+            elif z: a, _, b = z.group(2).partition(' | '); o.append([solto(a.strip()), leva(inline(b.strip())), VOZ[z.group(1)]])
+            elif not o and c not in ('+ ', '- ', '* '): q.append(l)
+            else: e('linha que não entendi: ' + l[:60])
+        vs = [v.strip() for v in vs.split(',') if v.strip()]
+        if not f: e('tipo de pergunta "%s" (há %s)' % (tipo, ', '.join(PERG))); continue
+        if not q or not x: e('falta a pergunta ou a explicação (linha "= ")')
+        if not vs or [v for v in vs if v not in HEB] or vs[0] not in meus: e('diga, depois de "|", o versículo em que está a resposta, e o primeiro tem de ser daqui: ' + (', '.join(vs) or 'nenhum'))
+        if not QTAS[f][0] <= len(o) <= QTAS[f][1]: e('tem %d respostas, e cabem de %d a %d' % (len(o), *QTAS[f]))
+        for i in range(2 if f == 'p' else 1):
+            if len({re.sub(r'\W+', ' ', re.sub(r'<[^>]+>', '', y[i]).lower()).strip() for y in o}) != len(o): e('resposta repetida')
+        if f == 'e' and sum(y[2] for y in o) != 1: e('uma, e só uma, resposta certa (linha "+ ")')
+        if f == 't' and len({y[2] for y in o}) != 2: e('precisa de frases que estão no texto e de frases que não estão')
+        if f == 'v' and len({y[2] for y in o}) < 2: e('precisa de duas vozes diferentes, pelo menos')
+        if f in 'etv' and [y for y in o if not y[1] and not (f == 'e' and y[2])]: e('resposta sem o porquê, depois de " | "')
+        for y in o:   # frase inteira leva ponto; resposta curta, não
+            if bool(re.search(r'[.!?…]["”»)*]*$', re.sub(r'<[^>]+>', '', y[0]))) != (f in 'tv') and not re.search(r'[?!”"]$', re.sub(r'<[^>]+>', '', y[0])): e('ponto final %s: %s' % ('que falta' if f in 'tv' else 'que sobra', re.sub(r'<[^>]+>', '', y[0])[:50]))
+        if 'class="lac"' in ''.join(cit + q) and f != 'e': e('lacuna (_____) só em pergunta de escolha')
+        k = hashlib.sha1(json.dumps([f, q, [y[0] for y in o]], ensure_ascii=False).encode()).hexdigest()[:6]   # pergunta reescrita é pergunta nova: a resposta guardada no aparelho deixa de valer
+        if k in vistos: e('pergunta repetida')
+        vistos.add(k); out.append({'id': k, 'f': f, 'q': solto(' '.join(q)), 'c': '<br>'.join(cit), 'v': vs, 'o': o, 'x': ' '.join(x)})
+    if not out: errors.append('quiz %s: nenhuma pergunta' % nome)
+    return out
+
+def quizzes(caps, tex):
+    """{'t1': perguntas do texto 1 da leitura, 'g1': perguntas do estudo do capítulo 1, …}"""
+    out, sem = {}, []; uni = {v[0]: u['n'] for u in tex for p in u['p'] for v in p}
+    for k, n, meus in [('leitura', u['n'], {v[0] for p in u['p'] for v in p}) for u in tex] + [('estudo', c['n'], {v[0] for s in c['cenas'] for v in s['v']}) for c in caps]:
+        p = os.path.join(EST, 'quiz', '%s-%02d.txt' % (k, n)); CAP[0] = n if k == 'estudo' else 0
+        if os.path.exists(p): out[('t' if k == 'leitura' else 'g') + str(n)] = perguntas(p, meus, uni if k == 'leitura' else None)
+        else: sem.append('%s %d' % (k, n))
+    if sem: print('aviso: ainda sem quiz em %s: %s' % (LV['nome'], ', '.join(sem)))
+    return out
+
 def espelha(vai, dist):
     """deixa a pasta do site pronto só com estes arquivos (e o index.html), copiando apenas o que mudou"""
     for r, a in vai.items():
@@ -535,7 +594,7 @@ def monta(b):
         if k not in LEX: errors.append('fora do léxico: ' + k); LEX[k] = ('', '')
     for d in d0:
         if d['id'] == 'arqueologia': d['h'] += '<h4>As %d peças do estudo, da mais antiga à mais nova</h4><p>Toque numa peça para abri-la ao lado do versículo. Cada uma diz o que mostra, o que não prova e de onde veio a informação. A pesquisa foi feita com ajuda de inteligência artificial, a partir das fontes indicadas. Antes de citar uma delas num trabalho, confira a fonte.</p><ol class="lt">%s</ol>' % (len(ACH), ''.join('<li><span>%s</span><a data-ach="%s" href="#%sg%d-%s"><b>%s</b> %s %s</a></li>' % (a['d'], a['v'], PX, page_of(a['v']), a['v'].replace(':', '-'), a['t'], LV['nome'], a['v']) for a in sorted(ACH, key=lambda a: a['ano'])))
-    tex = texto()
+    tex = texto(); qz = quizzes(caps, tex)
     for k in sorted(USADAS):
         if k.split(':')[0] not in PASC: errors.append('capítulo citado sem estudo: ' + k)
         elif ':' in k and k not in PASV: errors.append('versículo citado sem estudo: ' + k)
@@ -550,8 +609,8 @@ def monta(b):
         if k in ORI: PASV[k].append(ORI[k])
     lv = vestibulo(); lex = {k: [LEX[k][0], LEX[k][1], STRONG.get(k, ''), v] + bib.get(k, ['', [], []]) + [B['h'].get(k, [])] for k, v in occ.items()}
     pre = {k: LEX[k][0] for k in LEX if not k.isdigit()}
-    data = {'lv': lv, 'caps': caps, 'origem': {'title': m0['title'], 'thesis': m0['thesis'], 's': d0}, 'heb': HEB, 'lex': lex, 'pre': pre, 'liv': B['livros'], 'gr': B['g'], 'pas': PASC, 'pav': PASV, 'tex': tex, 'ch': CHAVES}
-    for k in ('caps', 'origem', 'pas', 'pav', 'tex', 'ch'): data[k] = junta(data[k])
+    data = {'lv': lv, 'caps': caps, 'origem': {'title': m0['title'], 'thesis': m0['thesis'], 's': d0}, 'heb': HEB, 'lex': lex, 'pre': pre, 'liv': B['livros'], 'gr': B['g'], 'pas': PASC, 'pav': PASV, 'tex': tex, 'ch': CHAVES, 'qz': qz}
+    for k in ('caps', 'origem', 'pas', 'pav', 'tex', 'ch', 'qz'): data[k] = junta(data[k])
     # os filmes: "c1" e "livro" são do Gênesis; "apc1" é o do capítulo 1 do Apocalipse
     fj = os.path.join(SITE, 'video', 'filmes.json'); F = json.loads(rd(fj)) if os.path.exists(fj) else {}; z = PX.strip('/')
     data['film'] = {k[len(z):]: dict(f, a=k) if z else f for k, f in F.items() if (k.startswith(z) if z else not any(k.startswith(x) for x in LIVROS if x != 'gn'))}
