@@ -13,6 +13,11 @@ PLANOS = os.path.join(ROOT, LV['pasta'], 'planos'); VAZIO = '(preencher)'
 git = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
 
+def quando(p):
+    """a última vez que o arquivo mudou: a data dele, se tem mudança por guardar; senão, a do último commit que mexeu nele"""
+    r = os.path.relpath(p, ROOT); return os.path.getmtime(p) if git('status', '--porcelain', '--', r) else float(git('log', '-1', '--format=%ct', '--', r) or 0)
+
+
 def semente(n):
     """a linha do capítulo na tabela de sementes do ROTEIRO (parte 16), se houver"""
     if LIVRO != 'gn': return []
@@ -76,11 +81,14 @@ def etapas(n):
     tx = rd(os.path.join(EST, 'texto.txt')) if os.path.exists(os.path.join(EST, 'texto.txt')) else ''; L = [v for v in vs if not re.search(r'^%s ' % v, tx, re.M)]; S = [v for v in vs if not re.search(r'^~ %s \|' % v, tx, re.M)]; ds = os.path.join(EST, p2 + '-dossie.md'); nd = len(re.findall(r'^# [a-z]+ \|', rd(ds), re.M)) if os.path.exists(ds) else 0; na = sum(v in vs for v in achados()); fj = os.path.join(SITE, 'video', 'filmes.json')
     art = C['meta'].get('art', '').split('|')[0].strip(); fal = [x for x, y in (('leitura (texto.txt): %d versículos' % len(L), L), ('frase "~" de %d versículos' % len(S), S), ('dossiê: só %d seções' % nd, nd < 9), ('achados: só %d' % na, na < 1), ('pintura de abertura', not os.path.exists(os.path.join(SITE, 'img', art + '.jpg')))) if y]
     E.append(('em volta do texto: leitura, sentidos, dossiê, achados, pintura', not fal, '; '.join(fal) or '%d seções no dossiê, %d achados' % (nd, na), 'ROTEIRO, parte 8'))
+    from quiz import do_capitulo
+    qz = do_capitulo(n); fq = ['%s: %s' % (a, '; '.join(i for i, _, o in R if not o) if Q else 'ainda não existe') for a, _, Q, R in qz if not Q or any(not o for _, _, o in R)]; velho = not fq and quando(md) > quando(qz[-1][1])
+    E.append(('quiz depois da leitura e quiz depois do estudo', not fq, ' / '.join(fq)[:260] or '%d perguntas%s' % (sum(len(Q) for _, _, Q, _ in qz), '. O estudo mudou depois delas: releia o quiz e veja se tudo ainda vale' if velho else ''), 'releia a leitura e o estudo como estão agora, escreva em %s/estudo/quiz/ (ROTEIRO, parte 20) e rode python3 site/tools/quiz.py %s' % (LV['pasta'], cn)))
     if not (os.path.exists(fj) and PRE + 'c%d' % n in json.loads(rd(fj))): E.append(('vídeo do capítulo', None, 'ainda não tem', 'filmes/README.md (pode ficar por último)'))
     r = cham('build.py', '--confere', str(n)); er = [l[5:] for l in r.stdout.split('\n') if l.startswith('ERRO ')]; E.append(('notas das passagens, léxico e formatos', not r.returncode, ' / '.join(er[:3])[:260] + (' … e mais %d' % (len(er) - 3) if len(er) > 3 else ''), 'python3 site/tools/build.py --confere %s mostra tudo o que falta (ROTEIRO, partes 8 e 10)' % cn))
     r = cham('regua.py', str(n)); m = re.search(r'FALTAM (\d+)', r.stdout); E.append(('régua: tão bom quanto o modelo', not r.returncode, 'faltam %s itens' % m.group(1) if m else '', 'python3 site/tools/regua.py ' + cn))
     if C['meta'].get('preparo'): E.append(('no site', False, 'está em preparo', 'apague a linha "preparo: sim" do cabeçalho de %s/estudo/%s.md: o capítulo passa a fazer parte do site' % (LV['pasta'], p2)))
-    ca = os.path.join(TRAB, 'conferencia', PRE + p2 + '.ok'); alvo = max(mt(x) for x in (md, ds, os.path.join(EST, 'texto.txt'), os.path.join(EST, 'lexico.txt'), os.path.join(EST, 'achados.txt'))); E.append(('conferência completa', mt(ca) > alvo, 'nunca rodou aqui' if not mt(ca) else '' if mt(ca) > alvo else 'o texto mudou depois da última', 'python3 site/tools/confere_tudo.py %s, e leia todas as folhas de fotos, do começo ao fim' % cn))
+    ca = os.path.join(TRAB, 'conferencia', PRE + p2 + '.ok'); alvo = max(mt(x) for x in (md, ds, os.path.join(EST, 'texto.txt'), os.path.join(EST, 'lexico.txt'), os.path.join(EST, 'achados.txt'), *[q[1] for q in qz])); E.append(('conferência completa', mt(ca) > alvo, 'nunca rodou aqui' if not mt(ca) else '' if mt(ca) > alvo else 'o texto mudou depois da última', 'python3 site/tools/confere_tudo.py %s, e leia todas as folhas de fotos, do começo ao fim' % cn))
     su = git('status', '--porcelain'); at = git('rev-list', '--count', '@{u}..HEAD'); E.append(('guardado no projeto (commit e push)', not su and at in ('0', ''), '%d arquivos por guardar' % len(su.split('\n')) if su else '%s commits por enviar' % at if at not in ('0', '') else '', 'ROTEIRO, parte 11: commit, push, página e aviso'))
     return E
 

@@ -5,7 +5,7 @@ O versículo 2 dá a lista do que faltava à terra. Ligue cada palavra à falta 
 * {hoshekh|2822} = Está escuro | Riscado no primeiro dia, quando a luz chega e a noite ganha horário (1:5).
 * {tehom|8415} = Há água por todo lado | Metade se resolve no segundo dia, com o céu. A outra metade, no terceiro, quando o mar ganha praia (1:9).
 * {tohu|8414} = Não há chão em que se apoiar | Riscado no terceiro dia: o chão aparece e fica verde (1:12).
-* {vohu|922} = Não há ninguém | Começa a mudar no quinto dia e se resolve no sexto (1:27).
+* {vohu|922|בֹהוּ} = Não há ninguém | Começa a mudar no quinto dia e se resolve no sexto (1:27).
 = Esta lista é o mapa do capítulo. A pergunta certa sobre o versículo 2 é se alguém poderia morar ali. Os seis dias respondem, tirando uma falta de cada vez, e Isaías resume: Deus formou a terra "para ser habitada" (Is 45:18).
 
 ? escolha | 1:1, 1:21, 1:27

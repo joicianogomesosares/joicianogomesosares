@@ -490,11 +490,11 @@ PERG = {'escolha': 'e', 'texto': 't', 'vozes': 'v', 'ordem': 'o', 'pares': 'p'}
 QTAS = {'e': (3, 4), 't': (4, 6), 'v': (4, 6), 'o': (4, 6), 'p': (3, 5)}   # quantas respostas, frases, itens ou pares cabem numa pergunta
 VOZ = {'texto': 0, 'tradição': 1, 'hipótese': 2}   # de quem é a voz: está escrito, a tradição conta, os estudiosos propõem
 def solto(t):
-    """texto que se lê antes de responder: sem link nenhum. {bara|1254} vira as letras do original com a leitura ao lado, e _____ vira a lacuna da frase"""
+    """texto que se lê antes de responder: sem link nenhum. {bara|1254} vira as letras do original com a leitura ao lado ({hithalekh|1980|הִתְהַלֵּךְ} quando a forma lida não é a do dicionário), e _____ vira a lacuna da frase"""
     def f(m):
         if m.group(1) not in occ: errors.append('quiz: raiz que não aparece nos capítulos prontos: {%s|%s}' % (m.group(2), m.group(1)))
-        return '<span class="pa" data-k="%s"><b lang="%s">%s</b> <em>%s</em></span>' % (m.group(1), LV['lingua'], STRONG.get(m.group(1), ''), m.group(2).replace("'", '’'))
-    return re.sub('\x11(\\d+)\x12([^\x13]+)\x13', f, inline(re.sub(r'\{([^|{}#]+)\|(\d+)\}', lambda m: '\x11%s\x12%s\x13' % (m.group(2), m.group(1)), t), False)).replace('_____', '<i class="lac"></i>')
+        return '<span class="pa" data-k="%s"><b lang="%s">%s</b> <em>%s</em></span>' % (m.group(1), LV['lingua'], m.group(3) or STRONG.get(m.group(1), ''), m.group(2).replace("'", '’'))
+    return re.sub('\x11(\\d+)\x12([^\x13]+)\x14([^\x13]*)\x13', f, inline(re.sub(r'\{([^|{}#]+)\|(\d+)(?:\|([^|{}]+))?\}', lambda m: '\x11%s\x12%s\x14%s\x13' % (m.group(2), m.group(1), m.group(3) or ''), t), False)).replace('_____', '<i class="lac"></i>')
 
 def perguntas(arq, meus, uni=None):
     """quiz/leitura-NN.txt e quiz/estudo-NN.txt -> as perguntas, na ordem do arquivo. meus: os versículos do texto ou do capítulo; uni: versículo -> número do texto, para os links da leitura não saírem dela"""
@@ -542,6 +542,8 @@ def quizzes(caps, tex):
         if os.path.exists(p): out[('t' if k == 'leitura' else 'g') + str(n)] = perguntas(p, meus, uni if k == 'leitura' else None)
         else: sem.append('%s %d' % (k, n))
     if sem: print('aviso: ainda sem quiz em %s: %s' % (LV['nome'], ', '.join(sem)))
+    sobra = [f for f in sorted(os.listdir(os.path.join(EST, 'quiz'))) if f.endswith('.txt') and not (re.match(r'(leitura|estudo)-\d\d\.txt$', f) and ('t' if f[0] == 'l' else 'g') + str(int(f[-6:-4])) in out)] if os.path.isdir(os.path.join(EST, 'quiz')) else []
+    if sobra: print('aviso: quiz que ainda não aparece no site (capítulo em preparo, ou nome errado): ' + ', '.join(sobra))
     return out
 
 def espelha(vai, dist):

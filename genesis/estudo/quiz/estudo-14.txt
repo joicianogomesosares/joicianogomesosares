@@ -34,7 +34,7 @@ hipótese: O narrador copiou um documento antigo. | Notas como "que é o mar do 
 = Pode ser também que fossem trezentos e dezoito homens. O livro que dedica tantas linhas aos nomes dos reis não gasta um adjetivo com a vitória de Abrão.
 
 ? escolha | 14:19, 14:22
-'El era o nome do deus pai dos cananeus. O sacerdote abençoa Abrão pelo "Deus Altíssimo", *'El 'Elyon*. O que Abrão faz com esse nome?
+*'El* era o nome do deus pai dos cananeus. O sacerdote abençoa Abrão pelo "Deus Altíssimo", *'El 'Elyon*. O que Abrão faz com esse nome?
 + Repete-o, e põe na frente "o SENHOR"
 - Corrige o sacerdote na frente de todos | Ele não o corrige. A Bíblia também não.
 - Recusa a bênção, por vir de um estrangeiro | Ele a recebe, e ainda dá a décima parte de tudo (14:20).

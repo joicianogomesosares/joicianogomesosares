@@ -7,6 +7,7 @@ Este repositório guarda um estudo da Bíblia em português do Brasil, a partir 
 - Converse em português do Brasil, com palavras simples.
 - Escreva você mesmo os capítulos. Não os entregue a agentes.
 - Nunca reduza conteúdo ao atualizar: aprofunde e ligue os versículos entre si.
+- Todo capítulo tem dois quizzes, um depois da leitura e um depois do estudo (roteiro, parte 20). Mudou o texto, releia o quiz.
 - Textos em `genesis/estudo/` e `apocalipse/estudo/`, site em `site/`, vídeos em `filmes/`. `site/dist/` é gerado por `python3 site/tools/build.py` e vai junto no commit. `trabalho/` não é guardado: refaz-se com `python3 site/tools/prepara.py`.
 - O site da internet (`netlify.toml`, `netlify/`, `site/porta/`) só abre com convite. Nunca ponha `site/dist/` num endereço público, nem o segredo dos convites no repositório. Como atualizar: roteiro, parte 11.7.
 - Antes de dar por pronto: `python3 site/tools/confere_tudo.py N`, e a leitura de todas as fotos do capítulo.

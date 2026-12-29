@@ -101,7 +101,7 @@ function abreChave(k, de) {
 }
 function caminho(c) {
   if (!c.cenas.every(function (s) { return s.q; })) return '';
-  return '<nav class="cam" aria-label="O caminho deste capítulo"><h2>O caminho deste capítulo</h2><p>Cada pergunta nasce da resposta anterior.</p><ol>' + c.cenas.map(function (s, i) { return '<li><a href="#" data-s="cena' + i + '"' + ((E.lidas || {})[c.n + '.' + i] ? ' class="lida"' : '') + '><i>' + (i + 1) + '</i><span>' + s.q + '</span><small>' + s.ref + '</small></a></li>'; }).join('') + '</ol></nav>';
+  return '<nav class="cam" aria-label="O caminho deste capítulo"><h2>O caminho deste capítulo</h2><p>Cada pergunta nasce da resposta anterior.</p><ol>' + c.cenas.map(function (s, i) { return '<li><a href="#" data-s="cena' + i + '"' + ((E.lidas || {})[c.n + '.' + i] ? ' class="lida"' : '') + '><i>' + (i + 1) + '</i><span>' + s.q + '</span><small>' + s.ref + '</small></a></li>'; }).join('') + '</ol>' + ((D.qz || {})['g' + c.n] ? '<p class="fq">Depois do último passo, <a href="#" data-s="quiz">um quiz com ' + D.qz['g' + c.n].length + ' perguntas</a>, para ver o que ficou.</p>' : '') + '</nav>';
 }
 function jaTem(s, i) { return s.us && s.us.length ? '<div class="col jt" data-i="' + i + '"><b>Para este passo, você já tem</b><ul>' + s.us.map(function (k) { return '<li><button type="button" data-ch="' + k + '">' + D.ch[k].n + '</button></li>'; }).join('') + '</ul></div>' : ''; }
 function leva(c, i) {
@@ -292,8 +292,13 @@ function acertos(p, a) { var q = 0; if (p.f === 'e') return p.o[+a][2]; for (var
 function nota(p, a) { var c = acertos(p, a), n = p.f === 'e' ? 1 : p.o.length; return c === n ? 2 : c / n >= .6 ? 1 : 0; }
 function placar(k) { var r = ((E.qz || {})[k] || {}).r || {}, s = { n: 0, f: 0, c: 0, q: 0 }; ((D.qz || {})[k] || []).forEach(function (p) { s.n++; if (r[p.id] == null) return; var x = nota(p, r[p.id]); s.f++; if (x === 2) s.c++; if (x === 1) s.q++; }); return s; }
 function selo(k) { var s = placar(k); return !s.f ? '' : s.f < s.n ? 'Quiz: ' + s.f + ' de ' + s.n + ' respondidas' : 'Quiz: ' + s.c + ' de ' + s.n + ' certas'; }
+/* onde cai a certa: ao longo do quiz ela passa por todas as letras, sem repetir a da pergunta anterior, para ninguém acertar pelo costume */
+function lugar(p) {
+  var s = (parseInt(Q.ps[0].id, 16) + (Q.s.n || 0) * 7919) % 2147483647 || 1, livres = [], ant = -1, n, i, c, cabe = function (y) { return y < n && y !== ant; }, outro = function (y) { return y !== ant; };
+  for (i = 0; i < Q.ps.length; i++) if (Q.ps[i].f === 'e') { n = Q.ps[i].o.length; c = livres.filter(cabe); if (!c.length) { livres = [0, 1, 2, 3]; c = livres.filter(cabe); } s = s * 48271 % 2147483647; ant = c[s % c.length]; livres = livres.filter(outro); if (Q.ps[i] === p) return ant; }
+}
 /* a ordem sorteada: a mesma para a mesma pergunta e rodada, e nunca já resolvida */
-function sorte(p) { var n = p.o.length, a = [], s = (parseInt(p.id, 16) + (Q.s.n || 0) * 7919) % 2147483647 || 1, i, j, x; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { s = s * 48271 % 2147483647; j = s % (i + 1); x = a[i]; a[i] = a[j]; a[j] = x; } if ((p.f === 'o' || p.f === 'p') && a.every(function (y, z) { return y === z; })) a.push(a.shift()); return a; }
+function sorte(p) { var n = p.o.length, a = [], s = (parseInt(p.id, 16) + (Q.s.n || 0) * 7919) % 2147483647 || 1, i, j, x; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { s = s * 48271 % 2147483647; j = s % (i + 1); x = a[i]; a[i] = a[j]; a[j] = x; } if ((p.f === 'o' || p.f === 'p') && a.every(function (y, z) { return y === z; })) a.push(a.shift()); if (p.f === 'e') { j = lugar(p); for (i = 0; !p.o[a[i]][2]; i++); x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 function quizHtml(k) {
   var ps = (D.qz || {})[k]; if (!ps) return ''; var le = k[0] === 't', tx = ps.map(function (p) { return p.q + ' ' + p.c + ' ' + p.x + ' ' + p.o.map(function (o) { return o[0] + ' ' + o[1] + ' ' + (p.f === 'p' ? o[2] : ''); }).join(' '); }).join(' ');
   return '<section class="quiz" id="quiz" aria-labelledby="qzt"><div class="in"><h2 id="qzt">' + (le ? 'Quiz da leitura' : 'Quiz do estudo') + '</h2><p class="sub">' + (le ? 'Para ver o que ficou do texto que você acabou de ler.' : 'Do primeiro ao último passo do capítulo, para ver o que ficou.') + ' São ' + ps.length + ' perguntas, ' + minutos(tx).replace('min', 'minutos').replace('de 1 minutos', 'de 1 minuto') + '. Errar também ensina: cada resposta vem com o porquê.</p><div class="qzc"><ol class="qzm" aria-label="Perguntas"></ol><div class="qzb"></div></div></div></section>';

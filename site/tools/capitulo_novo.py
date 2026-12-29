@@ -63,6 +63,8 @@ def main():
     if not os.path.exists(md):
         grava(md, 'n: %d\npreparo: sim\ntitle: \nrange: %d:1–%s\nart: arquivo | larga ou retrato | 50%% 40%% | Autor, Título, ano. Museu\nabre: original | leitura | tradução | %d:1\ncor: #6b3a1f | #e8b07a | #1c1210 | #f2cfa0\nthesis: \n\nAbertura.\n\n# Título do passo | %d:1-%s | Pergunta?\n%s\n~~~\n\n## Título do fecho\n' % (n, n, meus[-1].split(':')[1], n, n, meus[-1].split(':')[1], '\n'.join(r + ' ' for r in meus)))
         grava(ds, 'title: \nthesis: \n\n')
+    qz = os.path.join(EST, 'quiz', 'estudo-%02d.txt' % n)
+    if not os.path.exists(qz): grava(qz, '# Quiz do estudo de %s %d. Escreva por último, com o estudo pronto. Formato e regras: genesis/ROTEIRO.md, parte 20.\n# O quiz da leitura fica ao lado, em leitura-NN.txt, com o número do texto em texto.txt.\n' % (LV['nome'], n))
     print('%s %d: %d versículos, %d palavras, %d raízes, %d novas -> %s' % (LV['nome'], n, len(meus), sum(len(V[r]) for r in meus), len(occ), len(novas), lst), '(o texto original já estava na base)' if ja else '')
     if any(ordem(r)[0] == n for r in dif): print('escrito e lido diferem em:', '; '.join('%s %s' % (r, ', '.join(x)) for r, x in dif.items() if ordem(r)[0] == n))
     for x in (['concordancia.py'], ['ficha.py', str(n)]): subprocess.run([sys.executable, os.path.join(SITE, 'tools', x[0]), *x[1:]], check=True)

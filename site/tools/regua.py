@@ -94,6 +94,9 @@ def confere(m, M):
     ao_menos(S, 'seções do dossiê', len(M['dos']), len(m['dos']), lambda x: '%d' % x, .7); ao_menos(S, 'palavras do dossiê', M['dpal'], m['dpal'], lambda x: '%d' % x, .7)
     fj = os.path.join(SITE, 'video', 'filmes.json'); tem = os.path.exists(fj) and PRE + 'c%d' % n in json.loads(rd(fj)); item(S, 'vídeo do capítulo', 'sim', 'sim' if tem else 'não', 1 if tem else None)
     cl = re.search(r'^%s%d: ' % (PRE, n), rd(os.path.join(SITE, 'src', 'atmos.js')), re.M) or C['meta'].get('clima'); item(S, 'movimento próprio na pintura de abertura', 'sim', 'sim' if cl else 'usa o geral', 1 if cl else None)
+    # ---- os quizzes (ROTEIRO, parte 20): quem mede é o quiz.py
+    from quiz import do_capitulo
+    for nome, _, Q, R in do_capitulo(n): f = ['%s: %s' % (i, a) for i, a, o in R if not o]; item('OS QUIZZES', nome, 'sim', 'ainda não existe' if not Q else '; '.join(f) or '%d perguntas, dentro da medida' % len(Q), int(bool(Q) and not f))
     # ---- escrita: aqui o capítulo 1 é o teto
     for nome, rx, teto in VICIOS:
         a, b = (re.findall(rx, q['txt']) for q in (M, m)); lim = teto if teto is not None else max(1, round(len(a) * m['pal'] / M['pal'] * 1.25)); item(E, nome, len(a), '%d%s' % (len(b), '' if len(b) <= lim else ' (até %d): %s' % (lim, '; '.join(dict.fromkeys(str(x)[:60].replace('\n', ' ') for x in b)))), int(len(b) <= lim))

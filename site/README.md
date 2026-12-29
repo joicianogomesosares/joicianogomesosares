@@ -16,6 +16,7 @@ São dois livros: Gênesis 1 a 20, do hebraico, e Apocalipse 1, do grego. Os arq
 - Dossiê por capítulo: povos vizinhos, arqueologia, manuscritos, judaísmo, cristianismo, islã, filosofia, ciência, arte.
 - Um filme curto em 3D, com narração e legendas, para o Gênesis (na página inicial) e para cada um dos seus capítulos (antes da leitura). O do Apocalipse está por gravar.
 - "Só o texto": a leitura corrida nas unidades do original, sem os cortes de capítulo, com número e hebraico opcionais. O sentido entra dentro do texto, em outra cor; ao tocar num versículo, aparece o que ele quer dizer; no fim, o porquê de cada acréscimo.
+- Dois quizzes por capítulo, 40 ao todo: um depois da leitura, sobre o que está escrito, e outro depois do estudo, sobre o que se entendeu. São 291 perguntas, em cinco formatos, e cada resposta, certa ou errada, vem com o porquê e com o versículo.
 - Passagens de outros livros citadas no estudo abrem explicadas, com o original e o trecho inteiro.
 - "Origem do livro", léxico, busca, mapas, modelos 3D, tema claro e escuro.
 
@@ -25,6 +26,7 @@ São dois livros: Gênesis 1 a 20, do hebraico, e Apocalipse 1, do grego. Os arq
 | Tradução, comentário e trilha; e, no cabeçalho, a pintura, a palavra de abertura e as cores do capítulo | `genesis/estudo/NN.md` |
 | A leitura corrida, a frase de cada versículo e os porquês | `genesis/estudo/texto.txt` e `genesis/estudo/escolhas/NN.txt` |
 | Passagens de outros livros, explicadas | `genesis/estudo/passagens/*.txt` (depois rode `python3 site/tools/originais.py`) |
+| Quizzes | `genesis/estudo/quiz/leitura-NN.txt` e `estudo-NN.txt` (formato e regras na parte 20 do roteiro; confira com `python3 site/tools/quiz.py N`) |
 | Dossiês | `genesis/estudo/NN-dossie.md` (`00` é "Origem do livro") |
 | Os dizeres da entrada de cada livro | `livro.txt`, na pasta `estudo` do livro |
 | Sentido das palavras do original | `genesis/estudo/lexico.txt` |

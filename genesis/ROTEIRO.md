@@ -43,6 +43,7 @@ Cinco regras acima de todas:
 | 17 | Situação dos capítulos, cenas e histórias já usadas |
 | 18 | As ferramentas |
 | 19 | Outro livro da Bíblia: o que muda (Apocalipse) |
+| 20 | Os quizzes: um depois da leitura, outro depois do estudo |
 
 ---
 
@@ -67,6 +68,7 @@ Cada frase abaixo é um critério. Um capítulo só está pronto quando responde
 | "revisetudo que fizer e verifique como quem vai ler" | A última conferência é ler o capítulo inteiro na tela, no tamanho de um celular (parte 11). |
 | "Crie um script contendo tudo que foi feito… para que nada se perca. Mantenha a profundidade e a estrutura" | Este documento, o condutor e a régua. |
 | "Faca todos do mesmo jeito do 1, está excelente. Mas nao agora. Quero que escreva o capítulo 1 de Apocalipse do mesmo jeito, em todos os aspectos" (dezembro de 2026) | O capítulo 1 do Gênesis está aprovado como modelo. Os capítulos 2 a 20 vão ao mesmo nível quando o pedido vier, e não antes. O Apocalipse 1 nasceu completo (parte 19); só o vídeo dele ficou para depois, também a pedido. |
+| "Eu quero que adicione um quiz após a leitura e um após o estudo, só que elabore bem" (dezembro de 2026) | Dois quizzes, escritos pelo redator depois de reler o texto. O da leitura pergunta o que está escrito; o do estudo, o que se entendeu. Toda resposta, certa ou errada, vem com o porquê e leva ao versículo (parte 20). |
 
 ---
 
@@ -94,6 +96,7 @@ A ordem importa: cada camada nasceu de uma falta que alguém sentiu ao ler. Um c
 | 16. As ferramentas | O método vivia na memória de quem fez | Bancada, ficha, fontes, régua, condutor, fotos e testes dentro do projeto | `site/tools/` |
 | 17. O site na internet | Não dava para abrir o estudo a outras pessoas sem que ele pudesse ser copiado | Endereço no Netlify que só abre com convite. Os textos saem com as letras trocadas, as imagens e os vídeos saem cifrados, e a busca é feita no servidor | `netlify/`, `site/porta/`, `site/src/rede/`, `site/tools/hospeda.js` |
 | 18. O segundo livro | O site só sabia ler um livro, em hebraico | Biblioteca com mais de um livro, cada um com a sua língua, a sua entrada, o seu léxico e as suas cores. Apocalipse 1 completo, a partir do grego | `apocalipse/`, `site/tools/comum.py` (tabela `LIVROS`), parte 19 |
+| 19. Os quizzes | Quem terminava de ler não tinha como saber o que ficou, nem uma razão para voltar ao texto | Um quiz depois de cada texto da leitura e outro depois do estudo de cada capítulo: 40 quizzes, 291 perguntas, cinco jeitos de perguntar, e o porquê de cada resposta, inclusive das erradas | `quiz/`, `site/tools/quiz.py`, parte 20 |
 
 ---
 
@@ -106,7 +109,7 @@ python3 site/tools/regua.py 2
 python3 site/tools/regua.py        (todos, numa tabela)
 ```
 
-O capítulo 1 tem 34 versículos, 9 passos, 13 chaves e 17.373 palavras. Em média, por versículo: 486 palavras, 1,7 ideia separada, 1,5 palavra hebraica em cor, 5,1 passagens de outros livros. De cada 100 versículos, 94 terminam com uma ponte, 79 usam uma chave, 71 trazem os povos vizinhos, 65 a leitura judaica, 38 a cristã, 50 um costume, 29 a vida de hoje. São 36 livros da Bíblia citados, 47 usos de chave, 7 parágrafos de abertura, 442 palavras de fecho e 12 seções de dossiê.
+O capítulo 1 tem 34 versículos, 9 passos, 13 chaves e 17.373 palavras. Em média, por versículo: 486 palavras, 1,7 ideia separada, 1,5 palavra hebraica em cor, 5,1 passagens de outros livros. De cada 100 versículos, 94 terminam com uma ponte, 79 usam uma chave, 71 trazem os povos vizinhos, 65 a leitura judaica, 38 a cristã, 50 um costume, 29 a vida de hoje. São 36 livros da Bíblia citados, 47 usos de chave, 7 parágrafos de abertura, 442 palavras de fecho e 12 seções de dossiê. O quiz da leitura tem 7 perguntas, e o do estudo, 10.
 
 A régua dá uma folga de cerca de um quinto. Ela conta, mas não lê. Duas advertências:
 
@@ -297,6 +300,8 @@ A divisão segue as unidades do original, e não os capítulos da Idade Média. 
 
 **A entrada.** Pintura em domínio público ou CC0, de museu (Met, Cleveland, Art Institute of Chicago, Rijksmuseum), preparada com `imagens.py`; uma palavra hebraica do capítulo; quatro cores; um movimento leve por cima da pintura em `site/src/atmos.js`. Tudo no cabeçalho do capítulo.
 
+**Os quizzes (`quiz/`).** Um para cada texto da leitura e um para o estudo de cada capítulo. Escrevem-se por último, com tudo o mais pronto, porque perguntam pelo que está no texto. Regras e formato na parte 20.
+
 **O vídeo.** De sete a nove cenas, uma frase por cena, em `filmes/roteiro.json`. O passo a passo está em `filmes/README.md`. Pode ficar por último.
 
 ---
@@ -426,13 +431,15 @@ O que a peça mostra.
 = Museu de Israel > https://… ; Outro nome > https://…
 ```
 
+**`quiz/leitura-NN.txt`** (NN é o número do texto em `texto.txt`) e **`quiz/estudo-NN.txt`** (NN é o capítulo): o formato está em 20.6.
+
 ---
 
 ## 11. Conferir e entregar
 
 **11.1 A régua.** `python3 site/tools/regua.py 2`. Leia o que falta, versículo por versículo. Resolva com conteúdo, e não com palavras. `regua.py 2 antes` mostra o que saiu do texto: para cada linha, pergunte se foi trocado por coisa melhor. Se não, devolva.
 
-**11.2 A conferência completa.** `python3 site/tools/confere_tudo.py 2`. Cerca de um minuto: originais, citações, régua, montagem, os testes das duas versões do site (a comum e a da internet) e as fotos. Tudo tem de dar certo.
+**11.2 A conferência completa.** `python3 site/tools/confere_tudo.py 2`. Cerca de um minuto: originais, citações, régua, montagem, a medida dos quizzes, os testes das duas versões do site (a comum e a da internet) e as fotos, inclusive as dos quizzes. Tudo tem de dar certo.
 
 **11.3 A leitura.** Abra todas as folhas de fotos do capítulo, na ordem, e leia do começo ao fim como quem nunca ouviu falar do assunto. Pergunte a cada versículo:
 
@@ -442,7 +449,7 @@ O que a peça mostra.
 - Alguma afirmação me fez pensar "será?" Ela está provada ou marcada como dúvida?
 - A cor, a chave, o link, a figura e a quebra de linha estão certos, no celular?
 
-Corrija e refaça a conferência. Depois, `node site/tools/olha.js notas 2 "Êx 1:14|Is 64:8"` para ler as notas novas como o leitor as abre.
+Corrija e refaça a conferência. Depois, `node site/tools/olha.js notas 2 "Êx 1:14|Is 64:8"` para ler as notas novas como o leitor as abre. Nas fotos dos quizzes, todas as respostas estão erradas de propósito: leia cada porquê como quem escolheu aquela resposta (20.7).
 
 **11.4 Os fatos.** Toda data, nome de museu, número de versículo, citação antiga e conta de ocorrências é relida contra a fonte. Conta de palavra sai do `busca.py`, e não da memória.
 
@@ -476,7 +483,8 @@ Serve para levar a trilha e a profundidade do 1 aos capítulos 2 a 20.
 6. Escreva os rascunhos, um passo por arquivo. O texto antigo entra inteiro, na ordem nova, ligado e aprofundado. O que for trocado, seja trocado por coisa melhor.
 7. `monta_estudo.py 2`, e as notas das passagens novas.
 8. Releia a leitura, os sentidos `~`, os porquês e o dossiê: ainda dizem a mesma coisa que o estudo? Alguma chave merece uma figura nova?
-9. Parte 11, inteira.
+9. Refaça o quiz do estudo sobre a trilha nova, e releia o da leitura (20.9).
+10. Parte 11, inteira.
 
 O trabalho rende mais quando três ou quatro passos são escritos seguidos, sem parar para conferir, e depois lidos juntos.
 
@@ -498,9 +506,10 @@ Do 21 em diante, já nasce com tudo. Nesta ordem:
 10. Os achados.
 11. As figuras.
 12. A pintura, as cores, a palavra de abertura, o movimento.
-13. O vídeo.
-14. Quando `--confere 21` disser que nada falta e a régua passar, apague a linha `preparo: sim`. O capítulo entra no site.
-15. Parte 11, inteira.
+13. Os dois quizzes: o da leitura e o do estudo (parte 20).
+14. O vídeo.
+15. Quando `--confere 21` disser que nada falta e a régua passar, apague a linha `preparo: sim`. O capítulo entra no site.
+16. Parte 11, inteira.
 
 Guarde no projeto ao fim de cada etapa. Um capítulo em preparo não atrapalha o resto do site.
 
@@ -547,6 +556,12 @@ Guarde no projeto ao fim de cada etapa. Um capítulo em preparo não atrapalha o
 | Um botão de referência dentro de uma figura parou de abrir a nota na versão da internet | Referência em figura se escreve com `RA('Êx 28:4')` ou `RP('Êx 28:4')`, nunca à mão, e se testa com `REDE=1` |
 | A cena da entrada mostrava quadrados escuros em volta das luzes | Luz sobre fundo transparente usa `MUNDO.soma(T)` |
 | A página prometia um vídeo que ainda não existia | O que a `loja:` do `livro.txt` promete tem de estar no site |
+| O quiz contradizia o texto em miúdos: "de manhã" onde é meio-dia (18:1), "atrás da porta" onde é a entrada da tenda (18:10), "não era irmã" onde ele diz que é meia-irmã (20:12) | Cada frase do quiz, inclusive a das respostas erradas, se confere no versículo aberto, e não na lembrança |
+| As letras do original numa forma e a leitura ao lado em outra | O terceiro campo da palavra, no quiz: `{hithalekh\|1980\|הִתְהַלֵּךְ}` |
+| A resposta certa era sempre a mais comprida, ou quatro perguntas seguidas tinham o mesmo jeito | `quiz.py N mede` |
+| O sorteio punha a certa quatro vezes seguidas na letra A | A página distribui as letras, e o `teste.js` recusa a mesma letra duas vezes seguidas |
+| Tocava-se num versículo do quiz, e a página parava no meio do caminho: a rolagem suave do navegador desfazia o salto | Na página, rolagem suave só pela função `desliza` |
+| Uma foto saiu com um pedaço em branco, e parecia erro da página | A foto foi tirada durante a rolagem. Nas ferramentas de foto, role de uma vez (`behavior: 'instant'`) e só depois fotografe |
 
 ---
 
@@ -591,6 +606,8 @@ São pontos de partida, vistos no hebraico, e não planos prontos. Os números s
 | Apocalipse 1 | Completo, no nível do modelo. Falta só o vídeo, adiado a pedido (parte 19) |
 | Apocalipse 2 a 22 | Por fazer |
 
+Os quizzes estão em todos os capítulos prontos: 19 da leitura e 21 do estudo. Os do estudo de Gênesis 2 a 20 foram escritos sobre o comentário de hoje, ainda sem trilha. Quando um capítulo for aprofundado, o quiz do estudo dele se refaz (20.9).
+
 `python3 site/tools/regua.py` mostra os números de hoje.
 
 **Cenas de abertura já usadas:** uma família de Judá na Babilônia, no ano-novo (1); um lavrador na beira do campo seco, no fim de setembro (2); uma história contada à noite numa aldeia (3); o ceifeiro que ditou uma queixa num caco de pote (4); a gruta de uma família perto de Jerusalém (5); o aprendiz de escriba que copiava o dilúvio em Sippar (6); as catacumbas de Roma (7); os exilados na "Cidade de Judá" (8); o fim da colheita da uva numa aldeia da serra (9); a fila do óleo no palácio de Nabucodonosor (10). Os capítulos 11 a 20 ainda não têm cena. Apocalipse 1: uma casa em Pérgamo, antes de o sol nascer, com o lugar vazio de Antipas.
@@ -615,6 +632,7 @@ Tudo roda na raiz do projeto. Onde se lê N, vale o número do Gênesis ou a sig
 | `concordancia.py`, `confere.py`, `originais.py` | Palavras na Bíblia inteira; conferência das citações; texto original das passagens |
 | `herda.py` | As referências sem sigla que o site vai ler como sendo de outro livro |
 | `regua.py`, `N`, `N antes` | A medida contra o capítulo 1; o que saiu do texto |
+| `quiz.py N` · `N mede` | Os quizzes do capítulo em texto, para reler, e a medida deles. Sem número, uma tabela com todos |
 | `build.py`, `--confere`, `--confere 21` | Monta o site em `site/dist/`; ou só diz o que falta; ou diz o que falta contando também um capítulo em preparo |
 | `confere_tudo.py N` | Todas as conferências, de uma vez |
 | `node site/tools/teste.js` | O site inteiro, como o leitor usa. Com `REDE=1`, a versão da internet |
@@ -622,7 +640,7 @@ Tudo roda na raiz do projeto. Onde se lê N, vale o número do Gênesis ou a sig
 | `node site/tools/serve_rede.js` | Abre a versão da internet neste computador, com a entrada por convite |
 | `node site/tools/teste_porta.js` | Tenta entrar sem convite e tenta copiar: tudo tem de falhar |
 | `envio.sh PASTA` · `letras_rede.py` | A pasta enxuta para o Netlify; as letras da versão da internet, se as de `site/fonts/` mudarem |
-| `node site/tools/olha.js …` | Fotos do capítulo, da trilha, do dossiê, dos porquês, das notas e da entrada |
+| `node site/tools/olha.js …` | Fotos do capítulo, da trilha, do dossiê, dos porquês, dos quizzes, das notas e da entrada |
 | `imagens.py`, `arquivo.py` | Pinturas (com `--celular`, o enquadramento só para o celular); o site em um arquivo só |
 | `make_basemap.py`, `make_relevo.py`, `texturas.py` | Os mapas, o relevo da província da Ásia e as texturas das cenas em 3D |
 
@@ -661,3 +679,114 @@ A Septuaginta usada é a de Swete, e fica só na bancada. Das edições com dire
 **19.9 O vídeo de Apocalipse 1, adiado a pedido.** Está pronto e guardado em `filmes/`: o roteiro de nove cenas (`apc1`, em `roteiro.json`), as figuras (em `gente.py`, no bloco "Apocalipse 1"), os cenários (`planos3.js`) e o relevo do último plano (`asia.py`). Falta: ver nas fotos de prova a segunda versão dos cenários; dar a `monta.py` os sons dos nove planos e uma fila só com este filme; gerar a voz de novo (`vozes.py`), gravar, montar e escrever `filmes.json`. Quando ele existir, a página o mostra sozinha, e a frase da `loja:` volta a falar dele. Só retomar quando o pedido vier.
 
 **19.10 Para abrir um terceiro livro.** Uma linha em `LIVROS`; `livro.txt`; o texto original em `site/dados/`; `capitulo_novo.py` com a sigla; a "Origem do livro" (`00-dossie.md`) antes de entrar no site; e os testes, que já leem quantos livros houver.
+
+---
+
+## 20. Os quizzes: um depois da leitura, outro depois do estudo
+
+**20.1 Para que servem.** O da leitura fica no fim de cada texto de "Ler" e pergunta **o que está escrito**. Quem leu com atenção responde tudo, sem ter aberto o estudo. O do estudo fica no fim do capítulo, antes do dossiê, e pergunta **o que se entendeu**: por que a palavra é essa, o que liga um versículo ao outro, o que o primeiro ouvinte percebia. Nenhum dos dois é prova de memória. Errar tem de valer a pena, porque é quando se lê o porquê.
+
+Os modelos são `genesis/estudo/quiz/leitura-01.txt` e `genesis/estudo/quiz/estudo-01.txt`.
+
+**20.2 Quando escrever.** Por último, com a leitura e o estudo prontos, e depois de reler os dois no mesmo dia. O quiz se apoia em frases do estudo: se o estudo muda, uma pergunta pode ficar errada sem que ninguém perceba. O condutor avisa quando o estudo mudou depois do quiz.
+
+**20.3 As medidas.** Quem confere é `quiz.py`.
+
+| | Da leitura | Do estudo, com trilha | Do estudo, sem trilha |
+|---|---|---|---|
+| Perguntas | 4 a 8 | 8 a 12 | 6 a 9 |
+| Jeitos de perguntar | 2 ou mais | 3 ou mais | 3 ou mais |
+| Passos da trilha | | todos perguntados | |
+| Chaves lembradas nas respostas | | 5 ou mais | |
+
+Em todos: no máximo sete em cada dez são de múltipla escolha; nunca quatro seguidas do mesmo jeito; na múltipla escolha, quatro respostas (três, só às vezes); a certa não pode ser quase sempre a mais comprida. Pergunta com até 42 palavras, resposta com até 18, cada porquê com até 34, explicação de 12 a 80.
+
+**20.4 Os cinco jeitos de perguntar.**
+
+| No arquivo | Na tela | Serve para |
+|---|---|---|
+| `escolha` | Escolha uma resposta | O sentido de uma palavra, o motivo de um gesto, a frase que muda. Pode ter uma citação com lacuna |
+| `texto` | Está no texto ou não está? | Separar o que a Bíblia diz do que a gente ouviu dizer |
+| `vozes` | De quem é a voz? | Separar o texto, a tradição e a hipótese |
+| `ordem` | Toque na ordem certa | Uma história, um argumento, um molde |
+| `pares` | Ligue os pares | Palavra e sentido, falta e resposta, cena e eco |
+
+**20.5 Como se escreve uma boa pergunta.**
+
+1. **Ela ensina antes de perguntar.** Uma ou duas frases põem a cena na frente da pessoa. Quem leu ontem e já esqueceu entende do que se trata.
+2. **Pergunta o que importa.** Quantos anos, quantos côvados, o nome do terceiro filho: só quando o número ou o nome é o recado.
+3. **As respostas erradas são enganos de gente de verdade:** o que se ouve na rua, no filme, no sermão apressado; a história do povo vizinho; o versículo ao lado. Nunca uma bobagem para completar quatro.
+4. **O porquê da errada é curto e gentil.** Diz de onde vem a confusão e mostra o versículo. Sem ironia e sem bronca.
+5. **A certa não se entrega,** nem pelo tamanho, nem por ser a única escrita com cuidado.
+6. **A explicação acrescenta alguma coisa:** um eco em outro versículo, um costume, uma chave. Não repete a resposta com outras palavras.
+7. **No quiz do estudo, as perguntas andam.** Seguem a ordem do capítulo, cada uma se apoia na anterior, e a última amarra o capítulo inteiro, de volta à pergunta-guia.
+8. **"Não está no texto" não quer dizer mentira.** O porquê diz de onde a frase vem: da tradição, de uma pintura, de outro livro da Bíblia.
+9. **Tradição e hipótese têm nome:** o livro, o autor, o século.
+10. **Onde as religiões discordam,** pergunta-se o que cada uma diz, e nunca quem tem razão.
+11. **O estudo não repete a pergunta da leitura.** Se o assunto é o mesmo, a leitura pergunta o quê, e o estudo pergunta por quê.
+12. **Nada de fato novo sem fonte.** O que o quiz conta já está na leitura, no estudo ou no dossiê. Se não estiver, vale a parte 5.
+
+O jeito de escrever é o da parte 9, inteiro.
+
+**20.6 O formato.** Linha que começa com `#` é recado para quem escreve. Uma linha em branco separa as perguntas.
+
+```
+? escolha | 1:2, 1:3
+A pergunta, em uma ou mais linhas.
+> uma citação, se ajudar; _____ vira a lacuna, que a resposta certa preenche
++ a resposta certa | um comentário, se quiser
+- uma resposta errada | por que não
+- outra resposta errada | por que não
+- mais uma | por que não
+= A explicação, com as marcas do estudo.
+
+? texto | 2:9, 3:6
+Quais destas frases estão no texto?
++ Esta está. | onde
+- Esta não está. | de onde ela vem
+
+? vozes | 4:15
+De quem é cada frase?
+texto: Está escrito. | onde
+tradição: Foi contado depois. | por quem
+hipótese: É proposta de estudiosos. | de quem, e por quê
+
+? ordem | 7:1, 8:18
+Ponha em ordem.
+1. O que vem primeiro | um comentário, se quiser
+2. O que vem depois
+
+? pares | 1:2
+Ligue cada palavra ao sentido.
+* {tohu|8414} = Não há onde se apoiar | um comentário, se quiser
+```
+
+- Toda pergunta termina com a explicação (`= `), como a primeira do exemplo.
+- Depois do tipo vêm os versículos em que está a resposta. O primeiro tem de ser deste texto, ou deste capítulo. Todos têm de estar no site.
+- Em `texto` e em `vozes` cabem de quatro a seis frases, sempre com ponto final. Em `ordem`, de quatro a seis itens. Em `pares`, de três a cinco. Resposta curta não leva ponto.
+- `{bara|1254}` na pergunta ou na resposta mostra as letras do original com a leitura ao lado. Quando a forma lida não é a do dicionário, as letras vão no terceiro campo: `{hithalekh|1980|הִתְהַלֵּךְ}`.
+- Nos porquês e na explicação valem as marcas do estudo (parte 10): versículo que vira link, `{#chave|…}`, palavra em cor, itálico. Citar outro livro da Bíblia pede uma nota em `passagens/`, como sempre.
+- No Apocalipse, a pasta é `apocalipse/estudo/quiz/`, e o formato é o mesmo.
+
+**20.7 Medir e ler.**
+
+```
+python3 site/tools/quiz.py 2          os quizzes do capítulo 2, em texto, e as medidas
+python3 site/tools/quiz.py 2 mede     só as medidas
+node site/tools/olha.js quiz 2        fotos do quiz do estudo, com todas as respostas erradas
+node site/tools/olha.js quiz t2       o mesmo, para o texto 2 da leitura (do Apocalipse: quiz ap1, quiz ap/t2)
+```
+
+Leia as fotos como quem errou. Em cada pergunta: entendi o que se pede sem voltar ao texto? O porquê responde a quem escolheu esta resposta, ou responde a outra coisa? O versículo indicado diz mesmo isto? Alguma resposta errada também estaria certa, se a pessoa pensasse de outro jeito? Foi nessa leitura, e não na medida, que apareceram quase todos os enganos.
+
+**20.8 Como funciona na página.** O código está em `site/src/app.js`, no bloco "os quizzes".
+
+- A ordem das respostas é sorteada, e muda a cada rodada. A certa passa por todas as letras e nunca cai duas vezes seguidas na mesma, para ninguém acertar pelo costume. Antes da resposta, nada na tela diz qual é a certa, nem para quem olhar os elementos da página.
+- Nos formatos com vários itens, seis acertos em cada dez já valem "quase".
+- O fim mostra o que vale reler, com os versículos, e deixa refazer só as que a pessoa errou. O da leitura convida para o estudo; o do estudo, para as perguntas de refletir.
+- Tocar num versículo leva ao texto, e um botão, "Voltar ao quiz", traz de volta ao mesmo lugar.
+- As respostas ficam guardadas no aparelho. Pergunta reescrita é pergunta nova: a resposta antiga deixa de valer só para ela.
+- `teste.js` responde todos os quizzes, com respostas certas, quase certas e erradas, e confere a conta.
+- Endereço direto: `#g2-quiz`, `#t2-quiz`, `#ap/g1-quiz`.
+
+**20.9 Quando um capítulo for aprofundado.** O quiz do estudo se refaz junto: com a trilha, ele passa a ter de 8 a 12 perguntas, uma ao menos para cada passo, e lembra cinco chaves ou mais. As perguntas boas de hoje ficam. O quiz da leitura só muda se a leitura mudar. A régua acusa o que faltar.

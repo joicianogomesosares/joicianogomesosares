@@ -19,6 +19,7 @@ O que não se negocia:
 - Sem plano preenchido (`genesis/planos/NN.md`), não se começa a escrever. Foi a falta de um caminho entre os versículos que fez refazer o capítulo 1.
 - Atualizar não é encurtar. `python3 site/tools/regua.py N antes` mostra o que saiu do texto.
 - Nenhum fato sem fonte lida. Dúvida aparece como dúvida.
+- Os dois quizzes, o da leitura e o do estudo, fazem parte do capítulo (roteiro, parte 20). Escrevem-se por último, e se releem sempre que o texto mudar.
 - Um capítulo por vez, até o fim: régua, conferência completa, leitura de todas as fotos, commit, página, aviso.
 - Se o método mudar, o roteiro muda no mesmo commit.
 

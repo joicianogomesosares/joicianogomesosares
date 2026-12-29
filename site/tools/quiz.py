@@ -39,7 +39,7 @@ def leituras(n):
 
 
 arq = lambda k, n: os.path.join(PASTA, '%s-%02d.txt' % (k, n))
-puro = lambda t: limpo(re.sub(r'\{#[^|{}]+\|([^{}]+)\}', r'\1', re.sub(r'\{([^|{}#]+)\|\d+\}', r'\1', t))).replace('_____', '…')
+puro = lambda t: limpo(re.sub(r'\{#[^|{}]+\|([^{}]+)\}', r'\1', re.sub(r'\{([^|{}#]+)\|\d+(?:\|[^|{}]+)?\}', r'\1', t))).replace('_____', '…')
 pal = lambda t: len(puro(t).split())
 cont = lambda t: {w for w in re.findall(r'[a-zà-ú]{5,}', puro(t).lower())} - {'capítulo', 'texto', 'quando', 'porque', 'sobre', 'estudo', 'estas', 'coisas', 'versículo', 'palavra', 'frase', 'ponha', 'ordem', 'ligue', 'história'}
 miolo = lambda q: cont(q['q'] + ' ' + ' '.join(a for m, a, _ in q['o'] if m != '-'))   # do que a pergunta trata: ela e o que está certo
